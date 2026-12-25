@@ -1,0 +1,74 @@
+# 自主设计的规矩（E4 第 2、3 步）：AI 能动什么、不能动什么，没说的数从哪补。数都是示例值，企业按自己的规范改。
+#   must     这类板子必须由需求给出的规格；没给就停下来问，AI 不许猜
+#   derive   需求没给时由程序按规则补，报告里写明
+#   asked    只有需求里明说了才能改的参数（负载、编码器线数、检查限值……）
+#   free     AI 可以调的参数；没列在 asked、free 里的，AI 一律不能动
+#   words    需求里出现这些词，就要有对应的功能块，或说明为什么不做
+#   cannot   现在没有功能块能做的东西；需求里提到就停
+format: wqeda.plan-rules/1.0
+boards:            # 参数的缺省值照现有哪块板子；同一种块几块板子都有时，前面的优先
+  low_voltage: [mc-comm, drv-joint, ctrl-ls]
+  motor: [drv-joint, mc-comm, ctrl-ls]
+  mains: [ctrl-ls, mc-comm, drv-joint]
+must:
+  vin_v: {name: 输入电压, unit: V, min: 9, max: 36}
+  bus_voltage_v: {name: 母线电压, unit: V, min: 12, max: 60}
+  phase_current_a: {name: 额定相电流, unit: A, min: 0.5, max: 40}
+  motor_power_w: {name: 电机功率, unit: W, min: 10, max: 2000, only: [pfc_boost]}
+derive:
+  phase_current_peak_a: {name: 峰值相电流, unit: A, min: 0.5, max: 80, from: phase_current_a, times: 3.5, why: 照关节驱动板峰值与额定之比}
+  vin_max_v: {name: 最高输入电压, unit: V, min: 9, max: 45, from: vin_v, times: 1.25, why: 电源偏高加浪涌，示例值}
+optional:
+  i_in_a: {name: 板子自己用电, unit: A, min: 0.01, max: 5}
+  ambient_c: {name: 环境温度, unit: ℃, min: -40, max: 85}
+  motor_power_w: {name: 电机功率, unit: W, min: 10, max: 2000}
+board:
+  width_mm: {name: 板宽, unit: mm, min: 30, max: 300, default: 100}
+  height_mm: {name: 板高, unit: mm, min: 30, max: 300, default: 80}
+support: [bus_input, aux_supply, dc_input, buck, ldo, mcu_core, half_bridge, gate_drive, current_sense, ac_input, bridge,
+          pfc_boost, flyback_aux, ipm_inverter, low_side_sense, heatsink]   # 配套的块，不用在需求里点名
+mains: [ac_input, bridge, pfc_boost, flyback_aux, ipm_inverter, low_side_sense, panel_iso, heatsink]   # 只做到原理图和计算书
+asked:
+  encoder: [lines, rpm_max]
+  dio_in24: [channels, v_on_min, v_off_max, t_on_max_s]
+  dio_out_low: [channels, i_out_a, load_l_h]
+  dc_input: [t_hold_min_s]
+  buck: [i_out_a]
+  aux_supply: [i_out_a]
+  ldo: [i_out_a, i_step_a]
+  can: [z_cable]
+  rs485: [z_cable, v_idle_min]
+  ssi_rs485: [z_cable]
+  panel_iso: [baud, iso_need_v]
+free:
+  bus_input: [C_BUS_UF, c_bus_v, v_adc_target, r_div_bottom]
+  aux_supply: [ripple_ratio, c_in, c_out, d_freewheel]
+  half_bridge: [c_snub]
+  gate_drive: [RG_OHM, d_boot, c_boot, c_vcc]
+  current_sense: [RS_MOHM, c_aa]
+  encoder: [ENC_R_OHM, ENC_C_PF]
+  ssi_rs485: [xcvr, r_term]
+  can: [xcvr, r_term, esd]
+  rs485: [xcvr, r_term, r_bias, esd]
+  dc_input: [fuse, d_reverse, tvs, c_bulk, c_hf]
+  buck: [ripple_ratio, c_in, c_out, d_freewheel]
+  ldo: [c_in, c_out]
+  dio_in24: [r_top, r_bottom, r_pullup, c_filter, fet]
+  dio_out_low: [fet, r_gate, r_pulldown, d_flyback]
+  solenoid_drive: [fet, tvs, diode]
+  sensor_inputs: [r_pullup, r_filter, c_filter]
+words:
+  can: ['(?<![a-z])can(?![a-z])']
+  rs485: ['rs-?485']
+  encoder: ['增量编码器', '增量式编码器', 'incrementalencoder']
+  ssi_rs485: ['(?<![a-z])ssi(?![a-z])', '绝对值编码器']
+  dio_in24: ['数字输入', '开关量输入', '输入\d+路', '\d+路(24v)?(数字)?输入', 'digitalinput']
+  dio_out_low: ['数字输出', '开关量输出', '输出\d+路', '\d+路(数字)?输出', 'digitaloutput']
+  stepper: ['步进']
+  solenoid_drive: ['电磁铁']
+cannot:
+  以太网: ['以太网', 'ethernet', 'rj-?45', 'ethercat', 'profinet', '网口']
+  无线: ['wi-?fi', '蓝牙', 'bluetooth', 'lora', 'zigbee', '4g', '5g', '无线']
+  USB: ['(?<![a-z])usb(?![a-z])']
+  显示屏: ['显示屏', '液晶', 'lcd', 'oled', '触摸屏']
+  模拟量输入输出: ['4-20ma', '模拟量', '热电偶']
