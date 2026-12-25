@@ -211,6 +211,8 @@ def solve(board, doc, x, devices, workdir=None, dx=DX_MM, book=None):
             r["tj_c"] = round(r["t_board_c"] + r["p_w"] * rth, 1)
             r["tj_max_c"] = tjm
             if r["tj_c"] > tjm:
+                if r["status"] != c.PASS:
+                    r["notes"].append("数据待核对")
                 r["status"] = c.FAIL
             elif r.get("rds_cold"):
                 r["status"] = c.UNKNOWN

@@ -18,3 +18,6 @@ pcb:
   pitch_min_mm: 0.65
   fine_pitch_mm: 0.8
   pad_min_mm: 0.35
+  layers_max: 4                # 示例值（E1）
+  copper_oz_max: 2
+  thickness_mm: [1.0, 1.6]

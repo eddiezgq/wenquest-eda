@@ -3,7 +3,7 @@
 
 判定规矩：
   - 没录这个参数 → unknown（未知）
-  - 录了但没核对（checked: false）→ pending（待核对）：照样把数和要求列出来，但不算通过
+  - 录了但没核对（checked: false）→ pending（待核对）：照样把数和要求列出来，但不算通过；数已经不够的直接判不通过
   - 核对过 → 按数判 pass / fail
 读文件，只做计算：不联网、不调 AI。"""
 
@@ -81,9 +81,7 @@ class Devices:
         p = self._p(part, key)
         if p is None or ok is None:
             return c.UNKNOWN
-        if not p.get("checked"):
-            return c.PENDING
-        return c.PASS if ok else c.FAIL
+        return c.verdict(ok, bool(p.get("checked")))
 
     def judge(self, part, key, name, need, unit="", rule=""):
         """额定值 ≥ 要求"""

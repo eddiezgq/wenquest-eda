@@ -3,7 +3,7 @@
  "calc_link": "../calc/calc.html",
  "count": {
   "fail": 0,
-  "pass": 67,
+  "pass": 72,
   "pending": 30,
   "unknown": 1
  },
@@ -863,6 +863,66 @@
   {
    "at": [],
    "count": 0,
+   "detail": "",
+   "key": "F9",
+   "limit": 8,
+   "name": "层数",
+   "status": "pass",
+   "unit": "层",
+   "value": 4,
+   "why": "层数超过板厂能做的，板厂会退单，或者转给别家做、交期和价钱都变"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F10",
+   "limit": 3,
+   "name": "铜厚",
+   "status": "pass",
+   "unit": "oz",
+   "value": 3.0,
+   "why": "铜越厚蚀刻越难，超过板厂能力就做不了；擅自做薄，大电流的线会过热"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F11",
+   "limit": "0.8–2.4",
+   "name": "板厚",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.6,
+   "why": "板厚超出范围做不了；厚度不对，接插件、外壳也装不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "N1",
+   "limit": 218,
+   "name": "要贴、要采购的件都有物料编号",
+   "status": "pass",
+   "unit": "个",
+   "value": 218,
+   "why": "没有物料编号，这个件进不了物料清单：买不到、也贴不上，板子就少一个件"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "N2",
+   "limit": 188,
+   "name": "功能块接线",
+   "status": "pass",
+   "unit": "处",
+   "value": 188,
+   "why": "功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子"
+  },
+  {
+   "at": [],
+   "count": 0,
    "detail": "警告是丝印类问题，不影响电气和制造（工程设置里降为警告）",
    "key": "K1",
    "limit": "错误 0、未连接 0",
@@ -1087,5 +1147,9 @@
   "t_max_c": 101.8,
   "total_w": 3.68
  },
- "title": "平缝机控制器（单相 110–250 V，功率因数校正 + 智能功率模块）"
+ "title": "平缝机控制器（单相 110–250 V，功率因数校正 + 智能功率模块）",
+ "undecided": [
+  "target_factory",
+  "acceptance_class"
+ ]
 }

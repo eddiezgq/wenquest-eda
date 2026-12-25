@@ -19,7 +19,7 @@ import warnings
 
 from . import calcbook, parts
 from .blocks import common as c
-from .checks import basic, layout, process
+from .checks import basic, layout, limits, netlist, process
 from .readers import gerber as gerber_reader
 from .readers import kicad as kicad_reader
 from .schema import capability
@@ -91,7 +91,7 @@ def build(path, cap_path, board_path=None, gerbers=None, drc=None, sim=True, the
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             g = gerber_reader.read(gerbers["zip"], gerbers.get("bom"), gerbers.get("cpl"))
-        gk = {r["key"]: r for r in basic.run(g, cap)["checks"] + process.run(g, cap, x)}
+        gk = {r["key"]: r for r in basic.run(g, cap)["checks"] + process.run(g, cap, x) + limits.run(g, cap, x)}
         paths = []
         for r in proc:
             other = gk.get(r["key"])
@@ -156,12 +156,14 @@ def build(path, cap_path, board_path=None, gerbers=None, drc=None, sim=True, the
         "paths": paths,
         "thermal": th,
         "spec": doc["spec"],
+        "undecided": x["undecided"],
     }
 
 
 def board_checks(doc, x, board, cap, devices, thermal=True, dx=None, book=None):
     """板子这一章（工艺、布局约束、热）：起草台也用它，按新规格查模板板子（不重新布线）"""
-    proc = basic.run(board, cap)["checks"] + process.run(board, cap, x)
+    proc = basic.run(board, cap)["checks"] + process.run(board, cap, x) + limits.run(board, cap, x)
+    proc += netlist.run(doc, x)
     lay = layout.run(board, x)
     th = None
     if thermal:
@@ -222,6 +224,8 @@ def to_markdown(rep):
         "",
     ]
     L += ["- 板子文件：`{}`".format(rep["board_file"] or "（没有）"), "- 工艺能力表：{}".format(_factory(rep)), ""]
+    if rep["undecided"]:
+        L[-1:] = ["- 规格里还没定的：{}".format("、".join("`{}`".format(u) for u in rep["undecided"])), ""]
     L += [
         "## 一、电气（计算书）",
         "",
@@ -233,7 +237,7 @@ def to_markdown(rep):
     for u in rep["electrical"]["units"]:
         k = {s: sum(1 for ch in u["checks"] if ch["status"] == s) for s in ORDER}
         L.append("| {} | {} | {} | {} | {} |".format(u["name"], k[c.PASS], k[c.FAIL], k[c.PENDING], k[c.UNKNOWN]))
-    L += ["", "## 二、工艺", "", "| 项 | 结论 | 量到 / 限值 | 说明 |", "|---|---|---|---|"]
+    L += ["", "## 二、工艺、资料和接线", "", "| 项 | 结论 | 量到 / 限值 | 说明 |", "|---|---|---|---|"]
     for r in rep["process"]:
         L.append(
             "| {} {} | {} | {} | {} |".format(
@@ -333,7 +337,11 @@ def to_html(rep):
         + "</div>"
     )
     h.append(
-        "<p class='sub'>板子文件 {}；工艺能力表：{}</p>".format(e(rep["board_file"] or "（没有）"), e(_factory(rep)))
+        "<p class='sub'>板子文件 {}；工艺能力表：{}{}</p>".format(
+            e(rep["board_file"] or "（没有）"),
+            e(_factory(rep)),
+            e("；规格里还没定的：" + "、".join(rep["undecided"]) if rep["undecided"] else ""),
+        )
     )
 
     h.append(

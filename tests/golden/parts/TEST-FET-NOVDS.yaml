@@ -1,0 +1,8 @@
+# 测试用的假器件，不是真货，不能拿去设计。没录耐压：耐压这一条必须判未知。
+format: wqeda.part/1.0
+part: TEST-FET-NOVDS
+maker: 测试用
+category: mosfet
+datasheet: {title: 测试用，没有规格书, url: 测试用}
+params:
+  id_25c: {value: 121, unit: A, kind: abs_max, where: 测试用, checked: true}

@@ -377,6 +377,15 @@ def test_point_spots(grid):
     return spots
 
 
+def undecided(spec, path=""):
+    """L1 里写 null 的字段 = 还没定，列成待定清单"""
+    out = []
+    for k, v in spec.items():
+        here = "{}.{}".format(path, k) if path else str(k)
+        out += undecided(v, here) if isinstance(v, dict) else [here] if v is None else []
+    return out
+
+
 def expand(doc, var=None):
     """设计描述 → 生成程序要的平铺数据（器件清单、摆放、网络分类、铺铜……）。确定性：同一份描述每次展开结果一样。"""
     changes = []
@@ -430,6 +439,7 @@ def expand(doc, var=None):
         "thermal": copy.deepcopy(bd.get("thermal") or {}),
         "constraints": copy.deepcopy(bd.get("constraints") or []),
         "high_current_src": dict(nets.get("high_current") or {}),
+        "undecided": undecided(doc["spec"]),
     }
 
 

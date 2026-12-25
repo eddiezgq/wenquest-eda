@@ -217,6 +217,4 @@ def rcd_clamp(lp, ip, f, vc, vor, llk_ratio):
 
 
 def _st(dev, refs, ok):
-    if any(not dev.checked(p, k) for p, k in refs):
-        return c.PENDING
-    return c.PASS if ok else c.FAIL
+    return c.verdict(ok, all(dev.checked(p, k) for p, k in refs))

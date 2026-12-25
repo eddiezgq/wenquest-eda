@@ -1,0 +1,9 @@
+# 测试用的假器件，不是真货，不能拿去设计。阻值对，功率只有四分之一瓦。
+format: wqeda.part/1.0
+part: TEST-SHUNT-QUARTER-W
+maker: 测试用
+category: resistor
+datasheet: {title: 测试用，没有规格书, url: 测试用}
+params:
+  p_70c: {value: 0.25, unit: W, kind: max, where: 测试用, checked: true}
+  r: {value: 0.025, unit: Ω, kind: typ, where: 测试用, checked: true}
