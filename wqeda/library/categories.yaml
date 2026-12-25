@@ -1,0 +1,104 @@
+# 各品类的参数表（E2 第 2 步）：键 → {name, unit, lo, hi, key}。
+# key: true = 关键参数，建库时必须有，缺了进待补清单。lo、hi 只用来查录错（单位换错、小数点错），不是选型要求，也不是任何规格书的数。
+# 数值一律用基本单位（A、V、Ω、F、H、s、K/W、℃）。表里没有的键照样能录，只是不查范围。
+mosfet:
+  vds: {name: 漏源耐压, unit: V, lo: 10, hi: 2000, key: true}
+  id_25c: {name: 连续电流（壳温 25 ℃）, unit: A, lo: 0.05, hi: 1000, key: true}
+  rds_on_max: {name: 导通电阻（最大）, unit: Ω, lo: 1.0e-4, hi: 100, key: true}
+  tj_max: {name: 最高结温, unit: ℃, lo: 100, hi: 200, key: true}
+  vgs_abs: {name: 栅源电压极限, unit: V, lo: -40, hi: 40}
+  id_100c: {name: 连续电流（壳温 100 ℃）, unit: A, lo: 0.05, hi: 1000}
+  rds_on_max_hot: {name: 导通电阻（高温，最大）, unit: Ω, lo: 1.0e-4, hi: 200}
+  rth_jc: {name: 结到壳热阻, unit: K/W, lo: 0.05, hi: 50}
+  rth_jc_bottom: {name: 结到底面热阻, unit: K/W, lo: 0.05, hi: 50}
+  qg: {name: 总栅极电荷, unit: C, lo: 1.0e-10, hi: 2.0e-6}
+  qsw: {name: 开关电荷, unit: C, lo: 1.0e-11, hi: 1.0e-6}
+diode:
+  vrrm: {name: 反向重复峰值耐压, unit: V, lo: 10, hi: 5000, key: true}
+  vf_max: {name: 正向压降（最大）, unit: V, lo: 0.1, hi: 5, key: true}
+  if_av: {name: 平均正向电流, unit: A, lo: 0.01, hi: 200, key: [if_av, if_135c]}
+  if_135c: {name: 正向电流（壳温 135 ℃）, unit: A, lo: 0.01, hi: 200}
+  ifsm: {name: 浪涌电流, unit: A, lo: 0.1, hi: 5000}
+  tj_max: {name: 最高结温, unit: ℃, lo: 100, hi: 200}
+tvs:
+  vr: {name: 截止电压, unit: V, lo: 2, hi: 600, key: true}
+  vc: {name: 钳位电压, unit: V, lo: 3, hi: 1000, key: true}
+  ppk: {name: 峰值功率, unit: W, lo: 10, hi: 50000, key: true}
+  vbr_min: {name: 击穿电压（最小）, unit: V, lo: 2, hi: 700}
+  vbr_max: {name: 击穿电压（最大）, unit: V, lo: 2, hi: 800}
+bridge:
+  vrrm: {name: 反向重复峰值耐压, unit: V, lo: 50, hi: 2000, key: true}
+  if_av_100c: {name: 平均整流电流（壳温 100 ℃）, unit: A, lo: 0.2, hi: 200, key: true}
+  ifsm: {name: 浪涌电流, unit: A, lo: 5, hi: 2000, key: true}
+ipm:
+  vces: {name: 集射耐压, unit: V, lo: 100, hi: 1700, key: true}
+  ic_25c: {name: 电流（壳温 25 ℃）, unit: A, lo: 0.5, hi: 200, key: true}
+  tj_max: {name: 最高结温, unit: ℃, lo: 100, hi: 200, key: true}
+  vpn_rec_max: {name: 推荐母线电压（最大）, unit: V, lo: 10, hi: 1200}
+gate_driver:
+  io_plus_min: {name: 输出拉电流（最小）, unit: A, lo: 0.01, hi: 30, key: true}
+  io_minus_min: {name: 输出灌电流（最小）, unit: A, lo: 0.01, hi: 30, key: true}
+  vb_abs_max: {name: 浮动电源极限, unit: V, lo: 10, hi: 1500, key: true}
+  vcc_range: {name: 供电范围, unit: V, lo: 2, hi: 40}
+amplifier:
+  gain: {name: 增益, unit: V/V, lo: 0.1, hi: 10000, key: true}
+  vcm_max: {name: 共模电压（最大）, unit: V, lo: 1, hi: 1000, key: true}
+  vs_range: {name: 供电范围, unit: V, lo: 1, hi: 60, key: true}
+mcu:
+  vdd_range: {name: 供电范围, unit: V, lo: 0.8, hi: 6, key: true}
+transceiver:
+  vcc_range: {name: 供电范围, unit: V, lo: 1.5, hi: 7, key: true}
+  vcc_abs_max: {name: 供电极限, unit: V, lo: 2, hi: 40}
+isolator:
+  v_iso_rms: {name: 隔离耐压（有效值，1 分钟）, unit: V, lo: 500, hi: 10000, key: true}
+  vdd_range: {name: 供电范围, unit: V, lo: 1.5, hi: 7, key: true}
+  creepage_min: {name: 爬电距离（最小）, unit: mm, lo: 1, hi: 30}
+power_module:
+  v_iso_dc: {name: 隔离耐压（直流）, unit: V, lo: 100, hi: 20000, key: true}
+  i_out_max: {name: 输出电流（最大）, unit: A, lo: 0.001, hi: 100, key: true}
+motor_driver:
+  vs_op: {name: 工作电压范围, unit: V, lo: 1, hi: 100, key: true}
+  i_rms_cont: {name: 连续电流（有效值）, unit: A, lo: 0.05, hi: 50, key: true}
+capacitor:
+  c: {name: 容量, unit: F, lo: 1.0e-13, hi: 10}
+  v_rated: {name: 额定电压（直流）, unit: V, lo: 2, hi: 10000, key: [v_rated, v_ac_rated]}
+  v_ac_rated: {name: 额定电压（交流）, unit: V, lo: 50, hi: 1000}
+  ripple_120hz_105c: {name: 纹波电流, unit: A, lo: 0.005, hi: 100}
+resistor:
+  r: {name: 阻值, unit: Ω, lo: 1.0e-5, hi: 1.0e+9, key: true}
+  p_70c: {name: 额定功率（70 ℃）, unit: W, lo: 0.01, hi: 1000, key: true}
+magnetic_core:
+  ae: {name: 有效截面积, unit: m², lo: 1.0e-7, hi: 1.0e-2, key: true}
+  le: {name: 有效磁路长, unit: m, lo: 1.0e-3, hi: 1, key: true}
+  an: {name: 绕线窗口面积, unit: m², lo: 1.0e-7, hi: 1.0e-2}
+common_mode_choke:
+  l_min: {name: 电感量, unit: H, lo: 1.0e-7, hi: 1, key: true}
+  i_rated: {name: 额定电流, unit: A, lo: 0.01, hi: 200, key: true}
+fuse:
+  i_rated: {name: 额定电流, unit: A, lo: 0.01, hi: 1000, key: true}
+  v_rated: {name: 额定电压, unit: V, lo: 10, hi: 2000, key: true}
+  i2t_melt: {name: 熔化 I²t, unit: A²s, lo: 1.0e-5, hi: 1.0e+6}
+fuse_clip:
+  i_rated: {name: 额定电流, unit: A, lo: 0.1, hi: 1000, key: true}
+varistor:
+  v_rms: {name: 最高工作电压（交流有效值）, unit: V, lo: 5, hi: 2000, key: true}
+  i_max_8_20: {name: 浪涌电流 8/20 µs, unit: A, lo: 10, hi: 100000, key: true}
+ntc:
+  r25: {name: 25 ℃ 阻值, unit: Ω, lo: 0.1, hi: 1.0e+7, key: true}
+  i_max: {name: 最大电流, unit: A, lo: 0.01, hi: 100}
+relay:
+  contact_a_250vac: {name: 触点电流（250 V 交流）, unit: A, lo: 0.1, hi: 200, key: true}
+  coil_r: {name: 线圈电阻, unit: Ω, lo: 1, hi: 100000, key: true}
+  must_operate_pct: {name: 吸合电压（额定的百分比）, unit: '%', lo: 30, hi: 100, key: true}
+crystal:
+  f_nom: {name: 标称频率, unit: Hz, lo: 1.0e+4, hi: 1.0e+9, key: true}
+  c_load: {name: 负载电容, unit: F, lo: 1.0e-12, hi: 1.0e-10, key: true}
+  esr_max: {name: 等效串联电阻（最大）, unit: Ω, lo: 1, hi: 200000, key: true}
+heatsink:
+  r_sa: {name: 散热器到环境热阻, unit: K/W, lo: 0.01, hi: 100, key: true}
+connector:
+  i_rated: {name: 每脚额定电流, unit: A, lo: 0.01, hi: 500, key: true}
+  v_rated: {name: 额定电压, unit: V, lo: 5, hi: 5000, key: true}
+# 降压、校正、反激、线性稳压差别太大，没有共同的关键参数；要求由用到它的功能块说明提出
+power_ic: {}
+other: {}

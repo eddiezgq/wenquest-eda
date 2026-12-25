@@ -1,0 +1,308 @@
+# 元器件规格书的来源登记（E2 第 1 步；规矩同零件库 ADR-0040）。不构成法律意见。
+# terms_checked: true = 读过条款、判断可以收它的参数进公共库。没登记、或还是 false 的来源，不许再加新器件（tests/test_sources.py 拦）。
+#
+# before_gate：立这条规矩之前就在库里的 30 个，来源都还没核准，去留等 Eddie 定；名单只减不增。
+# copy：vendor 厂家自己的网址 / reseller 经销商或别处的转存件（要换成厂家原件）。
+before_gate:
+- 0215010.MXP
+- 500MXH330MEFCSN30X50
+- 8118-RC
+- ADUM1201ARZ-RL7
+- B0505S-1WR2
+- B57364S0259M000
+- B72214S0271K101
+- BFC233920474
+- BSC040N08NS5
+- C3D06060A
+- CF4008M00012001
+- ES3D
+- ETD29-N87
+- ETD59-N87
+- G5LE-1-E DC12
+- GBU1006
+- ICE3PCS01G
+- INA240A1D
+- IPW60R060P7
+- IR2101S
+- LMR16006YQ
+- MAX3485
+- SK47-150-SA
+- SMBJ24A
+- STGIPS14K60T
+- STM32G431CBT6
+- TMC2226-SA
+- TOP266KG
+- WSLT2512R0250FEA
+- XC-5X20-9A
+sources:
+- id: littelfuse
+  vendor: Littelfuse
+  parts:
+  - 0215010.MXP
+  - SMBJ24A
+  license: pending
+  terms_checked: false
+  terms_note: 2026-12-25 网站拒绝脚本访问，不绕；条款没读到
+  documents:
+  - part: 0215010.MXP
+    url: https://www.lcsc.com/datasheet/C142733.pdf
+    copy: reseller
+  - part: SMBJ24A
+    url: https://www.lcsc.com/datasheet/C224017.pdf
+    copy: reseller
+- id: rubycon
+  vendor: Rubycon
+  parts:
+  - 500MXH330MEFCSN30X50
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: 500MXH330MEFCSN30X50
+    url: https://www.lcsc.com/datasheet/C472902.pdf
+    copy: reseller
+- id: bourns
+  vendor: Bourns
+  parts:
+  - 8118-RC
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: 8118-RC
+    url: https://static6.arrow.com/aropdfconversion/ca97117305b1617fcdbdedccd8ea86d147c3622/8100series.pdf
+    copy: reseller
+- id: analog-devices
+  vendor: Analog Devices
+  parts:
+  - ADUM1201ARZ-RL7
+  - MAX3485
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: ADUM1201ARZ-RL7
+    url: https://www.analog.com/media/en/technical-documentation/data-sheets/ADUM1200_1201.pdf
+    copy: vendor
+  - part: MAX3485
+    url: https://www.analog.com/media/en/technical-documentation/data-sheets/MAX3483-MAX3491.pdf
+    copy: vendor
+- id: ylptec
+  vendor: YLPTEC
+  parts:
+  - B0505S-1WR2
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: B0505S-1WR2
+    url: https://www.lcsc.com/datasheet/C2992393.pdf
+    copy: reseller
+- id: tdk
+  vendor: TDK
+  parts:
+  - B57364S0259M000
+  - B72214S0271K101
+  - ETD29-N87
+  - ETD59-N87
+  license: pending
+  terms_checked: false
+  terms_note: 2026-12-25 读过条款：第 4.1 条，未经书面同意不得复制、传播、存储内容（3.2 条的使用范围除外）；没提自动访问。网站拒绝脚本访问，不绕
+  terms_url: https://www.tdk-electronics.tdk.com/terms_of_usage
+  documents:
+  - part: B57364S0259M000
+    url: https://www.lcsc.com/datasheet/C17362791.pdf
+    copy: reseller
+  - part: B72214S0271K101
+    url: https://www.lcsc.com/datasheet/C7502584.pdf
+    copy: reseller
+  - part: ETD29-N87
+    url: https://storage.sea.com.ua/tech_info//epcos/B66358, B66359.pdf
+    copy: reseller
+  - part: ETD59-N87
+    url: https://www.elsin.ru/pdf/B66397.pdf
+    copy: reseller
+- id: vishay-bccomponents
+  vendor: Vishay BCcomponents
+  parts:
+  - BFC233920474
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: BFC233920474
+    url: https://www.lcsc.com/datasheet/C511073.pdf
+    copy: reseller
+- id: infineon
+  vendor: Infineon
+  parts:
+  - BSC040N08NS5
+  - ICE3PCS01G
+  - IPW60R060P7
+  license: pending
+  terms_checked: false
+  terms_note: 2026-12-25 条款页没读到正文；网站对脚本出验证页，不绕
+  terms_url: https://www.infineon.com/legal/usage-terms
+  documents:
+  - part: BSC040N08NS5
+    url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsc040n08ns5-datasheet-en.pdf
+    copy: vendor
+  - part: ICE3PCS01G
+    url: https://www.lcsc.com/datasheet/C192050.pdf
+    copy: reseller
+  - part: IPW60R060P7
+    url: https://www.lcsc.com/datasheet/C454258.pdf
+    copy: reseller
+- id: wolfspeed
+  vendor: Wolfspeed
+  parts:
+  - C3D06060A
+  license: pending
+  terms_checked: false
+  terms_note: 2026-12-25 读过条款：可为个人、非商业目的下载，包括评估是否选用它的产品；其他复制、发布要书面同意
+  terms_url: https://www.wolfspeed.com/legal/terms-of-use/
+  documents:
+  - part: C3D06060A
+    url: https://www.lcsc.com/datasheet/C5693025.pdf
+    copy: reseller
+- id: huaxin
+  vendor: 深圳市华昕电子 Huaxin
+  parts:
+  - CF4008M00012001
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: CF4008M00012001
+    url: https://www.lcsc.com/datasheet/C7294546.pdf
+    copy: reseller
+- id: onsemi
+  vendor: onsemi
+  parts:
+  - ES3D
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: ES3D
+    url: https://www.lcsc.com/datasheet/C241735.pdf
+    copy: reseller
+- id: omron
+  vendor: Omron
+  parts:
+  - G5LE-1-E DC12
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: G5LE-1-E DC12
+    url: https://www.lcsc.com/datasheet/C152711.pdf
+    copy: reseller
+- id: lge
+  vendor: LGE
+  parts:
+  - GBU1006
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: GBU1006
+    url: https://www.lcsc.com/datasheet/C5183365.pdf
+    copy: reseller
+- id: ti
+  vendor: Texas Instruments
+  parts:
+  - INA240A1D
+  - LMR16006YQ
+  license: pending
+  terms_checked: false
+  terms_note: 2026-12-25 读过条款：禁止用程序抓取、提取数据（data mining, robots），只许非商业或个人使用，其他用途要书面同意。脚本不再取它的文件
+  terms_url: https://www.ti.com/footer_terms
+  documents:
+  - part: INA240A1D
+    url: https://ti.com/jp/lit/gpn/ina240
+    copy: vendor
+  - part: LMR16006YQ
+    url: https://www.ti.com/document-viewer/LMR16006/datasheet/specifications
+    copy: vendor
+- id: international-rectifier
+  vendor: International Rectifier
+  parts:
+  - IR2101S
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: IR2101S
+    url: https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/IR2101_High-Low-Side-Driver_(IRF).pdf
+    copy: reseller
+- id: fischer-elektronik
+  vendor: Fischer Elektronik
+  parts:
+  - SK47-150-SA
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: SK47-150-SA
+    url: https://www.conrad.com/en/p/fischer-elektronik-10020505-sk-47-150-sa-heat-sink-0-53-k-w-l-x-w-x-h-150-x-200-x-40-mm-188824.html
+    copy: reseller
+- id: stmicroelectronics
+  vendor: STMicroelectronics
+  parts:
+  - STGIPS14K60T
+  - STM32G431CBT6
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: STGIPS14K60T
+    url: https://www.lcsc.com/datasheet/C5268145.pdf
+    copy: reseller
+  - part: STM32G431CBT6
+    url: https://www.st.com/resource/en/datasheet/stm32g431cb.pdf
+    copy: vendor
+- id: adi-trinamic
+  vendor: ADI / Trinamic
+  parts:
+  - TMC2226-SA
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: TMC2226-SA
+    url: https://www.lcsc.com/datasheet/C705366.pdf
+    copy: reseller
+- id: power-integrations
+  vendor: Power Integrations
+  parts:
+  - TOP266KG
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: TOP266KG
+    url: https://www.lcsc.com/datasheet/C568204.pdf
+    copy: reseller
+- id: vishay-dale
+  vendor: Vishay Dale
+  parts:
+  - WSLT2512R0250FEA
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: WSLT2512R0250FEA
+    url: https://www.lcsc.com/datasheet/C4210426.pdf
+    copy: reseller
+- id: xc-electronics
+  vendor: 旭程电子（深圳）XC Electronics
+  parts:
+  - XC-5X20-9A
+  license: pending
+  terms_checked: false
+  terms_note: 条款还没读
+  documents:
+  - part: XC-5X20-9A
+    url: https://www.lcsc.com/datasheet/C3130.pdf
+    copy: reseller
