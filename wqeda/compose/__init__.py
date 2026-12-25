@@ -71,7 +71,7 @@ def _wire(units, spec, bad):
                     bad.append("{} 的 {} 接哪一路电源定不了：缺 {}".format(u["id"], port, role["rails"][port]))
                     continue
                 net = rail(v)
-            elif m["kind"] == "signal":
+            elif m["kind"] == "signal" or port in (role.get("external") or []):  # 放几个时各接各的
                 net = _numbered(port, n)
             u["ports"][port] = net
             rows.append((u, port, m, net))

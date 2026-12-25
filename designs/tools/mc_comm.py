@@ -17,10 +17,10 @@ DESIGN_PATH = os.environ.get("WQ_MC_DESIGN") or os.path.join(_DESIGNS, "mc-comm"
 DOC = _wq.load_design(DESIGN_PATH)
 X = _wq.expand(DOC)
 REV = X["rev"]
-TITLE = "主控通信板 MC-COMM Main control and communication board（示例设计，未经硬件验证）"
-SCH_TITLE_BLOCK = {"prefix": "MC-COMM", "date": "2026-12-25", "rev": "示例 A",
+TITLE = X["title"] or "主控通信板 MC-COMM Main control and communication board（示例设计，未经硬件验证）"
+SCH_TITLE_BLOCK = {"prefix": X["name"], "date": "2026-12-25", "rev": "示例 A",
                    "company": "问渠电子（示例设计，未经硬件验证，不能直接投产）"}
-ROOT_TEXT = ("主控通信板 MC-COMM：24 V 直流输入 → 5 V → 3.3 V；STM32G431 主控；CAN 1 路、RS-485 2 路、"
+ROOT_TEXT = X["title"] or ("主控通信板 MC-COMM：24 V 直流输入 → 5 V → 3.3 V；STM32G431 主控；CAN 1 路、RS-485 2 路、"
              "24 V 数字输入 8 路、低边数字输出 8 路。示例设计，未经硬件验证。")
 SCH_AUTO_PAPER = True
 SHEETS = X["sheets"]
