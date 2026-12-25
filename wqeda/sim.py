@@ -1,28 +1,22 @@
 # -*- coding: utf-8 -*-
-"""仿真核对（第 104 轮）：有现成仿真例题的功能块，用数字工厂 cae/circuit.py 的网表和读数（.meas）跑 ngspice，
+"""仿真核对（第 104 轮）：有现成仿真例题的功能块，用 cae/circuit.py 的网表和读数（.meas）跑 ngspice，
 仿真读数和公式值对照，超出例题规定的容差判不通过。本机没有 ngspice 时判“未知”。
 
 会启动 ngspice 子进程，所以不在纯函数的范围里（test_purity.py 不查本文件）；不联网、不调 AI。"""
 
 from __future__ import annotations
 
-import os
 import shutil
-import sys
 
 from .blocks import SIM
 from . import parts
 from .blocks import common as c
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DIGITAL = os.path.join(REPO, "factory", "digital")
 VBUS_DEPENDENT = {"bus_input", "gate_drive"}  # 例题里母线电压写死的
 
 
 def _circuit():
-    if DIGITAL not in sys.path:
-        sys.path.insert(0, DIGITAL)
-    from cae import circuit
+    from .cae import circuit
 
     return circuit
 

@@ -229,22 +229,22 @@
   (constraint clearance (min 1.75mm)))
 (rule "pins_U401_MOT_W_N_W"
   (condition "A.Type == 'Pad' && A.intersectsCourtyard('U401') && A.NetName == 'MOT_W' && B.NetName == 'N_W' && B.Type != 'Zone' && B.intersectsCourtyard('U401')")
-  (constraint clearance (min 1.6mm)))
+  (constraint clearance (min 1.65mm)))
 (rule "pins_U401_N_W_MOT_W"
   (condition "A.Type == 'Pad' && A.intersectsCourtyard('U401') && A.NetName == 'N_W' && B.NetName == 'MOT_W' && B.Type != 'Zone' && B.intersectsCourtyard('U401')")
-  (constraint clearance (min 1.6mm)))
+  (constraint clearance (min 1.65mm)))
 (rule "pins_U401_N_V_VBUS"
   (condition "A.Type == 'Pad' && A.intersectsCourtyard('U401') && A.NetName == 'N_V' && B.NetName == 'VBUS' && B.Type != 'Zone' && B.intersectsCourtyard('U401')")
-  (constraint clearance (min 1.6mm)))
+  (constraint clearance (min 1.65mm)))
 (rule "pins_U401_VBUS_N_V"
   (condition "A.Type == 'Pad' && A.intersectsCourtyard('U401') && A.NetName == 'VBUS' && B.NetName == 'N_V' && B.Type != 'Zone' && B.intersectsCourtyard('U401')")
-  (constraint clearance (min 1.6mm)))
+  (constraint clearance (min 1.65mm)))
 (rule "pins_U401_N_U_VBUS"
   (condition "A.Type == 'Pad' && A.intersectsCourtyard('U401') && A.NetName == 'N_U' && B.NetName == 'VBUS' && B.Type != 'Zone' && B.intersectsCourtyard('U401')")
-  (constraint clearance (min 1.6mm)))
+  (constraint clearance (min 1.65mm)))
 (rule "pins_U401_VBUS_N_U"
   (condition "A.Type == 'Pad' && A.intersectsCourtyard('U401') && A.NetName == 'VBUS' && B.NetName == 'N_U' && B.Type != 'Zone' && B.intersectsCourtyard('U401')")
-  (constraint clearance (min 1.6mm)))
+  (constraint clearance (min 1.65mm)))
 (rule "pins_U401_MOT_U_N_U"
   (condition "A.Type == 'Pad' && A.intersectsCourtyard('U401') && A.NetName == 'MOT_U' && B.NetName == 'N_U' && B.Type != 'Zone' && B.intersectsCourtyard('U401')")
   (constraint clearance (min 1.65mm)))

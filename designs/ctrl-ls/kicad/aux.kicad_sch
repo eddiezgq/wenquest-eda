@@ -1,6 +1,7 @@
 (kicad_sch
-  (version 20230121)
-  (generator eeschema)
+  (version 20250114)
+  (generator "eeschema")
+  (generator_version "9.0")
   (uuid "41002fb7-e02e-56f9-8b04-69a093e53d38")
   (paper "A2")
   (title_block
@@ -13,6 +14,7 @@
     (symbol "Regulator_Switching:TOP266KG"
       (pin_names
         (offset 1.016))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -31,27 +33,33 @@
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27) italic) hide))
+            (size 1.27 1.27)
+            (italic yes))
+          (hide yes)))
       (property "Datasheet" "https://ac-dc.power.com/sites/default/files/product-docs/topswitch-jx_family_datasheet.pdf"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "TOPSwitch-JX Family, 39W Output Power, eSOP-12B"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "Integrated Off-Line Switcher with EcoSmart™ Technology"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "TOPSwitch-JX Family, 39W Output Power, eSOP-12B"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "PowerIntegrations?eSOP?12B*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "TOP266KG_0_1"
         (rectangle
           (start -7.62 5.08)
@@ -62,20 +70,21 @@
           (fill
             (type background))))
       (symbol "TOP266KG_1_1"
-        (pin input line
-          (at 2.54 7.62 270)
+        (pin open_collector line
+          (at -5.08 7.62 270)
           (length 2.54)
-          (name "V"
+          (name "D"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "1"
+          (number "6"
             (effects
               (font
                 (size 1.27 1.27)))))
         (pin passive line
           (at -5.08 -7.62 90)
-          (length 2.54) hide
+          (length 2.54)
+          (hide yes)
           (name "S"
             (effects
               (font
@@ -86,7 +95,8 @@
                 (size 1.27 1.27)))))
         (pin passive line
           (at -5.08 -7.62 90)
-          (length 2.54) hide
+          (length 2.54)
+          (hide yes)
           (name "S"
             (effects
               (font
@@ -97,56 +107,13 @@
                 (size 1.27 1.27)))))
         (pin passive line
           (at -5.08 -7.62 90)
-          (length 2.54) hide
+          (length 2.54)
+          (hide yes)
           (name "S"
             (effects
               (font
                 (size 1.27 1.27))))
           (number "12"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin input line
-          (at 0 -7.62 90)
-          (length 2.54)
-          (name "X"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin input line
-          (at 10.16 0 180)
-          (length 2.54)
-          (name "C"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
-          (at 5.08 -7.62 90)
-          (length 2.54)
-          (name "F"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "4"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin open_collector line
-          (at -5.08 7.62 270)
-          (length 2.54)
-          (name "D"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "6"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -163,7 +130,8 @@
                 (size 1.27 1.27)))))
         (pin passive line
           (at -5.08 -7.62 90)
-          (length 2.54) hide
+          (length 2.54)
+          (hide yes)
           (name "S"
             (effects
               (font
@@ -174,7 +142,8 @@
                 (size 1.27 1.27)))))
         (pin passive line
           (at -5.08 -7.62 90)
-          (length 2.54) hide
+          (length 2.54)
+          (hide yes)
           (name "S"
             (effects
               (font
@@ -182,11 +151,58 @@
           (number "9"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "X"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 2.54 7.62 270)
+          (length 2.54)
+          (name "V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 -7.62 90)
+          (length 2.54)
+          (name "F"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 10.16 0 180)
+          (length 2.54)
+          (name "C"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:R"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
         (offset 0))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "R"
@@ -203,27 +219,32 @@
         (at -1.778 0 90)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "R res resistor"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Resistor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "R_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "R_0_1"
         (rectangle
           (start -1.016 -2.54)
@@ -255,11 +276,14 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:C_Polarized"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
         (offset 0.254))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "C"
@@ -278,27 +302,32 @@
         (at 0.9652 -3.81 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Polarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "cap capacitor"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Polarized capacitor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "CP_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "C_Polarized_0_1"
         (rectangle
           (start -2.286 0.508)
@@ -356,11 +385,14 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:C"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
         (offset 0.254))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "C"
@@ -379,32 +411,37 @@
         (at 0.9652 -3.81 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "cap capacitor"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Unpolarized capacitor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "C_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "C_0_1"
         (polyline
           (pts
-            (xy -2.032 -0.762)
-            (xy 2.032 -0.762))
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
           (stroke
             (width 0.508)
             (type default))
@@ -412,8 +449,8 @@
             (type none)))
         (polyline
           (pts
-            (xy -2.032 0.762)
-            (xy 2.032 0.762))
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
           (stroke
             (width 0.508)
             (type default))
@@ -441,7 +478,8 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "wq:Transformer_FLY3"
       (pin_names
         (offset 1.016))
@@ -571,9 +609,12 @@
               (font
                 (size 1.27 1.27)))))))
     (symbol "Device:D"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
-        (offset 1.016) hide)
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "D"
@@ -590,37 +631,44 @@
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Sim.Device" "D"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Sim.Pins" "1=K 2=A"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "diode"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Diode"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "D_0_1"
         (polyline
           (pts
@@ -633,21 +681,21 @@
             (type none)))
         (polyline
           (pts
-            (xy 1.27 0)
-            (xy -1.27 0))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
             (xy 1.27 1.27)
             (xy 1.27 -1.27)
             (xy -1.27 0)
             (xy 1.27 1.27))
           (stroke
             (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
             (type default))
           (fill
             (type none))))
@@ -673,10 +721,14 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Reference_Voltage:TL431DBZ"
-      (pin_numbers hide)
-      (pin_names hide)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (hide yes))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -690,30 +742,37 @@
           (font
             (size 1.27 1.27))))
       (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-        (at 0 -3.81 0)
+        (at 0 -4.826 0)
         (effects
           (font
-            (size 1.27 1.27) italic) hide))
+            (size 1.27 1.27)
+            (italic yes))
+          (hide yes)))
       (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl431.pdf"
-        (at 0 0 0)
+        (at 1.778 -9.144 0)
         (effects
           (font
-            (size 1.27 1.27) italic) hide))
+            (size 1.27 1.27)
+            (italic yes))
+          (hide yes)))
+      (property "Description" "Shunt Regulator, SOT-23"
+        (at 0 -7.112 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "diode device shunt regulator"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Shunt Regulator, SOT-23"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "SOT?23*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "TL431DBZ_0_1"
         (polyline
           (pts
@@ -727,6 +786,7 @@
             (type none)))
         (polyline
           (pts
+            (xy -0.762 -0.762)
             (xy -0.762 0.762)
             (xy 0.762 0)
             (xy -0.762 -0.762))
@@ -737,7 +797,7 @@
             (type outline)))
         (polyline
           (pts
-            (xy 0.508 -1.016)
+            (xy 0.254 -0.762)
             (xy 0.762 -0.762)
             (xy 0.762 0.762)
             (xy 0.762 0.762))
@@ -748,13 +808,13 @@
             (type none))))
       (symbol "TL431DBZ_1_1"
         (pin passive line
-          (at 2.54 0 180)
+          (at -2.54 0 0)
           (length 2.54)
-          (name "K"
+          (name "A"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "1"
+          (number "3"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -770,19 +830,21 @@
               (font
                 (size 1.27 1.27)))))
         (pin passive line
-          (at -2.54 0 0)
+          (at 2.54 0 180)
           (length 2.54)
-          (name "A"
+          (name "K"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "3"
+          (number "1"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Isolator:PC817"
       (pin_names
         (offset 1.016))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -801,29 +863,35 @@
         (at -5.08 -5.08 0)
         (effects
           (font
-            (size 1.27 1.27) italic)
-          (justify left) hide))
+            (size 1.27 1.27)
+            (italic yes))
+          (justify left)
+          (hide yes)))
       (property "Datasheet" "http://www.soselectronic.cz/a_info/resource/d/pc817.pdf"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27))
-          (justify left) hide))
+          (justify left)
+          (hide yes)))
+      (property "Description" "DC Optocoupler, Vce 35V, CTR 50-300%, DIP-4"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "NPN DC Optocoupler"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "DC Optocoupler, Vce 35V, CTR 50-300%, DIP-4"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "DIP*W7.62mm*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "PC817_0_1"
         (rectangle
           (start -5.08 3.81)
@@ -835,6 +903,16 @@
             (type background)))
         (polyline
           (pts
+            (xy -5.08 2.54)
+            (xy -2.54 2.54)
+            (xy -2.54 -0.635))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
             (xy -3.175 -0.635)
             (xy -1.905 -0.635))
           (stroke
@@ -844,8 +922,82 @@
             (type none)))
         (polyline
           (pts
+            (xy -2.54 -0.635)
+            (xy -2.54 -2.54)
+            (xy -5.08 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -0.635)
+            (xy -3.175 0.635)
+            (xy -1.905 0.635)
+            (xy -2.54 -0.635))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.508 0.508)
+            (xy 0.762 0.508)
+            (xy 0.381 0.381)
+            (xy 0.381 0.635)
+            (xy 0.762 0.508))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.508 -0.508)
+            (xy 0.762 -0.508)
+            (xy 0.381 -0.635)
+            (xy 0.381 -0.381)
+            (xy 0.762 -0.508))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 1.905)
+            (xy 2.54 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
             (xy 2.54 0.635)
             (xy 4.445 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.048 -1.651)
+            (xy 3.556 -1.143)
+            (xy 4.064 -2.159)
+            (xy 3.048 -1.651))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 4.445 2.54)
+            (xy 5.08 2.54))
           (stroke
             (width 0)
             (type default))
@@ -868,93 +1020,7 @@
             (width 0)
             (type default))
           (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy 4.445 2.54)
-            (xy 5.08 2.54))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy -5.08 2.54)
-            (xy -2.54 2.54)
-            (xy -2.54 -0.635))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy -2.54 -0.635)
-            (xy -2.54 -2.54)
-            (xy -5.08 -2.54))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy 2.54 1.905)
-            (xy 2.54 -1.905)
-            (xy 2.54 -1.905))
-          (stroke
-            (width 0.508)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy -2.54 -0.635)
-            (xy -3.175 0.635)
-            (xy -1.905 0.635)
-            (xy -2.54 -0.635))
-          (stroke
-            (width 0.254)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy -0.508 -0.508)
-            (xy 0.762 -0.508)
-            (xy 0.381 -0.635)
-            (xy 0.381 -0.381)
-            (xy 0.762 -0.508))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy -0.508 0.508)
-            (xy 0.762 0.508)
-            (xy 0.381 0.381)
-            (xy 0.381 0.635)
-            (xy 0.762 0.508))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy 3.048 -1.651)
-            (xy 3.556 -1.143)
-            (xy 4.064 -2.159)
-            (xy 3.048 -1.651)
-            (xy 3.048 -1.651))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type outline))))
+            (type none))))
       (symbol "PC817_1_1"
         (pin passive line
           (at -7.62 2.54 0)
@@ -979,17 +1045,6 @@
               (font
                 (size 1.27 1.27)))))
         (pin passive line
-          (at 7.62 -2.54 180)
-          (length 2.54)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
           (at 7.62 2.54 180)
           (length 2.54)
           (name "~"
@@ -999,8 +1054,21 @@
           (number "4"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 7.62 -2.54 180)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Regulator_Linear:AMS1117-3.3"
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -1018,27 +1086,32 @@
         (at 0 5.08 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
         (at 2.54 -6.35 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "linear regulator ldo fixed positive"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "SOT?223*TabPin2*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "AMS1117-3.3_0_1"
         (rectangle
           (start -5.08 -5.08)
@@ -1049,6 +1122,17 @@
           (fill
             (type background))))
       (symbol "AMS1117-3.3_1_1"
+        (pin power_in line
+          (at -7.62 0 0)
+          (length 2.54)
+          (name "VI"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
         (pin power_in line
           (at 0 -7.62 90)
           (length 2.54)
@@ -1070,18 +1154,8 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))
-        (pin power_in line
-          (at -7.62 0 0)
-          (length 2.54)
-          (name "VI"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27))))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no)))
   (symbol
     (lib_id "Regulator_Switching:TOP266KG")
     (at 66.04 60.96 0)
@@ -1149,23 +1223,23 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 68.58 53.34)
-      (xy 68.58 50.8))
+      (xy 60.96 53.34)
+      (xy 60.96 50.8))
     (stroke
       (width 0)
       (type default))
-    (uuid "5298d552-6462-5ff1-a6b8-66127f41d06e"))
-  (global_label "TOP_V"
+    (uuid "3e8ca41f-60fc-5393-814f-0277f1c4f63d"))
+  (global_label "FLY_D"
     (shape passive)
-    (at 68.58 50.8 90)
+    (at 60.96 50.8 90)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "5fc1bc17-8fd6-5af2-b862-01bddb370aa6")
+    (uuid "c807041d-bac2-5124-9047-5a35c3dd36c5")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 68.58 50.8 0)
+      (at 60.96 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -1215,23 +1289,23 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 76.2 60.96)
-      (xy 78.74 60.96))
+      (xy 68.58 53.34)
+      (xy 68.58 50.8))
     (stroke
       (width 0)
       (type default))
-    (uuid "0c6dbee1-e54d-5998-9365-c00d137f35ef"))
-  (global_label "TOP_C"
+    (uuid "5298d552-6462-5ff1-a6b8-66127f41d06e"))
+  (global_label "TOP_V"
     (shape passive)
-    (at 78.74 60.96 0)
+    (at 68.58 50.8 90)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "aaf87fa1-678d-5b2e-852a-32f79aa1be29")
+    (uuid "5fc1bc17-8fd6-5af2-b862-01bddb370aa6")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 78.74 60.96 0)
+      (at 68.58 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -1259,23 +1333,23 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 60.96 53.34)
-      (xy 60.96 50.8))
+      (xy 76.2 60.96)
+      (xy 78.74 60.96))
     (stroke
       (width 0)
       (type default))
-    (uuid "3e8ca41f-60fc-5393-814f-0277f1c4f63d"))
-  (global_label "FLY_D"
+    (uuid "0c6dbee1-e54d-5998-9365-c00d137f35ef"))
+  (global_label "TOP_C"
     (shape passive)
-    (at 60.96 50.8 90)
+    (at 78.74 60.96 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "c807041d-bac2-5124-9047-5a35c3dd36c5")
+    (uuid "aaf87fa1-678d-5b2e-852a-32f79aa1be29")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 50.8 0)
+      (at 78.74 60.96 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -3203,23 +3277,23 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 304.8 134.62)
-      (xy 307.34 134.62))
+      (xy 299.72 134.62)
+      (xy 297.18 134.62))
     (stroke
       (width 0)
       (type default))
-    (uuid "968c246a-9458-5cff-9980-4a95599c95d1"))
-  (global_label "FB_K"
+    (uuid "de994a09-3f80-56a1-afd5-5d0d0210a6d5"))
+  (global_label "GND"
     (shape passive)
-    (at 307.34 134.62 0)
+    (at 297.18 134.62 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
-      (justify left))
-    (uuid "7f2f9362-6b8c-55df-866d-43092665ed29")
+      (justify right))
+    (uuid "883df553-31f1-5300-bf50-dd692323a82d")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 307.34 134.62 0)
+      (at 297.18 134.62 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -3247,23 +3321,23 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 299.72 134.62)
-      (xy 297.18 134.62))
+      (xy 304.8 134.62)
+      (xy 307.34 134.62))
     (stroke
       (width 0)
       (type default))
-    (uuid "de994a09-3f80-56a1-afd5-5d0d0210a6d5"))
-  (global_label "GND"
+    (uuid "968c246a-9458-5cff-9980-4a95599c95d1"))
+  (global_label "FB_K"
     (shape passive)
-    (at 297.18 134.62 180)
+    (at 307.34 134.62 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right))
-    (uuid "883df553-31f1-5300-bf50-dd692323a82d")
+      (justify left))
+    (uuid "7f2f9362-6b8c-55df-866d-43092665ed29")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 297.18 134.62 0)
+      (at 307.34 134.62 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -3546,28 +3620,6 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 500.38 137.16)
-      (xy 502.92 137.16))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "845d0e34-b8c7-5388-8b62-3ff5b696292b"))
-  (global_label "TOP_C"
-    (shape passive)
-    (at 502.92 137.16 0)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "d79b6dbe-53e0-5620-9a83-8a0ab01291f9")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 502.92 137.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
       (xy 500.38 132.08)
       (xy 502.92 132.08))
     (stroke
@@ -3585,6 +3637,28 @@
     (uuid "15486895-55cc-5543-9dd9-0f4c8fe7264f")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 502.92 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 500.38 137.16)
+      (xy 502.92 137.16))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "845d0e34-b8c7-5388-8b62-3ff5b696292b"))
+  (global_label "TOP_C"
+    (shape passive)
+    (at 502.92 137.16 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d79b6dbe-53e0-5620-9a83-8a0ab01291f9")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 502.92 137.16 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -3821,6 +3895,28 @@
           (unit 1)))))
   (wire
     (pts
+      (xy 180.34 167.64)
+      (xy 177.8 167.64))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9478f0c2-9936-55f2-a0de-44aff64fdc4d"))
+  (global_label "+5V"
+    (shape passive)
+    (at 177.8 167.64 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "98fcdb5d-0fac-5b39-ba5a-e1c8b398deef")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 177.8 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
       (xy 187.96 175.26)
       (xy 187.96 177.8))
     (stroke
@@ -3860,28 +3956,6 @@
     (uuid "8a1faa5f-0ba4-5f2e-862f-609b045726f9")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 198.12 167.64 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 180.34 167.64)
-      (xy 177.8 167.64))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "9478f0c2-9936-55f2-a0de-44aff64fdc4d"))
-  (global_label "+5V"
-    (shape passive)
-    (at 177.8 167.64 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "98fcdb5d-0fac-5b39-ba5a-e1c8b398deef")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 177.8 167.64 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))

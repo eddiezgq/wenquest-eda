@@ -1,10 +1,14 @@
 [tool.ruff]
 line-length = 120
-# designs/ 是 WenQuest 真板子的冻结快照（ADR-0002），固件和下单脚本归那边管，这里不改也不查
-extend-exclude = ["designs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# 从 WenQuest 迁来的生成脚本和仿真例题，沿用原来的长行；其余规则照查
+"designs/tools/*.py" = ["E501", "B007"]
+"wqeda/cae/*.py" = ["E501", "E741", "B905"]
+"tests/designs/*.py" = ["E501", "E702"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

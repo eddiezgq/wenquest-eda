@@ -22,7 +22,8 @@ AI 原生电子设计与制造平台：以 KiCad 9 为母体（只打必要的�
 - 不编造器件参数：缺数据就不写该字段，结果判“未知”，不得判“通过”；示例值标“示例值”。
 - 不得修改 `tests/golden/` 的预期结果来让测试通过；不得跳过、删除、弱化已有测试和检查。
 - 测试不联网、不调用真实 LLM；要 KiCad pcbnew 的测试没有 KiCad 就跳过或在 `kicad.yml` 里跑。
-- `designs/` 是 12-25 从 WenQuest 拷来的三块真板子快照（ADR-0002），E1 定同步规矩之前不得单方面改。
+- `designs/` 是三块真板子的源头（ADR-0008）。改设计改 `design.yaml` / `variant.yaml`，再 `sh designs/tools/build_all.sh` 重新导出，一起提交；不手改 `out/`、`.kicad_sch`。电路数值由 WenQuest 电子会话定，固件、下单文件归那边。
+- KiCad 锁 9.0.9；换版本单独一个 PR，按 ADR-0008 第 5 条核对。
 - 仓库公开：密钥、密码、服务器口令、企业数据（含 DEE 和任何客户物料清单）、未发表论文的关键结论不进仓库。
 - 不开租用 GPU；安装包规矩同问渠 CAD（两次之间至少一周、只在 Eddie 要时出、上线前不登记下载页）。
 
@@ -30,8 +31,9 @@ AI 原生电子设计与制造平台：以 KiCad 9 为母体（只打必要的�
 
 ```bash
 pip install -r requirements-dev.txt
-python -m ruff check .          # 必须过；designs/ 快照不查
-python -m pytest -q tests       # 没有 KiCad 时 4 项要 pcbnew 的失败是已知的，见 STATUS.md
+python -m ruff check .          # 必须过
+python -m pytest -q tests       # 装上 KiCad 9、ngspice、CalculiX 才是全套
+sh designs/tools/build_all.sh   # 重新导出三块板子（KiCad 9.0.9）
 ```
 
 ## 总控协议（2026-11-24 起，所有窗口必须遵守；规则全文在私有仓库 eddiezgq/wenquest-hq 的 RULES.md）

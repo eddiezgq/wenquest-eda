@@ -1,6 +1,6 @@
 # 问渠电子 WenQuest Electronics（wenquest-eda）
 
-AI 原生电子设计与制造平台的本体（方案：`docs/方案/AI原生电子设计与制造平台.md`）。KiCad 是母体，源码不动；设计的源头是一份四层的**设计描述**（YAML），KiCad 文件由它生成。
+AI 原生电子设计与制造平台的本体（方案：`docs/方案/AI原生电子设计与制造平台.md`）。KiCad 9 是母体，只打必要的补丁（ADR-0001）；设计的源头是一份四层的**设计描述**（YAML），KiCad 文件由它生成。
 
 | 目录 | 内容 |
 |---|---|
@@ -19,14 +19,17 @@ AI 原生电子设计与制造平台的本体（方案：`docs/方案/AI原生�
 | `wqeda/factory.py` | 工厂端检查（第 112 轮）：资料包 → 编号的检查结果、数量统计；`checks/assembly.py` 板子尺寸、最小引脚间距、最小焊盘 |
 | `wqeda/quantity.py` | 数量统计（报价依据，只算量） |
 | `wqeda/issues.py` | 问题单格式；`python3 -m wqeda.issues <问题单.yaml> <design.yaml> [--gerber … --bom … --cpl … --factory …]` 对到设计描述、判已解决 |
+| `wqeda/cae/` | 电路仿真例题（ngspice 网表、读数、手算对照）和电机典型值 |
 | `wqeda/package.py` | 由设计描述导出物料清单和贴片坐标：`python3 -m wqeda.package <设计或变体> --out <目录>` |
 | `examples/pcba-demo/` | 工厂端演示资料包（故意漏了 C47 的物料编号，标明） |
 | `wqeda/readers/kicad_ipc.py` | 从 KiCad 9 的进程间接口（kicad-python）读编辑器里打开着的板子，出同样的板子模型（第 113 轮插件用） |
 | `kicad-plugin/` | KiCad 9 插件（第 113 轮）：`plugin.json`、`check.py`、本机结果页 `wq_kicad/`；`python3 kicad-plugin/pack.py <zip>` 打包（服务里 `/eda/api/kicad-plugin.zip` 现场打包）；CI `.github/workflows/kicad.yml` 装 KiCad 9 跑真插件 |
 | `examples/factories/` | 演示工厂的工艺能力表（虚构，数值为示例值） |
-| `tests/` | `python3 -m pytest -q tests`（读 KiCad 文件的测试要 KiCad 7 的 pcbnew，没有就跳过） |
+| `tests/` | `python3 -m pytest -q tests`（读 KiCad 文件的测试要 KiCad 9 的 pcbnew，没有就跳过；仿真、热分析要 ngspice、CalculiX） |
 
-第一个例子：关节伺服驱动板 `designs/drv-joint/design.yaml`（A 版）与 `designs/drv-joint-b/variant.yaml`（B 版改动清单）；WenQuest 的 `factory/designs/tools/drv_joint.py` 读它们，`build.py` 生成 KiCad 工程和产物（生成脚本迁不迁，E1 定）。
+第一个例子：关节伺服驱动板 `designs/drv-joint/design.yaml`（A 版）与 `designs/drv-joint-b/variant.yaml`（B 版改动清单）；`designs/ctrl-ls/design.yaml` 是平缝机控制器。
+
+重新导出三块板子（要 KiCad 9.0.9）：`sh designs/tools/build_all.sh`。没改设计时结果和仓库里的一字不差；换 KiCad 版本时用 `designs/tools/compare_outputs.py` 按 ADR-0008 的合格线核对。用到的符号、封装在 `designs/libs/kicad9/`，加了新的就运行 `designs/tools/vendor_libs.py`。
 
 ## 布局约束怎么写（第 111 轮）
 

@@ -4,419 +4,60 @@
   {
    "at": [
     [
-     -101.16,
-     -101.51,
-     "Polygon on F.Silkscreen"
+     0.0,
+     148.0,
+     "Segment on Edge.Cuts"
     ],
     [
-     17.45,
-     132.06,
-     "Reference 'U302'"
+     0.48,
+     7.61,
+     "Reference field of J101"
     ]
    ],
-   "code": "silk_overlap",
+   "code": "silk_edge_clearance",
    "severity": "warning",
-   "text": "Silkscreen overlap"
+   "text": "Silkscreen clipped by board edge"
   },
   {
    "at": [
     [
-     48.91,
-     55.0,
-     "Reference 'Q101'"
+     2.0,
+     0.0,
+     "Segment on Edge.Cuts"
     ],
     [
-     -101.16,
-     -101.51,
-     "Polygon on F.Silkscreen"
+     102.23,
+     0.17,
+     "Reference field of Q201"
     ]
    ],
-   "code": "silk_overlap",
+   "code": "silk_edge_clearance",
    "severity": "warning",
-   "text": "Silkscreen overlap"
+   "text": "Silkscreen clipped by board edge"
   },
   {
    "at": [
     [
-     82.5,
-     16.5,
-     "Reference 'D203'"
+     2.0,
+     0.0,
+     "Segment on Edge.Cuts"
     ],
     [
-     68.16,
-     16.4,
-     "Line on F.Silkscreen"
+     119.27,
+     0.15,
+     "Reference field of D201"
     ]
    ],
-   "code": "silk_overlap",
+   "code": "silk_edge_clearance",
    "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     75.0,
-     16.5,
-     "Reference 'D204'"
-    ],
-    [
-     68.16,
-     16.4,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     88.16,
-     114.5,
-     "Reference 'Q202'"
-    ],
-    [
-     -101.16,
-     -101.51,
-     "Polygon on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     77.28,
-     7.03,
-     "Reference 'C104'"
-    ],
-    [
-     79.37,
-     6.18,
-     "Reference 'BR101'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     165.78,
-     101.23,
-     "Reference 'R512'"
-    ],
-    [
-     159.36,
-     100.58,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     161.56,
-     101.23,
-     "Reference 'R511'"
-    ],
-    [
-     159.36,
-     100.58,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     131.26,
-     129.97,
-     "Reference 'R710'"
-    ],
-    [
-     128.78,
-     129.37,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     -101.16,
-     -101.51,
-     "Polygon on F.Silkscreen"
-    ],
-    [
-     206.18,
-     85.5,
-     "Reference 'Q506'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     171.98,
-     92.63,
-     "Line on F.Silkscreen"
-    ],
-    [
-     174.12,
-     93.23,
-     "Reference 'D507'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     215.73,
-     93.23,
-     "Reference 'D508'"
-    ],
-    [
-     213.59,
-     92.63,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     213.59,
-     92.63,
-     "Line on F.Silkscreen"
-    ],
-    [
-     223.81,
-     93.28,
-     "Reference 'R509'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     164.56,
-     85.5,
-     "Reference 'Q505'"
-    ],
-    [
-     -101.16,
-     -101.51,
-     "Polygon on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     193.56,
-     93.45,
-     "Reference 'Q508'"
-    ],
-    [
-     -101.16,
-     -101.51,
-     "Polygon on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     151.94,
-     93.45,
-     "Reference 'Q507'"
-    ],
-    [
-     -101.16,
-     -101.51,
-     "Polygon on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     212.0,
-     126.0,
-     "Reference 'U602'"
-    ],
-    [
-     212.0,
-     126.56,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     212.0,
-     126.0,
-     "Reference 'U602'"
-    ],
-    [
-     212.0,
-     126.56,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     153.03,
-     29.83,
-     "Reference 'C406'"
-    ],
-    [
-     198.46,
-     29.21,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     194.94,
-     30.15,
-     "Reference 'C401'"
-    ],
-    [
-     196.11,
-     30.65,
-     "Reference 'U401'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     196.11,
-     30.65,
-     "Reference 'U401'"
-    ],
-    [
-     194.23,
-     31.09,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     216.0,
-     126.5,
-     "Circle on B.Silkscreen"
-    ],
-    [
-     217.0,
-     125.45,
-     "Reference 'TP21'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     212.0,
-     126.0,
-     "Reference 'U602'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     68.17,
-     1.68,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     196.11,
-     30.65,
-     "Reference 'U401'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
+   "text": "Silkscreen clipped by board edge"
   },
   {
    "at": [
     [
      15.27,
      9.48,
-     "Line on F.Silkscreen"
+     "Segment of F101 on F.Silkscreen"
     ]
    ],
    "code": "silk_over_copper",
@@ -428,7 +69,7 @@
     [
      35.27,
      2.28,
-     "Line on F.Silkscreen"
+     "Segment of F101 on F.Silkscreen"
     ]
    ],
    "code": "silk_over_copper",
@@ -438,161 +79,412 @@
   {
    "at": [
     [
-     2.0,
-     0.0,
-     "Line on Edge.Cuts"
+     68.17,
+     1.68,
+     "Segment of BR101 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     196.11,
+     30.65,
+     "Reference field of U401"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     212.0,
+     126.0,
+     "Reference field of U602"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     16.29,
+     132.95,
+     "Polygon of U302 on F.Silkscreen"
     ],
     [
-     102.23,
-     0.17,
-     "Reference 'Q201'"
+     17.45,
+     132.06,
+     "Reference field of U302"
     ]
    ],
-   "code": "silk_edge_clearance",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Silkscreen clipped by board edge"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     0.0,
-     148.0,
-     "Line on Edge.Cuts"
+     47.75,
+     55.89,
+     "Polygon of Q101 on F.Silkscreen"
     ],
     [
-     0.48,
-     7.61,
-     "Reference 'J101'"
+     48.91,
+     55.0,
+     "Reference field of Q101"
     ]
    ],
-   "code": "silk_edge_clearance",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Silkscreen clipped by board edge"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     2.0,
-     0.0,
-     "Line on Edge.Cuts"
+     68.16,
+     16.4,
+     "Segment of C104 on F.Silkscreen"
     ],
     [
-     119.27,
-     0.15,
-     "Reference 'D201'"
+     75.0,
+     16.5,
+     "Reference field of D204"
     ]
    ],
-   "code": "silk_edge_clearance",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Silkscreen clipped by board edge"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     209.52,
-     122.09,
-     "Track [+3V3] on F.Cu, length 2.0000 mm"
+     68.16,
+     16.4,
+     "Segment of C104 on F.Silkscreen"
+    ],
+    [
+     82.5,
+     16.5,
+     "Reference field of D203"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     210.73,
-     132.0,
-     "Track [+5V] on F.Cu, length 1.9000 mm"
+     77.28,
+     7.03,
+     "Reference field of C104"
+    ],
+    [
+     79.37,
+     6.18,
+     "Reference field of BR101"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     214.48,
-     125.91,
-     "Track [GND_ISO] on F.Cu, length 2.0000 mm"
+     87.0,
+     115.39,
+     "Polygon of Q202 on F.Silkscreen"
+    ],
+    [
+     88.16,
+     114.5,
+     "Reference field of Q202"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     190.16,
-     28.05,
-     "Track [IN_UL] on In2.Cu, length 3.5500 mm"
+     128.78,
+     129.37,
+     "Segment of Y1 on F.Silkscreen"
+    ],
+    [
+     131.26,
+     129.97,
+     "Reference field of R710"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     20.97,
-     73.46,
-     "Track [L_C] on F.Cu, length 0.0015 mm"
+     150.78,
+     94.34,
+     "Polygon of Q507 on F.Silkscreen"
+    ],
+    [
+     151.94,
+     93.45,
+     "Reference field of Q507"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     21.17,
-     22.98,
-     "Track [L_C] on B.Cu, length 0.0005 mm"
+     153.03,
+     29.83,
+     "Reference field of C406"
+    ],
+    [
+     198.46,
+     29.21,
+     "Segment of U401 on F.Silkscreen"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     21.16,
-     22.98,
-     "Track [L_C] on B.Cu, length 0.0003 mm"
+     159.36,
+     100.58,
+     "Segment of D503 on F.Silkscreen"
+    ],
+    [
+     161.56,
+     101.23,
+     "Reference field of R511"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     16.76,
-     26.22,
-     "Track [L_C] on B.Cu, length 0.0004 mm"
+     159.36,
+     100.58,
+     "Segment of D503 on F.Silkscreen"
+    ],
+    [
+     165.78,
+     101.23,
+     "Reference field of R512"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
     [
-     27.53,
-     36.22,
-     "Track [L_F] on F.Cu, length 0.9970 mm"
+     163.4,
+     86.39,
+     "Polygon of Q505 on F.Silkscreen"
+    ],
+    [
+     164.56,
+     85.5,
+     "Reference field of Q505"
     ]
    ],
-   "code": "track_dangling",
+   "code": "silk_overlap",
    "severity": "warning",
-   "text": "Track has unconnected end"
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     171.98,
+     92.63,
+     "Segment of D501 on F.Silkscreen"
+    ],
+    [
+     174.12,
+     93.23,
+     "Reference field of D507"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     192.4,
+     94.34,
+     "Polygon of Q508 on F.Silkscreen"
+    ],
+    [
+     193.56,
+     93.45,
+     "Reference field of Q508"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     194.23,
+     31.09,
+     "Segment of C401 on F.Silkscreen"
+    ],
+    [
+     196.11,
+     30.65,
+     "Reference field of U401"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     194.94,
+     30.15,
+     "Reference field of C401"
+    ],
+    [
+     196.11,
+     30.65,
+     "Reference field of U401"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     205.02,
+     86.39,
+     "Polygon of Q506 on F.Silkscreen"
+    ],
+    [
+     206.18,
+     85.5,
+     "Reference field of Q506"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     212.0,
+     126.0,
+     "Reference field of U602"
+    ],
+    [
+     212.0,
+     126.56,
+     "Segment of U601 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     212.0,
+     126.0,
+     "Reference field of U602"
+    ],
+    [
+     212.0,
+     126.56,
+     "Segment of U601 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     213.59,
+     92.63,
+     "Segment of D502 on F.Silkscreen"
+    ],
+    [
+     215.73,
+     93.23,
+     "Reference field of D508"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     213.59,
+     92.63,
+     "Segment of D502 on F.Silkscreen"
+    ],
+    [
+     223.81,
+     93.28,
+     "Reference field of R509"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     216.0,
+     126.5,
+     "Circle of TP32 on B.Silkscreen"
+    ],
+    [
+     217.0,
+     125.45,
+     "Reference field of TP21"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
   },
   {
    "at": [
@@ -600,66 +492,6 @@
      8.79,
      63.22,
      "Track [L_F] on B.Cu, length 0.0004 mm"
-    ]
-   ],
-   "code": "track_dangling",
-   "severity": "warning",
-   "text": "Track has unconnected end"
-  },
-  {
-   "at": [
-    [
-     25.05,
-     44.06,
-     "Track [L_F] on B.Cu, length 1.2533 mm"
-    ]
-   ],
-   "code": "track_dangling",
-   "severity": "warning",
-   "text": "Track has unconnected end"
-  },
-  {
-   "at": [
-    [
-     83.88,
-     30.88,
-     "Track [L_R] on F.Cu, length 0.8839 mm"
-    ]
-   ],
-   "code": "track_dangling",
-   "severity": "warning",
-   "text": "Track has unconnected end"
-  },
-  {
-   "at": [
-    [
-     50.73,
-     29.27,
-     "Track [L_R] on B.Cu, length 1.8399 mm"
-    ]
-   ],
-   "code": "track_dangling",
-   "severity": "warning",
-   "text": "Track has unconnected end"
-  },
-  {
-   "at": [
-    [
-     38.7,
-     50.8,
-     "Track [N_C] on F.Cu, length 0.0100 mm"
-    ]
-   ],
-   "code": "track_dangling",
-   "severity": "warning",
-   "text": "Track has unconnected end"
-  },
-  {
-   "at": [
-    [
-     77.61,
-     16.55,
-     "Track [N_C] on F.Cu, length 0.8655 mm"
     ]
    ],
    "code": "track_dangling",
@@ -681,9 +513,69 @@
   {
    "at": [
     [
-     37.5,
-     36.38,
-     "Track [N_IN] on F.Cu, length 1.8750 mm"
+     16.76,
+     26.22,
+     "Track [L_C] on B.Cu, length 0.0004 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     20.97,
+     73.46,
+     "Track [L_C] on F.Cu, length 0.0015 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     21.16,
+     22.98,
+     "Track [L_C] on B.Cu, length 0.0003 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     21.17,
+     22.98,
+     "Track [L_C] on B.Cu, length 0.0005 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     25.05,
+     44.06,
+     "Track [L_F] on B.Cu, length 1.2533 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     27.53,
+     36.22,
+     "Track [L_F] on F.Cu, length 0.9970 mm"
     ]
    ],
    "code": "track_dangling",
@@ -717,9 +609,9 @@
   {
    "at": [
     [
-     170.36,
-     6.67,
-     "Track [N_V] on B.Cu, length 0.0012 mm"
+     37.5,
+     36.38,
+     "Track [N_IN] on F.Cu, length 1.8750 mm"
     ]
    ],
    "code": "track_dangling",
@@ -729,9 +621,9 @@
   {
    "at": [
     [
-     45.65,
-     91.89,
-     "Track [TOP_V] on F.Cu, length 3.5000 mm"
+     38.7,
+     50.8,
+     "Track [N_C] on F.Cu, length 0.0100 mm"
     ]
    ],
    "code": "track_dangling",
@@ -753,9 +645,9 @@
   {
    "at": [
     [
-     214.48,
-     124.63,
-     "Track [TXN_ISO] on F.Cu, length 2.0000 mm"
+     45.65,
+     91.89,
+     "Track [TOP_V] on F.Cu, length 3.5000 mm"
     ]
    ],
    "code": "track_dangling",
@@ -765,9 +657,69 @@
   {
    "at": [
     [
-     222.81,
-     73.55,
-     "Track [VBUS_SNS_2] on F.Cu, length 3.6250 mm"
+     50.73,
+     29.27,
+     "Track [L_R] on B.Cu, length 1.8399 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     77.61,
+     16.55,
+     "Track [N_C] on F.Cu, length 0.8655 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     83.88,
+     30.88,
+     "Track [L_R] on F.Cu, length 0.8839 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     165.26,
+     28.05,
+     "Track [VB_W] on F.Cu, length 3.6500 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     165.86,
+     26.6,
+     "Track [VB_W] on F.Cu, length 0.0003 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     170.36,
+     6.67,
+     "Track [N_V] on B.Cu, length 0.0012 mm"
     ]
    ],
    "code": "track_dangling",
@@ -801,9 +753,9 @@
   {
    "at": [
     [
-     165.86,
-     26.6,
-     "Track [VB_W] on F.Cu, length 0.0003 mm"
+     190.16,
+     28.05,
+     "Track [IN_UL] on In2.Cu, length 3.5500 mm"
     ]
    ],
    "code": "track_dangling",
@@ -813,9 +765,57 @@
   {
    "at": [
     [
-     165.26,
-     28.05,
-     "Track [VB_W] on F.Cu, length 3.6500 mm"
+     209.52,
+     122.09,
+     "Track [+3V3] on F.Cu, length 2.0000 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     210.73,
+     132.0,
+     "Track [+5V] on F.Cu, length 1.9000 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     214.48,
+     124.63,
+     "Track [TXN_ISO] on F.Cu, length 2.0000 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     214.48,
+     125.91,
+     "Track [GND_ISO] on F.Cu, length 2.0000 mm"
+    ]
+   ],
+   "code": "track_dangling",
+   "severity": "warning",
+   "text": "Track has unconnected end"
+  },
+  {
+   "at": [
+    [
+     222.81,
+     73.55,
+     "Track [VBUS_SNS_2] on F.Cu, length 3.6250 mm"
     ]
    ],
    "code": "track_dangling",

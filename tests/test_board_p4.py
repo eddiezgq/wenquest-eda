@@ -25,7 +25,6 @@ V24 = os.path.join(EDA, "examples", "drv-joint-24v", "variant.yaml")
 A_PCB = os.path.join(DESIGNS, "drv-joint", "kicad", "drv-joint.kicad_pcb")
 A_OUT = os.path.join(DESIGNS, "drv-joint", "out")
 MODEL = os.path.join(DESIGNS, "drv-joint", "report", "board-model.json.gz")
-MODEL_K9 = os.path.join(os.path.dirname(__file__), "data", "board-model", "drv-joint.json.gz")  # KiCad 9 写的
 try:
     import pcbnew  # noqa: F401
 
@@ -329,23 +328,19 @@ def test_readback(tmp_path):
 
 
 @kicad
-@pytest.mark.parametrize(("path", "tol"), [(MODEL_K9, 0.002), (MODEL, 0.01)], ids=["kicad9", "snapshot"])
-def test_board_model_file_is_current(path, tol):
-    """板子模型文件（起草台用）和 KiCad 板子文件一致。按内容比，不比字节：
-    不同机器上 KiCad 把圆弧变多边形、shapely 写 WKB 的结果字节可以不同。不一致时只报第一处，不打印整个文件。
-    母体锁 KiCad 9，所以严格比（0.002 mm）的是 KiCad 9 写的那份。designs/ 里的快照是 KiCad 7 写的，圆弧取点不同：
-    两边各有 0.005 mm 的取点误差，形状允许差 0.01 mm，其余照样逐项一致；线、过孔、铺铜不受影响，仍按 0.002 mm"""
+def test_board_model_file_is_current():
+    """仓库里的板子模型文件（起草台用）和 KiCad 板子文件一致。按内容比（形状允许 0.002 mm 的差），不比字节：
+    不同机器上 KiCad 把圆弧变多边形、shapely 写 WKB 的结果字节可以不同。不一致时只报第一处，不打印整个文件"""
     from wqeda import model_io
     from wqeda.readers import kicad as kr
 
     fresh = model_io.from_dict(model_io.to_dict(kr.read(A_PCB)))  # 和写文件时一样取整到 0.001 mm
-    saved = model_io.load(path)
+    saved = model_io.load(MODEL)
     hint = "板子改了：重新运行 python3 -m wqeda.model_io 写出板子模型文件"
     assert len(fresh.features) == len(saved.features), hint
     for a, b in zip(fresh.features, saved.features, strict=True):
         same = (a.layer, a.kind, a.net, a.ref, a.pad, a.width) == (b.layer, b.kind, b.net, b.ref, b.pad, b.width)
-        t = 0.002 if a.kind in ("track", "via", "zone") else tol
-        assert same and a.geom.hausdorff_distance(b.geom) < t, "{}：{} {} {}".format(hint, a.layer, a.kind, a.ref)
+        assert same and a.geom.hausdorff_distance(b.geom) < 0.002, "{}：{} {} {}".format(hint, a.layer, a.kind, a.ref)
     assert sorted(fresh.courtyards) == sorted(saved.courtyards), hint
     assert [(c.ref, c.x, c.y, c.rot, c.side) for c in fresh.components] == [
         (c.ref, c.x, c.y, c.rot, c.side) for c in saved.components], hint

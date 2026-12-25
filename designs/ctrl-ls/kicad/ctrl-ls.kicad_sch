@@ -1,6 +1,7 @@
 (kicad_sch
-  (version 20230121)
-  (generator eeschema)
+  (version 20250114)
+  (generator "eeschema")
+  (generator_version "9.0")
   (uuid "175e27dc-760c-5df9-a7da-6b1c2af4118a")
   (paper "A3")
   (title_block
