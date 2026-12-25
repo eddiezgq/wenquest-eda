@@ -1,0 +1,291 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "wqeda.block/1.0",
+ "title": "功能块说明 1.0（端口 + 参数 + 包络 + 必接关系）",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "wqeda.block/1.0"
+  },
+  "type": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]*$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "name_en": {
+   "type": "string",
+   "minLength": 1
+  },
+  "summary": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ports": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "enum": [
+       "power",
+       "ground",
+       "signal",
+       "power_stage",
+       "earth"
+      ]
+     },
+     "dir": {
+      "enum": [
+       "in",
+       "out",
+       "io",
+       "passive"
+      ]
+     },
+     "each": {
+      "type": "string",
+      "minLength": 1,
+      "description": "按哪个列表参数重复，名字里的 {} 换成列表里的值"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "kind",
+     "dir"
+    ],
+    "additionalProperties": false
+   },
+   "description": "端口名就是生成器里的网络名；设计描述里写它接这块板的哪个网络"
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "enum": [
+       "number",
+       "integer",
+       "string",
+       "list",
+       "map"
+      ]
+     },
+     "unit": {
+      "type": "string",
+      "minLength": 1
+     },
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     },
+     "default": {},
+     "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "缺省值的出处"
+     },
+     "is_part": {
+      "type": "boolean",
+      "description": "值是器件型号"
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "type"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "spec": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "要用到 L1 规格里的哪些字段"
+  },
+  "envelope": {
+   "type": "object",
+   "properties": {
+    "near": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "布局上必须靠近、远离、围小的要求（文字；能量化的写进设计描述 board.constraints）"
+    },
+    "area_mm2": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "area_source": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false,
+   "description": "占地与布局要求。没有依据的不写"
+  },
+  "provides": {
+   "type": "object",
+   "properties": {
+    "calculator": {
+     "type": "boolean"
+    },
+    "generator": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "circuit.generate 里的名字"
+    },
+    "sim": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "仿真标准题"
+    },
+    "layout_rules": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "loop",
+       "kelvin",
+       "near",
+       "apart",
+       "edge"
+      ]
+     }
+    }
+   },
+   "required": [
+    "calculator",
+    "generator",
+    "sim",
+    "layout_rules"
+   ],
+   "additionalProperties": false
+  },
+  "wiring": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "const": "between"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "parts": {
+        "type": "string",
+        "minLength": 1,
+        "description": "位号前缀，例如 R、C、D"
+       },
+       "nets": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "each": {
+        "type": "string",
+        "minLength": 1
+       },
+       "polar": {
+        "type": "boolean",
+        "description": "true：第 1 脚必须在 nets 的第一个网络"
+       }
+      },
+      "required": [
+       "kind",
+       "name",
+       "parts",
+       "nets"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "const": "pin"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "param": {
+        "type": "string",
+        "minLength": 1,
+        "description": "器件由哪个参数指定（取它的型号）"
+       },
+       "lib": {
+        "type": "string",
+        "minLength": 1
+       },
+       "pin": {
+        "type": "string",
+        "minLength": 1
+       },
+       "net": {
+        "type": "string",
+        "minLength": 1
+       },
+       "each": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "kind",
+       "name",
+       "pin",
+       "net"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   },
+   "description": "必接关系：检查 N2 按它核对。网络名里可以写 {参数名} 或 {}（each 的值）"
+  }
+ },
+ "required": [
+  "format",
+  "type",
+  "name",
+  "name_en",
+  "summary",
+  "ports",
+  "params",
+  "provides"
+ ],
+ "additionalProperties": false
+}

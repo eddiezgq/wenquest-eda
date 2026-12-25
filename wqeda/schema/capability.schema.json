@@ -1,0 +1,583 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "wqeda.capability/1.0",
+ "title": "工厂工艺能力表 1.0（没填的写 null 或不写，检查判“未知”）",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "wqeda.capability/1.0"
+  },
+  "factory": {
+   "type": "string",
+   "minLength": 1
+  },
+  "fictional": {
+   "type": "boolean"
+  },
+  "example_values": {
+   "type": "boolean"
+  },
+  "source": {
+   "type": "string",
+   "minLength": 1,
+   "description": "整张表的出处；单项另有出处时写在那一项里"
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  },
+  "pcb": {
+   "type": "object",
+   "properties": {
+    "track_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最小线宽"
+    },
+    "space_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最小线距"
+    },
+    "drill_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最小孔径"
+    },
+    "annular_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最小孔环"
+    },
+    "mask_bridge_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最小阻焊桥"
+    },
+    "copper_edge_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "铜到板边最小距离"
+    },
+    "component_edge_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "元件到板边最小距离"
+    },
+    "pitch_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "能贴的最小引脚间距"
+    },
+    "fine_pitch_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "细间距门槛"
+    },
+    "pad_min_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最小焊盘（短边）"
+    },
+    "board_max_mm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "能贴的最大板子 [长, 宽]"
+    },
+    "board_min_mm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "能贴的最小板子 [长, 宽]"
+    },
+    "layers_max": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最多层数"
+    },
+    "copper_oz_max": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "最大铜厚（盎司）"
+    },
+    "thickness_mm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "source": {
+         "type": "string",
+         "minLength": 1
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+       },
+       "required": [
+        "value",
+        "source"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "能做的板厚 [最薄, 最厚]"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "format",
+  "factory",
+  "source",
+  "pcb"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,793 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "wqeda.design/1.0",
+ "title": "设计描述 1.0（一块板子的四层：规格、功能块、电路、板子）",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "wqeda.design/1.0"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "description": "板子名称"
+  },
+  "rev": {
+   "type": "string",
+   "minLength": 1
+  },
+  "title": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "notice": {
+   "type": "string",
+   "minLength": 1,
+   "description": "使用限制，例如“示例设计，未经硬件验证”"
+  },
+  "draft": {
+   "type": "object",
+   "description": "AI 起草的草稿才有：每个数是谁给的"
+  },
+  "spec": {
+   "type": "object",
+   "properties": {
+    "example_values": {
+     "type": "boolean",
+     "description": "数值是不是示例值"
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "derating": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "description": "降额与余量规则"
+    },
+    "target_factory": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "目标工厂；没定写 null"
+    },
+    "acceptance_class": {
+     "type": [
+      "string",
+      "integer",
+      "null"
+     ],
+     "description": "验收等级（IPC-A-610 第几级）；没定写 null"
+    }
+   },
+   "required": [
+    "example_values",
+    "target_factory",
+    "acceptance_class",
+    "derating"
+   ],
+   "additionalProperties": {
+    "type": [
+     "number",
+     "string",
+     "null",
+     "object"
+    ]
+   },
+   "description": "L1 规格。没定的字段写 null，展开时列成待定清单；其余字段名由功能块要用的定"
+  },
+  "blocks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name_en": {
+      "type": "string",
+      "minLength": 1
+     },
+     "units": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9_]*$",
+         "description": "这个单元的编号，整块板唯一；同一种功能块可以放多个，用编号区分"
+        },
+        "type": {
+         "type": "string",
+         "minLength": 1,
+         "description": "功能块种类，见 blocks/<种类>.yaml"
+        },
+        "ports": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+         },
+         "description": "端口 → 这块板上的网络名"
+        },
+        "params": {
+         "type": "object",
+         "description": "参数；有哪些、单位、范围见功能块说明文件"
+        }
+       },
+       "required": [
+        "id",
+        "type",
+        "ports",
+        "params"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "params": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "name_en"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1,
+   "description": "L2 功能块：每块是原理图的一页，下面有若干单元"
+  },
+  "circuit": {
+   "type": "object",
+   "properties": {
+    "generate": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "按顺序展开的生成器"
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ref": {
+        "type": "string",
+        "pattern": "^[A-Z]+[0-9]+[A-Z]?$",
+        "description": "位号"
+       },
+       "lib": {
+        "type": "string",
+        "pattern": "^[^:]+:[^:]+$",
+        "description": "KiCad 符号 库:名字"
+       },
+       "value": {
+        "type": "string",
+        "minLength": 1,
+        "description": "数值或型号"
+       },
+       "fp": {
+        "type": "string",
+        "pattern": "^[^:]+:[^:]+$",
+        "description": "KiCad 封装 库:名字"
+       },
+       "block": {
+        "type": "string",
+        "minLength": 1,
+        "description": "属于哪个功能块（blocks[].key）"
+       },
+       "pins": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minProperties": 1,
+        "description": "引脚号 → 网络名"
+       },
+       "item": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "物料编号；测试点、网络连接点这类不采购的写 null"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "ref",
+       "lib",
+       "value",
+       "fp",
+       "block",
+       "pins"
+      ],
+      "additionalProperties": false
+     },
+     "description": "手写的器件"
+    },
+    "footprints": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "nets": {
+     "type": "object",
+     "properties": {
+      "nc": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "power": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "high_current": {
+       "type": "object",
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^spec\\.[a-z0-9_]+$"
+         }
+        ]
+       },
+       "description": "连续电流 A，或 spec.<规格字段>"
+      }
+     },
+     "additionalProperties": false
+    },
+    "ict_test_points": {
+     "type": "object",
+     "properties": {
+      "ref_start": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "lib": {
+       "type": "string",
+       "minLength": 1
+      },
+      "fp": {
+       "type": "string",
+       "minLength": 1
+      },
+      "block": {
+       "type": "string",
+       "minLength": 1
+      },
+      "power_block": {
+       "type": "string",
+       "minLength": 1
+      },
+      "power_block_nets": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "exclude_nets": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "nets": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "note": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "ref_start",
+      "lib",
+      "fp",
+      "block",
+      "power_block",
+      "note"
+     ],
+     "additionalProperties": false
+    },
+    "back_end_items": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "additionalProperties": false,
+   "description": "L3 电路"
+  },
+  "board": {
+   "type": "object",
+   "properties": {
+    "outline_mm": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "layers": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "net_classes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "track_mm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "clearance_mm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "route_mm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "nets": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 1
+       },
+       "layers": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "required": [
+       "name",
+       "track_mm",
+       "clearance_mm",
+       "nets"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "class_pairs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 1
+       },
+       "b": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 1
+       },
+       "clearance_mm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "required": [
+       "a",
+       "b",
+       "clearance_mm"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "stackup": {
+     "type": "object",
+     "properties": {
+      "thickness_mm": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "outer_oz": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "inner_oz": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "thickness_mm",
+      "outer_oz",
+      "inner_oz",
+      "source"
+     ],
+     "additionalProperties": false
+    },
+    "rules": {
+     "type": "object",
+     "properties": {
+      "trace_dt_c": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "ict_coverage_min": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 1
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "required": [
+      "source"
+     ],
+     "additionalProperties": false
+    },
+    "thermal": {
+     "type": "object",
+     "properties": {
+      "ambient_c": {
+       "type": "number"
+      },
+      "h_w_m2k": {
+       "type": "number"
+      },
+      "f_pwm_hz": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "board_max_c": {
+       "type": "number"
+      },
+      "source": {
+       "type": "string",
+       "minLength": 1
+      },
+      "heat": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "model": {
+          "enum": [
+           "mosfet",
+           "shunt",
+           "calc"
+          ]
+         },
+         "refs": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1
+          },
+          "minItems": 1
+         },
+         "item": {
+          "type": "string",
+          "minLength": 1
+         },
+         "share": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "model",
+         "refs"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "ambient_c",
+      "h_w_m2k",
+      "source"
+     ],
+     "additionalProperties": false
+    },
+    "constraints": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string",
+        "minLength": 1
+       },
+       "kind": {
+        "enum": [
+         "loop",
+         "kelvin",
+         "near",
+         "apart",
+         "edge"
+        ]
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1
+       },
+       "refs": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "nets": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "max_area_mm2": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "ref": {
+        "type": "string",
+        "minLength": 1
+       },
+       "ties": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "to": {
+        "type": "string",
+        "minLength": 1
+       },
+       "pin": {
+        "type": "string",
+        "minLength": 1
+       },
+       "max_mm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "hot": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "cold": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "min_mm": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      },
+      "required": [
+       "key",
+       "kind",
+       "source"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "placement": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "enum": [
+         "F",
+         "B"
+        ]
+       }
+      ],
+      "items": false,
+      "minItems": 4,
+      "description": "[x, y, 角度, F 顶面 / B 底面]，板子左上角为原点，mm"
+     }
+    },
+    "holes": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "test_point_grid": {
+     "type": "object",
+     "properties": {
+      "side": {
+       "enum": [
+        "F",
+        "B"
+       ]
+      },
+      "first": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4
+       }
+      }
+     },
+     "required": [
+      "rows"
+     ],
+     "additionalProperties": false
+    },
+    "power_pads": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     }
+    },
+    "pours": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "net": {
+        "type": "string",
+        "minLength": 1
+       },
+       "layer": {
+        "type": "string",
+        "minLength": 1
+       },
+       "points": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "minItems": 3
+       }
+      },
+      "required": [
+       "net",
+       "layer",
+       "points"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "outline_mm",
+    "layers"
+   ],
+   "additionalProperties": false,
+   "description": "L4 板子"
+  }
+ },
+ "required": [
+  "format",
+  "name",
+  "spec",
+  "blocks",
+  "circuit",
+  "board"
+ ],
+ "additionalProperties": false
+}

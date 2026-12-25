@@ -1,0 +1,642 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "wqeda.part/1.0",
+ "title": "元器件 1.0（端口 + 参数 + 包络，每个数都有出处）",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "wqeda.part/1.0"
+  },
+  "part": {
+   "type": "string",
+   "minLength": 1,
+   "description": "厂家型号"
+  },
+  "maker": {
+   "type": "string",
+   "minLength": 1
+  },
+  "category": {
+   "enum": [
+    "mosfet",
+    "diode",
+    "tvs",
+    "bridge",
+    "ipm",
+    "gate_driver",
+    "amplifier",
+    "mcu",
+    "transceiver",
+    "isolator",
+    "power_ic",
+    "power_module",
+    "motor_driver",
+    "capacitor",
+    "resistor",
+    "magnetic_core",
+    "common_mode_choke",
+    "fuse",
+    "fuse_clip",
+    "varistor",
+    "ntc",
+    "relay",
+    "crystal",
+    "connector",
+    "heatsink",
+    "other"
+   ],
+   "description": "品类"
+  },
+  "datasheet": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "revision": {
+     "type": "string",
+     "minLength": 1
+    },
+    "url": {
+     "type": "string",
+     "minLength": 1
+    },
+    "read_on": {
+     "type": "string",
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+   },
+   "required": [
+    "title",
+    "url"
+   ],
+   "additionalProperties": false
+  },
+  "pins": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "num": {
+      "type": "string",
+      "minLength": 1,
+      "description": "引脚号"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "type": {
+      "enum": [
+       "power_in",
+       "power_out",
+       "ground",
+       "signal_in",
+       "signal_out",
+       "signal_io",
+       "power_stage",
+       "passive",
+       "nc"
+      ],
+      "description": "power_stage = 走大电流的功率脚"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "num",
+     "name",
+     "type"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1,
+   "description": "端口：照规格书引脚表。没录就不写"
+  },
+  "pins_source": {
+   "type": "object",
+   "properties": {
+    "where": {
+     "type": "string",
+     "minLength": 1
+    },
+    "checked": {
+     "type": "boolean"
+    },
+    "url": {
+     "type": "string",
+     "minLength": 1
+    },
+    "checked_on": {
+     "type": "string",
+     "minLength": 1
+    },
+    "checked_by": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "where",
+    "checked"
+   ],
+   "additionalProperties": false
+  },
+  "envelope": {
+   "type": "object",
+   "properties": {
+    "package": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "string",
+        "array"
+       ],
+       "items": {
+        "type": [
+         "number",
+         "string"
+        ]
+       }
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "kind": {
+       "enum": [
+        "abs_max",
+        "operating",
+        "recommended",
+        "max",
+        "min",
+        "typ",
+        "range",
+        "spec",
+        "key_parameter"
+       ],
+       "description": "规格书里这是哪一类数"
+      },
+      "condition": {
+       "type": "string",
+       "minLength": 1,
+       "description": "测试条件，照规格书原文"
+      },
+      "where": {
+       "type": "string",
+       "minLength": 1,
+       "description": "在规格书的哪一页、哪张表"
+      },
+      "url": {
+       "type": "string",
+       "minLength": 1,
+       "description": "不在 datasheet 那份文件里时，另注出处网址"
+      },
+      "checked": {
+       "type": "boolean",
+       "description": "有没有人对照规格书原件核对过；没核对的判“待核对”"
+      },
+      "checked_on": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+       "description": "核对日期"
+      },
+      "checked_by": {
+       "type": "string",
+       "minLength": 1,
+       "description": "谁核对的"
+      }
+     },
+     "required": [
+      "where",
+      "checked"
+     ],
+     "additionalProperties": false,
+     "anyOf": [
+      {
+       "required": [
+        "value"
+       ]
+      },
+      {
+       "required": [
+        "min"
+       ]
+      },
+      {
+       "required": [
+        "max"
+       ]
+      }
+     ]
+    },
+    "body_mm": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "string",
+        "array"
+       ],
+       "items": {
+        "type": [
+         "number",
+         "string"
+        ]
+       }
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "kind": {
+       "enum": [
+        "abs_max",
+        "operating",
+        "recommended",
+        "max",
+        "min",
+        "typ",
+        "range",
+        "spec",
+        "key_parameter"
+       ],
+       "description": "规格书里这是哪一类数"
+      },
+      "condition": {
+       "type": "string",
+       "minLength": 1,
+       "description": "测试条件，照规格书原文"
+      },
+      "where": {
+       "type": "string",
+       "minLength": 1,
+       "description": "在规格书的哪一页、哪张表"
+      },
+      "url": {
+       "type": "string",
+       "minLength": 1,
+       "description": "不在 datasheet 那份文件里时，另注出处网址"
+      },
+      "checked": {
+       "type": "boolean",
+       "description": "有没有人对照规格书原件核对过；没核对的判“待核对”"
+      },
+      "checked_on": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+       "description": "核对日期"
+      },
+      "checked_by": {
+       "type": "string",
+       "minLength": 1,
+       "description": "谁核对的"
+      }
+     },
+     "required": [
+      "where",
+      "checked"
+     ],
+     "additionalProperties": false,
+     "anyOf": [
+      {
+       "required": [
+        "value"
+       ]
+      },
+      {
+       "required": [
+        "min"
+       ]
+      },
+      {
+       "required": [
+        "max"
+       ]
+      }
+     ],
+     "description": "本体 [长, 宽, 高] mm"
+    },
+    "footprint": {
+     "type": "string",
+     "pattern": "^[^:]+:[^:]+$",
+     "description": "KiCad 封装"
+    },
+    "temp_c": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "string",
+        "array"
+       ],
+       "items": {
+        "type": [
+         "number",
+         "string"
+        ]
+       }
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "kind": {
+       "enum": [
+        "abs_max",
+        "operating",
+        "recommended",
+        "max",
+        "min",
+        "typ",
+        "range",
+        "spec",
+        "key_parameter"
+       ],
+       "description": "规格书里这是哪一类数"
+      },
+      "condition": {
+       "type": "string",
+       "minLength": 1,
+       "description": "测试条件，照规格书原文"
+      },
+      "where": {
+       "type": "string",
+       "minLength": 1,
+       "description": "在规格书的哪一页、哪张表"
+      },
+      "url": {
+       "type": "string",
+       "minLength": 1,
+       "description": "不在 datasheet 那份文件里时，另注出处网址"
+      },
+      "checked": {
+       "type": "boolean",
+       "description": "有没有人对照规格书原件核对过；没核对的判“待核对”"
+      },
+      "checked_on": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+       "description": "核对日期"
+      },
+      "checked_by": {
+       "type": "string",
+       "minLength": 1,
+       "description": "谁核对的"
+      }
+     },
+     "required": [
+      "where",
+      "checked"
+     ],
+     "additionalProperties": false,
+     "anyOf": [
+      {
+       "required": [
+        "value"
+       ]
+      },
+      {
+       "required": [
+        "min"
+       ]
+      },
+      {
+       "required": [
+        "max"
+       ]
+      }
+     ],
+     "description": "工作温度范围 ℃"
+    },
+    "power_max_w": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "string",
+        "array"
+       ],
+       "items": {
+        "type": [
+         "number",
+         "string"
+        ]
+       }
+      },
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "kind": {
+       "enum": [
+        "abs_max",
+        "operating",
+        "recommended",
+        "max",
+        "min",
+        "typ",
+        "range",
+        "spec",
+        "key_parameter"
+       ],
+       "description": "规格书里这是哪一类数"
+      },
+      "condition": {
+       "type": "string",
+       "minLength": 1,
+       "description": "测试条件，照规格书原文"
+      },
+      "where": {
+       "type": "string",
+       "minLength": 1,
+       "description": "在规格书的哪一页、哪张表"
+      },
+      "url": {
+       "type": "string",
+       "minLength": 1,
+       "description": "不在 datasheet 那份文件里时，另注出处网址"
+      },
+      "checked": {
+       "type": "boolean",
+       "description": "有没有人对照规格书原件核对过；没核对的判“待核对”"
+      },
+      "checked_on": {
+       "type": "string",
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+       "description": "核对日期"
+      },
+      "checked_by": {
+       "type": "string",
+       "minLength": 1,
+       "description": "谁核对的"
+      }
+     },
+     "required": [
+      "where",
+      "checked"
+     ],
+     "additionalProperties": false,
+     "anyOf": [
+      {
+       "required": [
+        "value"
+       ]
+      },
+      {
+       "required": [
+        "min"
+       ]
+      },
+      {
+       "required": [
+        "max"
+       ]
+      }
+     ],
+     "description": "最大耗散功率 W"
+    }
+   },
+   "additionalProperties": false,
+   "description": "包络。没录就不写"
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": [
+       "number",
+       "string",
+       "array"
+      ],
+      "items": {
+       "type": [
+        "number",
+        "string"
+       ]
+      }
+     },
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "abs_max",
+       "operating",
+       "recommended",
+       "max",
+       "min",
+       "typ",
+       "range",
+       "spec",
+       "key_parameter"
+      ],
+      "description": "规格书里这是哪一类数"
+     },
+     "condition": {
+      "type": "string",
+      "minLength": 1,
+      "description": "测试条件，照规格书原文"
+     },
+     "where": {
+      "type": "string",
+      "minLength": 1,
+      "description": "在规格书的哪一页、哪张表"
+     },
+     "url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "不在 datasheet 那份文件里时，另注出处网址"
+     },
+     "checked": {
+      "type": "boolean",
+      "description": "有没有人对照规格书原件核对过；没核对的判“待核对”"
+     },
+     "checked_on": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "核对日期"
+     },
+     "checked_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "谁核对的"
+     }
+    },
+    "required": [
+     "where",
+     "checked"
+    ],
+    "additionalProperties": false,
+    "anyOf": [
+     {
+      "required": [
+       "value"
+      ]
+     },
+     {
+      "required": [
+       "min"
+      ]
+     },
+     {
+      "required": [
+       "max"
+      ]
+     }
+    ]
+   },
+   "description": "电气参数"
+  }
+ },
+ "required": [
+  "format",
+  "part",
+  "maker",
+  "category",
+  "datasheet",
+  "params"
+ ],
+ "additionalProperties": false,
+ "dependentRequired": {
+  "pins": [
+   "pins_source"
+  ]
+ }
+}
