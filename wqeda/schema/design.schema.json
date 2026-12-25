@@ -63,9 +63,10 @@
     "acceptance_class": {
      "type": [
       "string",
+      "integer",
       "null"
      ],
-     "description": "验收等级；没定写 null"
+     "description": "验收等级（IPC-A-610 第几级）；没定写 null"
     }
    },
    "required": [
