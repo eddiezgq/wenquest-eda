@@ -4,1475 +4,38 @@
   {
    "at": [
     [
-     53.0,
-     55.84,
-     "Reference 'C52'"
+     99.76,
+     12.0,
+     "Reference field of J2"
     ],
     [
-     52.89,
-     55.36,
-     "Line on F.Silkscreen"
+     100.0,
+     2.0,
+     "Segment on Edge.Cuts"
     ]
    ],
-   "code": "silk_overlap",
+   "code": "silk_edge_clearance",
    "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     52.89,
-     53.36,
-     "Line on F.Silkscreen"
-    ],
-    [
-     53.0,
-     53.84,
-     "Reference 'C51'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     57.38,
-     36.65,
-     "Line on F.Silkscreen"
-    ],
-    [
-     57.33,
-     36.5,
-     "Reference 'R13'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     49.85,
-     53.38,
-     "Line on F.Silkscreen"
-    ],
-    [
-     50.0,
-     53.83,
-     "Reference 'R32'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     49.85,
-     55.38,
-     "Line on F.Silkscreen"
-    ],
-    [
-     50.0,
-     55.83,
-     "Reference 'R33'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     63.34,
-     37.0,
-     "Reference 'C22'"
-    ],
-    [
-     63.0,
-     39.36,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     43.31,
-     64.56,
-     "Line on F.Silkscreen"
-    ],
-    [
-     44.0,
-     64.83,
-     "Reference 'R30'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     44.0,
-     64.83,
-     "Reference 'R30'"
-    ],
-    [
-     43.2,
-     65.36,
-     "Reference 'C42'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     43.2,
-     65.36,
-     "Reference 'C42'"
-    ],
-    [
-     43.85,
-     65.62,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     14.38,
-     37.15,
-     "Line on F.Silkscreen"
-    ],
-    [
-     14.83,
-     37.0,
-     "Reference 'R6'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     47.34,
-     37.0,
-     "Reference 'C21'"
-    ],
-    [
-     47.0,
-     39.36,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     41.38,
-     36.65,
-     "Line on F.Silkscreen"
-    ],
-    [
-     41.33,
-     36.5,
-     "Reference 'R11'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     27.0,
-     24.84,
-     "Reference 'C2'"
-    ],
-    [
-     26.85,
-     24.38,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     86.0,
-     37.33,
-     "Reference 'R38'"
-    ],
-    [
-     86.0,
-     37.06,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     86.0,
-     37.33,
-     "Reference 'R38'"
-    ],
-    [
-     86.0,
-     37.06,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     83.0,
-     30.24,
-     "Reference 'C63'"
-    ],
-    [
-     82.85,
-     29.98,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     86.5,
-     27.95,
-     "Reference 'R39'"
-    ],
-    [
-     89.56,
-     27.69,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     86.0,
-     33.1,
-     "Reference 'U16'"
-    ],
-    [
-     -101.3,
-     -101.51,
-     "Polygon on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     73.33,
-     36.5,
-     "Reference 'R15'"
-    ],
-    [
-     73.38,
-     36.65,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     79.34,
-     37.0,
-     "Reference 'C23'"
-    ],
-    [
-     79.0,
-     39.36,
-     "Line on F.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     75.2,
-     42.45,
-     "Reference 'TP29'"
-    ],
-    [
-     72.4,
-     42.45,
-     "Reference 'TP28'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     78.0,
-     45.95,
-     "Reference 'TP60'"
-    ],
-    [
-     75.2,
-     45.95,
-     "Reference 'TP59'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     72.4,
-     45.95,
-     "Reference 'TP58'"
-    ],
-    [
-     69.6,
-     45.95,
-     "Reference 'TP57'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     72.4,
-     42.45,
-     "Reference 'TP28'"
-    ],
-    [
-     69.6,
-     42.45,
-     "Reference 'TP27'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     75.2,
-     45.95,
-     "Reference 'TP59'"
-    ],
-    [
-     72.4,
-     45.95,
-     "Reference 'TP58'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     75.2,
-     42.45,
-     "Reference 'TP29'"
-    ],
-    [
-     78.0,
-     42.45,
-     "Reference 'TP30'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     89.2,
-     42.45,
-     "Reference 'TP34'"
-    ],
-    [
-     86.4,
-     42.45,
-     "Reference 'TP33'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     86.4,
-     45.95,
-     "Reference 'TP63'"
-    ],
-    [
-     89.2,
-     45.95,
-     "Reference 'TP64'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     83.6,
-     45.95,
-     "Reference 'TP62'"
-    ],
-    [
-     86.4,
-     45.95,
-     "Reference 'TP63'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     86.4,
-     42.45,
-     "Reference 'TP33'"
-    ],
-    [
-     83.6,
-     42.45,
-     "Reference 'TP32'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     64.0,
-     45.95,
-     "Reference 'TP55'"
-    ],
-    [
-     61.2,
-     45.95,
-     "Reference 'TP54'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     61.2,
-     45.95,
-     "Reference 'TP54'"
-    ],
-    [
-     58.4,
-     45.95,
-     "Reference 'TP53'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     61.2,
-     42.45,
-     "Reference 'TP24'"
-    ],
-    [
-     64.0,
-     42.45,
-     "Reference 'TP25'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     61.2,
-     42.45,
-     "Reference 'TP24'"
-    ],
-    [
-     58.4,
-     42.45,
-     "Reference 'TP23'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     58.4,
-     42.45,
-     "Reference 'TP23'"
-    ],
-    [
-     55.6,
-     42.45,
-     "Reference 'TP22'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     64.0,
-     45.95,
-     "Reference 'TP55'"
-    ],
-    [
-     66.8,
-     45.95,
-     "Reference 'TP56'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     66.8,
-     42.45,
-     "Reference 'TP26'"
-    ],
-    [
-     64.0,
-     42.45,
-     "Reference 'TP25'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     66.8,
-     42.45,
-     "Reference 'TP26'"
-    ],
-    [
-     69.6,
-     42.45,
-     "Reference 'TP27'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     69.6,
-     45.95,
-     "Reference 'TP57'"
-    ],
-    [
-     66.8,
-     45.95,
-     "Reference 'TP56'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     80.8,
-     45.95,
-     "Reference 'TP61'"
-    ],
-    [
-     78.0,
-     45.95,
-     "Reference 'TP60'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     80.8,
-     42.45,
-     "Reference 'TP31'"
-    ],
-    [
-     78.0,
-     42.45,
-     "Reference 'TP30'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     80.8,
-     45.95,
-     "Reference 'TP61'"
-    ],
-    [
-     83.6,
-     45.95,
-     "Reference 'TP62'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     80.8,
-     42.45,
-     "Reference 'TP31'"
-    ],
-    [
-     83.6,
-     42.45,
-     "Reference 'TP32'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     55.6,
-     45.95,
-     "Reference 'TP52'"
-    ],
-    [
-     52.8,
-     45.95,
-     "Reference 'TP51'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     52.8,
-     42.45,
-     "Reference 'TP21'"
-    ],
-    [
-     55.6,
-     42.45,
-     "Reference 'TP22'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     55.6,
-     45.95,
-     "Reference 'TP52'"
-    ],
-    [
-     58.4,
-     45.95,
-     "Reference 'TP53'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     70.0,
-     55.4,
-     "Reference 'U15'"
-    ],
-    [
-     -101.3,
-     -98.49,
-     "Polygon on B.Silkscreen"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     50.0,
-     45.95,
-     "Reference 'TP50'"
-    ],
-    [
-     47.2,
-     45.95,
-     "Reference 'TP49'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     44.4,
-     45.95,
-     "Reference 'TP48'"
-    ],
-    [
-     47.2,
-     45.95,
-     "Reference 'TP49'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     47.2,
-     42.45,
-     "Reference 'TP19'"
-    ],
-    [
-     44.4,
-     42.45,
-     "Reference 'TP18'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     41.6,
-     42.45,
-     "Reference 'TP17'"
-    ],
-    [
-     44.4,
-     42.45,
-     "Reference 'TP18'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     44.4,
-     45.95,
-     "Reference 'TP48'"
-    ],
-    [
-     41.6,
-     45.95,
-     "Reference 'TP47'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     30.4,
-     45.95,
-     "Reference 'TP43'"
-    ],
-    [
-     33.2,
-     45.95,
-     "Reference 'TP44'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     30.4,
-     45.95,
-     "Reference 'TP43'"
-    ],
-    [
-     27.6,
-     45.95,
-     "Reference 'TP42'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     24.8,
-     45.95,
-     "Reference 'TP41'"
-    ],
-    [
-     27.6,
-     45.95,
-     "Reference 'TP42'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     24.8,
-     49.45,
-     "Reference 'TP71'"
-    ],
-    [
-     27.6,
-     49.45,
-     "Reference 'TP72'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     30.4,
-     42.45,
-     "Reference 'TP13'"
-    ],
-    [
-     33.2,
-     42.45,
-     "Reference 'TP14'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     30.4,
-     42.45,
-     "Reference 'TP13'"
-    ],
-    [
-     27.6,
-     42.45,
-     "Reference 'TP12'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     24.8,
-     42.45,
-     "Reference 'TP11'"
-    ],
-    [
-     27.6,
-     42.45,
-     "Reference 'TP12'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     36.0,
-     45.95,
-     "Reference 'TP45'"
-    ],
-    [
-     33.2,
-     45.95,
-     "Reference 'TP44'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     41.6,
-     42.45,
-     "Reference 'TP17'"
-    ],
-    [
-     38.8,
-     42.45,
-     "Reference 'TP16'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     38.8,
-     42.45,
-     "Reference 'TP16'"
-    ],
-    [
-     36.0,
-     42.45,
-     "Reference 'TP15'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     36.0,
-     42.45,
-     "Reference 'TP15'"
-    ],
-    [
-     33.2,
-     42.45,
-     "Reference 'TP14'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     41.6,
-     45.95,
-     "Reference 'TP47'"
-    ],
-    [
-     38.8,
-     45.95,
-     "Reference 'TP46'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     38.8,
-     45.95,
-     "Reference 'TP46'"
-    ],
-    [
-     36.0,
-     45.95,
-     "Reference 'TP45'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     13.6,
-     45.95,
-     "Reference 'TP37'"
-    ],
-    [
-     16.4,
-     45.95,
-     "Reference 'TP38'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     8.0,
-     45.95,
-     "Reference 'TP35'"
-    ],
-    [
-     10.8,
-     45.95,
-     "Reference 'TP36'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     16.4,
-     45.95,
-     "Reference 'TP38'"
-    ],
-    [
-     19.2,
-     45.95,
-     "Reference 'TP39'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     13.6,
-     45.95,
-     "Reference 'TP37'"
-    ],
-    [
-     10.8,
-     45.95,
-     "Reference 'TP36'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     10.8,
-     49.45,
-     "Reference 'TP66'"
-    ],
-    [
-     13.6,
-     49.45,
-     "Reference 'TP67'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     8.0,
-     49.45,
-     "Reference 'TP65'"
-    ],
-    [
-     10.8,
-     49.45,
-     "Reference 'TP66'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     24.8,
-     49.45,
-     "Reference 'TP71'"
-    ],
-    [
-     22.0,
-     49.45,
-     "Reference 'TP70'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     19.2,
-     42.45,
-     "Reference 'TP5'"
-    ],
-    [
-     22.0,
-     42.45,
-     "Reference 'TP10'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     22.0,
-     45.95,
-     "Reference 'TP40'"
-    ],
-    [
-     19.2,
-     45.95,
-     "Reference 'TP39'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     24.8,
-     42.45,
-     "Reference 'TP11'"
-    ],
-    [
-     22.0,
-     42.45,
-     "Reference 'TP10'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     22.0,
-     45.95,
-     "Reference 'TP40'"
-    ],
-    [
-     24.8,
-     45.95,
-     "Reference 'TP41'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     52.8,
-     42.45,
-     "Reference 'TP21'"
-    ],
-    [
-     50.0,
-     42.45,
-     "Reference 'TP20'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     52.8,
-     45.95,
-     "Reference 'TP51'"
-    ],
-    [
-     50.0,
-     45.95,
-     "Reference 'TP50'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     47.2,
-     42.45,
-     "Reference 'TP19'"
-    ],
-    [
-     50.0,
-     42.45,
-     "Reference 'TP20'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     19.2,
-     49.45,
-     "Reference 'TP69'"
-    ],
-    [
-     22.0,
-     49.45,
-     "Reference 'TP70'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     16.4,
-     49.45,
-     "Reference 'TP68'"
-    ],
-    [
-     13.6,
-     49.45,
-     "Reference 'TP67'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     19.2,
-     49.45,
-     "Reference 'TP69'"
-    ],
-    [
-     16.4,
-     49.45,
-     "Reference 'TP68'"
-    ]
-   ],
-   "code": "silk_overlap",
-   "severity": "warning",
-   "text": "Silkscreen overlap"
-  },
-  {
-   "at": [
-    [
-     14.83,
-     37.0,
-     "Reference 'R6'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     27.0,
-     24.84,
-     "Reference 'C2'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     77.5,
-     56.33,
-     "Reference 'R34'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     63.34,
-     46.6,
-     "Reference 'C31'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     47.34,
-     43.6,
-     "Reference 'C27'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     47.34,
-     46.6,
-     "Reference 'C30'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
+   "text": "Silkscreen clipped by board edge"
   },
   {
    "at": [
     [
      12.83,
      37.0,
-     "Reference 'R5'"
+     "Reference field of R5"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     14.83,
+     37.0,
+     "Reference field of R6"
     ]
    ],
    "code": "silk_over_copper",
@@ -1484,7 +47,7 @@
     [
      21.65,
      32.0,
-     "Reference 'C5'"
+     "Reference field of C5"
     ]
    ],
    "code": "silk_over_copper",
@@ -1494,45 +57,9 @@
   {
    "at": [
     [
-     86.0,
-     37.33,
-     "Reference 'R38'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     63.34,
-     43.6,
-     "Reference 'C28'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     83.0,
-     30.24,
-     "Reference 'C63'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     50.0,
-     53.83,
-     "Reference 'R32'"
+     27.0,
+     24.84,
+     "Reference field of C2"
     ]
    ],
    "code": "silk_over_copper",
@@ -1544,19 +71,7 @@
     [
      41.33,
      36.5,
-     "Reference 'R11'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     50.0,
-     55.83,
-     "Reference 'R33'"
+     "Reference field of R11"
     ]
    ],
    "code": "silk_over_copper",
@@ -1568,31 +83,7 @@
     [
      43.2,
      65.36,
-     "Reference 'C42'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     73.33,
-     36.5,
-     "Reference 'R15'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     53.0,
-     55.84,
-     "Reference 'C52'"
+     "Reference field of C42"
     ]
    ],
    "code": "silk_over_copper",
@@ -1604,7 +95,7 @@
     [
      44.0,
      64.83,
-     "Reference 'R30'"
+     "Reference field of R30"
     ]
    ],
    "code": "silk_over_copper",
@@ -1614,9 +105,45 @@
   {
    "at": [
     [
-     79.34,
+     47.34,
      43.6,
-     "Reference 'C29'"
+     "Reference field of C27"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     47.34,
+     46.6,
+     "Reference field of C30"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     50.0,
+     53.83,
+     "Reference field of R32"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     50.0,
+     55.83,
+     "Reference field of R33"
     ]
    ],
    "code": "silk_over_copper",
@@ -1628,7 +155,7 @@
     [
      53.0,
      53.84,
-     "Reference 'C51'"
+     "Reference field of C51"
     ]
    ],
    "code": "silk_over_copper",
@@ -1638,21 +165,9 @@
   {
    "at": [
     [
-     79.34,
-     46.6,
-     "Reference 'C32'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     80.83,
-     35.5,
-     "Reference 'R36'"
+     53.0,
+     55.84,
+     "Reference field of C52"
     ]
    ],
    "code": "silk_over_copper",
@@ -1664,55 +179,7 @@
     [
      57.33,
      36.5,
-     "Reference 'R13'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     88.34,
-     35.5,
-     "Reference 'C62'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     89.0,
-     56.34,
-     "Reference 'C56'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     60.34,
-     54.0,
-     "Reference 'C58'"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     71.84,
-     53.0,
-     "Reference 'C60'"
+     "Reference field of R13"
     ]
    ],
    "code": "silk_over_copper",
@@ -1724,7 +191,7 @@
     [
      58.0,
      51.66,
-     "Reference 'C57'"
+     "Reference field of C57"
     ]
    ],
    "code": "silk_over_copper",
@@ -1734,19 +201,1552 @@
   {
    "at": [
     [
-     100.0,
-     2.0,
-     "Line on Edge.Cuts"
-    ],
-    [
-     99.76,
-     12.0,
-     "Reference 'J2'"
+     60.34,
+     54.0,
+     "Reference field of C58"
     ]
    ],
-   "code": "silk_edge_clearance",
+   "code": "silk_over_copper",
    "severity": "warning",
-   "text": "Silkscreen clipped by board edge"
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     63.34,
+     43.6,
+     "Reference field of C28"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     63.34,
+     46.6,
+     "Reference field of C31"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     71.84,
+     53.0,
+     "Reference field of C60"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     73.33,
+     36.5,
+     "Reference field of R15"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     77.5,
+     56.33,
+     "Reference field of R34"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     79.34,
+     43.6,
+     "Reference field of C29"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     79.34,
+     46.6,
+     "Reference field of C32"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     80.83,
+     35.5,
+     "Reference field of R36"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     83.0,
+     30.24,
+     "Reference field of C63"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     86.0,
+     37.33,
+     "Reference field of R38"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     88.34,
+     35.5,
+     "Reference field of C62"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     89.0,
+     56.34,
+     "Reference field of C56"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     8.0,
+     45.95,
+     "Reference field of TP35"
+    ],
+    [
+     10.8,
+     45.95,
+     "Reference field of TP36"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     8.0,
+     49.45,
+     "Reference field of TP65"
+    ],
+    [
+     10.8,
+     49.45,
+     "Reference field of TP66"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     10.8,
+     45.95,
+     "Reference field of TP36"
+    ],
+    [
+     13.6,
+     45.95,
+     "Reference field of TP37"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     10.8,
+     49.45,
+     "Reference field of TP66"
+    ],
+    [
+     13.6,
+     49.45,
+     "Reference field of TP67"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     13.6,
+     45.95,
+     "Reference field of TP37"
+    ],
+    [
+     16.4,
+     45.95,
+     "Reference field of TP38"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     13.6,
+     49.45,
+     "Reference field of TP67"
+    ],
+    [
+     16.4,
+     49.45,
+     "Reference field of TP68"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     14.38,
+     37.15,
+     "Segment of R5 on F.Silkscreen"
+    ],
+    [
+     14.83,
+     37.0,
+     "Reference field of R6"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     16.4,
+     45.95,
+     "Reference field of TP38"
+    ],
+    [
+     19.2,
+     45.95,
+     "Reference field of TP39"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     16.4,
+     49.45,
+     "Reference field of TP68"
+    ],
+    [
+     19.2,
+     49.45,
+     "Reference field of TP69"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     19.2,
+     42.45,
+     "Reference field of TP5"
+    ],
+    [
+     22.0,
+     42.45,
+     "Reference field of TP10"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     19.2,
+     45.95,
+     "Reference field of TP39"
+    ],
+    [
+     22.0,
+     45.95,
+     "Reference field of TP40"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     19.2,
+     49.45,
+     "Reference field of TP69"
+    ],
+    [
+     22.0,
+     49.45,
+     "Reference field of TP70"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     22.0,
+     42.45,
+     "Reference field of TP10"
+    ],
+    [
+     24.8,
+     42.45,
+     "Reference field of TP11"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     22.0,
+     45.95,
+     "Reference field of TP40"
+    ],
+    [
+     24.8,
+     45.95,
+     "Reference field of TP41"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     22.0,
+     49.45,
+     "Reference field of TP70"
+    ],
+    [
+     24.8,
+     49.45,
+     "Reference field of TP71"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     24.8,
+     42.45,
+     "Reference field of TP11"
+    ],
+    [
+     27.6,
+     42.45,
+     "Reference field of TP12"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     24.8,
+     45.95,
+     "Reference field of TP41"
+    ],
+    [
+     27.6,
+     45.95,
+     "Reference field of TP42"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     24.8,
+     49.45,
+     "Reference field of TP71"
+    ],
+    [
+     27.6,
+     49.45,
+     "Reference field of TP72"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     26.85,
+     24.38,
+     "Segment of R3 on F.Silkscreen"
+    ],
+    [
+     27.0,
+     24.84,
+     "Reference field of C2"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     27.6,
+     42.45,
+     "Reference field of TP12"
+    ],
+    [
+     30.4,
+     42.45,
+     "Reference field of TP13"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     27.6,
+     45.95,
+     "Reference field of TP42"
+    ],
+    [
+     30.4,
+     45.95,
+     "Reference field of TP43"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     30.4,
+     42.45,
+     "Reference field of TP13"
+    ],
+    [
+     33.2,
+     42.45,
+     "Reference field of TP14"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     30.4,
+     45.95,
+     "Reference field of TP43"
+    ],
+    [
+     33.2,
+     45.95,
+     "Reference field of TP44"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     33.2,
+     42.45,
+     "Reference field of TP14"
+    ],
+    [
+     36.0,
+     42.45,
+     "Reference field of TP15"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     33.2,
+     45.95,
+     "Reference field of TP44"
+    ],
+    [
+     36.0,
+     45.95,
+     "Reference field of TP45"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     36.0,
+     42.45,
+     "Reference field of TP15"
+    ],
+    [
+     38.8,
+     42.45,
+     "Reference field of TP16"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     36.0,
+     45.95,
+     "Reference field of TP45"
+    ],
+    [
+     38.8,
+     45.95,
+     "Reference field of TP46"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     38.8,
+     42.45,
+     "Reference field of TP16"
+    ],
+    [
+     41.6,
+     42.45,
+     "Reference field of TP17"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     38.8,
+     45.95,
+     "Reference field of TP46"
+    ],
+    [
+     41.6,
+     45.95,
+     "Reference field of TP47"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     41.33,
+     36.5,
+     "Reference field of R11"
+    ],
+    [
+     41.38,
+     36.65,
+     "Segment of R10 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     41.6,
+     42.45,
+     "Reference field of TP17"
+    ],
+    [
+     44.4,
+     42.45,
+     "Reference field of TP18"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     41.6,
+     45.95,
+     "Reference field of TP47"
+    ],
+    [
+     44.4,
+     45.95,
+     "Reference field of TP48"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     43.2,
+     65.36,
+     "Reference field of C42"
+    ],
+    [
+     43.85,
+     65.62,
+     "Segment of R30 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     43.2,
+     65.36,
+     "Reference field of C42"
+    ],
+    [
+     44.0,
+     64.83,
+     "Reference field of R30"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     43.31,
+     64.56,
+     "Segment of C42 on F.Silkscreen"
+    ],
+    [
+     44.0,
+     64.83,
+     "Reference field of R30"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     44.4,
+     42.45,
+     "Reference field of TP18"
+    ],
+    [
+     47.2,
+     42.45,
+     "Reference field of TP19"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     44.4,
+     45.95,
+     "Reference field of TP48"
+    ],
+    [
+     47.2,
+     45.95,
+     "Reference field of TP49"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     47.0,
+     39.36,
+     "Segment of D2 on F.Silkscreen"
+    ],
+    [
+     47.34,
+     37.0,
+     "Reference field of C21"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     47.2,
+     42.45,
+     "Reference field of TP19"
+    ],
+    [
+     50.0,
+     42.45,
+     "Reference field of TP20"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     47.2,
+     45.95,
+     "Reference field of TP49"
+    ],
+    [
+     50.0,
+     45.95,
+     "Reference field of TP50"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     49.85,
+     53.38,
+     "Segment of R31 on F.Silkscreen"
+    ],
+    [
+     50.0,
+     53.83,
+     "Reference field of R32"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     49.85,
+     55.38,
+     "Segment of R32 on F.Silkscreen"
+    ],
+    [
+     50.0,
+     55.83,
+     "Reference field of R33"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     50.0,
+     42.45,
+     "Reference field of TP20"
+    ],
+    [
+     52.8,
+     42.45,
+     "Reference field of TP21"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     50.0,
+     45.95,
+     "Reference field of TP50"
+    ],
+    [
+     52.8,
+     45.95,
+     "Reference field of TP51"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     52.8,
+     42.45,
+     "Reference field of TP21"
+    ],
+    [
+     55.6,
+     42.45,
+     "Reference field of TP22"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     52.8,
+     45.95,
+     "Reference field of TP51"
+    ],
+    [
+     55.6,
+     45.95,
+     "Reference field of TP52"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     52.89,
+     53.36,
+     "Segment of C50 on F.Silkscreen"
+    ],
+    [
+     53.0,
+     53.84,
+     "Reference field of C51"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     52.89,
+     55.36,
+     "Segment of C51 on F.Silkscreen"
+    ],
+    [
+     53.0,
+     55.84,
+     "Reference field of C52"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     55.6,
+     42.45,
+     "Reference field of TP22"
+    ],
+    [
+     58.4,
+     42.45,
+     "Reference field of TP23"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     55.6,
+     45.95,
+     "Reference field of TP52"
+    ],
+    [
+     58.4,
+     45.95,
+     "Reference field of TP53"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     57.33,
+     36.5,
+     "Reference field of R13"
+    ],
+    [
+     57.38,
+     36.65,
+     "Segment of R12 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     58.4,
+     42.45,
+     "Reference field of TP23"
+    ],
+    [
+     61.2,
+     42.45,
+     "Reference field of TP24"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     58.4,
+     45.95,
+     "Reference field of TP53"
+    ],
+    [
+     61.2,
+     45.95,
+     "Reference field of TP54"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     61.2,
+     42.45,
+     "Reference field of TP24"
+    ],
+    [
+     64.0,
+     42.45,
+     "Reference field of TP25"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     61.2,
+     45.95,
+     "Reference field of TP54"
+    ],
+    [
+     64.0,
+     45.95,
+     "Reference field of TP55"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     63.0,
+     39.36,
+     "Segment of D3 on F.Silkscreen"
+    ],
+    [
+     63.34,
+     37.0,
+     "Reference field of C22"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     64.0,
+     42.45,
+     "Reference field of TP25"
+    ],
+    [
+     66.8,
+     42.45,
+     "Reference field of TP26"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     64.0,
+     45.95,
+     "Reference field of TP55"
+    ],
+    [
+     66.8,
+     45.95,
+     "Reference field of TP56"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     66.8,
+     42.45,
+     "Reference field of TP26"
+    ],
+    [
+     69.6,
+     42.45,
+     "Reference field of TP27"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     66.8,
+     45.95,
+     "Reference field of TP56"
+    ],
+    [
+     69.6,
+     45.95,
+     "Reference field of TP57"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     68.7,
+     54.51,
+     "Polygon of U15 on B.Silkscreen"
+    ],
+    [
+     70.0,
+     55.4,
+     "Reference field of U15"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     69.6,
+     42.45,
+     "Reference field of TP27"
+    ],
+    [
+     72.4,
+     42.45,
+     "Reference field of TP28"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     69.6,
+     45.95,
+     "Reference field of TP57"
+    ],
+    [
+     72.4,
+     45.95,
+     "Reference field of TP58"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     72.4,
+     42.45,
+     "Reference field of TP28"
+    ],
+    [
+     75.2,
+     42.45,
+     "Reference field of TP29"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     72.4,
+     45.95,
+     "Reference field of TP58"
+    ],
+    [
+     75.2,
+     45.95,
+     "Reference field of TP59"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     73.33,
+     36.5,
+     "Reference field of R15"
+    ],
+    [
+     73.38,
+     36.65,
+     "Segment of R14 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     75.2,
+     42.45,
+     "Reference field of TP29"
+    ],
+    [
+     78.0,
+     42.45,
+     "Reference field of TP30"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     75.2,
+     45.95,
+     "Reference field of TP59"
+    ],
+    [
+     78.0,
+     45.95,
+     "Reference field of TP60"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     78.0,
+     42.45,
+     "Reference field of TP30"
+    ],
+    [
+     80.8,
+     42.45,
+     "Reference field of TP31"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     78.0,
+     45.95,
+     "Reference field of TP60"
+    ],
+    [
+     80.8,
+     45.95,
+     "Reference field of TP61"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     79.0,
+     39.36,
+     "Segment of D4 on F.Silkscreen"
+    ],
+    [
+     79.34,
+     37.0,
+     "Reference field of C23"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     80.8,
+     42.45,
+     "Reference field of TP31"
+    ],
+    [
+     83.6,
+     42.45,
+     "Reference field of TP32"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     80.8,
+     45.95,
+     "Reference field of TP61"
+    ],
+    [
+     83.6,
+     45.95,
+     "Reference field of TP62"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     82.85,
+     29.98,
+     "Segment of R40 on F.Silkscreen"
+    ],
+    [
+     83.0,
+     30.24,
+     "Reference field of C63"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     83.6,
+     42.45,
+     "Reference field of TP32"
+    ],
+    [
+     86.4,
+     42.45,
+     "Reference field of TP33"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     83.6,
+     45.95,
+     "Reference field of TP62"
+    ],
+    [
+     86.4,
+     45.95,
+     "Reference field of TP63"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     84.7,
+     33.99,
+     "Polygon of U16 on F.Silkscreen"
+    ],
+    [
+     86.0,
+     33.1,
+     "Reference field of U16"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     86.0,
+     37.06,
+     "Segment of U16 on F.Silkscreen"
+    ],
+    [
+     86.0,
+     37.33,
+     "Reference field of R38"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     86.0,
+     37.06,
+     "Segment of U16 on F.Silkscreen"
+    ],
+    [
+     86.0,
+     37.33,
+     "Reference field of R38"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     86.4,
+     42.45,
+     "Reference field of TP33"
+    ],
+    [
+     89.2,
+     42.45,
+     "Reference field of TP34"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     86.4,
+     45.95,
+     "Reference field of TP63"
+    ],
+    [
+     89.2,
+     45.95,
+     "Reference field of TP64"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     86.5,
+     27.95,
+     "Reference field of R39"
+    ],
+    [
+     89.56,
+     27.69,
+     "Segment of Q7 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
   }
  ],
  "unconnected": 0,

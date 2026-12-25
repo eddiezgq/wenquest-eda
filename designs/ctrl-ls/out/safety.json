@@ -179,13 +179,13 @@
  {
   "at": [
    [
-    115.91,
-    134.46,
+    108.53,
+    131.95,
     "In1",
-    "pth PE C102 ↔ zone GND zone:f57d79b6-8a1b-489e-a559-5ceddead3f61"
+    "pth PE H1 ↔ zone GND zone:f57d79b6-8a1b-489e-a559-5ceddead3f61"
    ]
   ],
-  "detail": "最近 4.20 mm（In1 层，pth PE C102 ↔ zone GND zone:f57d79b6-8a1b-489e-a559-5ceddead3f61）",
+  "detail": "最近 4.20 mm（In1 层，pth PE H1 ↔ zone GND zone:f57d79b6-8a1b-489e-a559-5ceddead3f61）",
   "example": true,
   "groups": [
    [
@@ -348,13 +348,13 @@
   "source": "示例值",
   "status": "pass",
   "unit": "mm",
-  "value": 4.2
+  "value": 4.201
  },
  {
   "at": [
    [
-    121.03,
-    149.74,
+    121.02,
+    149.78,
     "B",
     "track L_F ↔ pth N_C C103"
    ]
@@ -381,7 +381,7 @@
   "source": "示例值",
   "status": "pass",
   "unit": "mm",
-  "value": 2.617
+  "value": 2.621
  },
  {
   "at": [

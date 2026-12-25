@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 仿真和热分析的求解器（没有它们，这些测试会被跳过）
+        run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ngspice calculix-ccx >/dev/null
       - run: pip install -q -r requirements-dev.txt
       - name: ruff
         run: python -m ruff check .

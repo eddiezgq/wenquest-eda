@@ -11022,7 +11022,7 @@
   (segment (start 154.1921 129.9571) (end 154.1921 130.0985) (width 0.25) (layer "B.Cu") (net 86) (tstamp ef0d9ef5-fe5b-4293-80b3-7dedb95dc1ec))
 
   (zone (net 77) (net_name "VBUS") (layer "F.Cu") (tstamp 7a506c01-a15c-4ab4-ba7c-4191c060dd84) (hatch edge 0.5)
-    (priority 2)
+    (priority 3)
     (connect_pads yes (clearance 0.3))
     (min_thickness 0.3) (filled_areas_thickness no)
     (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5))

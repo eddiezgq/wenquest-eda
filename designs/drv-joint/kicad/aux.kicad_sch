@@ -1,6 +1,7 @@
 (kicad_sch
-  (version 20230121)
-  (generator eeschema)
+  (version 20250114)
+  (generator "eeschema")
+  (generator_version "9.0")
   (uuid "154705fe-d3dc-5a9e-996c-37c4d808e65b")
   (paper "A3")
   (title_block
@@ -13,6 +14,7 @@
     (symbol "Regulator_Switching:LMR16006YQ"
       (pin_names
         (offset 1.016))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -31,27 +33,33 @@
         (at 0 -12.7 0)
         (effects
           (font
-            (size 1.27 1.27) italic) hide))
+            (size 1.27 1.27)
+            (italic yes))
+          (hide yes)))
       (property "Datasheet" "http://www.ti.com/lit/ds/symlink/lmr16006y-q1.pdf"
         (at -10.16 11.43 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Simple Switcher Buck Regulator, Vin=4-40V, Iout=600mA, Adjustable output voltage, SOT-23-6 package"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "simple-switcher buck step-down voltage-regulator"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Simple Switcher Buck Regulator, Vin=4-40V, Iout=600mA, Adjustable output voltage, SOT-23-6 package"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "SOT?23*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "LMR16006YQ_0_1"
         (rectangle
           (start -10.16 7.62)
@@ -62,36 +70,14 @@
           (fill
             (type background))))
       (symbol "LMR16006YQ_1_1"
-        (pin input line
-          (at 12.7 5.08 180)
-          (length 2.54)
-          (name "CB"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27)))))
         (pin power_in line
-          (at 0 -10.16 90)
+          (at -12.7 5.08 0)
           (length 2.54)
-          (name "GND"
+          (name "VIN"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "2"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin input line
-          (at 12.7 -5.08 180)
-          (length 2.54)
-          (name "FB"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
+          (number "5"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -107,13 +93,24 @@
               (font
                 (size 1.27 1.27)))))
         (pin power_in line
-          (at -12.7 5.08 0)
+          (at 0 -10.16 90)
           (length 2.54)
-          (name "VIN"
+          (name "GND"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "5"
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 12.7 5.08 180)
+          (length 2.54)
+          (name "CB"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -127,11 +124,25 @@
           (number "6"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 12.7 -5.08 180)
+          (length 2.54)
+          (name "FB"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:C"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
         (offset 0.254))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "C"
@@ -150,32 +161,37 @@
         (at 0.9652 -3.81 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "cap capacitor"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Unpolarized capacitor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "C_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "C_0_1"
         (polyline
           (pts
-            (xy -2.032 -0.762)
-            (xy 2.032 -0.762))
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
           (stroke
             (width 0.508)
             (type default))
@@ -183,8 +199,8 @@
             (type none)))
         (polyline
           (pts
-            (xy -2.032 0.762)
-            (xy 2.032 0.762))
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
           (stroke
             (width 0.508)
             (type default))
@@ -212,11 +228,14 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:R"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
         (offset 0))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "R"
@@ -233,27 +252,32 @@
         (at -1.778 0 90)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "R res resistor"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Resistor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "R_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "R_0_1"
         (rectangle
           (start -1.016 -2.54)
@@ -285,11 +309,15 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:D_Schottky"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
-        (offset 1.016) hide)
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "D"
@@ -306,34 +334,43 @@
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Schottky diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "diode Schottky"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Schottky diode"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "D_Schottky_0_1"
         (polyline
           (pts
-            (xy 1.27 0)
-            (xy -1.27 0))
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635))
           (stroke
-            (width 0)
+            (width 0.254)
             (type default))
           (fill
             (type none)))
@@ -350,14 +387,10 @@
             (type none)))
         (polyline
           (pts
-            (xy -1.905 0.635)
-            (xy -1.905 1.27)
-            (xy -1.27 1.27)
-            (xy -1.27 -1.27)
-            (xy -0.635 -1.27)
-            (xy -0.635 -0.635))
+            (xy 1.27 0)
+            (xy -1.27 0))
           (stroke
-            (width 0.254)
+            (width 0)
             (type default))
           (fill
             (type none))))
@@ -383,11 +416,15 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:L"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
-        (offset 1.016) hide)
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "L"
@@ -404,49 +441,36 @@
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Inductor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "inductor choke coil reactor magnetic"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Inductor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "L_0_1"
         (arc
-          (start 0 -2.54)
-          (mid 0.6323 -1.905)
-          (end 0 -1.27)
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (arc
-          (start 0 -1.27)
-          (mid 0.6323 -0.635)
-          (end 0 0)
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (arc
-          (start 0 0)
-          (mid 0.6323 0.635)
+          (start 0 2.54)
+          (mid 0.6323 1.905)
           (end 0 1.27)
           (stroke
             (width 0)
@@ -455,8 +479,26 @@
             (type none)))
         (arc
           (start 0 1.27)
-          (mid 0.6323 1.905)
-          (end 0 2.54)
+          (mid 0.6323 0.635)
+          (end 0 0)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 0)
+          (mid 0.6323 -0.635)
+          (end 0 -1.27)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 -1.27)
+          (mid 0.6323 -1.905)
+          (end 0 -2.54)
           (stroke
             (width 0)
             (type default))
@@ -484,8 +526,10 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Regulator_Linear:AMS1117-5.0"
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -503,27 +547,32 @@
         (at 0 5.08 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
         (at 2.54 -6.35 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "1A Low Dropout regulator, positive, 5.0V fixed output, SOT-223"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "linear regulator ldo fixed positive"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "1A Low Dropout regulator, positive, 5.0V fixed output, SOT-223"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "SOT?223*TabPin2*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "AMS1117-5.0_0_1"
         (rectangle
           (start -5.08 -5.08)
@@ -534,6 +583,17 @@
           (fill
             (type background))))
       (symbol "AMS1117-5.0_1_1"
+        (pin power_in line
+          (at -7.62 0 0)
+          (length 2.54)
+          (name "VI"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
         (pin power_in line
           (at 0 -7.62 90)
           (length 2.54)
@@ -555,19 +615,10 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))
-        (pin power_in line
-          (at -7.62 0 0)
-          (length 2.54)
-          (name "VI"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Regulator_Linear:AMS1117-3.3"
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -585,27 +636,32 @@
         (at 0 5.08 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
         (at 2.54 -6.35 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "linear regulator ldo fixed positive"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "SOT?223*TabPin2*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "AMS1117-3.3_0_1"
         (rectangle
           (start -5.08 -5.08)
@@ -616,6 +672,17 @@
           (fill
             (type background))))
       (symbol "AMS1117-3.3_1_1"
+        (pin power_in line
+          (at -7.62 0 0)
+          (length 2.54)
+          (name "VI"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
         (pin power_in line
           (at 0 -7.62 90)
           (length 2.54)
@@ -637,18 +704,8 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))
-        (pin power_in line
-          (at -7.62 0 0)
-          (length 2.54)
-          (name "VI"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27))))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no)))
   (symbol
     (lib_id "Regulator_Switching:LMR16006YQ")
     (at 73.66 58.42 0)
@@ -706,67 +763,23 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 86.36 53.34)
-      (xy 88.9 53.34))
+      (xy 60.96 53.34)
+      (xy 58.42 53.34))
     (stroke
       (width 0)
       (type default))
-    (uuid "0af5576f-5513-5010-8371-c322ccfad4f6"))
-  (global_label "SW_CB"
+    (uuid "cd2b5074-10e1-5ffe-8777-0cb29a1d4206"))
+  (global_label "VBUS_AUX"
     (shape passive)
-    (at 88.9 53.34 0)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "554fd0e1-abee-59fc-a421-3911cdbcd15d")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 88.9 53.34 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 73.66 68.58)
-      (xy 73.66 71.12))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "c74acfe8-dca8-56aa-b7d4-04ecd4d15f58"))
-  (global_label "GND"
-    (shape passive)
-    (at 73.66 71.12 270)
+    (at 58.42 53.34 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "999c41f4-3b94-5be5-84c6-a008676a8c49")
+    (uuid "02c3da2e-6d3c-589f-a2e9-2d53c1808af6")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 73.66 71.12 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 86.36 63.5)
-      (xy 88.9 63.5))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "4c654c71-3135-5ad1-84d7-3cd97aaf44d9"))
-  (global_label "FB12"
-    (shape passive)
-    (at 88.9 63.5 0)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "14b6a8b2-16c5-574d-b5a1-565cd102fed9")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 88.9 63.5 0)
+      (at 58.42 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -794,23 +807,45 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 60.96 53.34)
-      (xy 58.42 53.34))
+      (xy 73.66 68.58)
+      (xy 73.66 71.12))
     (stroke
       (width 0)
       (type default))
-    (uuid "cd2b5074-10e1-5ffe-8777-0cb29a1d4206"))
-  (global_label "VBUS_AUX"
+    (uuid "c74acfe8-dca8-56aa-b7d4-04ecd4d15f58"))
+  (global_label "GND"
     (shape passive)
-    (at 58.42 53.34 180)
+    (at 73.66 71.12 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "02c3da2e-6d3c-589f-a2e9-2d53c1808af6")
+    (uuid "999c41f4-3b94-5be5-84c6-a008676a8c49")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 58.42 53.34 0)
+      (at 73.66 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 86.36 53.34)
+      (xy 88.9 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0af5576f-5513-5010-8371-c322ccfad4f6"))
+  (global_label "SW_CB"
+    (shape passive)
+    (at 88.9 53.34 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "554fd0e1-abee-59fc-a421-3911cdbcd15d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 88.9 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -833,6 +868,28 @@
     (uuid "87365820-852d-5b35-a5d0-ac1a47b4f939")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 88.9 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 86.36 63.5)
+      (xy 88.9 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4c654c71-3135-5ad1-84d7-3cd97aaf44d9"))
+  (global_label "FB12"
+    (shape passive)
+    (at 88.9 63.5 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "14b6a8b2-16c5-574d-b5a1-565cd102fed9")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 88.9 63.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -1615,6 +1672,28 @@
           (unit 1)))))
   (wire
     (pts
+      (xy 299.72 96.52)
+      (xy 297.18 96.52))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8034c36b-8b78-5c54-b6ee-1352ad91461e"))
+  (global_label "+12V"
+    (shape passive)
+    (at 297.18 96.52 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "935e1c3d-a745-5f85-b0e4-7668082f77ee")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 297.18 96.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
       (xy 307.34 104.14)
       (xy 307.34 106.68))
     (stroke
@@ -1654,28 +1733,6 @@
     (uuid "d3561e74-672d-5e56-8aa3-fd2661bcf88b")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 317.5 96.52 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 299.72 96.52)
-      (xy 297.18 96.52))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "8034c36b-8b78-5c54-b6ee-1352ad91461e"))
-  (global_label "+12V"
-    (shape passive)
-    (at 297.18 96.52 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "935e1c3d-a745-5f85-b0e4-7668082f77ee")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 297.18 96.52 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -1821,6 +1878,28 @@
           (unit 1)))))
   (wire
     (pts
+      (xy 60.96 132.08)
+      (xy 58.42 132.08))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ee7282cf-1abc-52c6-bf1e-ca0e70eb6425"))
+  (global_label "+5V"
+    (shape passive)
+    (at 58.42 132.08 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "525804a9-e2d3-5c95-9db4-cef55fefe314")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
       (xy 68.58 139.7)
       (xy 68.58 142.24))
     (stroke
@@ -1860,28 +1939,6 @@
     (uuid "1b6fa400-cd1d-5c57-ae90-f90df08772c2")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 78.74 132.08 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 60.96 132.08)
-      (xy 58.42 132.08))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "ee7282cf-1abc-52c6-bf1e-ca0e70eb6425"))
-  (global_label "+5V"
-    (shape passive)
-    (at 58.42 132.08 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "525804a9-e2d3-5c95-9db4-cef55fefe314")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 58.42 132.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))

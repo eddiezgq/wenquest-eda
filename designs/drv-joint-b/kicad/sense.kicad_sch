@@ -1,6 +1,7 @@
 (kicad_sch
-  (version 20230121)
-  (generator eeschema)
+  (version 20250114)
+  (generator "eeschema")
+  (generator_version "9.0")
   (uuid "89286f3d-9e9c-5ec0-a260-6107ed386375")
   (paper "A3")
   (title_block
@@ -11,9 +12,11 @@
     (comment 1 "相线上串 2 mΩ 采样电阻（R21–R23），INA240A1 放大 20 倍：40 mV/A，零点 1.65 V，量程 ±41 A（例题 1）。J2 接电机三相。"))
   (lib_symbols
     (symbol "Device:R"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
         (offset 0))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "R"
@@ -30,27 +33,32 @@
         (at -1.778 0 90)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "R res resistor"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Resistor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "R_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "R_0_1"
         (rectangle
           (start -1.016 -2.54)
@@ -82,11 +90,15 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:NetTie_2"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
-        (offset 0) hide)
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
       (in_bom no)
       (on_board yes)
       (property "Reference" "NT"
@@ -103,27 +115,32 @@
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Net tie, 2 pins"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "net tie short"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Net tie, 2 pins"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "Net*Tie*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "NetTie_2_0_1"
         (polyline
           (pts
@@ -156,10 +173,12 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Amplifier_Current:INA240A1D"
       (pin_names
         (offset 0.127))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -178,27 +197,32 @@
         (at 0 -16.51 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "http://www.ti.com/lit/ds/symlink/ina240.pdf"
         (at 3.81 3.81 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "High- and Low-Side, Bidirectional, Zero-Drift, Current-Sense Amplifier With Enhanced PWM Rejection, 20V/V, SOIC-8"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "current monitor shunt sensor bidirectional high low"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "High- and Low-Side, Bidirectional, Zero-Drift, Current-Sense Amplifier With Enhanced PWM Rejection, 20V/V, SOIC-8"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "INA240A1D_0_1"
         (polyline
           (pts
@@ -213,6 +237,17 @@
             (type background))))
       (symbol "INA240A1D_1_1"
         (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
           (at -7.62 -2.54 0)
           (length 2.54)
           (name "-"
@@ -220,6 +255,17 @@
               (font
                 (size 1.27 1.27))))
           (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -2.54 7.62 270)
+          (length 3.81)
+          (name "V+"
+            (effects
+              (font
+                (size 1.016 1.016))))
+          (number "6"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -235,19 +281,9 @@
               (font
                 (size 1.27 1.27)))))
         (pin passive line
-          (at 0 -7.62 90)
-          (length 5.08)
-          (name "REF2"
-            (effects
-              (font
-                (size 0.508 0.508))))
-          (number "3"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin passive line
           (at -2.54 -7.62 90)
-          (length 3.81) hide
+          (length 3.81)
+          (hide yes)
           (name "GND"
             (effects
               (font
@@ -256,25 +292,14 @@
             (effects
               (font
                 (size 1.27 1.27)))))
-        (pin output line
-          (at 7.62 0 180)
-          (length 2.54)
-          (name "~"
+        (pin passive line
+          (at 0 -7.62 90)
+          (length 5.08)
+          (name "REF2"
             (effects
               (font
-                (size 1.27 1.27))))
-          (number "5"
-            (effects
-              (font
-                (size 1.27 1.27)))))
-        (pin power_in line
-          (at -2.54 7.62 270)
-          (length 3.81)
-          (name "V+"
-            (effects
-              (font
-                (size 1.016 1.016))))
-          (number "6"
+                (size 0.508 0.508))))
+          (number "3"
             (effects
               (font
                 (size 1.27 1.27)))))
@@ -289,21 +314,24 @@
             (effects
               (font
                 (size 1.27 1.27)))))
-        (pin input line
-          (at -7.62 2.54 0)
+        (pin output line
+          (at 7.62 0 180)
           (length 2.54)
-          (name "+"
+          (name "~"
             (effects
               (font
                 (size 1.27 1.27))))
-          (number "8"
+          (number "5"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:C"
-      (pin_numbers hide)
+      (pin_numbers
+        (hide yes))
       (pin_names
         (offset 0.254))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "C"
@@ -322,32 +350,37 @@
         (at 0.9652 -3.81 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "cap capacitor"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Unpolarized capacitor"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "C_*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "C_0_1"
         (polyline
           (pts
-            (xy -2.032 -0.762)
-            (xy 2.032 -0.762))
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
           (stroke
             (width 0.508)
             (type default))
@@ -355,8 +388,8 @@
             (type none)))
         (polyline
           (pts
-            (xy -2.032 0.762)
-            (xy 2.032 0.762))
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
           (stroke
             (width 0.508)
             (type default))
@@ -384,10 +417,13 @@
           (number "2"
             (effects
               (font
-                (size 1.27 1.27)))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Connector:Screw_Terminal_01x03"
       (pin_names
-        (offset 1.016) hide)
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
       (property "Reference" "J"
@@ -404,27 +440,32 @@
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "Datasheet" "~"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_keywords" "screw terminal"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
-      (property "ki_description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (property "ki_fp_filters" "TerminalBlock*:*"
         (at 0 0 0)
         (effects
           (font
-            (size 1.27 1.27)) hide))
+            (size 1.27 1.27))
+          (hide yes)))
       (symbol "Screw_Terminal_01x03_1_1"
         (rectangle
           (start -1.27 3.81)
@@ -434,18 +475,10 @@
             (type default))
           (fill
             (type background)))
-        (circle
-          (center 0 -2.54)
-          (radius 0.635)
-          (stroke
-            (width 0.1524)
-            (type default))
-          (fill
-            (type none)))
         (polyline
           (pts
-            (xy -0.5334 -2.2098)
-            (xy 0.3302 -3.048))
+            (xy -0.5334 2.8702)
+            (xy 0.3302 2.032))
           (stroke
             (width 0.1524)
             (type default))
@@ -462,8 +495,8 @@
             (type none)))
         (polyline
           (pts
-            (xy -0.5334 2.8702)
-            (xy 0.3302 2.032))
+            (xy -0.5334 -2.2098)
+            (xy 0.3302 -3.048))
           (stroke
             (width 0.1524)
             (type default))
@@ -471,8 +504,8 @@
             (type none)))
         (polyline
           (pts
-            (xy -0.3556 -2.032)
-            (xy 0.508 -2.8702))
+            (xy -0.3556 3.048)
+            (xy 0.508 2.2098))
           (stroke
             (width 0.1524)
             (type default))
@@ -489,8 +522,16 @@
             (type none)))
         (polyline
           (pts
-            (xy -0.3556 3.048)
-            (xy 0.508 2.2098))
+            (xy -0.3556 -2.032)
+            (xy 0.508 -2.8702))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 2.54)
+          (radius 0.635)
           (stroke
             (width 0.1524)
             (type default))
@@ -505,7 +546,7 @@
           (fill
             (type none)))
         (circle
-          (center 0 2.54)
+          (center 0 -2.54)
           (radius 0.635)
           (stroke
             (width 0.1524)
@@ -544,7 +585,8 @@
           (number "3"
             (effects
               (font
-                (size 1.27 1.27))))))))
+                (size 1.27 1.27))))))
+      (embedded_fonts no)))
   (symbol
     (lib_id "Device:R")
     (at 60.96 58.42 0)
@@ -879,6 +921,28 @@
           (unit 1)))))
   (wire
     (pts
+      (xy 248.92 58.42)
+      (xy 246.38 58.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b34dce16-e10d-584f-88ad-782beb8b7cd3"))
+  (global_label "SNSP_A"
+    (shape passive)
+    (at 246.38 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "41592201-036f-56db-a552-bdeb8e40d925")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 246.38 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
       (xy 248.92 63.5)
       (xy 246.38 63.5))
     (stroke
@@ -896,6 +960,28 @@
     (uuid "13aed9e8-762b-571d-a282-5dbae3974030")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 246.38 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 254 53.34)
+      (xy 254 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "38f56266-2ed6-50b3-8f56-bcd2098d837d"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 254 50.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "266807d4-def8-56d3-be95-8024f040bc73")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 254 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -945,50 +1031,6 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 264.16 60.96)
-      (xy 266.7 60.96))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "e1ac755f-2be2-5f6a-95dd-25f00234edd5"))
-  (global_label "ISNS_A"
-    (shape passive)
-    (at 266.7 60.96 0)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "d4fbdcfc-3a79-5563-94d2-3e93daaf54a9")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 266.7 60.96 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 254 53.34)
-      (xy 254 50.8))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "38f56266-2ed6-50b3-8f56-bcd2098d837d"))
-  (global_label "+3V3"
-    (shape passive)
-    (at 254 50.8 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "266807d4-def8-56d3-be95-8024f040bc73")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 254 50.8 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
       (xy 259.08 68.58)
       (xy 259.08 71.12))
     (stroke
@@ -1011,23 +1053,23 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 248.92 58.42)
-      (xy 246.38 58.42))
+      (xy 264.16 60.96)
+      (xy 266.7 60.96))
     (stroke
       (width 0)
       (type default))
-    (uuid "b34dce16-e10d-584f-88ad-782beb8b7cd3"))
-  (global_label "SNSP_A"
+    (uuid "e1ac755f-2be2-5f6a-95dd-25f00234edd5"))
+  (global_label "ISNS_A"
     (shape passive)
-    (at 246.38 58.42 180)
+    (at 266.7 60.96 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right))
-    (uuid "41592201-036f-56db-a552-bdeb8e40d925")
+      (justify left))
+    (uuid "d4fbdcfc-3a79-5563-94d2-3e93daaf54a9")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 246.38 58.42 0)
+      (at 266.7 60.96 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -1547,6 +1589,28 @@
           (unit 1)))))
   (wire
     (pts
+      (xy 309.88 101.6)
+      (xy 307.34 101.6))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c4220f0f-7937-5a3c-8b6a-899b5941bc3e"))
+  (global_label "SNSP_B"
+    (shape passive)
+    (at 307.34 101.6 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3601c317-47fe-57b1-aa07-00db51c8355f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
       (xy 309.88 106.68)
       (xy 307.34 106.68))
     (stroke
@@ -1564,6 +1628,28 @@
     (uuid "187d2c2b-47c2-5d4b-aaa0-2a8636504030")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 307.34 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 314.96 96.52)
+      (xy 314.96 93.98))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fbe88f6a-618a-5127-9701-b5742997d01c"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 314.96 93.98 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "aa916e12-e642-5b91-86c5-fbf517e2683f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 314.96 93.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -1613,50 +1699,6 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 325.12 104.14)
-      (xy 327.66 104.14))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "7f4a8441-9f7c-54dc-bea0-01433fd4a73d"))
-  (global_label "ISNS_B"
-    (shape passive)
-    (at 327.66 104.14 0)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "d1c6c84c-14b0-5005-821b-d82f62deb73a")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 327.66 104.14 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 314.96 96.52)
-      (xy 314.96 93.98))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "fbe88f6a-618a-5127-9701-b5742997d01c"))
-  (global_label "+3V3"
-    (shape passive)
-    (at 314.96 93.98 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "aa916e12-e642-5b91-86c5-fbf517e2683f")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 314.96 93.98 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
       (xy 320.04 111.76)
       (xy 320.04 114.3))
     (stroke
@@ -1679,23 +1721,23 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 309.88 101.6)
-      (xy 307.34 101.6))
+      (xy 325.12 104.14)
+      (xy 327.66 104.14))
     (stroke
       (width 0)
       (type default))
-    (uuid "c4220f0f-7937-5a3c-8b6a-899b5941bc3e"))
-  (global_label "SNSP_B"
+    (uuid "7f4a8441-9f7c-54dc-bea0-01433fd4a73d"))
+  (global_label "ISNS_B"
     (shape passive)
-    (at 307.34 101.6 180)
+    (at 327.66 104.14 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right))
-    (uuid "3601c317-47fe-57b1-aa07-00db51c8355f")
+      (justify left))
+    (uuid "d1c6c84c-14b0-5005-821b-d82f62deb73a")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 307.34 101.6 0)
+      (at 327.66 104.14 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -2215,6 +2257,28 @@
           (unit 1)))))
   (wire
     (pts
+      (xy 60.96 180.34)
+      (xy 58.42 180.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5f603604-6783-5b20-9a97-6785dcbe34aa"))
+  (global_label "SNSP_C"
+    (shape passive)
+    (at 58.42 180.34 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "63dc60fa-7155-5516-894f-6ba05e1770fd")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
       (xy 60.96 185.42)
       (xy 58.42 185.42))
     (stroke
@@ -2232,6 +2296,28 @@
     (uuid "8ef806c2-23e9-5432-8a4a-8c7bed2293fc")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 58.42 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 66.04 175.26)
+      (xy 66.04 172.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5fa5f404-1e75-55f8-a4b9-4e70d1ee38da"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 66.04 172.72 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "799efaad-c78f-5dba-ae55-a64b0519351c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 66.04 172.72 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
@@ -2281,50 +2367,6 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 76.2 182.88)
-      (xy 78.74 182.88))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "2fd24260-f841-518a-97cb-119c93abb625"))
-  (global_label "ISNS_C"
-    (shape passive)
-    (at 78.74 182.88 0)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "2c14319f-3cee-5675-b042-74c51acbe53c")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 78.74 182.88 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
-      (xy 66.04 175.26)
-      (xy 66.04 172.72))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "5fa5f404-1e75-55f8-a4b9-4e70d1ee38da"))
-  (global_label "+3V3"
-    (shape passive)
-    (at 66.04 172.72 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid "799efaad-c78f-5dba-ae55-a64b0519351c")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 66.04 172.72 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (wire
-    (pts
       (xy 71.12 190.5)
       (xy 71.12 193.04))
     (stroke
@@ -2347,23 +2389,23 @@
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 60.96 180.34)
-      (xy 58.42 180.34))
+      (xy 76.2 182.88)
+      (xy 78.74 182.88))
     (stroke
       (width 0)
       (type default))
-    (uuid "5f603604-6783-5b20-9a97-6785dcbe34aa"))
-  (global_label "SNSP_C"
+    (uuid "2fd24260-f841-518a-97cb-119c93abb625"))
+  (global_label "ISNS_C"
     (shape passive)
-    (at 58.42 180.34 180)
+    (at 78.74 182.88 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
-      (justify right))
-    (uuid "63dc60fa-7155-5516-894f-6ba05e1770fd")
+      (justify left))
+    (uuid "2c14319f-3cee-5675-b042-74c51acbe53c")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 58.42 180.34 0)
+      (at 78.74 182.88 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))

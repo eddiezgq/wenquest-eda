@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""板子生成（第 111 轮 P4，由 factory/designs/tools/pcb.py 迁来并做成通用的）：设计描述的 L4 → KiCad 7 板子。
+"""板子生成（第 111 轮 P4，由 factory/designs/tools/pcb.py 迁来并做成通用的）：设计描述的 L4 → KiCad 9 板子。
 
     摆放（L4 placement）→ 网络 → 地平面、功率铺铜 → 导出 Specctra DSN（加网络分类的线宽、禁布区）→
     Freerouting 自动布线 → 读回布线结果（SES）→ 填充铺铜 → 保存
 
-输入是 wqeda.schema.design.expand() 的结果（平铺的器件、摆放、网络分类、铺铜）。要 KiCad 7 的 pcbnew Python 模块；
+输入是 wqeda.schema.design.expand() 的结果（平铺的器件、摆放、网络分类、铺铜）。要 KiCad 9 的 pcbnew Python 模块；
 自动布线还要 Java 和 Freerouting 的 jar。Freerouting 是 GPL 工具，只作为外部程序调用。"""
 
 from __future__ import annotations
@@ -16,7 +16,8 @@ import subprocess
 
 import pcbnew
 
-FPDIR = os.environ.get("KICAD7_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
+# 封装库：调用方可改（仓库里的板子用 designs/libs/kicad9/footprints）；不改就用系统里装的官方库
+FPDIR = os.environ.get("WQEDA_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 MM = pcbnew.FromMM
 ORIGIN = (100.0, 100.0)  # 板子左上角在 KiCad 坐标里的位置 mm
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3_Pad"
@@ -89,7 +90,7 @@ def build(x, path, title=None, hole_net="GND"):
     ds.m_MinThroughDrill = MM(0.3)
     ds.m_HoleToHoleMin = MM(0.25)
     ds.m_CopperEdgeClearance = MM(0.3)
-    nc = ds.m_NetSettings.m_DefaultNetClass
+    nc = ds.m_NetSettings.GetDefaultNetclass()
     nc.SetTrackWidth(MM(0.25))
     nc.SetClearance(MM(0.15))
     nc.SetViaDiameter(MM(0.6))
@@ -157,12 +158,25 @@ def add_zone(board, net, layer, w, h, inset=0.5, prio=0, clearance=0.3, min_w=0.
     return z
 
 
-def add_pour(board, net, layer_name, pts, clearance=0.3, min_w=0.3):
+def pour_priorities(pours):
+    """每块功率铺铜的优先级：从 2 起（高于地平面）；和前面某块在同一层相交的，比它高 1。
+    KiCad 9 起，相交的铺铜优先级相同算错误（同一网络也算），填充的先后没有保证"""
+    from shapely.geometry import Polygon
+
+    out = []
+    for i, (_, layer, pts) in enumerate(pours):
+        g = Polygon(pts)
+        under = [out[k] for k, (_, lay, q) in enumerate(pours[:i]) if lay == layer and g.intersects(Polygon(q))]
+        out.append(max(under) + 1 if under else 2)
+    return out
+
+
+def add_pour(board, net, layer_name, pts, clearance=0.3, min_w=0.3, priority=2):
     """功率铺铜：多边形，焊盘整块连上（不做散热焊盘），优先级高于地平面"""
     z = pcbnew.ZONE(board)
     z.SetLayer(board.GetLayerID(layer_name))
     z.SetNet(net)
-    z.SetAssignedPriority(2)
+    z.SetAssignedPriority(priority)
     z.SetLocalClearance(MM(clearance))
     z.SetMinThickness(MM(min_w))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
@@ -416,8 +430,8 @@ def prepare(x, path, title=None, plane_net="GND", plane_layer="In1.Cu"):
     if plane_net in nets:
         z = add_zone(board, nets[plane_net], board.GetLayerID(plane_layer), w, h)
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-    for net, layer, pts in x["pours"]:
-        add_pour(board, nets[net], layer, pts)
+    for (net, layer, pts), pri in zip(x["pours"], pour_priorities(x["pours"]), strict=True):
+        add_pour(board, nets[net], layer, pts, priority=pri)
     keep = [(lay, pts) for _, lay, pts in x["pours"]] + tie_keepouts(board)
     return board, nets, keep
 
