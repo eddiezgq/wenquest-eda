@@ -30,6 +30,19 @@ def _poly(ps):
     return Polygon([(pcbnew.ToMM(o.CPoint(i).x), pcbnew.ToMM(o.CPoint(i).y)) for i in range(o.PointCount())])
 
 
+def _pad_poly(pad, layer=None):
+    """焊盘的铜形状。KiCad 9 起每层可以不同，要指明层；不指明就取焊盘所在的第一个铜层"""
+    if layer is None:
+        cu = pad.GetLayerSet().CuStack()
+        layer = cu[0] if len(cu) else pcbnew.F_Cu
+    return _poly(pad.GetEffectivePolygon(layer))
+
+
+def via_width(via):
+    """过孔外径。KiCad 9 起每层可以不同，要指明层；我们生成的都是各层一样的通孔，取顶层"""
+    return via.GetWidth(pcbnew.F_Cu)
+
+
 def pad_gaps(board, class_of):
     """{frozenset((类 A, 类 B)): 同一器件上两类焊盘之间的最小间距 mm, ...}；class_of(网络名) → 类名"""
     out = {}
@@ -38,7 +51,7 @@ def pad_gaps(board, class_of):
         for (p, a), (q, b) in itertools.combinations(pads, 2):
             if a == b or p.GetNetname() == q.GetNetname():
                 continue
-            g = _poly(p.GetEffectivePolygon()).distance(_poly(q.GetEffectivePolygon()))
+            g = _pad_poly(p).distance(_pad_poly(q))
             k = frozenset((a, b))
             if k not in out or g < out[k][0]:
                 out[k] = (g, fp.GetReference())
@@ -55,7 +68,7 @@ def conflicts(board, class_of, clearance):
             if na == nb or class_of(na) == class_of(nb):
                 continue
             need = clearance(na, nb)
-            g = _poly(p.GetEffectivePolygon()).distance(_poly(q.GetEffectivePolygon()))
+            g = _pad_poly(p).distance(_pad_poly(q))
             if g < need - 1e-6:
                 out.append((fp.GetReference(), p, q, g, need))
     return out
@@ -77,7 +90,7 @@ def stubs(board, class_of, clearance, width_of, layers_of, outline, keepouts=())
         for a in (p, q):
             k = (a.GetParent().GetReference(), a.GetNumber())
             need[k] = (a, max(c, need.get(k, (a, 0))[1]))
-    pads = [(p, _poly(p.GetEffectivePolygon())) for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetname()]
+    pads = [(p, _pad_poly(p)) for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetname()]
     for p, g in pads:
         if any(g.intersects(kp) and lays & set(p.GetLayerSet().CuStack()) for kp, lays in keepouts):
             k = (p.GetParent().GetReference(), p.GetNumber())
@@ -97,7 +110,7 @@ def stubs(board, class_of, clearance, width_of, layers_of, outline, keepouts=())
         for key in list(need):
             pa = need[key][0]
             if pa.GetNetname() == t.GetNetname() and pa.IsOnLayer(t.GetLayer()) and \
-                    _poly(pa.GetEffectivePolygon()).distance(g) < 1e-3:
+                    _pad_poly(pa, t.GetLayer()).distance(g) < 1e-3:
                 del need[key]
     for (_ref, _num), (p, c) in sorted(need.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         net = p.GetNetname()
@@ -153,7 +166,7 @@ def drop_dangling(board, keep=()):
     def geom(t):
         mm = pcbnew.ToMM
         if t.GetClass() == "PCB_VIA":
-            return Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(t.GetWidth()) / 2)
+            return Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(via_width(t)) / 2)
         return LineString([(mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))]).buffer(
             mm(t.GetWidth()) / 2)
 
@@ -167,7 +180,7 @@ def drop_dangling(board, keep=()):
         # 整段都算（第十四次：布线器的过孔打在引出线中段，只看外面一截时误删了）；
         # 宁可留下一段用不上的（只是提示），不能删掉接着的
         outer = LineString([a, b])
-        pad = [_poly(p.GetEffectivePolygon()) for p in board.GetPads() if p.GetNetname() == t.GetNetname()
+        pad = [_pad_poly(p) for p in board.GetPads() if p.GetNetname() == t.GetNetname()
                and p.GetPosition() == t.GetStart()]
         used = any(o is not t and o.GetNetname() == t.GetNetname() and not o.IsLocked() and
                    not (pad and pad[0].buffer(0.05).contains(geom(o))) and
@@ -214,7 +227,7 @@ def widen(board, targets, clearance, passes=2, outline=None, edge_mm=0.5, keepou
     pads = []
     for fp in board.GetFootprints():
         for p in fp.Pads():
-            g = _poly(p.GetEffectivePolygon())
+            g = _pad_poly(p)
             pads.append((p.GetNetname(), g, fp.GetReference()))
             for lid in p.GetLayerSet().CuStack():
                 static.setdefault(lid, []).append((p.GetNetname(), g, fp.GetReference()))
@@ -222,7 +235,7 @@ def widen(board, targets, clearance, passes=2, outline=None, edge_mm=0.5, keepou
     for t in board.GetTracks():
         net = t.GetNetname()
         if t.GetClass() == "PCB_VIA":
-            g = Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(t.GetWidth()) / 2)
+            g = Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(via_width(t)) / 2)
             for l2 in t.GetLayerSet().CuStack():
                 static.setdefault(l2, []).append((net, g, None))
             continue
@@ -300,12 +313,12 @@ def finish(board, class_of, clearance, width_of, layers_of, skip=("GND", "GND_IS
         for fp in board.GetFootprints():
             for p in fp.Pads():
                 if p.GetNetname():
-                    out.append((p.GetNetname(), set(p.GetLayerSet().CuStack()), _poly(p.GetEffectivePolygon()),
+                    out.append((p.GetNetname(), set(p.GetLayerSet().CuStack()), _pad_poly(p),
                                 fp.GetReference(), [(mm(p.GetPosition().x), mm(p.GetPosition().y))]))
         for t in board.GetTracks():
             if t.GetClass() == "PCB_VIA":
                 c = (mm(t.GetPosition().x), mm(t.GetPosition().y))
-                g = Point(c).buffer(mm(t.GetWidth()) / 2)
+                g = Point(c).buffer(mm(via_width(t)) / 2)
                 out.append((t.GetNetname(), set(t.GetLayerSet().CuStack()), g, None, [c]))
             else:
                 a, b = (mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))
@@ -402,13 +415,13 @@ def _pieces(board, net):
     for fp in board.GetFootprints():
         for p in fp.Pads():
             if p.GetNetname() == net:
-                its.append((set(p.GetLayerSet().CuStack()), _poly(p.GetEffectivePolygon())))
+                its.append((set(p.GetLayerSet().CuStack()), _pad_poly(p)))
     for t in board.GetTracks():
         if t.GetNetname() != net:
             continue
         if t.GetClass() == "PCB_VIA":
             c = (mm(t.GetPosition().x), mm(t.GetPosition().y))
-            its.append((set(t.GetLayerSet().CuStack()), Point(c).buffer(mm(t.GetWidth()) / 2)))
+            its.append((set(t.GetLayerSet().CuStack()), Point(c).buffer(mm(via_width(t)) / 2)))
         else:
             a, b = (mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))
             its.append(({t.GetLayer()}, LineString([a, b]).buffer(mm(t.GetWidth()) / 2)))
@@ -453,13 +466,13 @@ def maze(board, net, class_of, clearance, width, layers, outline, keepouts=(), s
         for fp in board.GetFootprints():
             for p in fp.Pads():
                 if p.GetNetname() != net and p.IsOnLayer(L):
-                    g = _poly(p.GetEffectivePolygon())
+                    g = _pad_poly(p, L)
                     bufs.append(g.buffer(clearance(net, p.GetNetname()) + width / 2 + SLACK))
         for t in board.GetTracks():
             if t.GetNetname() == net or not t.IsOnLayer(L):
                 continue
             if t.GetClass() == "PCB_VIA":
-                g = Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(t.GetWidth()) / 2)
+                g = Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(via_width(t)) / 2)
             else:
                 g = LineString([(mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))]).buffer(
                     mm(t.GetWidth()) / 2)
@@ -586,7 +599,7 @@ def shrink_close(board, clearance, min_w=0.15, most=0.06):
         fc = mm(fp.GetLocalClearance()) if hasattr(fp, "GetLocalClearance") else 0.0
         for p in fp.Pads():
             pc = mm(p.GetLocalClearance()) if hasattr(p, "GetLocalClearance") else 0.0
-            pads.append((p.GetNetname(), _poly(p.GetEffectivePolygon()), max(fc, pc), p))
+            pads.append((p.GetNetname(), _pad_poly(p), max(fc, pc), p))
     tree = STRtree([g for _, g, _, _ in pads])
     n = 0
     for t in board.GetTracks():
@@ -621,11 +634,11 @@ def close_slivers(board, gap=SAME_NET_GAP, keep_mm=0.3):
         for p in fp.Pads():
             if p.GetNetname():
                 for lid in p.GetLayerSet().CuStack():
-                    its.append((p.GetNetname(), lid, _poly(p.GetEffectivePolygon())))
+                    its.append((p.GetNetname(), lid, _pad_poly(p, lid)))
     tracks = []
     for t in board.GetTracks():
         if t.GetClass() == "PCB_VIA":
-            g = Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(t.GetWidth()) / 2)
+            g = Point(mm(t.GetPosition().x), mm(t.GetPosition().y)).buffer(mm(via_width(t)) / 2)
             for lid in t.GetLayerSet().CuStack():
                 its.append((t.GetNetname(), lid, g))
         else:
@@ -638,7 +651,7 @@ def close_slivers(board, gap=SAME_NET_GAP, keep_mm=0.3):
     for fp in board.GetFootprints():
         for p in fp.Pads():
             for lid in p.GetLayerSet().CuStack():
-                others.setdefault(lid, []).append((p.GetNetname(), _poly(p.GetEffectivePolygon())))
+                others.setdefault(lid, []).append((p.GetNetname(), _pad_poly(p, lid)))
     for net, lid, og in its:
         others.setdefault(lid, []).append((net, og))
     n = 0
@@ -676,13 +689,13 @@ def _copper(board, layer):
     for fp in board.GetFootprints():
         for p in fp.Pads():
             if p.IsOnLayer(layer):
-                out.append((_poly(p.GetEffectivePolygon()), p.GetNetname(), False))
+                out.append((_pad_poly(p, layer), p.GetNetname(), False))
     for t in board.GetTracks():
         if not t.IsOnLayer(layer):
             continue
         if t.GetClass() == "PCB_VIA":
             c = Point(mm(t.GetPosition().x), mm(t.GetPosition().y))
-            out.append((c.buffer(mm(t.GetWidth()) / 2), t.GetNetname(), False))
+            out.append((c.buffer(mm(via_width(t)) / 2), t.GetNetname(), False))
         else:
             seg = LineString([(mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))])
             out.append((seg.buffer(mm(t.GetWidth()) / 2), t.GetNetname(), False))

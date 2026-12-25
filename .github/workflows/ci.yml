@@ -1,4 +1,4 @@
-# 每次 PR 和推 main：ruff（12-25 迁入时有存量问题，先只报告，E1 清零后改成必须过）+ 单元测试（不装 KiCad，要 pcbnew 的 4 项除外）。
+# 每次 PR 和推 main：ruff（必须过；designs/ 快照除外，见 pyproject.toml）+ 单元测试（不装 KiCad，要 pcbnew 的 4 项除外）。
 name: ci
 on:
   push:
@@ -20,8 +20,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements-dev.txt
-      - name: ruff（只报告）
-        run: python -m ruff check . --statistics --exit-zero
+      - name: ruff
+        run: python -m ruff check .
       - name: 单元测试
         run: |
           python -m pytest -q -rf tests \

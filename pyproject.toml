@@ -1,5 +1,7 @@
 [tool.ruff]
 line-length = 120
+# designs/ 是 WenQuest 真板子的冻结快照（ADR-0002），固件和下单脚本归那边管，这里不改也不查
+extend-exclude = ["designs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B"]

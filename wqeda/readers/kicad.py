@@ -47,7 +47,7 @@ def read(path, board=None):
             out.copper.append(box(t.GetBoundingBox(), lay))
         elif cls == "PCB_VIA":
             x, y = pt(t.GetPosition())
-            d, w = mm(t.GetDrillValue()), mm(t.GetWidth())
+            d, w = mm(t.GetDrillValue()), mm(t.GetWidth(pcbnew.F_Cu))
             out.holes.append(Hole(x, y, round(d, 4), True, round((w - d) / 2, 4), "via"))
             for lay in ("F", "B"):
                 out.copper.append(box(t.GetBoundingBox(), lay))
@@ -141,7 +141,7 @@ def _features(board, out):
             )
         elif cls == "PCB_VIA":
             x, y = mm(t.GetPosition().x), -mm(t.GetPosition().y)
-            g = G.circle(x, y, mm(t.GetWidth()))
+            g = G.circle(x, y, mm(t.GetWidth(pcbnew.F_Cu)))
             vid = "via@{:.3f},{:.3f}".format(x, y)
             for lay in cu.values():  # 通孔过孔：每层都有铜（KiCad 7 不去掉内层没连线的焊环）
                 out.features.append(Feature(lay, g, "via", t.GetNetname(), vid))
@@ -163,7 +163,7 @@ def _features(board, out):
             for lay, name in ((pcbnew.F_Mask, "F.Mask"), (pcbnew.B_Mask, "B.Mask")):
                 if pad.IsOnLayer(lay):
                     ps = pcbnew.SHAPE_POLY_SET()
-                    pad.TransformShapeToPolygon(ps, lay, pad.GetSolderMaskExpansion(), err)
+                    pad.TransformShapeToPolygon(ps, lay, pad.GetSolderMaskExpansion(lay), err)
                     g = _shapely(ps)
                     if g is not None:
                         out.features.append(Feature(name, g, "opening", pad.GetNetname(), ref, pad.GetNumber()))

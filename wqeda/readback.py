@@ -64,7 +64,7 @@ def read_kicad(path):
             t.GetStart().y,
             t.GetEnd().x,
             t.GetEnd().y,
-            t.GetWidth(),
+            t.GetWidth(pcbnew.F_Cu) if t.GetClass() == "PCB_VIA" else t.GetWidth(),
         )
         for t in b.GetTracks()
     ):
