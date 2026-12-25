@@ -14,5 +14,6 @@ $PY -m wqeda.report $A/design.yaml --factory $CAP --out $A/report --calc ../calc
 B=designs/drv-joint-b
 $PY -m wqeda.report $B/variant.yaml --factory $CAP --out $B/report --drc $B/out/drc.json \
   --gerber $B/out/gerber.zip --bom $B/out/bom.csv --cpl $B/out/pos.csv
+# 平缝机控制器的计算书在 report/ 里也要一份：数字工厂“电路板设计”页直接打开 report/calc.html
 C=designs/ctrl-ls
-$PY -m wqeda.report $C/design.yaml --factory $CAP --out $C/report --calc ../calc/calc.html --drc $C/out/drc.json
+$PY -m wqeda.report $C/design.yaml --factory $CAP --out $C/report --drc $C/out/drc.json
