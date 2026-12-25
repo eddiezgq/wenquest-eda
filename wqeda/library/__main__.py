@@ -7,11 +7,18 @@
     python3 -m wqeda.library settle 工作文件夹 --into 我的器件库
         双读核对，对得上的写进器件文件，对不上的写进 待办.md
 
+    python3 -m wqeda.library bom 物料表.csv --lib 我的器件库 --out 文件夹 [--col mpn=表头文字]
+        物料表 → 对应表、待补清单、完整度；拿不准的写进 确认.yaml，人点头后再跑一遍
+
+    python3 -m wqeda.library select design.yaml half_bridge fet --lib 我的器件库
+        把库里同品类的型号逐个放进这块板重算，列出够用的；只列，不替你换
+
 规格书请自己从厂家网站下载，用途要符合厂家的条款。规格书文字会交给你用的那个 AI。"""
 
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import hashlib
 import json
@@ -23,7 +30,8 @@ import sys
 import yaml
 
 from .. import parts
-from . import categories, settle
+from ..schema import design as D
+from . import bom, categories, select, settle
 
 ASK = """# 读规格书：{part}（{maker}），第 {n} 遍
 
@@ -148,6 +156,52 @@ def do_settle(a):
     return 0
 
 
+def do_bom(a):
+    with open(a.bom, "rb") as f:
+        rows = bom.read_table(a.bom, f.read())
+    mine = parts.Devices.load(a.lib).entries if a.lib and os.path.isdir(a.lib) else {}
+    public = parts.Devices.load().entries
+    os.makedirs(a.out, exist_ok=True)
+    ask = os.path.join(a.out, "确认.yaml")
+    said = {}
+    if os.path.exists(ask):
+        with open(ask, encoding="utf-8") as f:
+            said = {k: v for k, v in (yaml.safe_load(f) or {}).items() if v}
+    given = dict(c.split("=", 1) for c in a.col or [])
+    got = bom.build(rows, [("企业库", mine), ("公共库", public)], given, said)
+    maybe = [e for e in got["rows"] if e["state"] == "待确认"]
+    with open(ask, "w", encoding="utf-8") as f:
+        f.write("# 物料表里的型号: 库里的型号。是同一个就照抄右边注释里的型号；不是写“不是”；空着 = 还没定\n")
+        for k, v in said.items():
+            f.write("{}: {}\n".format(json.dumps(k, ensure_ascii=False), json.dumps(v, ensure_ascii=False)))
+        for e in maybe:
+            f.write("{}:   # 可能是 {}\n".format(json.dumps(e["mpn"], ensure_ascii=False), e["part"]))
+    keep = ("item", "mpn", "maker", "value", "package", "refs", "category", "state", "library", "part")
+    with open(os.path.join(a.out, "对应表.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["行号", "物料编号", "型号", "厂家", "数值", "封装", "位号", "品类", "状态", "哪个库", "库里的型号"])
+        w.writerows([" ".join(map(str, e["lines"]))] + [e[k] or "" for k in keep] for e in got["rows"])
+    with open(os.path.join(a.out, "完整度和待补清单.md"), "w", encoding="utf-8") as f:
+        f.write(bom.to_markdown(got, sorted(set(mine) & set(public))) + "\n")
+    n = {s: sum(e["state"] == s for e in got["rows"]) for s in bom.STATES}
+    print("物料 {} 种：{}".format(len(got["rows"]), "、".join("{} {}".format(s, k) for s, k in n.items() if k)))
+    return 0
+
+
+def do_select(a):
+    if D.read_yaml(a.design).get("format") == D.VARIANT_FORMAT:
+        doc, _ = D.apply_variant(*D.load_variant(a.design))
+    else:
+        doc = D.load_design(a.design)
+    text = select.to_markdown(select.candidates(doc, a.unit, a.param, parts.Devices.load_all(a.lib)))
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+    else:
+        print(text)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="在本机建自己的器件库")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -163,8 +217,22 @@ def main(argv=None):
     s.add_argument("--into", required=True)
     s.add_argument("--date")
     s.add_argument("--replace", action="store_true")
+    b = sub.add_parser("bom", help="物料表 → 对应表、待补清单、完整度")
+    b.add_argument("bom")
+    b.add_argument("--lib", help="自己的器件库文件夹")
+    b.add_argument("--out", required=True)
+    b.add_argument("--col", action="append", help="认不出的列自己指定，例如 mpn=Part No")
+    c = sub.add_parser("select", help="库里哪些型号放进这块板够用")
+    c.add_argument("design")
+    c.add_argument("unit", help="单元编号，例如 half_bridge")
+    c.add_argument("param", help="哪个参数，例如 fet")
+    c.add_argument("--lib", help="自己的器件库文件夹")
+    c.add_argument("--out", help="写到文件；不写就打印出来")
     a = ap.parse_args(argv)
-    return task(a) if a.cmd == "task" else do_settle(a)
+    try:
+        return {"task": task, "settle": do_settle, "bom": do_bom, "select": do_select}[a.cmd](a)
+    except ValueError as e:
+        raise SystemExit(str(e)) from None
 
 
 if __name__ == "__main__":

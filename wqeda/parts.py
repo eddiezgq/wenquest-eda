@@ -53,6 +53,14 @@ class Devices:
             out[doc["part"]] = doc
         return cls(out)
 
+    @classmethod
+    def load_all(cls, mine=None):
+        """公共库加上自己的库；同一型号两边都有，用自己的"""
+        both = cls.load()
+        if mine:
+            both.entries = {**both.entries, **cls.load(mine).entries}
+        return both
+
     def _p(self, part, key):
         return ((self.entries.get(part) or {}).get("params") or {}).get(key)
 

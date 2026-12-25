@@ -399,8 +399,8 @@ def to_html(b):
     return "\n".join(h)
 
 
-def write(path, out, sim=True):
-    b = build(path, sim=sim)
+def write(path, out, sim=True, devices=None):
+    b = build(path, sim=sim, devices=devices)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "calc.md"), "w", encoding="utf-8") as f:
         f.write(to_markdown(b) + "\n")

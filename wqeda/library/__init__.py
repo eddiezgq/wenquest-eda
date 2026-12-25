@@ -17,6 +17,16 @@ def categories():
         return yaml.safe_load(f)
 
 
+def _label(category, k):
+    rows = categories()[category]
+    need = rows[k].get("key")
+    return " 或 ".join(rows[q]["name"] for q in need) if isinstance(need, list) else rows[k]["name"]
+
+
+def key_names(category):
+    return [_label(category, k) for k, m in categories()[category].items() if m.get("key")]
+
+
 def missing(part):
     """这个器件缺哪些关键参数：[(键, 名称)]。key 写成列表的，有其中一个就算有"""
     have = part.get("params") or {}
@@ -24,7 +34,7 @@ def missing(part):
     for k, m in categories()[part["category"]].items():
         need = m.get("key")
         if need and not any(q in have for q in (need if isinstance(need, list) else [k])):
-            out.append((k, m["name"]))
+            out.append((k, _label(part["category"], k)))
     return out
 
 

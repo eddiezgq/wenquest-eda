@@ -14,6 +14,7 @@ AI 原生电子设计与制造平台的本体（方案：`docs/方案/AI原生�
 | `wqeda/geom.py` | 几何：走线、焊盘、铺铜、光绘图元变多边形，量间距、看连通 |
 | `wqeda/thermal/` | 板子热分析：`board.py` 损耗与结温判定，`plate.py` 平板模型（CalculiX 输入），`ccx.py` 调 CalculiX |
 | `wqeda/readback.py` | KiCad 手工改动读回：`python3 -m wqeda.readback <板子.kicad_pcb> <design.yaml> [--write 新文件]` |
+| `wqeda/library/` | 建自己的器件库：读规格书双读核对、物料表对库、选型核对，见 `docs/帮助/建自己的器件库.md` |
 | `wqeda/report.py` | 一份报告（电气、工艺、热）：`python3 -m wqeda.report <设计或变体> --factory <工艺能力表> --out <目录>` |
 | `wqeda/model_io.py` | 板子模型存成文件（起草台服务器上没有 KiCad 时用） |
 | `wqeda/factory.py` | 工厂端检查（第 112 轮）：资料包 → 编号的检查结果、数量统计；`checks/assembly.py` 板子尺寸、最小引脚间距、最小焊盘 |
