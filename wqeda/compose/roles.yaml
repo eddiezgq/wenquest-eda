@@ -1,0 +1,69 @@
+# 拼块规则（E4 第 1 步）：每种功能块的电源接哪一路、信号要主控的哪种脚、放在原理图哪一页。
+# 端口本身写在 wqeda/blocks/<种类>.yaml，这里只补“接到哪”。
+#   rails     端口 → 电压从哪来（spec.xxx 规格 / params.xxx 本块参数），网络名由电压定：24 → +24V，3.3 → +3V3
+#   external  从板外接插件进来的电源，不要求板上有谁供
+#   mcu       要主控脚的信号，一条是一组：
+#               from 用哪个外设（列出的都行，一个外设只给一组用），pins 端口 → 外设的哪个脚；{} 换成参数里的路名，# 换成第几路
+#               adc  模拟输入；in 普通输入；out 普通输出；out_low 上电时必须为低的输出（不许放在复位时带上拉的脚）
+format: wqeda.compose-roles/1.0
+pages:
+  power: {name: 输入与电源, name_en: Input and supplies}
+  pfc: {name: 功率因数校正与母线, name_en: PFC and DC bus}
+  drive: {name: 电机驱动, name_en: Motor drive}
+  mcu: {name: 主控与烧录口, name_en: MCU and programming}
+  comm: {name: 通信, name_en: Communication}
+  io: {name: 传感器输入, name_en: Sensor inputs}
+  di: {name: 数字输入, name_en: Digital inputs}
+  do: {name: 数字输出, name_en: Digital outputs}
+  act: {name: 电磁铁与步进, name_en: Solenoids and stepper}
+  thermal: {name: 散热, name_en: Heatsink}
+types:
+  bus_input: {page: power, external: [VBUS], mcu: [{adc: [VBUS_SNS]}]}
+  aux_supply: {page: power}
+  half_bridge: {page: drive}
+  gate_drive: {page: drive, mcu: [{from: [TIM1], pins: {'PWM_{}H': 'CH#', 'PWM_{}L': 'CH#N'}, each: phases}]}
+  current_sense: {page: drive, mcu: [{adc: ['ISNS_{}'], each: phases}]}
+  mcu_core: {page: mcu}
+  encoder: {page: io, mcu: [{from: [TIM3, TIM4, TIM2, TIM8], pins: {ENC_A_F: CH1, ENC_B_F: CH2}}, {in: [ENC_Z_F]}]}
+  ssi_rs485: {page: io, mcu: [{from: [SPI3, SPI1, SPI2], pins: {SSI_CLK: SCK, SSI_DATA: MISO}}]}
+  can: {page: comm, mcu: [{from: [FDCAN1], pins: {CAN_TXD: TX, CAN_RXD: RX}}]}
+  ac_input: {page: power}
+  bridge: {page: power}
+  pfc_boost: {page: pfc, mcu: [{out: [PFC_OFF]}]}
+  flyback_aux: {page: power}
+  ipm_inverter:
+    page: drive
+    mcu:
+    - from: [TIM1]
+      pins: {PWM_UH: CH1, PWM_UL: CH1N, PWM_VH: CH2, PWM_VL: CH2N, PWM_WH: CH3, PWM_WL: CH3N, IPM_SD: BKIN}
+    - {adc: [IPM_T]}
+  low_side_sense:
+    page: drive
+    mcu:
+    - {from: [OPAMP1, OPAMP2, OPAMP3], pins: {ISNS_U: VINP}}
+    - {from: [OPAMP1, OPAMP2, OPAMP3], pins: {ISNS_V: VINP}}
+    - {from: [OPAMP1, OPAMP2, OPAMP3], pins: {ISNS_W: VINP}}
+    - {adc: [VBUS_SNS]}
+  solenoid_drive: {page: act, mcu: [{out: ['{}'], each: channels}]}
+  stepper: {page: act, mcu: [{from: [TIM3, TIM2, TIM15, TIM16, TIM17], pins: {STP_STEP: CH1}}, {out: [STP_EN, STP_DIR]}, {in: [STP_DIAG]}]}
+  panel_iso: {page: comm, mcu: [{from: [USART2, USART1, USART3], pins: {PNL_TX: TX, PNL_RX: RX}}]}
+  sensor_inputs:
+    page: io
+    mcu:
+    - {from: [TIM4, TIM3, TIM2, TIM8], pins: {ENC_A_F: CH1, ENC_B_F: CH2}}
+    - {adc: [PEDAL]}
+    - {in: [ENC_Z_F, HALL_U_F, HALL_V_F, HALL_W_F]}
+  heatsink: {page: thermal}
+  dc_input: {page: power, rails: {VIN: spec.vin_v}}
+  buck: {page: power, rails: {VIN: spec.vin_v, VOUT: params.v_out}}
+  ldo: {page: power, rails: {VIN: params.v_in, VOUT: params.v_out}}
+  rs485: {page: comm, mcu: [{from: [USART1, USART3, USART2, LPUART1], pins: {TX: TX, RX: RX}}, {out_low: [DE]}]}
+  dio_in24: {page: di, mcu: [{in: ['DI_{}'], each: channels}]}
+  dio_out_low: {page: do, external: [VLOAD], mcu: [{out_low: ['DO_{}'], each: channels}]}
+# 主控上固定用途的脚，和挑脚时要避开的
+mcu:
+  STM32G431CBT6:
+    fixed: {VBAT: +3V3, VREF+: +3V3, VDDA: +3V3, VDD: +3V3, VSSA: GND, VSS: GND, PF0: OSC_IN, PF1: OSC_OUT, PG10: NRST,
+            PA13: SWDIO, PA14: SWCLK, PB8: BOOT0}
+    pulled_up_at_reset: [PA15, PB4]   # 复位后是 JTAG 脚、带上拉（参考手册 RM0440 通用口一章；待核对）
+    weak: [PC13, PC14, PC15]          # 驱动能力小，别的脚用完了才用（同上，待核对）
