@@ -30,7 +30,7 @@ AI 原生电子设计与制造平台：以 KiCad 9 为母体（只打必要的�
 
 ```bash
 pip install -r requirements-dev.txt
-python -m ruff check .          # 12-25 迁入时有存量问题，E1 清零；新代码不得新增
+python -m ruff check .          # 必须过；designs/ 快照不查
 python -m pytest -q tests       # 没有 KiCad 时 4 项要 pcbnew 的失败是已知的，见 STATUS.md
 ```
 
