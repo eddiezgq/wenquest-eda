@@ -107,7 +107,7 @@ def evaluate(doc, devices=None, sim=False):
 
 def to_yaml(doc):
     head = (
-        "# 问渠电子设计描述（wqeda.design/1）——AI 起草、人确认的草稿。draft.provenance 记着每个数的来源：\n"
+        "# 问渠电子设计描述（wqeda.design/1.0）——AI 起草、人确认的草稿。draft.provenance 记着每个数的来源：\n"
         "# requirement 需求原文 / rule 规则推出 / assumption AI 假设 / person 人填；没写来源的沿用模板。\n"
     )
     return head + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=200)

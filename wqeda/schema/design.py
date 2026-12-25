@@ -7,7 +7,7 @@
     L4 board     板子：外形、层数、摆放、安装孔、测试点网格、大电流焊盘路径、功率铺铜
 
 变体（variant）：在一份设计描述上打补丁（改引脚、改说明、改物料编号、加器件、加摆放、加铺铜），改了什么自动记成改动清单。
-本模块只做读、校验和确定性展开：不联网、不调 AI。"""
+格式 1.0 的结构以本目录 *.schema.json 为准（structure.py 核对），本模块管跨字段的核对和确定性展开：不联网、不调 AI。"""
 
 from __future__ import annotations
 
@@ -17,10 +17,13 @@ import os
 import yaml
 
 from .. import blocks
+from ..blocks import docs as block_docs
 from . import board as _board
+from . import structure
 
-DESIGN_FORMAT = "wqeda.design/1"
-VARIANT_FORMAT = "wqeda.variant/1"
+DESIGN_FORMAT = "wqeda.design/1.0"
+VARIANT_FORMAT = "wqeda.variant/1.0"
+OLD = {"wqeda.design/1", "wqeda.variant/1", "wqeda.part/1", "wqeda.capability/1"}
 SIDES = ("F", "B")
 SPEC_NAMES = {
     "bus_voltage_v": "母线电压（V）",
@@ -53,6 +56,13 @@ def read_yaml(path):
 # ------------------------------------------------------------------------------------------------- 校验
 
 
+def format_problem(doc, want):
+    """格式版本不对时的说法；旧的 /1 提示先转换"""
+    if doc.get("format") in OLD:
+        return "这是旧格式（{}），先转换：python3 -m wqeda.schema.migrate <文件>".format(doc["format"])
+    return "format 应为 {}".format(want)
+
+
 def _is_num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
@@ -67,15 +77,29 @@ def validate_design(doc):
     if not isinstance(doc, dict):
         return ["设计描述应是一个映射（mapping）"]
     if doc.get("format") != DESIGN_FORMAT:
-        p.append("format 应为 {}".format(DESIGN_FORMAT))
+        p.append(format_problem(doc, DESIGN_FORMAT))
     for key in ("name", "spec", "blocks", "circuit", "board"):
         if key not in doc:
             p.append("缺 {}".format(key))
     if p:
         return p
+    return _with_structure("design", doc, lambda: _cross_design(doc))
+
+
+def _with_structure(name, doc, cross):
+    """结构问题和跨字段问题一起报，一次改完；结构坏到跨字段核对做不下去，就只报结构问题"""
+    p = structure.check(name, doc)
+    try:
+        return p + cross()
+    except (AttributeError, KeyError, TypeError, ValueError, IndexError):
+        if not p:
+            raise
+        return p
+
+
+def _cross_design(doc):
+    p = []
     blocks = doc["blocks"]
-    if not isinstance(blocks, list) or not blocks:
-        return p + ["blocks 应是非空列表"]
     keys = [b.get("key") for b in blocks]
     if len(set(keys)) != len(keys):
         p.append("功能块 key 重复")
@@ -86,6 +110,12 @@ def validate_design(doc):
         for name, v in (b.get("params") or {}).items():
             if not _is_num(v):
                 p.append("功能块 {} 的参数 {} 不是数".format(b.get("key"), name))
+    units = [u for b in blocks for u in b.get("units") or []]
+    ids = [u.get("id") for u in units]
+    if len(set(ids)) != len(ids):
+        p.append("单元编号重复：{}".format("、".join(sorted({str(i) for i in ids if ids.count(i) > 1}))))
+    for u in units:
+        p += block_docs.check_unit(u, units)
     c = doc["circuit"]
     parts = c.get("parts") or []
     gen = []
@@ -183,11 +213,15 @@ def _check_part(q, blocks):
 
 
 def validate_variant(doc, base):
+    if not isinstance(doc, dict):
+        return ["变体应是一个映射（mapping）"]
+    if doc.get("format") != VARIANT_FORMAT:
+        return [format_problem(doc, VARIANT_FORMAT)]
+    return _with_structure("variant", doc, lambda: _cross_variant(doc, base))
+
+
+def _cross_variant(doc, base):
     p = []
-    if not isinstance(doc, dict) or doc.get("format") != VARIANT_FORMAT:
-        return ["format 应为 {}".format(VARIANT_FORMAT)]
-    if not isinstance(doc.get("rev"), str):
-        p.append("变体缺 rev")
     refs = {q["ref"] for q in all_parts(base)}
     new = [q.get("ref") for q in doc.get("add_parts") or []]
     blocks = {b["key"] for b in base["blocks"]}

@@ -1,0 +1,27 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: bus_input
+name: 母线输入与电压检测
+name_en: DC bus input and voltage sensing
+summary: 直流母线从端子进来，大电容稳住电压；分压给主控量母线电压；辅助电源从母线单独引一路。
+ports:
+  VBUS: {kind: power, dir: in, note: 直流母线}
+  GND: {kind: ground, dir: passive}
+  VBUS_AUX: {kind: power, dir: out, note: 给辅助电源的一路}
+  VBUS_SNS: {kind: signal, dir: out, note: 分压后的母线电压，进 ADC}
+params:
+  C_BUS_UF: {type: number, unit: µF, min: 0, note: 母线电容容量}
+  c_bus_v: {type: number, unit: V, min: 0, note: 母线电容耐压}
+  r_div_bottom: {type: string, unit: Ω, note: 分压下臂，例如 6.8k}
+  v_adc_target: {type: number, unit: V, min: 0, note: 额定母线时 ADC 端的电压}
+  v_adc_fs: {type: number, unit: V, min: 0, note: ADC 满量程}
+  c_filter: {type: string, unit: F, note: 分压点滤波电容，例如 10n}
+spec: [bus_voltage_v]
+envelope:
+  near:
+  - 母线电容靠近三相桥，高频回路小
+provides: {calculator: true, generator: bus_input, sim: bus, layout_rules: [near, apart]}
+wiring:
+- {kind: between, name: 母线电容跨在母线和地之间，正极接母线, parts: C, nets: [VBUS, GND], polar: true}
+- {kind: between, name: 分压下臂接地, parts: R, nets: [VBUS_SNS, GND]}
+- {kind: between, name: 分压点滤波电容, parts: C, nets: [VBUS_SNS, GND]}

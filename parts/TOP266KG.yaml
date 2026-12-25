@@ -1,8 +1,9 @@
 # 反激控制器（集成 725 V 开关管，eSOP-12B）。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: false（判定显示“待核对”，不算通过）。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: TOP266KG
 maker: Power Integrations
+category: power_ic
 datasheet:
   title: TOP264-271 TOPSwitch-JX Family, Integrated Off-Line Switcher with EcoSmart Technology
   revision: Rev. E 08/12
@@ -71,3 +72,18 @@ params:
     condition: thermal resistance K package θ_JA (38 °C/W with larger copper; θ_JC 2 °C/W)
     where: p.24
     checked: false
+pins_source: {where: 'KiCad 9.0.9 官方符号 Regulator_Switching:TOP266KG；没对照规格书', checked: false}
+pins:
+- {num: '1', name: 'V', type: signal_in}
+- {num: '2', name: 'X', type: signal_in}
+- {num: '3', name: 'C', type: signal_in}
+- {num: '4', name: 'F', type: passive}
+- {num: '6', name: 'D', type: signal_out}
+- {num: '7', name: 'S', type: power_stage, note: 功率管源极，也是控制器的参考地}
+- {num: '8', name: 'S', type: power_stage, note: 功率管源极，也是控制器的参考地}
+- {num: '9', name: 'S', type: power_stage, note: 功率管源极，也是控制器的参考地}
+- {num: '10', name: 'S', type: power_stage, note: 功率管源极，也是控制器的参考地}
+- {num: '11', name: 'S', type: power_stage, note: 功率管源极，也是控制器的参考地}
+- {num: '12', name: 'S', type: power_stage, note: 功率管源极，也是控制器的参考地}
+envelope:
+  footprint: Package_SO:PowerIntegrations_eSOP-12B

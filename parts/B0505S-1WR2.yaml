@@ -1,9 +1,10 @@
 # 面板口隔离电源（平缝机控制器 CTRL-LS，第 159 轮 159d2）。立创 C2992393 是 YLPTEC（中山市易川电子）的 B0505S-1WR2。
 # 159h（2026-11-16）：改按 YLPTEC 本身的规格书（立创转存）逐项核对，checked: true；引脚图 p.5 看原图：1 GND（输入负）、2 +Vin、3 −Vo、4 +Vo、间距 2.54 mm。
 # 核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: B0505S-1WR2
 maker: YLPTEC
+category: power_module
 datasheet:
   title: YLPTEC DC/DC 电源模块 B_S-1WR2 系列（定电压输入、隔离非稳压输出，1 W）
   revision: (no revision printed)
@@ -37,3 +38,11 @@ params:
     condition: recommended output capacitor, Vo 3.3/5 V
     where: p.4 表 1
     checked: true
+pins_source: {where: '规格书引脚图，见 CTRL-LS-器件核对表第 13 行', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: 'GND', type: ground}
+- {num: '2', name: '+Vin', type: power_in}
+- {num: '3', name: '-Vo', type: ground}
+- {num: '4', name: '+Vo', type: power_out}
+envelope:
+  footprint: wq:Converter_SIP4_B0505S

@@ -1,0 +1,27 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: can
+name: CAN 总线
+name_en: CAN bus
+summary: CAN 总线接口，板上带终端电阻。
+ports:
+  '+5V': {kind: power, dir: in, note: 收发器供电}
+  '+3V3': {kind: power, dir: in, note: 逻辑侧供电}
+  GND: {kind: ground, dir: passive}
+  CAN_TXD: {kind: signal, dir: in}
+  CAN_RXD: {kind: signal, dir: out}
+params:
+  xcvr: {type: string, is_part: true, note: 收发器型号}
+  r_term: {type: number, unit: Ω, min: 0, note: 终端电阻}
+  z_cable: {type: number, unit: Ω, min: 0, note: 电缆特性阻抗}
+spec: []
+envelope:
+  near:
+  - 收发器靠近接插件，总线两根线等长并行
+provides: {calculator: true, generator: can, sim: null, layout_rules: [near]}
+wiring:
+- {kind: between, name: 总线终端电阻, parts: R, nets: [CANH, CANL]}
+- {kind: pin, name: 发送脚, param: xcvr, pin: '1', net: CAN_TXD}
+- {kind: pin, name: 接收脚, param: xcvr, pin: '4', net: CAN_RXD}
+- {kind: pin, name: 总线高, param: xcvr, pin: '7', net: CANH}
+- {kind: pin, name: 总线低, param: xcvr, pin: '6', net: CANL}

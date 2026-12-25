@@ -1,0 +1,28 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: solenoid_drive
+name: 电磁铁驱动
+name_en: Solenoid drivers
+summary: 电磁铁低边开关，关断时用稳压管钳位快速放掉线圈能量。
+ports:
+  '+24V': {kind: power, dir: in}
+  '+15V': {kind: power, dir: in, note: 栅极上拉}
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  '{}': {kind: signal, dir: in, each: channels, note: 主控输出，低 = 吸合}
+params:
+  fet: {type: string, is_part: true, note: 开关管型号}
+  tvs: {type: string, is_part: true, note: 钳位管型号}
+  diode: {type: string, is_part: true, note: 钳位支路二极管型号}
+  channels: {type: list, note: '每路 [名称, 控制网络]'}
+  v24_tol: {type: number, min: 0, max: 1, note: '24 V 偏差'}
+  coil_r: {type: number, unit: Ω, min: 0, note: 线圈电阻}
+  coil_l: {type: number, unit: H, min: 0, note: 线圈电感}
+  t_off_max: {type: number, unit: s, min: 0, note: 允许的关断时间}
+spec: [v24, ambient_c]
+envelope:
+  near:
+  - 钳位管靠近开关管
+provides: {calculator: true, generator: solenoid_drive, sim: solenoid_drive, layout_rules: []}
+wiring:
+- {kind: between, name: 控制脚上拉：主控复位时不吸合, parts: R, nets: ['+3V3', '{}'], each: channels}

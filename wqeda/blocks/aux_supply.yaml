@@ -1,0 +1,35 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: aux_supply
+name: 辅助电源
+name_en: Auxiliary supplies
+summary: 母线降压到 12 V，再线性稳压出 5 V 和 3.3 V。
+ports:
+  VBUS_AUX: {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  '+12V': {kind: power, dir: out, note: 栅极驱动用}
+  '+5V': {kind: power, dir: out}
+  '+3V3': {kind: power, dir: out}
+params:
+  v_out: {type: number, unit: V, min: 0, note: 降压输出}
+  f_sw_mhz: {type: number, unit: MHz, min: 0, note: 开关频率}
+  ripple_ratio: {type: number, min: 0, max: 1, note: 电感纹波电流 ÷ 输出电流}
+  i_out_a: {type: number, unit: A, min: 0, note: 输出电流}
+  v_ref: {type: number, unit: V, min: 0, note: 降压芯片反馈基准}
+  v_ref_source: {type: string, required: false, note: 反馈基准的出处}
+  r_fb_bottom: {type: string, unit: Ω, note: 反馈下臂}
+  c_in: {type: string, note: 输入电容，容量/耐压}
+  d_freewheel: {type: string, note: 续流二极管，耐压 电流}
+  c_out: {type: string, note: 输出电容，容量/耐压}
+spec: [bus_voltage_v]
+envelope:
+  near:
+  - 输入电容、续流二极管紧靠降压芯片，开关回路小
+provides: {calculator: true, generator: aux_supply, sim: null, layout_rules: [near]}
+wiring:
+- {kind: between, name: 续流二极管：阳极接地、阴极接开关点, parts: D, nets: [SW12, GND], polar: true}
+- {kind: between, name: 储能电感接在开关点和 12 V 之间, parts: L, nets: [SW12, '+12V']}
+- {kind: between, name: 自举电容, parts: C, nets: [SW_CB, SW12]}
+- {kind: between, name: 反馈上臂, parts: R, nets: ['+12V', FB12]}
+- {kind: between, name: 反馈下臂, parts: R, nets: [FB12, GND]}
+- {kind: between, name: 使能上拉, parts: R, nets: [VBUS_AUX, EN12]}

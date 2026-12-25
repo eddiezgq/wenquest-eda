@@ -1,9 +1,10 @@
 # 共模电感（平缝机控制器 CTRL-LS，第 159 轮 159d2：原选 FC-HLF2018 的规格书是图片读不出、KiCad 库没有封装，换这一颗；
 # KiCad 官方库有 Bourns 8100 系列的封装）。数值摘自 Bourns 8100 系列规格书（chipdip 转存），网页工具读出文字录入：checked: true。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: 8118-RC
 maker: Bourns
+category: common_mode_choke
 datasheet:
   title: 8100 Series Common Mode Inductors (with optional header)
   revision: REV. 08/21
@@ -37,3 +38,5 @@ params:
     condition: dielectric strength, V rms
     where: p.1 specifications
     checked: true
+envelope:
+  footprint: Inductor_THT:L_CommonMode_Toroid_Vertical_L41.9mm_W20.3mm_Px15.24mm_Py22.86mm_Bourns_8100

@@ -1,9 +1,10 @@
 # 连续导通功率因数校正控制器。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: true（判定显示“待核对”，不算通过）。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: ICE3PCS01G
 maker: Infineon
+category: power_ic
 datasheet:
   title: ICE3PCS01G Standalone Power Factor Correction (PFC) Controller in Continuous Conduction Mode (CCM), Datasheet
   revision: Version 3.0, 03 April 2017
@@ -87,3 +88,21 @@ params:
     condition: GATE high voltage, V_CC = 15 V, C_L = 1 nF
     where: p.20 4.3.13
     checked: true
+pins_source: {where: 'KiCad 9.0.9 官方符号 Regulator_Controller:ICE3PCS01；CTRL-LS-器件核对表第 15 行对照规格书逐脚核对', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: 'BOFO', type: signal_in}
+- {num: '2', name: 'ISENSE', type: signal_in}
+- {num: '3', name: 'SGND', type: ground}
+- {num: '4', name: 'ICOMP', type: passive}
+- {num: '5', name: 'FREQ', type: passive}
+- {num: '6', name: 'VB_OK', type: signal_out}
+- {num: '7', name: 'VBTHL_EN', type: signal_in}
+- {num: '8', name: 'VREF', type: signal_out}
+- {num: '9', name: 'BOP', type: signal_in}
+- {num: '10', name: 'OVP', type: signal_in}
+- {num: '11', name: 'VSENSE', type: signal_in}
+- {num: '12', name: 'VCC', type: power_in}
+- {num: '13', name: 'GATE', type: signal_out}
+- {num: '14', name: 'PGND', type: ground}
+envelope:
+  footprint: Package_SO:SOIC-14_3.9x8.7mm_P1.27mm

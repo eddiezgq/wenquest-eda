@@ -1,0 +1,47 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: ipm_inverter
+name: 智能功率模块逆变
+name_en: IPM inverter
+summary: 三相智能功率模块：输入滤波、自举、故障关断、模块温度。
+ports:
+  VBUS: {kind: power, dir: in}
+  '+15V': {kind: power, dir: in}
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  IPM_SD: {kind: signal, dir: io, note: 故障 / 关断，低有效}
+  IPM_T: {kind: signal, dir: out, note: 模块温度}
+  PWM_UH: {kind: signal, dir: in}
+  PWM_UL: {kind: signal, dir: in}
+  PWM_VH: {kind: signal, dir: in}
+  PWM_VL: {kind: signal, dir: in}
+  PWM_WH: {kind: signal, dir: in}
+  PWM_WL: {kind: signal, dir: in}
+  N_U: {kind: power_stage, dir: out, note: 下桥发射极，经采样电阻到地}
+  N_V: {kind: power_stage, dir: out, note: 下桥发射极，经采样电阻到地}
+  N_W: {kind: power_stage, dir: out, note: 下桥发射极，经采样电阻到地}
+params:
+  ipm: {type: string, is_part: true, note: 功率模块型号}
+  f_pwm: {type: number, unit: Hz, min: 0, note: PWM 频率}
+  m_index: {type: number, min: 0, max: 1, note: 调制比}
+  cos_phi: {type: number, min: 0, max: 1, note: 电机功率因数}
+  t_dead: {type: number, unit: s, min: 0, note: 死区时间}
+spec: [bus_voltage_v, torque_peak_nm, torque_rms_nm, bemf_ll_peak_max_v, speed_max_rpm, tj_margin_c, tc_ipm_max_c, vcc_aux_v]
+envelope:
+  near:
+  - 母线高频电容紧靠模块的 P、N 引脚
+  - 自举电容紧靠模块
+  - 模块贴散热器
+provides: {calculator: true, generator: ipm_inverter, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: U 相自举电容, parts: C, nets: [VB_U, OUT_U]}
+- {kind: between, name: V 相自举电容, parts: C, nets: [VB_V, OUT_V]}
+- {kind: between, name: W 相自举电容, parts: C, nets: [VB_W, OUT_W]}
+- {kind: between, name: U 相上桥输入电阻, parts: R, nets: [PWM_UH, IN_UH]}
+- {kind: between, name: U 相下桥输入电阻, parts: R, nets: [PWM_UL, IN_UL]}
+- {kind: between, name: V 相上桥输入电阻, parts: R, nets: [PWM_VH, IN_VH]}
+- {kind: between, name: V 相下桥输入电阻, parts: R, nets: [PWM_VL, IN_VL]}
+- {kind: between, name: W 相上桥输入电阻, parts: R, nets: [PWM_WH, IN_WH]}
+- {kind: between, name: W 相下桥输入电阻, parts: R, nets: [PWM_WL, IN_WL]}
+- {kind: between, name: 母线高频旁路, parts: C, nets: [VBUS, GND]}
+- {kind: between, name: 关断脚上拉, parts: R, nets: ['+3V3', IPM_SD]}

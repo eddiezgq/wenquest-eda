@@ -88,7 +88,15 @@ def units(doc):
         for u in b.get("units") or []:
             if u.get("type") not in CALCULATORS:
                 raise BlockError("功能块 {} 里有不认识的单元类型 {}".format(b["key"], u.get("type")))
-            out.append({"key": b["key"], "type": u["type"], "params": u.get("params") or {}})
+            out.append(
+                {
+                    "key": b["key"],
+                    "type": u["type"],
+                    "id": u.get("id", u["type"]),
+                    "ports": u.get("ports") or {},
+                    "params": u.get("params") or {},
+                }
+            )
     return out
 
 

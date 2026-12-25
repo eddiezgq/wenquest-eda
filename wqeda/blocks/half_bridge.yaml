@@ -1,0 +1,26 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: half_bridge
+name: 三相半桥
+name_en: Three-phase half bridge
+summary: 每一相上下两只功率管，中点出相线；每相旁边一只吸收电容。
+ports:
+  VBUS: {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  'GH_{}': {kind: signal, dir: in, each: phases, note: 上管栅极}
+  'GL_{}': {kind: signal, dir: in, each: phases, note: 下管栅极}
+  'SW_{}': {kind: power_stage, dir: out, each: phases, note: 半桥中点}
+params:
+  phases: {type: list, note: '相名，例如 [A, B, C]'}
+  fet: {type: string, is_part: true, note: 功率管型号}
+  fet_lib: {type: string, note: 功率管的 KiCad 符号}
+  fet_fp: {type: string, note: 功率管的 KiCad 封装}
+  fet_item: {type: string, note: 功率管的物料编号}
+  c_snub: {type: string, note: 吸收电容，容量/耐压}
+spec: [bus_voltage_v, phase_current_a, phase_current_peak_a]
+envelope:
+  near:
+  - 每相的吸收电容紧靠这一相的上下管，功率回路面积小
+provides: {calculator: true, generator: phase_legs, sim: null, layout_rules: [loop]}
+wiring:
+- {kind: between, name: 吸收电容跨在母线和地之间, parts: C, nets: [VBUS, GND], count: 1}

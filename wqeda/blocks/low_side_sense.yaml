@@ -1,0 +1,42 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: low_side_sense
+name: 下桥电流采样与片内运放
+name_en: Low-side current sensing
+summary: 三相下桥采样电阻，加偏置后进主控片内运放；另带母线电压检测。
+ports:
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  VBUS: {kind: power, dir: in, note: 检测母线电压}
+  VBUS_SNS: {kind: signal, dir: out}
+  N_U: {kind: power_stage, dir: in}
+  N_V: {kind: power_stage, dir: in}
+  N_W: {kind: power_stage, dir: in}
+  ISNS_U: {kind: signal, dir: out}
+  ISNS_V: {kind: signal, dir: out}
+  ISNS_W: {kind: signal, dir: out}
+params:
+  shunt: {type: string, is_part: true, note: 采样电阻型号}
+  ipm: {type: string, is_part: true, note: 功率模块型号（核对过流用）}
+  mcu: {type: string, is_part: true, note: 主控型号（片内运放增益）}
+  gain: {type: number, min: 0, note: 片内运放增益}
+  v_ref: {type: number, unit: V, min: 0, note: ADC 基准}
+  i_trip: {type: number, unit: A, min: 0, note: 过流动作值}
+  r_in: {type: number, unit: Ω, min: 0, note: 偏置网络输入电阻}
+  r_bias: {type: number, unit: Ω, min: 0, note: 偏置电阻}
+spec: [torque_peak_nm, torque_rms_nm]
+envelope:
+  near:
+  - 采样电阻紧靠模块的下桥发射极引脚
+provides: {calculator: true, generator: low_side_sense, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: U 相采样电阻, parts: R, nets: [N_U, GND]}
+- {kind: between, name: V 相采样电阻, parts: R, nets: [N_V, GND]}
+- {kind: between, name: W 相采样电阻, parts: R, nets: [N_W, GND]}
+- {kind: between, name: U 相偏置输入, parts: R, nets: [N_U, ISNS_U]}
+- {kind: between, name: V 相偏置输入, parts: R, nets: [N_V, ISNS_V]}
+- {kind: between, name: W 相偏置输入, parts: R, nets: [N_W, ISNS_W]}
+- {kind: between, name: U 相偏置上拉, parts: R, nets: ['+3V3', ISNS_U]}
+- {kind: between, name: V 相偏置上拉, parts: R, nets: ['+3V3', ISNS_V]}
+- {kind: between, name: W 相偏置上拉, parts: R, nets: ['+3V3', ISNS_W]}
+- {kind: between, name: 母线分压下臂, parts: R, nets: [VBUS_SNS, GND]}

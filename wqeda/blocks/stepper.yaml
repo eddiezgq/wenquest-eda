@@ -1,0 +1,33 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: stepper
+name: 针距步进驱动
+name_en: Stitch-length stepper driver
+summary: 步进电机驱动，独立模式（脉冲 / 方向）。
+ports:
+  '+24V': {kind: power, dir: in}
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  STP_EN: {kind: signal, dir: in, note: 高 = 关断}
+  STP_STEP: {kind: signal, dir: in}
+  STP_DIR: {kind: signal, dir: in}
+  STP_DIAG: {kind: signal, dir: out}
+params:
+  driver: {type: string, is_part: true, note: 驱动芯片型号}
+  v24_tol: {type: number, min: 0, max: 1, note: '24 V 偏差'}
+  i_coil_rms: {type: number, unit: A, min: 0, note: 线圈电流有效值}
+  r_sense: {type: number, unit: Ω, min: 0, note: 采样电阻}
+  r_vref_top: {type: number, unit: Ω, min: 0, note: 基准分压上臂}
+  r_vref_bot: {type: number, unit: Ω, min: 0, note: 基准分压下臂}
+  v_5vout: {type: number, unit: V, min: 0, note: 片内 5 V 输出}
+spec: [v24]
+envelope:
+  near:
+  - 采样电阻、VS 去耦紧靠芯片
+provides: {calculator: true, generator: stepper, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: A 相采样电阻, parts: R, nets: [STP_BRA, GND]}
+- {kind: between, name: B 相采样电阻, parts: R, nets: [STP_BRB, GND]}
+- {kind: between, name: 电荷泵电容, parts: C, nets: [STP_CPO, STP_CPI]}
+- {kind: between, name: 电荷泵储能, parts: C, nets: [STP_VCP, '+24V']}
+- {kind: between, name: 使能上拉：主控没输出时不动, parts: R, nets: ['+3V3', STP_EN]}

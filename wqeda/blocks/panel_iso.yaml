@@ -1,0 +1,26 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: panel_iso
+name: 面板口隔离
+name_en: Isolated panel port
+summary: 人能碰到的面板口：数字隔离、隔离电源、RS-485。
+ports:
+  '+3V3': {kind: power, dir: in}
+  '+5V': {kind: power, dir: in, note: 隔离电源输入}
+  GND: {kind: ground, dir: passive}
+  PNL_TX: {kind: signal, dir: in}
+  PNL_RX: {kind: signal, dir: out}
+params:
+  isolator: {type: string, is_part: true, note: 数字隔离器型号}
+  dcdc: {type: string, is_part: true, note: 隔离电源型号}
+  baud: {type: integer, unit: bit/s, min: 1, note: 通信速率}
+  iso_need_v: {type: number, unit: V, min: 0, note: 要求的隔离电压}
+spec: [bus_voltage_v]
+envelope:
+  near:
+  - 隔离带里不走线、不铺铜
+provides: {calculator: true, generator: panel_iso, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: 总线终端电阻, parts: R, nets: [PNL_A, PNL_B]}
+- {kind: between, name: 总线偏置上拉, parts: R, nets: ['+3V3_ISO', PNL_A]}
+- {kind: between, name: 总线偏置下拉, parts: R, nets: [PNL_B, GND_ISO]}

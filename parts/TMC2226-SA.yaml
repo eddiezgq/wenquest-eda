@@ -1,9 +1,10 @@
 # 两相步进电机驱动。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: true（判定显示“待核对”，不算通过）。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: TMC2226-SA
 maker: ADI / Trinamic
+category: motor_driver
 datasheet:
   title: TMC2226 Datasheet, Power driver for stepper motors
   revision: Rev. 1.06 / 2020-MAY-18
@@ -38,3 +39,36 @@ params:
     condition: RMS motor coil current per coil with duty cycle limit, e.g. 1 s on, 1 s standby
     where: p.72 Operational Range
     checked: true
+pins_source: {where: 'KiCad 9.0.9 官方符号 Driver_Motor:TMC2226-SA；CTRL-LS-器件核对表第 14 行对照规格书逐脚核对', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: 'OB1', type: signal_out}
+- {num: '2', name: 'BRB', type: passive}
+- {num: '3', name: 'VS', type: power_in}
+- {num: '4', name: 'OB2', type: signal_out}
+- {num: '5', name: '/EN', type: signal_in}
+- {num: '6', name: 'GND', type: ground}
+- {num: '7', name: 'CPO', type: signal_in}
+- {num: '8', name: 'CPI', type: signal_in}
+- {num: '9', name: 'VCP', type: passive}
+- {num: '10', name: 'SPREAD', type: signal_in}
+- {num: '11', name: '5VOUT', type: power_out}
+- {num: '12', name: 'MS1_AD0', type: signal_in}
+- {num: '13', name: 'NC', type: passive}
+- {num: '14', name: 'MS2_AD1', type: signal_in}
+- {num: '15', name: 'DIAG', type: signal_out}
+- {num: '16', name: 'INDEX', type: signal_out}
+- {num: '17', name: 'CLK', type: signal_in}
+- {num: '18', name: 'PDN_UART', type: signal_io}
+- {num: '19', name: 'VCC_IO', type: power_in}
+- {num: '20', name: 'STEP', type: signal_in}
+- {num: '21', name: 'VREF', type: passive}
+- {num: '22', name: 'GND', type: passive}
+- {num: '23', name: 'DIR', type: signal_in}
+- {num: '24', name: 'STDBY', type: signal_in}
+- {num: '25', name: 'OA2', type: signal_out}
+- {num: '26', name: 'VS', type: power_in}
+- {num: '27', name: 'BRA', type: passive}
+- {num: '28', name: 'OA1', type: signal_out}
+- {num: '29', name: 'GND', type: passive}
+envelope:
+  footprint: Package_SO:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.75x6.2mm_ThermalVias

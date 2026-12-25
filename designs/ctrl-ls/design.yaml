@@ -1,7 +1,7 @@
-# 平缝机控制器 CTRL-LS 的设计描述（问渠电子 wqeda.design/1；第 159 轮）。
+# 平缝机控制器 CTRL-LS 的设计描述（问渠电子 wqeda.design/1.0；第 159 轮）。
 # spec 规格 → blocks 功能块（计算器出计算书：python3 -m wqeda.calcbook）→ circuit 电路（159d1：生成器展开原理图）→ board 板子（159d2）。
 # 示例设计，未经硬件验证，不能直接投产。器件为示例选型（factory/designs/ctrl-ls/parts.yaml，都在立创核实过型号）。
-format: wqeda.design/1
+format: wqeda.design/1.0
 name: CTRL-LS
 rev: A
 title: 平缝机控制器（单相 110–250 V，功率因数校正 + 智能功率模块）
@@ -50,15 +50,22 @@ blocks:
   name_en: AC input, inrush and rectifier
   units:
   - type: ac_input
+    id: ac_input
+    ports: {L_R: L_R, N_C: N_C, '+15V': '+15V', GND: GND, VB_OK: VB_OK}
     params: {fuse: 0215010.MXP, ntc: B57364S0259M000, mov: B72214S0271K101, x_cap: BFC233920474, relay: G5LE-1-E DC12,
              cmc: 8118-RC, relay_coil_v: 12, relay_coil_series_ohm: 82, fuse_clip: XC-5X20-9A}
   - type: bridge
+    id: bridge
+    ports: {L_R: L_R, N_C: N_C, VRECT: VRECT, RECT_N: RECT_N}
     params: {bridge: GBU1006, ntc: B57364S0259M000}
 - key: pfc
   name: 功率因数校正与母线
   name_en: PFC and DC bus
   units:
   - type: pfc_boost
+    id: pfc_boost
+    ports: {VRECT: VRECT, RECT_N: RECT_N, L_R: L_R, N_C: N_C, '+15V': '+15V', GND: GND, VBUS: VBUS, PFC_OFF: PFC_OFF,
+       VB_OK: VB_OK}
     params: {controller: ICE3PCS01G, fet: IPW60R060P7, diode: C3D06060A, cap: 500MXH330MEFCSN30X50, n_caps: 3, f_sw: 65000,
              ripple_ratio: 0.3, pcl_margin: 1.2, core: ETD59-N87, r_shunt: 10m, v_holdup_min: 300, r_vs_bottom: 20k, dv_bus_max: 20, t_hold_min_s: 0.02}
 - key: aux
@@ -66,6 +73,8 @@ blocks:
   name_en: Auxiliary supply
   units:
   - type: flyback_aux
+    id: flyback_aux
+    ports: {VBUS: VBUS, GND: GND, '+24V': '+24V', '+15V': '+15V', '+5V': '+5V', '+3V3': '+3V3'}
     params:
       ic: TOP266KG
       out_diode: ES3D
@@ -88,8 +97,14 @@ blocks:
   name_en: Spindle servo inverter and current sensing
   units:
   - type: ipm_inverter
+    id: ipm_inverter
+    ports: {VBUS: VBUS, '+15V': '+15V', '+3V3': '+3V3', GND: GND, IPM_SD: IPM_SD, IPM_T: IPM_T, PWM_UH: PWM_UH,
+       PWM_UL: PWM_UL, PWM_VH: PWM_VH, PWM_VL: PWM_VL, PWM_WH: PWM_WH, PWM_WL: PWM_WL, N_U: N_U, N_V: N_V, N_W: N_W}
     params: {ipm: STGIPS14K60T, f_pwm: 16000, m_index: 0.9, cos_phi: 0.9, t_dead: 1.0e-6}
   - type: low_side_sense
+    id: low_side_sense
+    ports: {'+3V3': '+3V3', GND: GND, VBUS: VBUS, VBUS_SNS: VBUS_SNS, N_U: N_U, N_V: N_V, N_W: N_W, ISNS_U: ISNS_U,
+       ISNS_V: ISNS_V, ISNS_W: ISNS_W}
     params: {shunt: WSLT2512R0250FEA, ipm: STGIPS14K60T, gain: 8, v_ref: 3.3, i_trip: 7.5, r_in: 1000, r_bias: 15000,
              mcu: STM32G431CBT6}
 - key: act
@@ -97,15 +112,29 @@ blocks:
   name_en: Solenoids and stepper
   units:
   - type: solenoid_drive
+    id: solenoid_drive
+    ports: {'+24V': '+24V', '+15V': '+15V', '+3V3': '+3V3', GND: GND, SOL_TRIM: SOL_TRIM, SOL_WIPE: SOL_WIPE,
+       SOL_REV: SOL_REV, SOL_FOOT: SOL_FOOT}
     params: {fet: BSC040N08NS5, tvs: SMBJ24A, diode: ES3D, v24_tol: 0.1, coil_r: 8, coil_l: 0.02, t_off_max: 0.003,
              channels: [[剪线, SOL_TRIM], [拨线, SOL_WIPE], [倒缝, SOL_REV], [抬压脚, SOL_FOOT]]}
   - type: stepper
+    id: stepper
+    ports: {'+24V': '+24V', '+3V3': '+3V3', GND: GND, STP_EN: STP_EN, STP_STEP: STP_STEP, STP_DIR: STP_DIR,
+       STP_DIAG: STP_DIAG}
     params: {driver: TMC2226-SA, v24_tol: 0.1, i_coil_rms: 1.0, r_sense: 0.12, r_vref_top: 22000, r_vref_bot: 10000, v_5vout: 5.0}
 - key: io
   name: 主控与传感器输入
   name_en: MCU and sensor inputs
   units:
   - type: mcu_core
+    id: mcu_core
+    ports: {'+3V3': '+3V3', GND: GND, HALL_U_F: HALL_U_F, HALL_V_F: HALL_V_F, HALL_W_F: HALL_W_F, OSC_IN: OSC_IN,
+       OSC_OUT: OSC_OUT, NRST: NRST, VBUS_SNS: VBUS_SNS, ISNS_U: ISNS_U, PNL_TX: PNL_TX, PNL_RX: PNL_RX,
+       IPM_T: IPM_T, SOL_TRIM: SOL_TRIM, ENC_Z_F: ENC_Z_F, ISNS_V: ISNS_V, ISNS_W: ISNS_W, PEDAL: PEDAL,
+       STP_DIAG: STP_DIAG, PNL_DE_NC: PNL_DE_NC, STP_EN: STP_EN, IPM_SD: IPM_SD, PWM_UL: PWM_UL, PWM_VL: PWM_VL,
+       PWM_WL: PWM_WL, PWM_UH: PWM_UH, PWM_VH: PWM_VH, PWM_WH: PWM_WH, SOL_WIPE: SOL_WIPE, SOL_REV: SOL_REV,
+       SWDIO: SWDIO, SWCLK: SWCLK, SOL_FOOT: SOL_FOOT, VB_OK_SNS: VB_OK_SNS, STP_STEP: STP_STEP, STP_DIR: STP_DIR,
+       ENC_A_F: ENC_A_F, ENC_B_F: ENC_B_F, BOOT0: BOOT0, PFC_OFF: PFC_OFF}
     params:
       mcu: STM32G431CBT6
       mcu_note: 主控（沿用关节驱动板）：TIM1 三相互补 PWM、片内运放采三相电流、ADC 测母线与模块温度、TIM4 编码器、USART2 面板口、TIM3 步进脉冲
@@ -166,18 +195,25 @@ blocks:
       c_stray_pf: 5
       required_nets: [ISNS_U, ISNS_V, ISNS_W, VBUS_SNS, IPM_SD, IPM_T, PWM_UH, PWM_UL, PWM_VH, PWM_VL, PWM_WH, PWM_WL, SWDIO, SWCLK, NRST]
   - type: sensor_inputs
+    id: sensor_inputs
+    ports: {'+5V': '+5V', '+3V3': '+3V3', GND: GND, PEDAL: PEDAL, ENC_A_F: ENC_A_F, ENC_B_F: ENC_B_F, ENC_Z_F: ENC_Z_F,
+       HALL_U_F: HALL_U_F, HALL_V_F: HALL_V_F, HALL_W_F: HALL_W_F}
     params: {r_pullup: 2200, r_filter: 1000, c_filter: 2.2e-10, encoder_lines: 2500, fc_margin: 2.0, pedal_v_max: 4.5}
 - key: comm
   name: 面板口
   name_en: Panel port
   units:
   - type: panel_iso
+    id: panel_iso
+    ports: {'+3V3': '+3V3', '+5V': '+5V', GND: GND, PNL_TX: PNL_TX, PNL_RX: PNL_RX}
     params: {isolator: ADUM1201ARZ-RL7, dcdc: B0505S-1WR2, baud: 115200, iso_need_v: 1500}
 - key: thermal
   name: 散热
   name_en: Heatsink
   units:
   - type: heatsink
+    id: heatsink
+    ports: {}
     params: {r_cs: 0.5, r_sa_selected: 0.9, heatsink: SK47-150-SA}   # 159h：散热器定型号（热阻取 eda/parts/SK47-150-SA.yaml）
 circuit:
   generate: [ac_input, bridge, pfc_boost, flyback_aux, ipm_inverter, low_side_sense, solenoid_drive, stepper, mcu_core, sensor_inputs,

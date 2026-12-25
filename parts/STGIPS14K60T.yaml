@@ -1,9 +1,10 @@
 # 智能功率模块（三相逆变，内带驱动、自举二极管、热敏电阻）。平缝机控制器 CTRL-LS（第 159 轮）。
 # 数值摘自厂家规格书；经立创转存的同一份 PDF 用网页工具读出文字录入，未逐页对照原图，checked: true（判定显示“待核对”，不算通过）。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: STGIPS14K60T
 maker: STMicroelectronics
+category: ipm
 datasheet:
   title: STGIPS14K60T SLLIMM small low-loss intelligent molded module IPM, 3-phase inverter, 14 A, 600 V, Datasheet - production data
   revision: DocID018534 Rev 5, April 2015
@@ -35,3 +36,32 @@ params:
   ntc_r25: {value: 4700, unit: Ω, kind: typ, condition: "NTC resistance, T = 25 °C", where: p.11 Table 13, checked: true}
   ntc_b: {value: 3950, unit: K, kind: typ, condition: "NTC B-constant, 25 … 85 °C", where: p.11 Table 13, checked: true}
   v_iso: {value: 2500, unit: V, kind: abs_max, condition: "isolation withstand voltage pins to heatsink plate, AC, 60 s", where: p.5 Table 5, checked: true}
+pins_source: {where: 'KiCad 9.0.9 官方符号 Transistor_Power_Module:STGIPS14K60T；CTRL-LS-器件核对表第 11 行对照规格书逐脚核对', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: 'OUTU', type: signal_out}
+- {num: '2', name: 'VBOOTU', type: passive}
+- {num: '3', name: '/LINU', type: signal_in}
+- {num: '4', name: 'HINU', type: signal_in}
+- {num: '5', name: 'VCC', type: power_in}
+- {num: '6', name: 'OUTV', type: signal_out}
+- {num: '7', name: 'VBOOTV', type: passive}
+- {num: '8', name: 'GND', type: ground}
+- {num: '9', name: '/LINV', type: signal_in}
+- {num: '10', name: 'HINV', type: signal_in}
+- {num: '11', name: 'OUTW', type: signal_out}
+- {num: '12', name: 'VBOOTW', type: passive}
+- {num: '13', name: '/LINW', type: signal_in}
+- {num: '14', name: 'HINW', type: signal_in}
+- {num: '15', name: '/SD', type: signal_in}
+- {num: '16', name: 'T1', type: passive}
+- {num: '17', name: 'NW', type: passive}
+- {num: '18', name: 'W', type: passive}
+- {num: '19', name: 'P', type: passive}
+- {num: '20', name: 'NV', type: passive}
+- {num: '21', name: 'V', type: passive}
+- {num: '22', name: 'P', type: passive}
+- {num: '23', name: 'NU', type: passive}
+- {num: '24', name: 'U', type: passive}
+- {num: '25', name: 'P', type: passive}
+envelope:
+  footprint: Transistor_Power_Module:ST_SDIP-25L

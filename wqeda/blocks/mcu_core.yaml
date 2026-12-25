@@ -1,0 +1,30 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: mcu_core
+name: MCU 最小系统与烧录口
+name_en: MCU core and programming port
+summary: 主控芯片、去耦、复位、启动脚、晶振和烧录点。
+ports:
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  '{}': {kind: signal, dir: io, each: pin_map, note: 按引脚分配表接的信号}
+params:
+  mcu: {type: string, is_part: true, note: 主控型号}
+  mcu_note: {type: string, note: 物料说明}
+  pin_map: {type: map, note: 引脚号 → 网络}
+  xtal: {type: string, note: 晶振标注}
+  xtal_part: {type: string, is_part: true, required: false, note: 晶振型号}
+  c_load: {type: string, unit: F, note: 晶振负载电容}
+  c_stray_pf: {type: number, unit: pF, min: 0, required: false, note: 杂散电容（设计取值）}
+  required_nets: {type: list, required: false, note: 必须接到主控的信号}
+spec: []
+envelope:
+  near:
+  - 每只去耦电容紧靠它的电源脚
+  - 晶振和负载电容紧靠晶振脚
+provides: {calculator: true, generator: mcu_core, sim: null, layout_rules: [near]}
+wiring:
+- {kind: between, name: 复位脚滤波电容, parts: C, nets: [NRST, GND]}
+- {kind: between, name: 启动脚下拉, parts: R, nets: [BOOT0, GND]}
+- {kind: between, name: 晶振负载电容（输入端）, parts: C, nets: [OSC_IN, GND]}
+- {kind: between, name: 晶振负载电容（输出端）, parts: C, nets: [OSC_OUT, GND]}

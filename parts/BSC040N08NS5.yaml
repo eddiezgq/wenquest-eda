@@ -1,7 +1,8 @@
 # 功率 MOSFET。数值摘自厂家规格书；checked: false = 待核对（录入时经网页工具读取，未逐页对照 PDF），判定显示“待核对”，不算通过。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: BSC040N08NS5
 maker: Infineon
+category: mosfet
 datasheet:
   title: BSC040N08NS5 OptiMOS 5 Power-Transistor, 80 V, Final Data Sheet
   revision: Rev. 2.2, 2020-05-15
@@ -17,3 +18,12 @@ params:
   qsw: {value: 15.0e-9, unit: C, kind: typ, condition: "switching charge Q_sw, V_DD = 40 V, I_D = 50 A, V_GS = 0 … 10 V", where: p.4 Table 6, checked: false}
   v_plateau: {value: 4.8, unit: V, kind: typ, condition: "gate plateau voltage, V_DD = 40 V, I_D = 50 A", where: p.4 Table 6, checked: false}
   rg_int: {value: 1.1, unit: Ω, kind: typ, condition: "gate resistance R_G (max 1.7)", where: p.4 Table 4, checked: false}
+pins_source: {where: 'KiCad 9.0.9 官方符号 Transistor_FET:BSC040N08NS5；没对照规格书', checked: false}
+pins:
+- {num: '1', name: 'S', type: passive}
+- {num: '2', name: 'S', type: passive}
+- {num: '3', name: 'S', type: passive}
+- {num: '4', name: 'G', type: signal_in}
+- {num: '5', name: 'D', type: passive}
+envelope:
+  footprint: Package_TO_SOT_SMD:TDSON-8-1

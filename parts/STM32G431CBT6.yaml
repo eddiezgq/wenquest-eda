@@ -1,7 +1,8 @@
 # MCU STM32G431CB。数值摘自厂家规格书；checked: false = 待核对。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: STM32G431CBT6
 maker: STMicroelectronics
+category: mcu
 datasheet:
   title: STM32G431x6/x8/xB (DS12589)
   revision: Rev 6, 2021-10
@@ -17,3 +18,55 @@ params:
     where: AN5306 Rev 2, section 4.4.1 p.24
     url: https://www.st.com/resource/en/application_note/dm00605707-operational-amplifier-opamp-usage-in-stm32g4-series-stmicroelectronics.pdf
     checked: false
+pins_source: {where: 'KiCad 9.0.9 官方符号 MCU_ST_STM32G4:STM32G431CBTx；没对照规格书', checked: false}
+pins:
+- {num: '1', name: 'VBAT', type: power_in}
+- {num: '2', name: 'PC13', type: signal_io}
+- {num: '3', name: 'PC14', type: signal_io}
+- {num: '4', name: 'PC15', type: signal_io}
+- {num: '5', name: 'PF0', type: signal_io}
+- {num: '6', name: 'PF1', type: signal_io}
+- {num: '7', name: 'PG10', type: signal_io}
+- {num: '8', name: 'PA0', type: signal_io}
+- {num: '9', name: 'PA1', type: signal_io}
+- {num: '10', name: 'PA2', type: signal_io}
+- {num: '11', name: 'PA3', type: signal_io}
+- {num: '12', name: 'PA4', type: signal_io}
+- {num: '13', name: 'PA5', type: signal_io}
+- {num: '14', name: 'PA6', type: signal_io}
+- {num: '15', name: 'PA7', type: signal_io}
+- {num: '16', name: 'PB0', type: signal_io}
+- {num: '17', name: 'PB1', type: signal_io}
+- {num: '18', name: 'PB2', type: signal_io}
+- {num: '19', name: 'VSSA', type: ground}
+- {num: '20', name: 'VREF+', type: signal_in}
+- {num: '21', name: 'VDDA', type: power_in}
+- {num: '22', name: 'PB10', type: signal_io}
+- {num: '23', name: 'VSS', type: ground}
+- {num: '24', name: 'VDD', type: power_in}
+- {num: '25', name: 'PB11', type: signal_io}
+- {num: '26', name: 'PB12', type: signal_io}
+- {num: '27', name: 'PB13', type: signal_io}
+- {num: '28', name: 'PB14', type: signal_io}
+- {num: '29', name: 'PB15', type: signal_io}
+- {num: '30', name: 'PA8', type: signal_io}
+- {num: '31', name: 'PA9', type: signal_io}
+- {num: '32', name: 'PA10', type: signal_io}
+- {num: '33', name: 'PA11', type: signal_io}
+- {num: '34', name: 'PA12', type: signal_io}
+- {num: '35', name: 'VSS', type: passive}
+- {num: '36', name: 'VDD', type: power_in}
+- {num: '37', name: 'PA13', type: signal_io}
+- {num: '38', name: 'PA14', type: signal_io}
+- {num: '39', name: 'PA15', type: signal_io}
+- {num: '40', name: 'PB3', type: signal_io}
+- {num: '41', name: 'PB4', type: signal_io}
+- {num: '42', name: 'PB5', type: signal_io}
+- {num: '43', name: 'PB6', type: signal_io}
+- {num: '44', name: 'PB7', type: signal_io}
+- {num: '45', name: 'PB8', type: signal_io}
+- {num: '46', name: 'PB9', type: signal_io}
+- {num: '47', name: 'VSS', type: passive}
+- {num: '48', name: 'VDD', type: power_in}
+envelope:
+  footprint: Package_QFP:LQFP-48_7x7mm_P0.5mm

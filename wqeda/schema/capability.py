@@ -4,10 +4,11 @@
 
 from __future__ import annotations
 
-from .design import DesignError, read_yaml
+from . import structure
+from .design import DesignError, format_problem, read_yaml
 
-FORMAT = "wqeda.capability/1"
-# 认识的项：键 → (中文名, 单位)。新项先加在这里，检查才能用
+FORMAT = "wqeda.capability/1.0"
+# 认识的项：键 → (中文名, 单位)。新项先加在格式文件和这里，检查才能用
 ITEMS = {
     "track_min_mm": ("最小线宽", "mm"),
     "space_min_mm": ("最小线距", "mm"),
@@ -21,26 +22,18 @@ ITEMS = {
     "pitch_min_mm": ("能贴的最小引脚间距", "mm"),  # 第 112 轮
     "fine_pitch_mm": ("细间距门槛（小于它要特别注意钢网和检测）", "mm"),
     "pad_min_mm": ("最小焊盘（短边）", "mm"),
+    "layers_max": ("最多层数", "层"),  # E1
+    "copper_oz_max": ("最大铜厚", "oz"),
+    "thickness_mm": ("能做的板厚 [最薄, 最厚]", "mm"),
 }
 
 
 def validate(doc):
-    p = []
-    if not isinstance(doc, dict) or doc.get("format") != FORMAT:
-        return ["format 应为 {}".format(FORMAT)]
-    if not isinstance(doc.get("factory"), str) or not doc["factory"]:
-        p.append("缺 factory（工厂名）")
-    for k, v in (doc.get("pcb") or {}).items():
-        if k not in ITEMS:
-            p.append("不认识的工艺能力项 {}".format(k))
-        elif v is None:
-            continue
-        elif k.startswith("board_"):
-            if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) and x > 0 for x in v)):
-                p.append("{} 应是 [长, 宽]".format(k))
-        elif not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0:
-            p.append("{} 应是正数".format(k))
-    return p
+    if not isinstance(doc, dict):
+        return ["工艺能力表应是一个映射（mapping）"]
+    if doc.get("format") != FORMAT:
+        return [format_problem(doc, FORMAT)]
+    return structure.check("capability", doc)
 
 
 def load(path):
@@ -52,7 +45,14 @@ def load(path):
 
 
 def value(cap, key):
-    """取一项能力值；没填返回 None（= 未知）"""
+    """取一项能力值；没填返回 None（= 未知）。单项可以另写出处：{value, source, date}"""
     if key not in ITEMS:
         raise KeyError(key)
-    return (cap.get("pcb") or {}).get(key)
+    v = (cap.get("pcb") or {}).get(key)
+    return v["value"] if isinstance(v, dict) else v
+
+
+def source(cap, key):
+    """这一项的出处：单项写了用单项的，没写用整张表的"""
+    v = (cap.get("pcb") or {}).get(key)
+    return v["source"] if isinstance(v, dict) else cap.get("source", "")

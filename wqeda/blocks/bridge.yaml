@@ -1,0 +1,23 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: bridge
+name: 整流桥
+name_en: Bridge rectifier
+summary: 整流桥和整流后的高频旁路电容。
+ports:
+  L_R: {kind: power_stage, dir: in}
+  N_C: {kind: power_stage, dir: in}
+  VRECT: {kind: power_stage, dir: out, note: 整流正}
+  RECT_N: {kind: power_stage, dir: out, note: 整流负（经采样电阻到地）}
+params:
+  bridge: {type: string, is_part: true, note: 整流桥型号}
+  ntc: {type: string, is_part: true, note: 限流热敏电阻型号（算浪涌用）}
+spec: [vin_max_vac, vin_min_vac, line_tolerance]
+envelope:
+  near:
+  - 整流桥贴散热器
+provides: {calculator: true, generator: bridge, sim: null, layout_rules: []}
+wiring:
+- {kind: pin, name: 正输出, param: bridge, pin: '1', net: VRECT}
+- {kind: pin, name: 负输出, param: bridge, pin: '4', net: RECT_N}
+- {kind: between, name: 高频旁路电容, parts: C, nets: [VRECT, RECT_N]}

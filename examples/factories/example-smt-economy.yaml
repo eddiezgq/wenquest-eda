@@ -1,6 +1,7 @@
-# 第二家演示工厂（第 112 轮）：经济线，设备旧一些、只接常规件。问渠电子 wqeda.capability/1。
+# 第二家演示工厂（第 112 轮）：经济线，设备旧一些、只接常规件。问渠电子 wqeda.capability/1.0。
 # 工厂是虚构的；数值都是示例值，不是任何标准或真实工厂的值。用来演示同一份资料包在不同工厂查出不同问题。
-format: wqeda.capability/1
+format: wqeda.capability/1.0
+source: 示例值
 factory: 示例贴片厂·经济线（Example SMT Economy Line，虚构）
 fictional: true
 example_values: true

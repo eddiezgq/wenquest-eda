@@ -1,9 +1,10 @@
 # 浪涌限流热敏电阻（S364，2.5 Ω）。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: true（判定显示“待核对”，不算通过）。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: B57364S0259M000
 maker: TDK
+category: ntc
 datasheet:
   title: NTC thermistors for inrush current limiting, Series/Type S364/**/M**, B57364S0***M0**
   revision: 'Date: 2021-04-22, Version a'
@@ -44,3 +45,5 @@ params:
     condition: R_min at I_max, 25 °C
     where: p.4 Table 1
     checked: true
+envelope:
+  footprint: wq:NTC_Disc_D21.0mm_W7.0mm_P7.5mm_TDK_S364

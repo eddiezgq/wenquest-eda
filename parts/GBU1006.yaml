@@ -1,9 +1,10 @@
 # 整流桥（LGE 鲁光）。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: true（判定显示“待核对”，不算通过）。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: GBU1006
 maker: LGE (Luguang)
+category: bridge
 datasheet:
   title: GBU1001 - GBU1007 Single Phase 10.0 AMP. Glass Passivated Bridge Rectifiers
   revision: 'Version: A06'
@@ -58,3 +59,11 @@ params:
     condition: operating temperature range -55 … +150 °C
     where: p.1 Maximum Ratings
     checked: true
+pins_source: {where: '规格书引脚图，见 CTRL-LS-器件核对表第 8 行', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: '+', type: power_stage}
+- {num: '2', name: '~', type: power_stage}
+- {num: '3', name: '~', type: power_stage}
+- {num: '4', name: '-', type: power_stage}
+envelope:
+  footprint: wq:Diode_Bridge_GBU_D1.8mm
