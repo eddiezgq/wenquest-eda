@@ -21,7 +21,8 @@ from ..blocks import docs as block_docs
 from . import board as _board
 from . import structure
 
-DESIGN_FORMAT = "wqeda.design/1.0"
+DESIGN_FORMAT = "wqeda.design/1.1"  # 新写的用它；1.0 照旧能读（ADR-0009）
+DESIGN_FORMATS = ("wqeda.design/1.0", DESIGN_FORMAT)
 VARIANT_FORMAT = "wqeda.variant/1.0"
 OLD = {"wqeda.design/1", "wqeda.variant/1", "wqeda.part/1", "wqeda.capability/1"}
 SIDES = ("F", "B")
@@ -76,7 +77,7 @@ def validate_design(doc):
     p = []
     if not isinstance(doc, dict):
         return ["设计描述应是一个映射（mapping）"]
-    if doc.get("format") != DESIGN_FORMAT:
+    if doc.get("format") not in DESIGN_FORMATS:
         p.append(format_problem(doc, DESIGN_FORMAT))
     for key in ("name", "spec", "blocks", "circuit", "board"):
         if key not in doc:
@@ -84,6 +85,15 @@ def validate_design(doc):
     if p:
         return p
     return _with_structure("design", doc, lambda: _cross_design(doc))
+
+
+def _inner_clashes(doc):
+    if not (doc.get("circuit") or {}).get("generate"):
+        return []
+    try:
+        return blocks.inner_clashes(doc)
+    except (ValueError, KeyError, TypeError):
+        return []  # 展开本身有错，后面会报
 
 
 def _with_structure(name, doc, cross):
@@ -116,6 +126,8 @@ def _cross_design(doc):
         p.append("单元编号重复：{}".format("、".join(sorted({str(i) for i in ids if ids.count(i) > 1}))))
     for u in units:
         p += block_docs.check_unit(u, units)
+    if not p:
+        p += _inner_clashes(doc)
     c = doc["circuit"]
     parts = c.get("parts") or []
     gen = []

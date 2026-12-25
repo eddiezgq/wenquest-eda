@@ -59,7 +59,7 @@ def build(template):
     by_type = blocks.by_type(template)
     units = []
     for t, prm in PARAMS.items():
-        cur = by_type[t]["params"]
+        cur = by_type[t][0]["params"]
         units.append(
             {
                 "type": t,
