@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from . import common, control, ctrl, drive, mains, power, servo
+from . import common, control, ctrl, drive, io24, mains, power, servo
 
 CALCULATORS = {
     "bus_input": power.calc_bus_input,
@@ -32,6 +32,13 @@ CALCULATORS = {
     "panel_iso": servo.calc_panel_iso,
     "sensor_inputs": ctrl.calc_sensor_inputs,
     "heatsink": mains.calc_heatsink,
+    # E3：主控通信板
+    "dc_input": io24.calc_dc_input,
+    "buck": io24.calc_buck,
+    "ldo": io24.calc_ldo,
+    "rs485": io24.calc_rs485,
+    "dio_in24": io24.calc_dio_in24,
+    "dio_out_low": io24.calc_dio_out_low,
 }
 NAMES = {
     "bus_input": ("母线输入与电压检测", "DC bus input and voltage sensing"),
@@ -54,6 +61,12 @@ NAMES = {
     "panel_iso": ("面板口隔离", "Isolated panel port"),
     "heatsink": ("散热器", "Heatsink"),
     "sensor_inputs": ("编码器、霍尔与脚踏输入", "Encoder, Hall and pedal inputs"),
+    "dc_input": ("24 V 直流输入", "24 V DC input"),
+    "buck": ("单级降压", "Buck converter"),
+    "ldo": ("线性稳压", "Linear regulator"),
+    "rs485": ("双向 RS-485", "Half-duplex RS-485"),
+    "dio_in24": ("24 V 数字输入", "24 V digital inputs"),
+    "dio_out_low": ("低边数字输出", "Low-side digital outputs"),
 }
 # 单个单元的生成器；phase_legs 一次用三个单元（半桥、驱动、采样）
 GENERATORS = {
@@ -74,6 +87,13 @@ GENERATORS = {
     "stepper": ctrl.gen_stepper,
     "panel_iso": ctrl.gen_panel_iso,
     "sensor_inputs": ctrl.gen_sensor_inputs,
+    # E3：主控通信板
+    "dc_input": io24.gen_dc_input,
+    "buck": io24.gen_buck,
+    "ldo": io24.gen_ldo,
+    "rs485": io24.gen_rs485,
+    "dio_in24": io24.gen_dio_in24,
+    "dio_out_low": io24.gen_dio_out_low,
 }
 MULTI = {"phase_legs": (drive.gen_phase_legs, ("half_bridge", "gate_drive", "current_sense"))}
 SIM = {"current_sense": "sense", "gate_drive": "gate", "bus_input": "bus", "encoder": "encoder"}

@@ -14,11 +14,12 @@ params:
   xcvr: {type: string, is_part: true, note: 收发器型号}
   r_term: {type: number, unit: Ω, min: 0, note: 终端电阻}
   z_cable: {type: number, unit: Ω, min: 0, note: 电缆特性阻抗}
+  esd: {type: string, is_part: true, required: false, note: 总线防静电器件型号，不写就不放}
 spec: []
 envelope:
   near:
   - 收发器靠近接插件，总线两根线等长并行
-provides: {calculator: true, generator: can, sim: null, layout_rules: [near]}
+provides: {calculator: true, generator: can, sim: can, layout_rules: [near]}
 wiring:
 - {kind: between, name: 总线终端电阻, parts: R, nets: [CANH, CANL]}
 - {kind: pin, name: 发送脚, param: xcvr, pin: '1', net: CAN_TXD}

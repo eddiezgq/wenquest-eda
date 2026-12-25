@@ -1,0 +1,34 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: dio_in24
+name: 24 V 数字输入
+name_en: 24 V digital inputs
+summary: 多路 24 V 输入：分压、滤波、N 沟道管反相到 3.3 V。有电时输出为低。
+ports:
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  'DI_{}': {kind: signal, dir: out, each: channels, note: 给主控，低 = 有输入}
+params:
+  channels: {type: list, note: '各路的名字，例如 ["1", "2"]'}
+  r_top: {type: string, note: 分压上臂}
+  r_bottom: {type: string, note: 分压下臂}
+  r_pullup: {type: string, note: 输出上拉}
+  c_filter: {type: string, note: 滤波电容}
+  fet: {type: string, is_part: true, note: N 沟道管型号}
+  v_on_min: {type: number, unit: V, min: 0, note: 高于它一定认成有（示例值）}
+  v_off_max: {type: number, unit: V, min: 0, note: 低于它一定认成无（示例值）}
+  v_th_nom: {type: number, unit: V, min: 0, note: 算响应时间用的门限（设计取值）}
+  t_on_max_s: {type: number, unit: s, min: 0, note: 要求的响应时间}
+spec: [vin_v, vin_max_v]
+envelope:
+  near:
+  - 分压和滤波靠近端子
+provides: {calculator: true, generator: dio_in24, sim: dio_in24, layout_rules: []}
+wiring:
+- {kind: between, name: 分压上臂, parts: R, nets: ['IN_{}', 'DG_{}'], each: channels}
+- {kind: between, name: 分压下臂, parts: R, nets: ['DG_{}', GND], each: channels}
+- {kind: between, name: 滤波电容, parts: C, nets: ['DG_{}', GND], each: channels}
+- {kind: between, name: 输出上拉, parts: R, nets: ['+3V3', 'DI_{}'], each: channels}
+- {kind: pin, name: 管子栅极, param: fet, pin: '1', net: 'DG_{}', each: channels}
+- {kind: pin, name: 管子源极接地, param: fet, pin: '2', net: GND, each: channels}
+- {kind: pin, name: 管子漏极到主控, param: fet, pin: '3', net: 'DI_{}', each: channels}

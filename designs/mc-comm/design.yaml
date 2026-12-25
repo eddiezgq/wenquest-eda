@@ -1,0 +1,154 @@
+# 主控通信板 MC-COMM 的设计描述（E3）：多关节机器人的主站，CAN 带关节驱动板，两路 RS-485 接上位机和仪表。
+# 数值都是示例值；器件数据没录的，判定是“未知”，不编。示例设计，未经硬件验证，不能直接投产。
+format: wqeda.design/1.1
+name: MC-COMM
+rev: A
+title: null
+notice: 示例设计，未经硬件验证，不能直接投产。器件为示例选型。
+spec:
+  example_values: true
+  vin_v: 24.0
+  vin_max_v: 30.0        # 24 V 电源偏高加浪涌前的上限，示例值
+  i_in_a: 0.3            # 板子自己的用电，不含数字输出的负载（负载从 DO 端子另接电源）
+  ambient_c: 50.0
+  target_factory: null
+  acceptance_class: null
+  notes:
+  - 规格由 Eddie 2026-12-25 15:40 确认（E3 细则决定 1），具体数值是示例值
+  - derating 是降额规则，示例值；企业按自己的设计规范填
+  derating: {capacitor: 1.25, diode: 1.25, mosfet: 1.25, sense_headroom: 1.05, fuse: 1.25}
+blocks:
+- key: power
+  name: 24 V 输入与电源
+  name_en: 24 V input and supplies
+  units:
+  - type: dc_input
+    id: dc_input
+    ports: {VIN: +24V, GND: GND}
+    params: {fuse: 1A, d_reverse: 60V 2A, vf_reverse: 0.5, tvs: SMBJ30A, c_bulk: 100u/50V, c_hf: 2.2u/100V, v_after_max: 60.0,
+             v_hold_min: 9.0, t_hold_min_s: 0.002}
+  - type: buck
+    id: buck_5v
+    ports: {VIN: +24V, VOUT: +5V, GND: GND}
+    params: {chip: LMR16006YQ, v_out: 5.0, f_sw_mhz: 2.1, ripple_ratio: 0.3, i_out_a: 0.5, v_ref: 0.765, r_fb_bottom: 10k,
+             c_in: 2.2u/100V, c_out: 22u/25V, d_freewheel: 60V 1A}
+  - type: ldo
+    id: ldo_3v3
+    ports: {VIN: +5V, VOUT: +3V3, GND: GND}
+    params: {chip: AMS1117-3.3, v_in: 5.0, v_out: 3.3, i_out_a: 0.15, i_step_a: 0.1, t_react_s: 5.0e-6, c_in: 10u/25V, c_out: 22u/25V}
+  notes:
+  - 24 V 经保险丝、防反接二极管进板，浪涌管钳位；降压到 5 V，再线性稳压到 3.3 V
+- key: mcu
+  name: 主控与烧录口
+  name_en: MCU and programming
+  units:
+  - type: mcu_core
+    id: mcu_core
+    ports: {+3V3: +3V3, GND: GND, OSC_IN: OSC_IN, OSC_OUT: OSC_OUT, NRST: NRST, SWDIO: SWDIO, SWCLK: SWCLK, BOOT0: BOOT0,
+            CAN_TXD: CAN_TXD, CAN_RXD: CAN_RXD, TX1: TX1, RX1: RX1, DE1: DE1, TX2: TX2, RX2: RX2, DE2: DE2,
+            DI_1: DI_1, DI_2: DI_2, DI_3: DI_3, DI_4: DI_4, DI_5: DI_5, DI_6: DI_6, DI_7: DI_7, DI_8: DI_8,
+            DO_1: DO_1, DO_2: DO_2, DO_3: DO_3, DO_4: DO_4, DO_5: DO_5, DO_6: DO_6, DO_7: DO_7, DO_8: DO_8}
+    params:
+      mcu: STM32G431CBT6
+      mcu_note: 主站 MCU（示例选型，和关节驱动板同一颗）：FDCAN1 带关节，USART1、USART3 各接一路 RS-485
+      required_nets: [CAN_TXD, CAN_RXD, TX1, RX1, DE1, TX2, RX2, DE2, SWDIO, SWCLK, NRST]
+      pin_map:
+        '1': +3V3
+        '5': OSC_IN
+        '6': OSC_OUT
+        '7': NRST
+        '8': DI_1
+        '9': DI_2
+        '10': DI_3
+        '11': DI_4
+        '12': DI_5
+        '13': DI_6
+        '14': DI_7
+        '15': DI_8
+        '16': DO_1
+        '17': DO_2
+        '18': DO_3
+        '19': GND
+        '20': +3V3
+        '21': +3V3
+        '22': TX2
+        '23': GND
+        '24': +3V3
+        '25': RX2
+        '26': DO_4
+        '27': DO_5
+        '28': DE2
+        '29': DO_6
+        '30': DO_7
+        '31': TX1
+        '32': RX1
+        '33': CAN_RXD
+        '34': CAN_TXD
+        '35': GND
+        '36': +3V3
+        '37': SWDIO
+        '38': SWCLK
+        '42': DO_8
+        '43': DE1
+        '45': BOOT0
+        '47': GND
+        '48': +3V3
+      xtal: 8MHz
+      xtal_part: CF4008M00012001
+      c_load: 15p
+      c_stray_pf: 5
+  notes: [STM32G431CBT6（示例选型）]
+- key: comm
+  name: CAN 与 RS-485
+  name_en: CAN and RS-485
+  units:
+  - type: can
+    id: can
+    ports: {+5V: +5V, +3V3: +3V3, GND: GND, CAN_TXD: CAN_TXD, CAN_RXD: CAN_RXD}
+    params: {xcvr: MCP2562-E/SN, r_term: 120, z_cable: 120, esd: NUP2105L}
+  - type: rs485
+    id: rs485_1
+    suffix: _1
+    ports: {+3V3: +3V3, GND: GND, TX: TX1, RX: RX1, DE: DE1}
+    params: {xcvr: MAX3485, r_term: 120, z_cable: 120, r_bias: 390, v_idle_min: 0.2, esd: SM712}
+  - type: rs485
+    id: rs485_2
+    suffix: _2
+    ref_offset: 100
+    ports: {+3V3: +3V3, GND: GND, TX: TX2, RX: RX2, DE: DE2}
+    params: {xcvr: MAX3485, r_term: 120, z_cable: 120, r_bias: 390, v_idle_min: 0.2, esd: SM712}
+  notes:
+  - 主站总在 CAN 总线一头，终端电阻固定焊上；空闲差分电压要求 0.2 V 是示例值，按收发器规格书核对
+- key: di
+  name: 数字输入
+  name_en: Digital inputs
+  units:
+  - type: dio_in24
+    id: dio_in24
+    ports: {+3V3: +3V3, GND: GND, DI_1: DI_1, DI_2: DI_2, DI_3: DI_3, DI_4: DI_4, DI_5: DI_5, DI_6: DI_6, DI_7: DI_7, DI_8: DI_8}
+    params: {channels: ['1', '2', '3', '4', '5', '6', '7', '8'], r_top: 47k, r_bottom: 10k, r_pullup: 10k, c_filter: 100n, fet: 2N7002,
+             v_on_min: 15.0, v_off_max: 5.0, v_th_nom: 1.6, t_on_max_s: 0.003}
+  notes: [有 24 V 时给主控的是低电平，固件取反；认有、认无的电压是示例值]
+- key: do
+  name: 数字输出
+  name_en: Digital outputs
+  units:
+  - type: dio_out_low
+    id: dio_out_low
+    ports: {VLOAD: VLOAD, GND: GND, DO_1: DO_1, DO_2: DO_2, DO_3: DO_3, DO_4: DO_4, DO_5: DO_5, DO_6: DO_6, DO_7: DO_7, DO_8: DO_8}
+    params: {channels: ['1', '2', '3', '4', '5', '6', '7', '8'], fet: DMN6075S, r_gate: '100', r_pulldown: 100k, d_flyback: 60V 1A,
+             vf_flyback: 0.5, i_out_a: 0.5, load_l_h: 0.1}
+  notes: [负载电源从 DO 端子第 1 脚进，不经过板上的保险丝；电流从最后一脚的地回去]
+circuit:
+  generate: [dc_input, buck, ldo, mcu_core, can, rs485, dio_in24, dio_out_low]
+  parts: []
+  footprints: {}
+  nets:
+    nc: []
+    power: [+24V, +5V, +3V3, GND, VLOAD]
+    high_current: {VLOAD: 4.0}
+  back_end_items: [CONN-PT35-2, CONN-PT35-4, CONN-PT35-10, CONN-SIG]
+board:
+  outline_mm: [100.0, 80.0]
+  layers: 4
+  placement: {}

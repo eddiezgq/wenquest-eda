@@ -26,7 +26,7 @@ spec: [speed_max_rpm]
 envelope:
   near:
   - 滤波电容靠近整形芯片
-provides: {calculator: true, generator: sensor_inputs, sim: null, layout_rules: []}
+provides: {calculator: true, generator: sensor_inputs, sim: sensor_inputs, layout_rules: []}
 wiring:
 - {kind: between, name: ENC_A 滤波电阻, parts: R, nets: [ENC_A, ENC_A_RC]}
 - {kind: between, name: ENC_B 滤波电阻, parts: R, nets: [ENC_B, ENC_B_RC]}

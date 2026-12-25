@@ -1,0 +1,30 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: ldo
+name: 线性稳压
+name_en: Linear regulator
+summary: 三端线性稳压，SOT-223。
+ports:
+  VIN: {kind: power, dir: in}
+  VOUT: {kind: power, dir: out}
+  GND: {kind: ground, dir: passive}
+params:
+  chip: {type: string, is_part: true, note: 稳压器型号}
+  v_in: {type: number, unit: V, min: 0, note: 输入电压}
+  v_out: {type: number, unit: V, min: 0, note: 输出电压}
+  i_out_a: {type: number, unit: A, min: 0, note: 输出电流}
+  i_step_a: {type: number, unit: A, min: 0, note: 负载突加多少}
+  t_react_s: {type: number, unit: s, min: 0, note: 稳压器反应时间（设计取值）}
+  c_in: {type: string, note: 输入电容，容量/耐压}
+  c_out: {type: string, note: 输出电容，容量/耐压}
+spec: [ambient_c]
+envelope:
+  near:
+  - 输入、输出电容紧靠芯片
+provides: {calculator: true, generator: ldo, sim: ldo, layout_rules: [near]}
+wiring:
+- {kind: pin, name: 地脚, param: chip, pin: '1', net: GND}
+- {kind: pin, name: 输出脚, param: chip, pin: '2', net: VOUT}
+- {kind: pin, name: 输入脚, param: chip, pin: '3', net: VIN}
+- {kind: between, name: 输入电容, parts: C, nets: [VIN, GND]}
+- {kind: between, name: 输出电容, parts: C, nets: [VOUT, GND]}

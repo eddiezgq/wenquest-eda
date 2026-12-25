@@ -11,6 +11,7 @@ from . import common as c
 FP_R = "Resistor_SMD:R_0402_1005Metric"
 FP_C = "Capacitor_SMD:C_0402_1005Metric"
 FP_SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+FP_SOT23 = "Package_TO_SOT_SMD:SOT-23"
 FP_TP = "TestPoint:TestPoint_Pad_D1.0mm"
 
 
@@ -262,7 +263,8 @@ def gen_ssi_rs485(block, spec, d):
 def gen_can(block, spec, d):
     k = block["key"]
     p = block["params"]
-    return [
+    esd = {"1": "CANH", "2": "CANL", "3": "GND"}
+    out = [
         c.part(
             "U13",
             "Interface_CAN_LIN:MCP2562-E-SN",
@@ -286,6 +288,9 @@ def gen_can(block, spec, d):
             "CONN-SIG",
         ),
     ]
+    if "esd" in p:  # 防静电是可选项：老板子没有写就不加
+        out.append(c.part("D93", "Power_Protection:NUP2105L", p["esd"], FP_SOT23, k, esd, "ESD-CAN", "防静电"))
+    return out
 
 
 def _match(p):

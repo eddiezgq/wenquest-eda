@@ -30,7 +30,7 @@ envelope:
   near:
   - 初级开关回路、钳位回路小
   - 线路检测电阻离芯片 10 mm 以内（规格书 p.21）
-provides: {calculator: true, generator: flyback_aux, sim: null, layout_rules: []}
+provides: {calculator: true, generator: flyback_aux, sim: flyback_aux, layout_rules: []}
 wiring:
 - {kind: between, name: '24 V 整流管：阴极接输出', parts: D, nets: ['+24V', FLY_24], polar: true}
 - {kind: between, name: '15 V 整流管：阴极接输出', parts: D, nets: ['+15V', FLY_15], polar: true}

@@ -25,7 +25,7 @@ spec: [bus_voltage_v]
 envelope:
   near:
   - 输入电容、续流二极管紧靠降压芯片，开关回路小
-provides: {calculator: true, generator: aux_supply, sim: null, layout_rules: [near]}
+provides: {calculator: true, generator: aux_supply, sim: aux_supply, layout_rules: [near]}
 wiring:
 - {kind: between, name: 续流二极管：阳极接地、阴极接开关点, parts: D, nets: [SW12, GND], polar: true}
 - {kind: between, name: 储能电感接在开关点和 12 V 之间, parts: L, nets: [SW12, '+12V']}
