@@ -1,0 +1,523 @@
+{
+ "errors": 0,
+ "items": [
+  {
+   "at": [
+    [
+     36.0,
+     54.55,
+     "Reference field of TP38"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     44.5,
+     29.05,
+     "Reference field of TP22"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     44.5,
+     54.55,
+     "Reference field of TP40"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     45.5,
+     26.55,
+     "Reference field of TP24"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     49.0,
+     54.55,
+     "Reference field of TP41"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     53.0,
+     54.55,
+     "Reference field of TP42"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     61.5,
+     54.55,
+     "Reference field of TP44"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     76.0,
+     31.1,
+     "Reference field of U92"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     76.0,
+     49.6,
+     "Reference field of U192"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     9.92,
+     14.75,
+     "Reference field of J90"
+    ],
+    [
+     10.17,
+     13.0,
+     "Reference field of F90"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     12.0,
+     33.6,
+     "Reference field of U90"
+    ],
+    [
+     12.14,
+     33.11,
+     "Segment of C93 on F.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     34.0,
+     54.0,
+     "Circle of TP29 on B.Silkscreen"
+    ],
+    [
+     36.0,
+     54.55,
+     "Reference field of TP38"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     36.0,
+     54.55,
+     "Reference field of TP38"
+    ],
+    [
+     39.0,
+     54.55,
+     "Reference field of TP39"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     36.95,
+     68.71,
+     "Segment of D100 on F.Silkscreen"
+    ],
+    [
+     37.0,
+     65.2,
+     "Reference field of D101"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     41.15,
+     68.71,
+     "Segment of D101 on F.Silkscreen"
+    ],
+    [
+     41.2,
+     65.2,
+     "Reference field of D102"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     42.5,
+     14.0,
+     "Circle of TP18 on B.Silkscreen"
+    ],
+    [
+     43.5,
+     15.05,
+     "Reference field of TP26"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     42.5,
+     54.0,
+     "Circle of TP31 on B.Silkscreen"
+    ],
+    [
+     44.5,
+     54.55,
+     "Reference field of TP40"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     43.5,
+     26.0,
+     "Circle of TP25 on B.Silkscreen"
+    ],
+    [
+     45.5,
+     26.55,
+     "Reference field of TP24"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     44.5,
+     29.05,
+     "Reference field of TP22"
+    ],
+    [
+     45.5,
+     28.0,
+     "Circle of TP24 on B.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     44.5,
+     54.55,
+     "Reference field of TP40"
+    ],
+    [
+     47.0,
+     54.0,
+     "Circle of TP32 on B.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     45.35,
+     68.71,
+     "Segment of D102 on F.Silkscreen"
+    ],
+    [
+     45.4,
+     65.2,
+     "Reference field of D103"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     47.0,
+     54.0,
+     "Circle of TP32 on B.Silkscreen"
+    ],
+    [
+     49.0,
+     54.55,
+     "Reference field of TP41"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     49.0,
+     54.55,
+     "Reference field of TP41"
+    ],
+    [
+     51.0,
+     54.0,
+     "Circle of TP33 on B.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     49.55,
+     68.71,
+     "Segment of D103 on F.Silkscreen"
+    ],
+    [
+     49.6,
+     65.2,
+     "Reference field of D104"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     51.0,
+     54.0,
+     "Circle of TP33 on B.Silkscreen"
+    ],
+    [
+     53.0,
+     54.55,
+     "Reference field of TP42"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     53.0,
+     54.55,
+     "Reference field of TP42"
+    ],
+    [
+     55.5,
+     54.05,
+     "Reference field of TP43"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     53.75,
+     68.71,
+     "Segment of D104 on F.Silkscreen"
+    ],
+    [
+     53.8,
+     65.2,
+     "Reference field of D105"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     57.95,
+     68.71,
+     "Segment of D105 on F.Silkscreen"
+    ],
+    [
+     58.0,
+     65.2,
+     "Reference field of D106"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     59.5,
+     54.0,
+     "Circle of TP35 on B.Silkscreen"
+    ],
+    [
+     61.5,
+     54.55,
+     "Reference field of TP44"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     61.0,
+     12.55,
+     "Reference field of TP14"
+    ],
+    [
+     64.0,
+     13.05,
+     "Reference field of TP13"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     61.5,
+     54.55,
+     "Reference field of TP44"
+    ],
+    [
+     64.0,
+     54.05,
+     "Reference field of TP45"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     62.0,
+     51.05,
+     "Reference field of TP36"
+    ],
+    [
+     64.5,
+     50.05,
+     "Reference field of TP50"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
+     62.15,
+     68.71,
+     "Segment of D106 on F.Silkscreen"
+    ],
+    [
+     62.2,
+     65.2,
+     "Reference field of D107"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  }
+ ],
+ "unconnected": 0,
+ "warnings": 33
+}

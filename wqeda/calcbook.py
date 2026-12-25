@@ -122,7 +122,13 @@ def _md_cell(s):
 
 def spec_rows(s):
     """计算书“规格”表的行：电机驱动板写相电流；交流输入的控制器（第 159 轮 CTRL-LS）写输入电压、功率与假设的效率"""
-    rows = [("母线电压", q(s["bus_voltage_v"], "V"))]
+    rows = [("母线电压", q(s["bus_voltage_v"], "V"))] if "bus_voltage_v" in s else []
+    if "vin_v" in s:  # 低压直流供电的控制板（E3 MC-COMM）
+        rows += [
+            ("输入电压（最高）", "{}（{}）直流".format(q(s["vin_v"], "V"), q(s["vin_max_v"], "V"))),
+            ("板子自己用电", q(s["i_in_a"], "A")),
+            ("环境温度", "{:g} ℃".format(s["ambient_c"])),
+        ]
     if "phase_current_a" in s:
         rows += [
             (

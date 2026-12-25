@@ -1,4 +1,4 @@
-# 两件事：①在锁定指纹的官方 KiCad 9.0.9 镜像里把三块板子重新导出，和提交的一字不差（ADR-0008 第二层）；
+# 两件事：①在锁定指纹的官方 KiCad 9.0.9 镜像里把四块板子重新导出，和提交的一字不差（ADR-0008 第二层）；
 # ②装 KiCad 9 跑要 pcbnew 的全套测试，再用无界面的 pcbnew 打开驱动板 A、打开进程间接口，跑插件的真测试。
 # 重任务：只在推 main 和手动时跑，不在 PR 上重复跑（总控规则）。不部署任何东西。
 name: kicad
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   reproduce:
-    name: 三块板子重新导出，一字不差
+    name: 四块板子重新导出，一字不差
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

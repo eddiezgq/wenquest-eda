@@ -1,0 +1,1174 @@
+{
+ "board_file": "kicad/mc-comm.kicad_pcb",
+ "calc_link": "../calc/calc.html",
+ "count": {
+  "fail": 0,
+  "pass": 61,
+  "pending": 4,
+  "unknown": 22
+ },
+ "electrical": {
+  "count": {
+   "fail": 0,
+   "pass": 28,
+   "pending": 4,
+   "unknown": 14
+  },
+  "units": [
+   {
+    "block": "power",
+    "checks": [
+     {
+      "have": 1.0,
+      "name": "保险丝额定电流",
+      "need": 0.375,
+      "rule": "I_额定 ≥ 1.25 × I_输入",
+      "status": "pass",
+      "unit": "A"
+     },
+     {
+      "have": 60.0,
+      "name": "防反接二极管反向耐压",
+      "need": 37.5,
+      "rule": "耐压 ≥ 1.25 × V_最高",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": 2.0,
+      "name": "防反接二极管电流",
+      "need": 0.375,
+      "rule": "I_额定 ≥ 1.25 × I_输入",
+      "status": "pass",
+      "unit": "A"
+     },
+     {
+      "have": 50.0,
+      "name": "输入电容耐压",
+      "need": 37.5,
+      "rule": "耐压 ≥ 1.25 × V_最高",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": null,
+      "name": "浪涌管截止电压（平时不能导通）",
+      "need": 30.0,
+      "rule": "V_R ≥ V_最高",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": 60.0,
+      "name": "浪涌管钳位电压低于后级耐压",
+      "need": null,
+      "rule": "V_C ≤ 后级最高输入",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": 0.004999999999999999,
+      "name": "断电保持时间",
+      "need": 0.002,
+      "rule": "≥ 要求（示例值）",
+      "status": "pass",
+      "unit": "s"
+     },
+     {
+      "have": 0.005,
+      "name": "仿真：断电保持时间",
+      "need": 0.004999999999999999,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "s"
+     }
+    ],
+    "name": "24 V 直流输入",
+    "type": "dc_input"
+   },
+   {
+    "block": "power",
+    "checks": [
+     {
+      "have": 0.007029999999999958,
+      "name": "输出电压偏差",
+      "need": 0.03,
+      "rule": "偏差 ≤ 3 %",
+      "status": "pass",
+      "unit": ""
+     },
+     {
+      "have": 100.0,
+      "name": "输入电容耐压",
+      "need": 37.5,
+      "rule": "耐压 ≥ 1.25 × V_最高",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": 60.0,
+      "name": "续流二极管反向耐压",
+      "need": 37.5,
+      "rule": "耐压 ≥ 1.25 × V_最高",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": 60,
+      "name": "降压芯片最高输入电压",
+      "need": 30.0,
+      "rule": "V_in,max ≥ V_最高",
+      "status": "pending",
+      "unit": "V"
+     },
+     {
+      "have": 7.936507936507937e-08,
+      "name": "芯片来得及导通",
+      "need": null,
+      "rule": "芯片最短导通时间 ≤ 需要的导通时间",
+      "status": "unknown",
+      "unit": "s"
+     },
+     {
+      "have": 0.125581,
+      "name": "仿真：电感电流纹波（峰峰）",
+      "need": 0.12566137566137564,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 5%",
+      "status": "pass",
+      "unit": "A"
+     }
+    ],
+    "name": "单级降压",
+    "type": "buck"
+   },
+   {
+    "block": "power",
+    "checks": [
+     {
+      "have": null,
+      "name": "最高输入电压",
+      "need": 5.0,
+      "rule": "≥ 输入电压",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": 1.7000000000000002,
+      "name": "压差够不够",
+      "need": null,
+      "rule": "最大压差 ≤ V_in − V_o",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": null,
+      "name": "结温",
+      "need": null,
+      "rule": "环境 + 损耗 × 热阻 ≤ 最高结温",
+      "status": "unknown",
+      "unit": "℃"
+     },
+     {
+      "have": 0.09899999999999999,
+      "name": "负载突加跌落（≤ 3 %）",
+      "need": 0.02272727272727273,
+      "rule": "ΔV ≤ 3 % × V_o",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": 0.022725,
+      "name": "仿真：输出跌落",
+      "need": 0.02272727272727273,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "V"
+     }
+    ],
+    "name": "线性稳压",
+    "type": "ldo"
+   },
+   {
+    "block": "mcu",
+    "checks": [
+     {
+      "have": 11,
+      "name": "电流、母线、烧录信号都接到 MCU",
+      "need": 11,
+      "rule": "全部接上",
+      "status": "pass",
+      "unit": "个"
+     },
+     {
+      "have": "1.71–3.6",
+      "name": "MCU 供电 3.3 V 在工作范围内",
+      "need": 3.3,
+      "rule": "范围包含 3.3 V",
+      "status": "pending",
+      "unit": "V"
+     },
+     {
+      "have": 0.5,
+      "name": "晶振负载电容（偏差 ≤ 1 pF）",
+      "need": 1.0,
+      "rule": "|C_L' − C_L| ≤ 1 pF（C_L 12 pF，实际 12.5 pF）",
+      "status": "pass",
+      "unit": "pF"
+     }
+    ],
+    "name": "MCU 最小系统与烧录口",
+    "type": "mcu_core"
+   },
+   {
+    "block": "comm",
+    "checks": [
+     {
+      "have": 120,
+      "name": "终端电阻与电缆阻抗一致",
+      "need": 120,
+      "rule": "R_终端 = Z_电缆",
+      "status": "pass",
+      "unit": "Ω"
+     },
+     {
+      "have": null,
+      "name": "CAN 收发器 VDD 5 V 在工作范围内",
+      "need": 5.0,
+      "rule": "范围包含 5 V",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": null,
+      "name": "CAN 收发器 VIO 3.3 V 在工作范围内",
+      "need": 3.3,
+      "rule": "范围包含 3.3 V",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": 1.846154,
+      "name": "仿真：电缆远端电压最高（没有反射抬高）",
+      "need": 1.8461538461538463,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "V"
+     }
+    ],
+    "name": "CAN 总线",
+    "type": "can"
+   },
+   {
+    "block": "comm",
+    "checks": [
+     {
+      "have": 120,
+      "name": "终端电阻与电缆阻抗一致",
+      "need": 120,
+      "rule": "R_终端 = Z_电缆",
+      "status": "pass",
+      "unit": "Ω"
+     },
+     {
+      "have": 0.2357142857142857,
+      "name": "空闲时能认成 1",
+      "need": 0.2,
+      "rule": "A−B ≥ 接收门限（取值见参数）",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": "3–3.6",
+      "name": "收发器供电 3.3 V 在工作范围内",
+      "need": 3.3,
+      "rule": "范围包含 3.3 V",
+      "status": "pending",
+      "unit": "V"
+     },
+     {
+      "have": 0.235714,
+      "name": "仿真：空闲时 A−B 电压",
+      "need": 0.2357142857142857,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "V"
+     }
+    ],
+    "name": "双向 RS-485（rs485_1）",
+    "type": "rs485"
+   },
+   {
+    "block": "comm",
+    "checks": [
+     {
+      "have": 120,
+      "name": "终端电阻与电缆阻抗一致",
+      "need": 120,
+      "rule": "R_终端 = Z_电缆",
+      "status": "pass",
+      "unit": "Ω"
+     },
+     {
+      "have": 0.2357142857142857,
+      "name": "空闲时能认成 1",
+      "need": 0.2,
+      "rule": "A−B ≥ 接收门限（取值见参数）",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": "3–3.6",
+      "name": "收发器供电 3.3 V 在工作范围内",
+      "need": 3.3,
+      "rule": "范围包含 3.3 V",
+      "status": "pending",
+      "unit": "V"
+     },
+     {
+      "have": 0.235714,
+      "name": "仿真：空闲时 A−B 电压",
+      "need": 0.2357142857142857,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "V"
+     }
+    ],
+    "name": "双向 RS-485（rs485_2）",
+    "type": "rs485"
+   },
+   {
+    "block": "di",
+    "checks": [
+     {
+      "have": 24.0,
+      "name": "规格电压够得到“认成有”的电压",
+      "need": 15.0,
+      "rule": "V_输入 ≥ 认有电压",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": 2.631578947368421,
+      "name": "输入 15 V 时一定认成有",
+      "need": null,
+      "rule": "分压后 ≥ 门限（最大）",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": null,
+      "name": "输入 5 V 时一定认成无",
+      "need": 0.8771929824561403,
+      "rule": "分压后 ≤ 门限（最小）",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": null,
+      "name": "栅极不过压",
+      "need": 5.263157894736842,
+      "rule": "分压后最高 ≤ 栅源极限",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": 0.003,
+      "name": "响应时间",
+      "need": 0.00039416987095300003,
+      "rule": "≤ 要求（示例值）",
+      "status": "pass",
+      "unit": "s"
+     },
+     {
+      "have": 0.00039417,
+      "name": "仿真：从有电到过门限",
+      "need": 0.00039416987095300003,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "s"
+     }
+    ],
+    "name": "24 V 数字输入",
+    "type": "dio_in24"
+   },
+   {
+    "block": "do",
+    "checks": [
+     {
+      "have": null,
+      "name": "输出管耐压",
+      "need": 37.5,
+      "rule": "V_DS ≥ 1.25 × V_最高",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": null,
+      "name": "输出管电流",
+      "need": 0.5,
+      "rule": "I_D ≥ 每路电流",
+      "status": "unknown",
+      "unit": "A"
+     },
+     {
+      "have": 3.3,
+      "name": "3.3 V 推得开",
+      "need": null,
+      "rule": "导通电阻给出时的栅压 ≤ 3.3 V",
+      "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": 60.0,
+      "name": "续流二极管反向耐压",
+      "need": 37.5,
+      "rule": "耐压 ≥ 1.25 × V_最高",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": 1.0,
+      "name": "续流二极管电流",
+      "need": 0.5,
+      "rule": "I_额定 ≥ 每路电流",
+      "status": "pass",
+      "unit": "A"
+     },
+     {
+      "have": 0.00442496,
+      "name": "仿真：电流降到 10 % 的时间",
+      "need": 0.00444575495949636,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "s"
+     }
+    ],
+    "name": "低边数字输出",
+    "type": "dio_out_low"
+   }
+  ]
+ },
+ "factory": "示例贴片厂（Example SMT Co.，虚构）",
+ "fictional_factory": true,
+ "layout": [
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C92 的 +24V 焊盘到 U90 第 5 脚（焊盘边到边）",
+   "key": "L-near-C92",
+   "limit": 5.0,
+   "name": "靠近：C92 输入电容靠近 U90 第 5 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 2.91,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C40 的 +3V3 焊盘到 U10 第 1 脚（焊盘边到边）",
+   "key": "L-near-C40",
+   "limit": 3.0,
+   "name": "靠近：C40 去耦 U10 第 1 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.72,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C41 的 +3V3 焊盘到 U10 第 21 脚（焊盘边到边）",
+   "key": "L-near-C41",
+   "limit": 3.0,
+   "name": "靠近：C41 去耦 U10 第 21 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 2.53,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C42 的 +3V3 焊盘到 U10 第 24 脚（焊盘边到边）",
+   "key": "L-near-C42",
+   "limit": 3.0,
+   "name": "靠近：C42 去耦 U10 第 24 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 2.2,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C43 的 +3V3 焊盘到 U10 第 36 脚（焊盘边到边）",
+   "key": "L-near-C43",
+   "limit": 3.0,
+   "name": "靠近：C43 去耦 U10 第 36 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.77,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C44 的 +3V3 焊盘到 U10 第 48 脚（焊盘边到边）",
+   "key": "L-near-C44",
+   "limit": 3.0,
+   "name": "靠近：C44 去耦 U10 第 48 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.9,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C97 的 +3V3 焊盘到 U92 第 8 脚（焊盘边到边）",
+   "key": "L-near-C97",
+   "limit": 3.0,
+   "name": "靠近：C97 去耦 U92 第 8 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.24,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C197 的 +3V3 焊盘到 U192 第 8 脚（焊盘边到边）",
+   "key": "L-near-C197",
+   "limit": 3.0,
+   "name": "靠近：C197 去耦 U192 第 8 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.24,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C55 的 +5V 焊盘到 U13 第 3 脚（焊盘边到边）",
+   "key": "L-near-C55",
+   "limit": 4.0,
+   "name": "靠近：C55 去耦 U13 第 3 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 3.62,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C56 的 +3V3 焊盘到 U13 第 5 脚（焊盘边到边）",
+   "key": "L-near-C56",
+   "limit": 4.0,
+   "name": "靠近：C56 去耦 U13 第 5 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 3.59,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C92、U90、D92 的 +24V、SW、GND 焊盘中心围成的凸包",
+   "key": "L-loop-buck",
+   "limit": 60,
+   "name": "功率回路面积：降压开关回路",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm²",
+   "value": 36.7,
+   "why": "开关电流走的回路面积越大，寄生电感越大，开关时的电压尖峰和电磁干扰越大"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "器件外框到板边，最远的一个",
+   "key": "L-edge-conn",
+   "limit": 3.0,
+   "name": "接插件在板边：接插件在板边",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.0,
+   "why": "接插件要从板边插拔线缆；放在板子中间，线缆会压到别的器件"
+  }
+ ],
+ "name": "MC-COMM",
+ "notice": "示例设计，未经硬件验证，不能直接投产。器件为示例选型。",
+ "paths": [
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 126,
+   "key": "D1",
+   "kicad": "pass",
+   "kicad_value": 126,
+   "name": "物料清单与坐标位号对上"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 38,
+   "key": "D2",
+   "kicad": "pass",
+   "kicad_value": 38,
+   "name": "数量等于位号个数"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 126,
+   "key": "D4",
+   "kicad": "pass",
+   "kicad_value": 126,
+   "name": "坐标正反面与焊盘一致"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 0.153,
+   "key": "F1",
+   "kicad": "pass",
+   "kicad_value": 0.153,
+   "name": "最小线宽"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 0.3,
+   "key": "F3-drill",
+   "kicad": "pass",
+   "kicad_value": 0.3,
+   "name": "最小孔径"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 0.15,
+   "key": "F3-ring",
+   "kicad": "pass",
+   "kicad_value": 0.15,
+   "name": "最小孔环"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 0.5,
+   "key": "F5",
+   "kicad": "pass",
+   "kicad_value": 0.5,
+   "name": "铜到板边"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 0.152,
+   "key": "F2",
+   "kicad": "pass",
+   "kicad_value": 0.152,
+   "name": "最小线距（铜到铜）"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 0.2,
+   "key": "F4",
+   "kicad": "pass",
+   "kicad_value": 0.2,
+   "name": "最小阻焊桥"
+  },
+  {
+   "agree": false,
+   "consistent": true,
+   "gerber": "unknown",
+   "gerber_value": null,
+   "key": "F6",
+   "kicad": "pass",
+   "kicad_value": 0,
+   "name": "器件外框不重叠"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 12,
+   "key": "F7",
+   "kicad": "pass",
+   "kicad_value": 12,
+   "name": "极性元件方向统一"
+  },
+  {
+   "agree": false,
+   "consistent": true,
+   "gerber": "unknown",
+   "gerber_value": null,
+   "key": "F8",
+   "kicad": "pass",
+   "kicad_value": 0.6,
+   "name": "器件到板边"
+  },
+  {
+   "agree": false,
+   "consistent": true,
+   "gerber": "unknown",
+   "gerber_value": null,
+   "key": "T1",
+   "kicad": "pass",
+   "kicad_value": 0.949,
+   "name": "ICT 测试点覆盖率"
+  },
+  {
+   "agree": false,
+   "consistent": true,
+   "gerber": "unknown",
+   "gerber_value": null,
+   "key": "C1",
+   "kicad": "pass",
+   "kicad_value": 1,
+   "name": "大电流走线宽度"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 4,
+   "key": "F9",
+   "kicad": "pass",
+   "kicad_value": 4,
+   "name": "层数"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 1.0,
+   "key": "F10",
+   "kicad": "pass",
+   "kicad_value": 1.0,
+   "name": "铜厚"
+  },
+  {
+   "agree": true,
+   "consistent": true,
+   "gerber": "pass",
+   "gerber_value": 1.6,
+   "key": "F11",
+   "kicad": "pass",
+   "kicad_value": 1.6,
+   "name": "板厚"
+  }
+ ],
+ "process": [
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "D1",
+   "limit": 126,
+   "name": "物料清单与坐标位号对上",
+   "status": "pass",
+   "unit": "个位号",
+   "value": 126,
+   "why": "物料清单和坐标文件是两份文件，位号对不上，贴片机就会漏贴、多贴或贴错料"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "D2",
+   "limit": 38,
+   "name": "数量等于位号个数",
+   "status": "pass",
+   "unit": "行",
+   "value": 38,
+   "why": "数量和位号个数不一致，备料、报价都会错"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "D4",
+   "limit": 126,
+   "name": "坐标正反面与焊盘一致",
+   "status": "pass",
+   "unit": "个",
+   "value": 126,
+   "why": "坐标写在顶面，焊盘却在底面（或反过来），贴片编程会放错面"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F1",
+   "limit": 0.127,
+   "name": "最小线宽",
+   "status": "pass",
+   "unit": "mm",
+   "value": 0.153,
+   "why": "板厂蚀刻能做到的最细线宽；再细就会断线"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F3-drill",
+   "limit": 0.3,
+   "name": "最小孔径",
+   "status": "pass",
+   "unit": "mm",
+   "value": 0.3,
+   "why": "钻头越细越容易断、孔壁镀铜越难；孔环太窄，钻偏一点就破环"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F3-ring",
+   "limit": 0.15,
+   "name": "最小孔环",
+   "status": "pass",
+   "unit": "mm",
+   "value": 0.15,
+   "why": "钻头越细越容易断、孔壁镀铜越难；孔环太窄，钻偏一点就破环"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F5",
+   "limit": 0.3,
+   "name": "铜到板边",
+   "status": "pass",
+   "unit": "mm",
+   "value": 0.5,
+   "why": "板边要铣外形、过轨道夹持；铜离边太近会被铣到、露铜"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F2",
+   "limit": 0.127,
+   "name": "最小线距（铜到铜）",
+   "status": "pass",
+   "unit": "mm",
+   "value": 0.152,
+   "why": "板厂蚀刻能做到的最小线距；两块不相连的铜靠得比这还近，蚀刻不开就短路"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "相邻开窗之间的阻焊宽度；开窗连在一起的地方不算桥",
+   "key": "F4",
+   "limit": 0.1,
+   "name": "最小阻焊桥",
+   "status": "pass",
+   "unit": "mm",
+   "value": 0.2,
+   "why": "相邻焊盘之间要留一条阻焊（阻焊桥），否则回流焊时锡会连成桥"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "126 个器件",
+   "key": "F6",
+   "limit": 0,
+   "name": "器件外框不重叠",
+   "status": "pass",
+   "unit": "处",
+   "value": 0,
+   "why": "贴片机吸嘴、AOI 视角、返修烙铁都要空间；器件外框（courtyard）不能重叠"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "二极管、电解电容 12 个",
+   "key": "F7",
+   "limit": 12,
+   "name": "极性元件方向统一",
+   "status": "pass",
+   "unit": "个",
+   "value": 12,
+   "why": "极性元件（二极管、电解电容）方向统一，贴片编程和 AOI 判反向都简单，人工目检也不容易看错"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F8",
+   "limit": 0.5,
+   "name": "器件到板边",
+   "status": "pass",
+   "unit": "mm",
+   "value": 0.6,
+   "why": "板边要铣外形、过轨道夹持；元件离边太近会被铣到或卡轨道"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "扎不到的网络：FB、OSC_OUT、SW、SW_CB",
+   "key": "T1",
+   "limit": 0.9,
+   "name": "ICT 测试点覆盖率",
+   "status": "pass",
+   "unit": "",
+   "value": 0.949,
+   "why": "在线测试（ICT）用针床扎测试点；网络上没有能扎的点，这个网络就测不到"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "VLOAD 4 A：外层 ≥ 1.33 mm、内层 ≥ 3.47 mm，功率路径连通。IPC-2221，外层 1 oz、内层 1 oz，温升 20 ℃",
+   "key": "C1",
+   "limit": 1,
+   "name": "大电流走线宽度",
+   "status": "pass",
+   "unit": "条网络",
+   "value": 1,
+   "why": "按 IPC-2221 由电流算线宽：线太窄会过热"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F9",
+   "limit": 8,
+   "name": "层数",
+   "status": "pass",
+   "unit": "层",
+   "value": 4,
+   "why": "层数超过板厂能做的，板厂会退单，或者转给别家做、交期和价钱都变"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F10",
+   "limit": 3,
+   "name": "铜厚",
+   "status": "pass",
+   "unit": "oz",
+   "value": 1.0,
+   "why": "铜越厚蚀刻越难，超过板厂能力就做不了；擅自做薄，大电流的线会过热"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "F11",
+   "limit": "0.8–2.4",
+   "name": "板厚",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.6,
+   "why": "板厚超出范围做不了；厚度不对，接插件、外壳也装不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "N1",
+   "limit": 126,
+   "name": "要贴、要采购的件都有物料编号",
+   "status": "pass",
+   "unit": "个",
+   "value": 126,
+   "why": "没有物料编号，这个件进不了物料清单：买不到、也贴不上，板子就少一个件"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "N2",
+   "limit": 231,
+   "name": "功能块接线",
+   "status": "pass",
+   "unit": "处",
+   "value": 231,
+   "why": "功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "警告是丝印类问题，不影响电气和制造（工程设置里降为警告）",
+   "key": "K1",
+   "limit": "错误 0、未连接 0",
+   "name": "KiCad 设计规则检查（DRC）",
+   "status": "pass",
+   "unit": "",
+   "value": "错误 0、未连接 0、警告 33",
+   "why": "KiCad 按工程里的线宽、间距、连通规则查一遍；有错误或没连上的焊盘，板子就不能做"
+  }
+ ],
+ "rev": "A",
+ "spec": {
+  "acceptance_class": null,
+  "ambient_c": 50.0,
+  "derating": {
+   "capacitor": 1.25,
+   "diode": 1.25,
+   "fuse": 1.25,
+   "mosfet": 1.25,
+   "sense_headroom": 1.05
+  },
+  "example_values": true,
+  "i_in_a": 0.3,
+  "notes": [
+   "规格由 Eddie 2026-12-25 15:40 确认（E3 细则决定 1），具体数值是示例值",
+   "derating 是降额规则，示例值；企业按自己的设计规范填"
+  ],
+  "target_factory": null,
+  "vin_max_v": 30.0,
+  "vin_v": 24.0
+ },
+ "status": "unknown",
+ "thermal": {
+  "ambient_c": 50.0,
+  "detail": "简化模型：板子当一块平板，没算器件本体、外壳和过孔导热；只作布局阶段的估算，不替代样板实测",
+  "grid": "100 × 80 格，每格 1 mm",
+  "h_w_m2k": 10.0,
+  "k_source": "Electronics Cooling 1998-05 Calculation Corner：铜 390、FR-4 0.25 W/(m·K)",
+  "rows": [
+   {
+    "model": "calc",
+    "notes": [],
+    "p_w": 0.255,
+    "parts": [
+     [
+      "计算书 稳压器损耗",
+      0.255
+     ]
+    ],
+    "ref": "U91",
+    "status": "pass",
+    "t_board_c": 61.3,
+    "t_limit_c": 105.0
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q120",
+    "status": "unknown",
+    "t_board_c": null
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q121",
+    "status": "unknown",
+    "t_board_c": null
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q122",
+    "status": "unknown",
+    "t_board_c": null
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q123",
+    "status": "unknown",
+    "t_board_c": null
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q124",
+    "status": "unknown",
+    "t_board_c": null
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q125",
+    "status": "unknown",
+    "t_board_c": null
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q126",
+    "status": "unknown",
+    "t_board_c": null
+   },
+   {
+    "model": "calc",
+    "notes": [
+     "计算书里没有 dio_out_low.p_cond"
+    ],
+    "p_w": 0,
+    "parts": [],
+    "ref": "Q127",
+    "status": "unknown",
+    "t_board_c": null
+   }
+  ],
+  "source": "示例假设：环境 50 ℃（规格）、两面自然对流 10 W/(m²·K)、板子允许 105 ℃",
+  "status": "unknown",
+  "t_max_at": [
+   119.5,
+   -152.5
+  ],
+  "t_max_c": 61.3,
+  "total_w": 0.26
+ },
+ "title": null,
+ "undecided": [
+  "target_factory",
+  "acceptance_class"
+ ]
+}

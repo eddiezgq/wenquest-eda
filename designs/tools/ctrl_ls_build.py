@@ -28,6 +28,7 @@ KDIR = os.path.join(PROJ, "kicad")
 OUT = os.path.join(PROJ, "out")
 TMP = os.path.join(PROJ, ".route")  # 中间文件（不入库）
 DATE = "2026-11-12"
+STAGE = "159d3 原理图、PCB 与网页"
 
 import ctrl_ls as D  # noqa: E402
 import sch  # noqa: E402
@@ -156,7 +157,7 @@ def summary(nc, n_bom, brd=None):
     for i, (key, _, _) in enumerate(D.SHEETS):
         files[key] = next((s for s in sheets if s.startswith("{}-{} ".format(NAME, i + 1))), None)
     d = {
-        "name": "平缝机控制器 CTRL-LS", "item": "CTRL-LS", "rev": "示例 A", "date": DATE, "stage": "159d3 原理图、PCB 与网页",
+        "name": D.TITLE.split(" ")[0] + " " + NAME.upper(), "item": NAME.upper(), "rev": "示例 A", "date": DATE, "stage": STAGE,
         "disclaimer": "示例设计，未经硬件验证，不能直接投产",
         "tool": "KiCad 9.0.9", "board_mm": list(D.X["board_mm"]), "layers": D.X["layers"],
         "origin_mm": list(gb.ORIGIN),  # 检查结果里的位置是 KiCad 绝对坐标（板框左上角在这里），网页标位置时减掉

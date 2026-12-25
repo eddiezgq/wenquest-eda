@@ -433,6 +433,16 @@ def calc_dio_in24(block, spec, d, parts):
     ]
     checks = [
         c.judge(
+            "vin_on",
+            "规格电压够得到“认成有”的电压",
+            p["v_on_min"],
+            spec["vin_v"],
+            "V",
+            "V_输入 ≥ 认有电压",
+            status=c.PASS if spec["vin_v"] >= p["v_on_min"] else c.FAIL,
+            note="改了规格电压，分压电阻和认有电压要一起改",
+        ),
+        c.judge(
             "on",
             "输入 {:g} V 时一定认成有".format(p["v_on_min"]),
             hi,

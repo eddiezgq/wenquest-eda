@@ -1,0 +1,1715 @@
+{
+ "board_mm": [
+  100.0,
+  80.0
+ ],
+ "bom_by_item": {
+  "CAP-0402": 11,
+  "CAP-0603": 11,
+  "CAP-1206": 5,
+  "CAP-ELEC-8X10": 1,
+  "CONN-PT35-10": 2,
+  "CONN-PT35-2": 1,
+  "CONN-PT35-4": 2,
+  "CONN-SIG": 1,
+  "DIO-SMA": 9,
+  "DIO-SMB": 1,
+  "ESD-485": 2,
+  "ESD-CAN": 1,
+  "FUSE-1206": 1,
+  "IC-BUCK": 1,
+  "IC-CAN": 1,
+  "IC-LDO": 1,
+  "IC-MCU-MC": 1,
+  "IC-RS485": 2,
+  "IND-PWR": 1,
+  "MOS-LOGIC-60V": 8,
+  "MOS-SMALL": 8,
+  "RES-0402": 2,
+  "RES-0603": 51,
+  "TVS-SMB": 1,
+  "XTAL": 1
+ },
+ "bom_rows": 38,
+ "date": "2026-12-25",
+ "disclaimer": "示例设计，未经硬件验证，不能直接投产",
+ "drc": {
+  "errors": 0,
+  "unconnected": 0,
+  "warnings": 33
+ },
+ "files": {
+  "bom.csv": "d34c3bd662224195",
+  "drc.json": "b5169996930f4c00",
+  "gerber.zip": "72c9c166e6e42762",
+  "kicad-project.zip": "a8c251322b5f1c96",
+  "netcheck.json": "fd20919ebf6d009c",
+  "pcb/B_Cu.svg": "6ba455bc98373b43",
+  "pcb/B_Silk.svg": "3ea38d4559a6b1c9",
+  "pcb/F_Cu.svg": "5d47a227fbe4dc9e",
+  "pcb/F_Silk.svg": "dd9e3d3b3ce20a6d",
+  "pcb/In1_Cu.svg": "cd098d8ceb567d5a",
+  "pcb/In2_Cu.svg": "c43ea8276650b85b",
+  "pos.csv": "2b202874d02bd76d",
+  "schematic/mc-comm-1 24 V 输入与电源.svg": "8f07ee9553fac57d",
+  "schematic/mc-comm-2 主控与烧录口.svg": "60cc3db574ebed8b",
+  "schematic/mc-comm-3 CAN 与 RS-485.svg": "277fc020c3e9f034",
+  "schematic/mc-comm-4 数字输入.svg": "3a8f4461d13bc36e",
+  "schematic/mc-comm-5 数字输出.svg": "78c527625293ddf1",
+  "schematic/mc-comm.svg": "99d8ac6e9ca51917"
+ },
+ "item": "MC-COMM",
+ "layers": 4,
+ "name": "主控通信板 MC-COMM",
+ "netcheck": {
+  "nets_design": 79,
+  "nets_schematic": 79,
+  "parts_design": 173,
+  "parts_schematic": 173,
+  "pass": true
+ },
+ "nets": 79,
+ "origin_mm": [
+  100.0,
+  100.0
+ ],
+ "parts": [
+  {
+   "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",
+   "item": "CONN-PT35-2",
+   "lib": "Connector:Screw_Terminal_01x02",
+   "note": "电源输入",
+   "ref": "J90",
+   "sheet": "power",
+   "value": "24V IN"
+  },
+  {
+   "fp": "Fuse:Fuse_1206_3216Metric",
+   "item": "FUSE-1206",
+   "lib": "Device:Fuse",
+   "note": "输入保险丝",
+   "ref": "F90",
+   "sheet": "power",
+   "value": "1A"
+  },
+  {
+   "fp": "Diode_SMD:D_SMB",
+   "item": "DIO-SMB",
+   "lib": "Device:D_Schottky",
+   "note": "防反接：接反时不导通",
+   "ref": "D90",
+   "sheet": "power",
+   "value": "60V 2A"
+  },
+  {
+   "fp": "Diode_SMD:D_SMB",
+   "item": "TVS-SMB",
+   "lib": "Device:D_Zener",
+   "note": "浪涌钳位",
+   "ref": "D91",
+   "sheet": "power",
+   "value": "SMBJ30A"
+  },
+  {
+   "fp": "Capacitor_SMD:CP_Elec_8x10",
+   "item": "CAP-ELEC-8X10",
+   "lib": "Device:C_Polarized",
+   "note": "输入电解电容",
+   "ref": "C90",
+   "sheet": "power",
+   "value": "100u/50V"
+  },
+  {
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "item": "CAP-1206",
+   "lib": "Device:C",
+   "note": "高频旁路",
+   "ref": "C91",
+   "sheet": "power",
+   "value": "2.2u/100V"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "item": "IC-BUCK",
+   "lib": "Regulator_Switching:LMR16006YQ",
+   "note": "24 V → 5 V 降压（示例选型）",
+   "ref": "U90",
+   "sheet": "power",
+   "value": "LMR16006YQ"
+  },
+  {
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "item": "CAP-1206",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C92",
+   "sheet": "power",
+   "value": "2.2u/100V"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "使能上拉",
+   "ref": "R90",
+   "sheet": "power",
+   "value": "100k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "自举电容",
+   "ref": "C93",
+   "sheet": "power",
+   "value": "100n"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "续流二极管",
+   "ref": "D92",
+   "sheet": "power",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Inductor_SMD:L_Bourns_SRN6045TA",
+   "item": "IND-PWR",
+   "lib": "Device:L",
+   "note": "",
+   "ref": "L90",
+   "sheet": "power",
+   "value": "15u"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "反馈上电阻",
+   "ref": "R91",
+   "sheet": "power",
+   "value": "54.9k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "反馈下电阻",
+   "ref": "R92",
+   "sheet": "power",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "item": "CAP-1206",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C94",
+   "sheet": "power",
+   "value": "22u/25V"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+   "item": "IC-LDO",
+   "lib": "Regulator_Linear:AMS1117-3.3",
+   "note": "5 V → 3.3 V 线性稳压",
+   "ref": "U91",
+   "sheet": "power",
+   "value": "AMS1117-3.3"
+  },
+  {
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "item": "CAP-1206",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C95",
+   "sheet": "power",
+   "value": "10u/25V"
+  },
+  {
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "item": "CAP-1206",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C96",
+   "sheet": "power",
+   "value": "22u/25V"
+  },
+  {
+   "fp": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+   "item": "IC-MCU-MC",
+   "lib": "MCU_ST_STM32G4:STM32G431CBTx",
+   "note": "主站 MCU（示例选型，和关节驱动板同一颗）：FDCAN1 带关节，USART1、USART3 各接一路 RS-485",
+   "ref": "U10",
+   "sheet": "mcu",
+   "value": "STM32G431CBT6"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C40",
+   "sheet": "mcu",
+   "value": "100n"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C41",
+   "sheet": "mcu",
+   "value": "100n"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C42",
+   "sheet": "mcu",
+   "value": "100n"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C43",
+   "sheet": "mcu",
+   "value": "100n"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C44",
+   "sheet": "mcu",
+   "value": "4.7u"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "VDDA",
+   "ref": "C45",
+   "sheet": "mcu",
+   "value": "1u"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C46",
+   "sheet": "mcu",
+   "value": "100n"
+  },
+  {
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "item": "RES-0402",
+   "lib": "Device:R",
+   "note": "BOOT0 下拉",
+   "ref": "R30",
+   "sheet": "mcu",
+   "value": "10k"
+  },
+  {
+   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "item": "XTAL",
+   "lib": "Device:Crystal_GND24",
+   "note": "",
+   "ref": "Y1",
+   "sheet": "mcu",
+   "value": "8MHz"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C47",
+   "sheet": "mcu",
+   "value": "15p"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C48",
+   "sheet": "mcu",
+   "value": "15p"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "烧录口（烧录工位 PG-1 的弹簧针夹具）",
+   "ref": "TP1",
+   "sheet": "mcu",
+   "value": "SWDIO"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "烧录口",
+   "ref": "TP2",
+   "sheet": "mcu",
+   "value": "SWCLK"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "烧录口",
+   "ref": "TP3",
+   "sheet": "mcu",
+   "value": "NRST"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "烧录口供电",
+   "ref": "TP4",
+   "sheet": "mcu",
+   "value": "+3V3"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "烧录口地",
+   "ref": "TP5",
+   "sheet": "mcu",
+   "value": "GND"
+  },
+  {
+   "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "item": "IC-CAN",
+   "lib": "Interface_CAN_LIN:MCP2562-E-SN",
+   "note": "CAN 收发（示例选型）",
+   "ref": "U13",
+   "sheet": "comm",
+   "value": "MCP2562-E/SN"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C55",
+   "sheet": "comm",
+   "value": "100n"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "item": "CAP-0402",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C56",
+   "sheet": "comm",
+   "value": "100n"
+  },
+  {
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "item": "RES-0402",
+   "lib": "Device:R",
+   "note": "CAN 终端电阻",
+   "ref": "R35",
+   "sheet": "comm",
+   "value": "120"
+  },
+  {
+   "fp": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "item": "CONN-SIG",
+   "lib": "Connector_Generic:Conn_01x04",
+   "note": "",
+   "ref": "J5",
+   "sheet": "comm",
+   "value": "CAN"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "ESD-CAN",
+   "lib": "Power_Protection:NUP2105L",
+   "note": "防静电",
+   "ref": "D93",
+   "sheet": "comm",
+   "value": "NUP2105L"
+  },
+  {
+   "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "item": "IC-RS485",
+   "lib": "Interface_UART:MAX3485",
+   "note": "RS-485 收发（示例选型）",
+   "ref": "U92",
+   "sheet": "comm",
+   "value": "MAX3485"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C97",
+   "sheet": "comm",
+   "value": "100n"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "上电时不发送",
+   "ref": "R93",
+   "sheet": "comm",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "终端电阻",
+   "ref": "R94",
+   "sheet": "comm",
+   "value": "120"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "空闲偏置",
+   "ref": "R95",
+   "sheet": "comm",
+   "value": "390"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "空闲偏置",
+   "ref": "R96",
+   "sheet": "comm",
+   "value": "390"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "ESD-485",
+   "lib": "Diode:SM712_SOT23",
+   "note": "防静电",
+   "ref": "D94",
+   "sheet": "comm",
+   "value": "SM712"
+  },
+  {
+   "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
+   "item": "CONN-PT35-4",
+   "lib": "Connector:Screw_Terminal_01x04",
+   "note": "RS-485",
+   "ref": "J91",
+   "sheet": "comm",
+   "value": "RS-485"
+  },
+  {
+   "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "item": "IC-RS485",
+   "lib": "Interface_UART:MAX3485",
+   "note": "RS-485 收发（示例选型）",
+   "ref": "U192",
+   "sheet": "comm",
+   "value": "MAX3485"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C197",
+   "sheet": "comm",
+   "value": "100n"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "上电时不发送",
+   "ref": "R193",
+   "sheet": "comm",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "终端电阻",
+   "ref": "R194",
+   "sheet": "comm",
+   "value": "120"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "空闲偏置",
+   "ref": "R195",
+   "sheet": "comm",
+   "value": "390"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "空闲偏置",
+   "ref": "R196",
+   "sheet": "comm",
+   "value": "390"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "ESD-485",
+   "lib": "Diode:SM712_SOT23",
+   "note": "防静电",
+   "ref": "D194",
+   "sheet": "comm",
+   "value": "SM712"
+  },
+  {
+   "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
+   "item": "CONN-PT35-4",
+   "lib": "Connector:Screw_Terminal_01x04",
+   "note": "RS-485",
+   "ref": "J191",
+   "sheet": "comm",
+   "value": "RS-485"
+  },
+  {
+   "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
+   "item": "CONN-PT35-10",
+   "lib": "Connector:Screw_Terminal_01x10",
+   "note": "24 V 数字输入",
+   "ref": "J92",
+   "sheet": "di",
+   "value": "DI"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "分压上臂",
+   "ref": "R100",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "分压下臂",
+   "ref": "R101",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "上拉",
+   "ref": "R102",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "滤波",
+   "ref": "C100",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "反相、电平转换",
+   "ref": "Q100",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R103",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R104",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R105",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C101",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q101",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R106",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R107",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R108",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C102",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q102",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R109",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R110",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R111",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C103",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q103",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R112",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R113",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R114",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C104",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q104",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R115",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R116",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R117",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C105",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q105",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R118",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R119",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R120",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C106",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q106",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R121",
+   "sheet": "di",
+   "value": "47k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R122",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R123",
+   "sheet": "di",
+   "value": "10k"
+  },
+  {
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "item": "CAP-0603",
+   "lib": "Device:C",
+   "note": "",
+   "ref": "C107",
+   "sheet": "di",
+   "value": "100n"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-SMALL",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q107",
+   "sheet": "di",
+   "value": "2N7002"
+  },
+  {
+   "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal",
+   "item": "CONN-PT35-10",
+   "lib": "Connector:Screw_Terminal_01x10",
+   "note": "数字输出（低边）",
+   "ref": "J93",
+   "sheet": "do",
+   "value": "DO"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "栅极电阻",
+   "ref": "R130",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "上电时关断",
+   "ref": "R131",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "负载开关",
+   "ref": "Q120",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "续流",
+   "ref": "D100",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R132",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R133",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q121",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "",
+   "ref": "D101",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R134",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R135",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q122",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "",
+   "ref": "D102",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R136",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R137",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q123",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "",
+   "ref": "D103",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R138",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R139",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q124",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "",
+   "ref": "D104",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R140",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R141",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q125",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "",
+   "ref": "D105",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R142",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R143",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q126",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "",
+   "ref": "D106",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R144",
+   "sheet": "do",
+   "value": "100"
+  },
+  {
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "item": "RES-0603",
+   "lib": "Device:R",
+   "note": "",
+   "ref": "R145",
+   "sheet": "do",
+   "value": "100k"
+  },
+  {
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "item": "MOS-LOGIC-60V",
+   "lib": "Transistor_FET:2N7002",
+   "note": "",
+   "ref": "Q127",
+   "sheet": "do",
+   "value": "DMN6075S"
+  },
+  {
+   "fp": "Diode_SMD:D_SMA",
+   "item": "DIO-SMA",
+   "lib": "Device:D_Schottky",
+   "note": "",
+   "ref": "D107",
+   "sheet": "do",
+   "value": "60V 1A"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP10",
+   "sheet": "mcu",
+   "value": "BOOT0"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP11",
+   "sheet": "mcu",
+   "value": "DE1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP12",
+   "sheet": "mcu",
+   "value": "DE2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP13",
+   "sheet": "mcu",
+   "value": "DG_1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP14",
+   "sheet": "mcu",
+   "value": "DG_2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP15",
+   "sheet": "mcu",
+   "value": "DG_3"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP16",
+   "sheet": "mcu",
+   "value": "DG_4"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP17",
+   "sheet": "mcu",
+   "value": "DG_5"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP18",
+   "sheet": "mcu",
+   "value": "DG_6"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP19",
+   "sheet": "mcu",
+   "value": "DG_7"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP20",
+   "sheet": "mcu",
+   "value": "DG_8"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP21",
+   "sheet": "mcu",
+   "value": "DI_1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP22",
+   "sheet": "mcu",
+   "value": "DI_2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP23",
+   "sheet": "mcu",
+   "value": "DI_3"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP24",
+   "sheet": "mcu",
+   "value": "DI_4"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP25",
+   "sheet": "mcu",
+   "value": "DI_5"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP26",
+   "sheet": "mcu",
+   "value": "DI_6"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP27",
+   "sheet": "mcu",
+   "value": "DI_7"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP28",
+   "sheet": "mcu",
+   "value": "DI_8"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP29",
+   "sheet": "mcu",
+   "value": "DO_1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP30",
+   "sheet": "mcu",
+   "value": "DO_2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP31",
+   "sheet": "mcu",
+   "value": "DO_3"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP32",
+   "sheet": "mcu",
+   "value": "DO_4"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP33",
+   "sheet": "mcu",
+   "value": "DO_5"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP34",
+   "sheet": "mcu",
+   "value": "DO_6"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP35",
+   "sheet": "mcu",
+   "value": "DO_7"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP36",
+   "sheet": "mcu",
+   "value": "DO_8"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP37",
+   "sheet": "mcu",
+   "value": "EN"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP38",
+   "sheet": "mcu",
+   "value": "GO_1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP39",
+   "sheet": "mcu",
+   "value": "GO_2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP40",
+   "sheet": "mcu",
+   "value": "GO_3"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP41",
+   "sheet": "mcu",
+   "value": "GO_4"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP42",
+   "sheet": "mcu",
+   "value": "GO_5"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP43",
+   "sheet": "mcu",
+   "value": "GO_6"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP44",
+   "sheet": "mcu",
+   "value": "GO_7"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP45",
+   "sheet": "mcu",
+   "value": "GO_8"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP46",
+   "sheet": "mcu",
+   "value": "NRST"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP47",
+   "sheet": "mcu",
+   "value": "RX1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP48",
+   "sheet": "mcu",
+   "value": "RX2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP49",
+   "sheet": "mcu",
+   "value": "TX1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP50",
+   "sheet": "mcu",
+   "value": "TX2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP51",
+   "sheet": "mcu",
+   "value": "VIN_F"
+  }
+ ],
+ "pcb_layers": [
+  {
+   "key": "F_Cu",
+   "name": "顶层铜",
+   "svg": "F_Cu.svg"
+  },
+  {
+   "key": "In1_Cu",
+   "name": "内层 1（地平面，隔离角另铺 GND_ISO）",
+   "svg": "In1_Cu.svg"
+  },
+  {
+   "key": "In2_Cu",
+   "name": "内层 2",
+   "svg": "In2_Cu.svg"
+  },
+  {
+   "key": "B_Cu",
+   "name": "底层铜",
+   "svg": "B_Cu.svg"
+  },
+  {
+   "key": "F_Silk",
+   "name": "顶面丝印与装配",
+   "svg": "F_Silk.svg"
+  },
+  {
+   "key": "B_Silk",
+   "name": "底面丝印与装配",
+   "svg": "B_Silk.svg"
+  }
+ ],
+ "rev": "示例 A",
+ "root_svg": "mc-comm.svg",
+ "safety": [],
+ "sheets": [
+  {
+   "key": "power",
+   "name": "24 V 输入与电源",
+   "name_en": "24 V input and supplies",
+   "note": "24 V 经保险丝、防反接二极管进板，浪涌管钳位；降压到 5 V，再线性稳压到 3.3 V",
+   "svg": "mc-comm-1 24 V 输入与电源.svg"
+  },
+  {
+   "key": "mcu",
+   "name": "主控与烧录口",
+   "name_en": "MCU and programming",
+   "note": "STM32G431CBT6（示例选型）",
+   "svg": "mc-comm-2 主控与烧录口.svg"
+  },
+  {
+   "key": "comm",
+   "name": "CAN 与 RS-485",
+   "name_en": "CAN and RS-485",
+   "note": "主站总在 CAN 总线一头，终端电阻固定焊上；空闲差分电压要求 0.2 V 是示例值，按收发器规格书核对",
+   "svg": "mc-comm-3 CAN 与 RS-485.svg"
+  },
+  {
+   "key": "di",
+   "name": "数字输入",
+   "name_en": "Digital inputs",
+   "note": "有 24 V 时给主控的是低电平，固件取反；认有、认无的电压是示例值",
+   "svg": "mc-comm-4 数字输入.svg"
+  },
+  {
+   "key": "do",
+   "name": "数字输出",
+   "name_en": "Digital outputs",
+   "note": "负载电源从 DO 端子第 1 脚进，不经过板上的保险丝；电流从最后一脚的地回去",
+   "svg": "mc-comm-5 数字输出.svg"
+  }
+ ],
+ "stage": "E3 主控通信板",
+ "stats": {
+  "parts": 173,
+  "track_mm": 1855.0,
+  "tracks": 920,
+  "vias": 179
+ },
+ "tool": "KiCad 9.0.9"
+}

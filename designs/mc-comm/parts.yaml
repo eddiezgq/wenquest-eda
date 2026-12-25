@@ -1,0 +1,4 @@
+# 主控通信板 MC-COMM 的器件表（E3）：物料编号 → 型号。示例选型，未经硬件验证。
+# 立创编号没有逐个核对，不写；企业按自己的物料库对号（python3 -m wqeda.library bom）。
+format: wq.mc-comm.parts/1
+parts: []
