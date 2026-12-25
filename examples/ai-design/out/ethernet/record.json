@@ -1,0 +1,91 @@
+{
+ "by": "本窗口的 Claude 代答并录下，不是接口调用",
+ "cannot": [
+  {
+   "quote": "以太网",
+   "what": "以太网"
+  }
+ ],
+ "count": null,
+ "design": null,
+ "family": "low_voltage",
+ "filled": [],
+ "format": "wqeda.plan-run/1.0",
+ "missing": [],
+ "name": "ETHERNET",
+ "questions": [],
+ "requirement": "一块 24 V 供电的控制板，8 路数字输入，带以太网接口接工厂网络。",
+ "rounds": [
+  {
+   "answer": {
+    "blocks": [
+     {
+      "count": 1,
+      "type": "dc_input",
+      "why": "24 V 进板"
+     },
+     {
+      "count": 1,
+      "type": "buck",
+      "why": "降到 5 V"
+     },
+     {
+      "count": 1,
+      "type": "ldo",
+      "why": "稳到 3.3 V"
+     },
+     {
+      "count": 1,
+      "type": "mcu_core",
+      "why": "主控"
+     },
+     {
+      "count": 1,
+      "quote": "8 路数字输入",
+      "type": "dio_in24"
+     }
+    ],
+    "spec": [
+     {
+      "key": "vin_v",
+      "quote": "24 V 供电",
+      "value": 24
+     }
+    ],
+    "unsupported": [
+     {
+      "quote": "带以太网接口",
+      "what": "以太网"
+     }
+    ]
+   },
+   "count": null,
+   "fails": [],
+   "problems": [],
+   "rejected": [],
+   "status": "cannot"
+  }
+ ],
+ "sources": {
+  "buck": {
+   "why": "降到 5 V"
+  },
+  "dc_input": {
+   "why": "24 V 进板"
+  },
+  "dio_in24": {
+   "quote": "8 路数字输入"
+  },
+  "ldo": {
+   "why": "稳到 3.3 V"
+  },
+  "mcu_core": {
+   "why": "主控"
+  },
+  "vin_v": {
+   "quote": "24 V 供电",
+   "source": "requirement"
+  }
+ },
+ "status": "cannot"
+}

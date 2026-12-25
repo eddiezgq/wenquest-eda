@@ -2,6 +2,7 @@
 """E4 第 2、3 步：自主设计的回答核对和流程。不调真模型，回答是录好的。"""
 
 import copy
+import json
 import os
 
 import pytest
@@ -180,3 +181,12 @@ def test_rules_only_name_real_things(houses, dev):
     assert set(d) - set(r["support"]) - set(r["words"]) == {"sensor_inputs", "panel_iso"}  # 只在缝纫机控制器里用
     cat = plan.catalog(houses, dev)
     assert {b["type"] for b in cat["blocks"]} == set(d)
+
+
+@pytest.mark.parametrize("key", list(CASES))
+def test_kept_records_replay_to_the_letter(key, houses, dev):
+    """仓库里存的记录重放一遍，一字不差；对不上就重新运行 designs/tools/ai_design.py"""
+    with open(os.path.join(ROOT, "examples", "ai-design", "out", key, "record.json"), encoding="utf-8") as f:
+        kept = json.load(f)
+    again = loop.replay(kept, houses, dev)
+    assert json.loads(json.dumps(again, ensure_ascii=False)) == kept

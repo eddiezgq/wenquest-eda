@@ -32,6 +32,8 @@ AI 原生电子设计与制造平台的本体（方案：`docs/方案/AI原生�
 
 重新导出四块板子（要 KiCad 9.0.9）：`sh designs/tools/build_all.sh`。没改设计时结果和仓库里的一字不差；换 KiCad 版本时用 `designs/tools/compare_outputs.py` 按 ADR-0008 的合格线核对。用到的符号、封装在 `designs/libs/kicad9/`，加了新的就运行 `designs/tools/vendor_libs.py`。
 
+用一段话设计电路板（E4）：见 `docs/帮助/用一段话设计电路板.md`；给外部 AI 客户端：`python -m mcp_server`。
+
 ## 布局约束怎么写（第 111 轮）
 
 写在设计描述 `board.constraints`，每条有 `key`、`kind`、`name`、`source`（出处；没有出处写“示例值”）：

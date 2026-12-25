@@ -1,0 +1,522 @@
+{
+ "by": "本窗口的 Claude 代答并录下，不是接口调用",
+ "cannot": [],
+ "count": {
+  "fail": 0,
+  "pass": 19,
+  "pending": 3,
+  "unknown": 12
+ },
+ "design": {
+  "blocks": [
+   {
+    "key": "power",
+    "name": "输入与电源",
+    "name_en": "Input and supplies",
+    "units": [
+     {
+      "id": "dc_input",
+      "params": {
+       "c_bulk": "100u/50V",
+       "c_hf": "2.2u/100V",
+       "d_reverse": "60V 2A",
+       "fuse": "1A",
+       "t_hold_min_s": 0.002,
+       "tvs": "SMBJ30A",
+       "v_after_max": 60.0,
+       "v_hold_min": 9.0,
+       "vf_reverse": 0.5
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+24V"
+      },
+      "type": "dc_input"
+     },
+     {
+      "id": "buck",
+      "params": {
+       "c_in": "2.2u/100V",
+       "c_out": "22u/25V",
+       "chip": "LMR16006YQ",
+       "d_freewheel": "60V 1A",
+       "f_sw_mhz": 2.1,
+       "i_out_a": 0.5,
+       "r_fb_bottom": "10k",
+       "ripple_ratio": 0.3,
+       "v_out": 5.0,
+       "v_ref": 0.765
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+24V",
+       "VOUT": "+5V"
+      },
+      "type": "buck"
+     },
+     {
+      "id": "ldo",
+      "params": {
+       "c_in": "10u/25V",
+       "c_out": "22u/25V",
+       "chip": "AMS1117-3.3",
+       "i_out_a": 0.15,
+       "i_step_a": 0.1,
+       "t_react_s": 5e-06,
+       "v_in": 5.0,
+       "v_out": 3.3
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+5V",
+       "VOUT": "+3V3"
+      },
+      "type": "ldo"
+     }
+    ]
+   },
+   {
+    "key": "mcu",
+    "name": "主控与烧录口",
+    "name_en": "MCU and programming",
+    "units": [
+     {
+      "id": "mcu_core",
+      "params": {
+       "c_load": "15p",
+       "c_stray_pf": 5,
+       "mcu": "STM32G431CBT6",
+       "mcu_note": "主控（示例选型）",
+       "pin_map": {
+        "1": "+3V3",
+        "10": "DO_2",
+        "11": "DO_3",
+        "12": "DO_4",
+        "13": "DI_1",
+        "14": "DI_2",
+        "15": "DI_3",
+        "16": "DI_4",
+        "17": "DI_5",
+        "18": "DI_6",
+        "19": "GND",
+        "20": "+3V3",
+        "21": "+3V3",
+        "22": "DI_7",
+        "23": "GND",
+        "24": "+3V3",
+        "25": "DI_8",
+        "26": "DI_9",
+        "27": "DI_10",
+        "28": "DI_11",
+        "29": "DI_12",
+        "31": "TX",
+        "32": "RX",
+        "35": "GND",
+        "36": "+3V3",
+        "37": "SWDIO",
+        "38": "SWCLK",
+        "45": "BOOT0",
+        "47": "GND",
+        "48": "+3V3",
+        "5": "OSC_IN",
+        "6": "OSC_OUT",
+        "7": "NRST",
+        "8": "DE",
+        "9": "DO_1"
+       },
+       "required_nets": [
+        "TX",
+        "RX",
+        "SWDIO",
+        "SWCLK",
+        "NRST"
+       ],
+       "xtal": "8MHz",
+       "xtal_part": "CF4008M00012001"
+      },
+      "ports": {
+       "+3V3": "+3V3",
+       "BOOT0": "BOOT0",
+       "DE": "DE",
+       "DI_1": "DI_1",
+       "DI_10": "DI_10",
+       "DI_11": "DI_11",
+       "DI_12": "DI_12",
+       "DI_2": "DI_2",
+       "DI_3": "DI_3",
+       "DI_4": "DI_4",
+       "DI_5": "DI_5",
+       "DI_6": "DI_6",
+       "DI_7": "DI_7",
+       "DI_8": "DI_8",
+       "DI_9": "DI_9",
+       "DO_1": "DO_1",
+       "DO_2": "DO_2",
+       "DO_3": "DO_3",
+       "DO_4": "DO_4",
+       "GND": "GND",
+       "NRST": "NRST",
+       "OSC_IN": "OSC_IN",
+       "OSC_OUT": "OSC_OUT",
+       "RX": "RX",
+       "SWCLK": "SWCLK",
+       "SWDIO": "SWDIO",
+       "TX": "TX"
+      },
+      "type": "mcu_core"
+     }
+    ]
+   },
+   {
+    "key": "comm",
+    "name": "通信",
+    "name_en": "Communication",
+    "units": [
+     {
+      "id": "rs485",
+      "params": {
+       "esd": "SM712",
+       "r_bias": 390,
+       "r_term": 120,
+       "v_idle_min": 0.2,
+       "xcvr": "MAX3485",
+       "z_cable": 120
+      },
+      "ports": {
+       "+3V3": "+3V3",
+       "DE": "DE",
+       "GND": "GND",
+       "RX": "RX",
+       "TX": "TX"
+      },
+      "type": "rs485"
+     }
+    ]
+   },
+   {
+    "key": "di",
+    "name": "数字输入",
+    "name_en": "Digital inputs",
+    "units": [
+     {
+      "id": "dio_in24",
+      "params": {
+       "c_filter": "100n",
+       "channels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ],
+       "fet": "2N7002",
+       "r_bottom": "10k",
+       "r_pullup": "10k",
+       "r_top": "47k",
+       "t_on_max_s": 0.003,
+       "v_off_max": 5.0,
+       "v_on_min": 15.0,
+       "v_th_nom": 1.6
+      },
+      "ports": {
+       "+3V3": "+3V3",
+       "DI_1": "DI_1",
+       "DI_10": "DI_10",
+       "DI_11": "DI_11",
+       "DI_12": "DI_12",
+       "DI_2": "DI_2",
+       "DI_3": "DI_3",
+       "DI_4": "DI_4",
+       "DI_5": "DI_5",
+       "DI_6": "DI_6",
+       "DI_7": "DI_7",
+       "DI_8": "DI_8",
+       "DI_9": "DI_9",
+       "GND": "GND"
+      },
+      "type": "dio_in24"
+     }
+    ]
+   },
+   {
+    "key": "do",
+    "name": "数字输出",
+    "name_en": "Digital outputs",
+    "units": [
+     {
+      "id": "dio_out_low",
+      "params": {
+       "channels": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "d_flyback": "60V 1A",
+       "fet": "DMN6075S",
+       "i_out_a": 0.5,
+       "load_l_h": 0.1,
+       "r_gate": "100",
+       "r_pulldown": "100k",
+       "vf_flyback": 0.5
+      },
+      "ports": {
+       "DO_1": "DO_1",
+       "DO_2": "DO_2",
+       "DO_3": "DO_3",
+       "DO_4": "DO_4",
+       "GND": "GND",
+       "VLOAD": "VLOAD"
+      },
+      "ref_offset": 100,
+      "type": "dio_out_low"
+     }
+    ]
+   }
+  ],
+  "board": {
+   "layers": 4,
+   "outline_mm": [
+    80.0,
+    60.0
+   ],
+   "placement": {}
+  },
+  "circuit": {
+   "back_end_items": [
+    "CONN-PT35-14",
+    "CONN-PT35-2",
+    "CONN-PT35-4",
+    "CONN-PT35-6"
+   ],
+   "footprints": {},
+   "generate": [
+    "dc_input",
+    "buck",
+    "ldo",
+    "mcu_core",
+    "rs485",
+    "dio_in24",
+    "dio_out_low"
+   ],
+   "nets": {
+    "high_current": {},
+    "nc": [],
+    "power": [
+     "+24V",
+     "+5V",
+     "+3V3",
+     "VLOAD",
+     "GND"
+    ]
+   },
+   "parts": []
+  },
+  "format": "wqeda.design/1.1",
+  "name": "REMOTE-IO",
+  "notice": "AI 起草，未经硬件验证，不能直接投产。规格和选块由 AI 提出、程序核对，等人确认。",
+  "rev": "A",
+  "spec": {
+   "acceptance_class": null,
+   "ambient_c": 50.0,
+   "derating": {
+    "capacitor": 1.25,
+    "diode": 1.25,
+    "fuse": 1.25,
+    "mosfet": 1.25,
+    "sense_headroom": 1.05
+   },
+   "example_values": true,
+   "i_in_a": 0.3,
+   "target_factory": null,
+   "vin_max_v": 30.0,
+   "vin_v": 24.0
+  },
+  "title": "AI 起草（待确认）：RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 "
+ },
+ "family": "low_voltage",
+ "filled": [
+  {
+   "key": "vin_max_v",
+   "value": 30.0,
+   "why": "vin_v 的 1.25 倍：电源偏高加浪涌，示例值"
+  },
+  {
+   "key": "ambient_c",
+   "value": 50.0,
+   "why": "照 mc-comm 的示例值"
+  },
+  {
+   "key": "i_in_a",
+   "value": 0.3,
+   "why": "照 mc-comm 的示例值"
+  }
+ ],
+ "format": "wqeda.plan-run/1.0",
+ "missing": [],
+ "name": "REMOTE-IO",
+ "questions": [],
+ "requirement": "RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 mm。",
+ "rounds": [
+  {
+   "answer": {
+    "blocks": [
+     {
+      "count": 1,
+      "type": "dc_input",
+      "why": "24 V 进板，防反接、浪涌"
+     },
+     {
+      "count": 1,
+      "type": "buck",
+      "why": "降到 5 V"
+     },
+     {
+      "count": 1,
+      "type": "ldo",
+      "why": "5 V 稳到 3.3 V"
+     },
+     {
+      "count": 1,
+      "type": "mcu_core",
+      "why": "主控"
+     },
+     {
+      "count": 1,
+      "quote": "RS-485 远程输入输出站",
+      "type": "rs485"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "channels",
+        "quote": "12 路数字输入",
+        "value": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10",
+         "11",
+         "12"
+        ]
+       }
+      ],
+      "quote": "12 路数字输入",
+      "type": "dio_in24"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "channels",
+        "quote": "4 路数字输出",
+        "value": [
+         "1",
+         "2",
+         "3",
+         "4"
+        ]
+       },
+       {
+        "key": "i_out_a",
+        "quote": "每路 0.5 A",
+        "value": 0.5
+       }
+      ],
+      "quote": "4 路数字输出",
+      "type": "dio_out_low"
+     }
+    ],
+    "spec": [
+     {
+      "key": "vin_v",
+      "quote": "24 V 供电",
+      "value": 24
+     },
+     {
+      "key": "width_mm",
+      "quote": "80 × 60 mm",
+      "value": 80
+     },
+     {
+      "key": "height_mm",
+      "quote": "80 × 60 mm",
+      "value": 60
+     }
+    ]
+   },
+   "count": {
+    "fail": 0,
+    "pass": 19,
+    "pending": 3,
+    "unknown": 12
+   },
+   "fails": [],
+   "problems": [],
+   "rejected": [],
+   "status": "ok"
+  }
+ ],
+ "sources": {
+  "buck": {
+   "why": "降到 5 V"
+  },
+  "dc_input": {
+   "why": "24 V 进板，防反接、浪涌"
+  },
+  "dio_in24": {
+   "quote": "12 路数字输入"
+  },
+  "dio_in24.channels": {
+   "quote": "12 路数字输入",
+   "source": "requirement"
+  },
+  "dio_out_low": {
+   "quote": "4 路数字输出"
+  },
+  "dio_out_low.channels": {
+   "quote": "4 路数字输出",
+   "source": "requirement"
+  },
+  "dio_out_low.i_out_a": {
+   "quote": "每路 0.5 A",
+   "source": "requirement"
+  },
+  "height_mm": {
+   "quote": "80 × 60 mm",
+   "source": "requirement"
+  },
+  "ldo": {
+   "why": "5 V 稳到 3.3 V"
+  },
+  "mcu_core": {
+   "why": "主控"
+  },
+  "rs485": {
+   "quote": "RS-485 远程输入输出站"
+  },
+  "vin_v": {
+   "quote": "24 V 供电",
+   "source": "requirement"
+  },
+  "width_mm": {
+   "quote": "80 × 60 mm",
+   "source": "requirement"
+  }
+ },
+ "status": "ready"
+}

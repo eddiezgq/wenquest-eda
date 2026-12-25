@@ -1,0 +1,676 @@
+# AI 起草，未经硬件验证，不能直接投产。由 designs/tools/ai_design.py 生成。
+format: wqeda.design/1.1
+name: REMOTE-IO
+rev: A
+title: 'AI 起草（待确认）：RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 '
+notice: AI 起草，未经硬件验证，不能直接投产。规格和选块由 AI 提出、程序核对，等人确认。
+spec:
+  example_values: true
+  target_factory: null
+  acceptance_class: null
+  vin_v: 24.0
+  vin_max_v: 30.0
+  ambient_c: 50.0
+  i_in_a: 0.3
+  derating:
+    capacitor: 1.25
+    diode: 1.25
+    mosfet: 1.25
+    sense_headroom: 1.05
+    fuse: 1.25
+blocks:
+- key: power
+  name: 输入与电源
+  name_en: Input and supplies
+  units:
+  - type: dc_input
+    id: dc_input
+    params:
+      fuse: 1A
+      d_reverse: 60V 2A
+      vf_reverse: 0.5
+      tvs: SMBJ30A
+      c_bulk: 100u/50V
+      c_hf: 2.2u/100V
+      v_after_max: 60.0
+      v_hold_min: 9.0
+      t_hold_min_s: 0.002
+    ports:
+      VIN: +24V
+      GND: GND
+  - type: buck
+    id: buck
+    params:
+      chip: LMR16006YQ
+      v_out: 5.0
+      f_sw_mhz: 2.1
+      ripple_ratio: 0.3
+      i_out_a: 0.5
+      v_ref: 0.765
+      r_fb_bottom: 10k
+      c_in: 2.2u/100V
+      c_out: 22u/25V
+      d_freewheel: 60V 1A
+    ports:
+      VIN: +24V
+      VOUT: +5V
+      GND: GND
+  - type: ldo
+    id: ldo
+    params:
+      chip: AMS1117-3.3
+      v_in: 5.0
+      v_out: 3.3
+      i_out_a: 0.15
+      i_step_a: 0.1
+      t_react_s: 5.0e-06
+      c_in: 10u/25V
+      c_out: 22u/25V
+    ports:
+      VIN: +5V
+      VOUT: +3V3
+      GND: GND
+- key: mcu
+  name: 主控与烧录口
+  name_en: MCU and programming
+  units:
+  - type: mcu_core
+    id: mcu_core
+    params:
+      mcu: STM32G431CBT6
+      xtal: 8MHz
+      xtal_part: CF4008M00012001
+      c_load: 15p
+      c_stray_pf: 5
+      mcu_note: 主控（示例选型）
+      pin_map:
+        '1': +3V3
+        '5': OSC_IN
+        '6': OSC_OUT
+        '7': NRST
+        '8': DI_6
+        '9': DI_7
+        '10': DI_9
+        '11': DI_12
+        '12': DI_11
+        '13': DI_10
+        '14': DI_8
+        '15': DO_3
+        '16': DO_4
+        '17': DO_2
+        '18': DO_1
+        '19': GND
+        '20': +3V3
+        '21': +3V3
+        '23': GND
+        '24': +3V3
+        '31': TX
+        '32': RX
+        '34': DE
+        '35': GND
+        '36': +3V3
+        '37': SWDIO
+        '38': SWCLK
+        '41': DI_1
+        '42': DI_2
+        '43': DI_5
+        '44': DI_3
+        '45': BOOT0
+        '46': DI_4
+        '47': GND
+        '48': +3V3
+      required_nets:
+      - TX
+      - RX
+      - SWDIO
+      - SWCLK
+      - NRST
+    ports:
+      +3V3: +3V3
+      GND: GND
+      OSC_IN: OSC_IN
+      OSC_OUT: OSC_OUT
+      NRST: NRST
+      DE: DE
+      DO_1: DO_1
+      DO_2: DO_2
+      DO_3: DO_3
+      DO_4: DO_4
+      DI_1: DI_1
+      DI_2: DI_2
+      DI_3: DI_3
+      DI_4: DI_4
+      DI_5: DI_5
+      DI_6: DI_6
+      DI_7: DI_7
+      DI_8: DI_8
+      DI_9: DI_9
+      DI_10: DI_10
+      DI_11: DI_11
+      DI_12: DI_12
+      TX: TX
+      RX: RX
+      SWDIO: SWDIO
+      SWCLK: SWCLK
+      BOOT0: BOOT0
+- key: comm
+  name: 通信
+  name_en: Communication
+  units:
+  - type: rs485
+    id: rs485
+    params:
+      xcvr: MAX3485
+      r_term: 120
+      z_cable: 120
+      r_bias: 390
+      v_idle_min: 0.2
+      esd: SM712
+    ports:
+      +3V3: +3V3
+      GND: GND
+      TX: TX
+      RX: RX
+      DE: DE
+- key: di
+  name: 数字输入
+  name_en: Digital inputs
+  units:
+  - type: dio_in24
+    id: dio_in24
+    params:
+      channels:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      r_top: 47k
+      r_bottom: 10k
+      r_pullup: 10k
+      c_filter: 100n
+      fet: 2N7002
+      v_on_min: 15.0
+      v_off_max: 5.0
+      v_th_nom: 1.6
+      t_on_max_s: 0.003
+    ports:
+      +3V3: +3V3
+      GND: GND
+      DI_1: DI_1
+      DI_2: DI_2
+      DI_3: DI_3
+      DI_4: DI_4
+      DI_5: DI_5
+      DI_6: DI_6
+      DI_7: DI_7
+      DI_8: DI_8
+      DI_9: DI_9
+      DI_10: DI_10
+      DI_11: DI_11
+      DI_12: DI_12
+- key: do
+  name: 数字输出
+  name_en: Digital outputs
+  units:
+  - type: dio_out_low
+    id: dio_out_low
+    params:
+      channels:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      fet: DMN6075S
+      r_gate: '100'
+      r_pulldown: 100k
+      d_flyback: 60V 1A
+      vf_flyback: 0.5
+      i_out_a: 0.5
+      load_l_h: 0.1
+    ports:
+      VLOAD: VLOAD
+      GND: GND
+      DO_1: DO_1
+      DO_2: DO_2
+      DO_3: DO_3
+      DO_4: DO_4
+    ref_offset: 100
+circuit:
+  generate:
+  - dc_input
+  - buck
+  - ldo
+  - mcu_core
+  - rs485
+  - dio_in24
+  - dio_out_low
+  parts: []
+  footprints: {}
+  nets:
+    nc: []
+    power:
+    - +24V
+    - +5V
+    - +3V3
+    - VLOAD
+    - GND
+    high_current:
+      VLOAD: 2.0
+  back_end_items:
+  - CONN-PT35-14
+  - CONN-PT35-2
+  - CONN-PT35-4
+  - CONN-PT35-6
+  ict_test_points:
+    ref_start: 10
+    lib: Connector:TestPoint
+    fp: TestPoint:TestPoint_Pad_D1.0mm
+    block: mcu
+    power_block: power
+    note: ICT 测试点
+    nets:
+    - BOOT0
+    - DE
+    - DG_1
+    - DG_10
+    - DG_11
+    - DG_12
+    - DG_2
+    - DG_3
+    - DG_4
+    - DG_5
+    - DG_6
+    - DG_7
+    - DG_8
+    - DG_9
+    - DI_1
+    - DI_10
+    - DI_11
+    - DI_12
+    - DI_2
+    - DI_3
+    - DI_4
+    - DI_5
+    - DI_6
+    - DI_7
+    - DI_8
+    - DI_9
+    - DO_1
+    - DO_2
+    - DO_3
+    - DO_4
+    - EN
+    - GO_1
+    - GO_2
+    - GO_3
+    - GO_4
+    - NRST
+    - OSC_IN
+    - OSC_OUT
+    - RX
+    - SWCLK
+    - SWDIO
+    - TX
+    - VIN_F
+board:
+  outline_mm:
+  - 80.0
+  - 60.0
+  layers: 4
+  placement:
+    C40: [50.16, 28.98, 180, F]
+    C41: [38.76, 35.38, 270, F]
+    C42: [38.76, 38.78, 270, F]
+    C43: [50.76, 41.78, 0, F]
+    C44: [53.56, 31.38, 0, F]
+    C45: [37.16, 36.18, 270, F]
+    C46: [41.96, 28.18, 90, F]
+    C47: [50.76, 25.58, 270, F]
+    C48: [43.76, 25.58, 270, F]
+    C90: [13.79, 13.78, 0, F]
+    C91: [2.9, 11.28, 0, F]
+    C92: [48.84, 53.75, 270, F]
+    C93: [43.24, 48.15, 180, F]
+    C94: [59.24, 57.55, 0, F]
+    C95: [62.66, 28.91, 90, F]
+    C96: [78.25, 27.41, 270, F]
+    C97: [57.7, 36.74, 0, F]
+    C100: [67.59, 13.4, 90, F]
+    C101: [63.39, 13.4, 90, F]
+    C102: [59.19, 13.4, 90, F]
+    C103: [54.99, 13.4, 90, F]
+    C104: [50.79, 13.4, 90, F]
+    C105: [46.59, 13.4, 90, F]
+    C106: [42.39, 13.4, 90, F]
+    C107: [38.19, 13.4, 90, F]
+    C108: [33.99, 13.4, 90, F]
+    C109: [29.79, 13.4, 90, F]
+    C110: [25.59, 13.4, 90, F]
+    C111: [21.39, 13.4, 90, F]
+    D90: [17.29, 28.57, 90, F]
+    D91: [23.5, 28.57, 90, F]
+    D92: [50.74, 48.35, 0, F]
+    D94: [66.7, 40.54, 180, F]
+    D200: [16.57, 45.2, 90, F]
+    D201: [20.77, 45.2, 90, F]
+    D202: [24.97, 45.2, 90, F]
+    D203: [29.17, 45.2, 90, F]
+    F90: [11.89, 28.57, 90, F]
+    J90: [5.59, 28.57, 270, F]
+    J91: [74.41, 45.79, 90, F]
+    J92: [68.09, 5.59, 180, F]
+    J193: [14.12, 54.41, 0, F]
+    L90: [59.24, 51.05, 0, F]
+    Q100: [68.44, 20.6, 270, F]
+    Q101: [64.24, 20.6, 270, F]
+    Q102: [60.04, 20.6, 270, F]
+    Q103: [55.84, 20.6, 270, F]
+    Q104: [51.64, 20.6, 270, F]
+    Q105: [47.44, 20.6, 270, F]
+    Q106: [43.24, 20.6, 270, F]
+    Q107: [39.04, 20.6, 270, F]
+    Q108: [34.84, 20.6, 270, F]
+    Q109: [30.64, 20.6, 270, F]
+    Q110: [26.44, 20.6, 270, F]
+    Q111: [22.24, 20.6, 270, F]
+    Q220: [16.57, 39, 270, F]
+    Q221: [20.77, 39, 270, F]
+    Q222: [24.97, 39, 270, F]
+    Q223: [29.17, 39, 270, F]
+    R30: [53.56, 33.58, 0, F]
+    R90: [43.24, 55.35, 0, F]
+    R91: [37.84, 52.45, 180, F]
+    R92: [37.84, 54.75, 180, F]
+    R93: [53.7, 44.34, 0, F]
+    R94: [62.7, 40.54, 270, F]
+    R95: [62.7, 36.74, 180, F]
+    R96: [62.7, 44.34, 0, F]
+    R100: [69.29, 13.4, 270, F]
+    R101: [69.29, 16.8, 270, F]
+    R102: [67.59, 16.8, 90, F]
+    R103: [65.09, 13.4, 270, F]
+    R104: [65.09, 16.8, 270, F]
+    R105: [63.39, 16.8, 90, F]
+    R106: [60.89, 13.4, 270, F]
+    R107: [60.89, 16.8, 270, F]
+    R108: [59.19, 16.8, 90, F]
+    R109: [56.69, 13.4, 270, F]
+    R110: [56.69, 16.8, 270, F]
+    R111: [54.99, 16.8, 90, F]
+    R112: [52.49, 13.4, 270, F]
+    R113: [52.49, 16.8, 270, F]
+    R114: [50.79, 16.8, 90, F]
+    R115: [48.29, 13.4, 270, F]
+    R116: [48.29, 16.8, 270, F]
+    R117: [46.59, 16.8, 90, F]
+    R118: [44.09, 13.4, 270, F]
+    R119: [44.09, 16.8, 270, F]
+    R120: [42.39, 16.8, 90, F]
+    R121: [39.89, 13.4, 270, F]
+    R122: [39.89, 16.8, 270, F]
+    R123: [38.19, 16.8, 90, F]
+    R124: [35.69, 13.4, 270, F]
+    R125: [35.69, 16.8, 270, F]
+    R126: [33.99, 16.8, 90, F]
+    R127: [31.49, 13.4, 270, F]
+    R128: [31.49, 16.8, 270, F]
+    R129: [29.79, 16.8, 90, F]
+    R130: [27.29, 13.4, 270, F]
+    R131: [27.29, 16.8, 270, F]
+    R132: [25.59, 16.8, 90, F]
+    R133: [23.09, 13.4, 270, F]
+    R134: [23.09, 16.8, 270, F]
+    R135: [21.39, 16.8, 90, F]
+    R230: [15.72, 34.8, 270, F]
+    R231: [17.42, 34.8, 90, F]
+    R232: [19.92, 34.8, 270, F]
+    R233: [21.62, 34.8, 90, F]
+    R234: [24.12, 34.8, 270, F]
+    R235: [25.82, 34.8, 90, F]
+    R236: [28.32, 34.8, 270, F]
+    R237: [30.02, 34.8, 90, F]
+    TP1: [33.1, 31.68, 0, F]
+    TP2: [33.1, 34.68, 0, F]
+    TP3: [33.1, 37.68, 0, F]
+    TP4: [33.1, 40.68, 0, F]
+    TP5: [33.1, 43.68, 0, F]
+    TP10: [50, 34, 0, B]
+    TP11: [49, 42, 0, B]
+    TP12: [69, 14, 0, B]
+    TP13: [31.5, 14, 0, B]
+    TP14: [25.5, 14, 0, B]
+    TP15: [21, 14, 0, B]
+    TP16: [65, 14, 0, B]
+    TP17: [59, 14, 0, B]
+    TP18: [55, 14, 0, B]
+    TP19: [52.5, 14.5, 0, B]
+    TP20: [46.5, 14.5, 0, B]
+    TP21: [42, 14, 0, B]
+    TP22: [38, 14, 0, B]
+    TP23: [34, 14.5, 0, B]
+    TP24: [52, 36, 0, B]
+    TP25: [29.5, 16, 0, B]
+    TP26: [25, 16.5, 0, B]
+    TP27: [22, 21, 0, B]
+    TP28: [60.5, 25.5, 0, B]
+    TP29: [56.5, 32, 0, B]
+    TP30: [52.5, 33, 0, B]
+    TP31: [51.5, 21, 0, B]
+    TP32: [45.5, 31, 0, B]
+    TP33: [43, 21, 0, B]
+    TP34: [39, 20, 0, B]
+    TP35: [35, 21, 0, B]
+    TP36: [15.5, 34, 0, B]
+    TP37: [19.5, 34, 0, B]
+    TP38: [24, 34, 0, B]
+    TP39: [28.5, 34, 0, B]
+    TP40: [44, 52.5, 0, B]
+    TP41: [17.5, 36, 0, B]
+    TP42: [21.5, 36, 0, B]
+    TP43: [26, 36, 0, B]
+    TP44: [30, 36.5, 0, B]
+    TP45: [33, 37.5, 0, B]
+    TP46: [46, 26, 0, B]
+    TP47: [43.5, 25, 0, B]
+    TP48: [47, 39, 0, B]
+    TP49: [44, 37, 0, B]
+    TP50: [33, 31.5, 0, B]
+    TP51: [54, 42.5, 0, B]
+    TP52: [11.5, 27, 0, B]
+    U10: [46.16, 35.18, 270, F]
+    U90: [43.24, 51.55, 0, F]
+    U91: [70.66, 27.41, 0, F]
+    U92: [56.11, 40.54, 0, F]
+    Y1: [47.16, 25.58, 0, F]
+  holes:
+  - - 4.5
+    - 4.5
+  - - 75.5
+    - 4.5
+  - - 4.5
+    - 55.5
+  - - 75.5
+    - 55.5
+  pours:
+  - net: VLOAD
+    layer: F.Cu
+    points:
+    - - 9.87
+      - 45.6
+    - - 31.07
+      - 45.6
+    - - 31.07
+      - 48.6
+    - - 12.87
+      - 48.6
+    - - 12.87
+      - 53.61
+    - - 15.77
+      - 53.61
+    - - 15.77
+      - 56.61
+    - - 9.87
+      - 56.61
+  power_pads:
+    VLOAD:
+    - - J193
+      - '1'
+    - - D200
+      - '1'
+    - - D201
+      - '1'
+    - - D202
+      - '1'
+    - - D203
+      - '1'
+  net_classes:
+  - name: Power
+    track_mm: 0.5
+    clearance_mm: 0.2
+    nets:
+    - +24V
+    - +5V
+    - SW
+    - VIN_F
+    - VIN_RAW
+    layers: &id001
+    - F.Cu
+    - In2.Cu
+    - B.Cu
+  - name: Load
+    track_mm: 0.5
+    clearance_mm: 0.2
+    nets:
+    - VLOAD
+    - OUT_1
+    - OUT_2
+    - OUT_3
+    - OUT_4
+    layers:
+    - F.Cu
+    - B.Cu
+  - name: Supply
+    track_mm: 0.3
+    clearance_mm: 0.15
+    nets:
+    - +3V3
+    layers: *id001
+  - name: Ground
+    track_mm: 0.3
+    clearance_mm: 0.15
+    nets:
+    - GND
+  stackup:
+    thickness_mm: 1.6
+    outer_oz: 1.0
+    inner_oz: 1.0
+    source: 示例值
+  rules:
+    trace_dt_c: 20.0
+    ict_coverage_min: 0.9
+    source: 示例值（和关节驱动板相同）；企业按自己的设计规范填
+  thermal:
+    ambient_c: 50.0
+    h_w_m2k: 10.0
+    board_max_c: 105.0
+    source: 示例假设：环境 50 ℃（规格）、两面自然对流 10 W/(m²·K)、板子允许 105 ℃
+    heat:
+    - model: calc
+      refs:
+      - U91
+      item: ldo.p_loss
+    - model: calc
+      refs:
+      - Q220
+      - Q221
+      - Q222
+      - Q223
+      item: dio_out_low.p_cond
+  constraints:
+  - key: near-C92
+    kind: near
+    name: C92 输入电容靠近 U90 第 5 脚
+    ref: C92
+    to: U90
+    pin: '5'
+    max_mm: 5.0
+    source: 示例值
+  - key: loop-buck
+    kind: loop
+    name: 降压开关回路
+    refs:
+    - C92
+    - U90
+    - D92
+    nets:
+    - +24V
+    - SW
+    - GND
+    max_area_mm2: 60
+    source: 示例值
+  - key: near-C40
+    kind: near
+    name: C40 去耦 U10 第 1 脚
+    ref: C40
+    to: U10
+    pin: '1'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-C41
+    kind: near
+    name: C41 去耦 U10 第 21 脚
+    ref: C41
+    to: U10
+    pin: '21'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-C42
+    kind: near
+    name: C42 去耦 U10 第 24 脚
+    ref: C42
+    to: U10
+    pin: '24'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-C43
+    kind: near
+    name: C43 去耦 U10 第 36 脚
+    ref: C43
+    to: U10
+    pin: '36'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-C44
+    kind: near
+    name: C44 去耦 U10 第 48 脚
+    ref: C44
+    to: U10
+    pin: '48'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-C97
+    kind: near
+    name: C97 去耦 U92 第 8 脚
+    ref: C97
+    to: U92
+    pin: '8'
+    max_mm: 3.0
+    source: 示例值
+  - key: edge-conn
+    kind: edge
+    name: 接插件在板边
+    refs:
+    - J90
+    - J91
+    - J92
+    - J193
+    max_mm: 3.0
+    source: 示例值

@@ -1,0 +1,95 @@
+{
+ "by": "本窗口的 Claude 代答并录下，不是接口调用",
+ "cannot": [],
+ "count": null,
+ "design": null,
+ "family": "motor",
+ "filled": [],
+ "format": "wqeda.plan-run/1.0",
+ "missing": [
+  {
+   "key": "bus_voltage_v",
+   "name": "母线电压",
+   "unit": "V"
+  },
+  {
+   "key": "phase_current_a",
+   "name": "额定相电流",
+   "unit": "A"
+  }
+ ],
+ "name": "NO-NUMBERS",
+ "questions": [
+  "电机是几相的？",
+  "要不要编码器和通信口？"
+ ],
+ "requirement": "做个电机驱动。",
+ "rounds": [
+  {
+   "answer": {
+    "blocks": [
+     {
+      "count": 1,
+      "type": "bus_input",
+      "why": "母线进板"
+     },
+     {
+      "count": 1,
+      "type": "aux_supply",
+      "why": "板上供电"
+     },
+     {
+      "count": 1,
+      "type": "half_bridge",
+      "why": "三相桥"
+     },
+     {
+      "count": 1,
+      "type": "gate_drive",
+      "why": "推功率管"
+     },
+     {
+      "count": 1,
+      "type": "current_sense",
+      "why": "测电流"
+     },
+     {
+      "count": 1,
+      "type": "mcu_core",
+      "why": "主控"
+     }
+    ],
+    "questions": [
+     "电机是几相的？",
+     "要不要编码器和通信口？"
+    ]
+   },
+   "count": null,
+   "fails": [],
+   "problems": [],
+   "rejected": [],
+   "status": "ask"
+  }
+ ],
+ "sources": {
+  "aux_supply": {
+   "why": "板上供电"
+  },
+  "bus_input": {
+   "why": "母线进板"
+  },
+  "current_sense": {
+   "why": "测电流"
+  },
+  "gate_drive": {
+   "why": "推功率管"
+  },
+  "half_bridge": {
+   "why": "三相桥"
+  },
+  "mcu_core": {
+   "why": "主控"
+  }
+ },
+ "status": "ask"
+}

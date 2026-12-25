@@ -42,52 +42,67 @@ def boxes():
     return box
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("case")
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--route", action="store_true")
-    a = ap.parse_args()
-    with open(os.path.join(ROOT, "examples", "ai-design", "cases.yaml"), encoding="utf-8") as f:
-        book = yaml.safe_load(f)
-    case = next(c for c in book["cases"] if c["key"] == a.case)
-    left = iter(case["answers"])
-    houses = loop.load_houses(ROOT)
-    rec = loop.run(case["requirement"], lambda *_: next(left), houses, parts.Devices.load(), a.case.upper(), by=book["by"])
-    os.makedirs(a.out, exist_ok=True)
-    with open(os.path.join(a.out, "说明.md"), "w", encoding="utf-8") as f:
+def save(rec, out):
+    """记录和一页说明"""
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "说明.md"), "w", encoding="utf-8") as f:
         f.write(loop.summary(rec))
-    with open(os.path.join(a.out, "record.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out, "record.json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print(a.case, loop.WORDS[rec["status"]], rec["count"])
-    if rec["status"] != "ready":
-        return 0
+
+
+def board(rec, out, route):
+    """没有不通过的设计 → 板子层写全；route 时接着布线、出图、检查。→ 退出码"""
     from wqeda.gen import autoboard, autoplace
     try:
-        doc, how = autoboard.plan(rec["design"], houses, boxes())
+        doc, how = autoboard.plan(rec["design"], loop.load_houses(ROOT), boxes())
     except autoplace.PlaceError as e:  # 电路没问题，板子太小或太挤：说清楚，停下
-        with open(os.path.join(a.out, "说明.md"), "a", encoding="utf-8") as f:
+        with open(os.path.join(out, "说明.md"), "a", encoding="utf-8") as f:
             f.write("\n## 板子摆不下\n\n{}。改大板子或减少路数再来。\n".format(e))
         print("板子摆不下：", e)
         return 1
     bad = design.validate_design(doc)
-    count, fails = loop.evaluate(doc, parts.Devices.load())
+    _, fails = loop.evaluate(doc, parts.Devices.load())
     print("板子层：{}；格式问题 {}；不通过 {}".format(how, bad or "无", [x["id"] for x in fails] or "无"))
-    path = os.path.join(a.out, "design.yaml")
+    path = os.path.join(out, "design.yaml")
     with open(path, "w", encoding="utf-8") as f:
         f.write("# AI 起草，未经硬件验证，不能直接投产。由 designs/tools/ai_design.py 生成。\n")
         yaml.safe_dump(doc, f, allow_unicode=True, sort_keys=False, width=200)
     if bad or fails:
         return 1
-    if a.route and how != "none":
-        with open(os.path.join(a.out, "parts.yaml"), "w", encoding="utf-8") as f:
-            f.write("# 器件表：AI 起草的板子没有逐个选型号，型号见物料清单的数值栏\nparts: []\n")
-        old = os.path.join(ROOT, "designs", "drv-joint", "kicad", "drv-joint.kicad_pcb")
-        go = ["--copy", old] if how == "copy" else ["--route"]
-        return subprocess.call([sys.executable, os.path.join(HERE, "mc_comm_build.py"), *go],
-                               env={**os.environ, "WQ_MC_DESIGN": os.path.abspath(path)})
-    return 0
+    if how == "none":
+        print("这类板子不自动摆放，只到原理图和计算书")
+    if not route or how == "none":
+        return 0
+    with open(os.path.join(out, "parts.yaml"), "w", encoding="utf-8") as f:
+        f.write("# 器件表：AI 起草的板子没有逐个选型号，型号见物料清单的数值栏\nparts: []\n")
+    old = os.path.join(ROOT, "designs", "drv-joint", "kicad", "drv-joint.kicad_pcb")
+    go = ["--copy", old] if how == "copy" else ["--route"]
+    return subprocess.call([sys.executable, os.path.join(HERE, "mc_comm_build.py"), *go],
+                           env={**os.environ, "WQ_MC_DESIGN": os.path.abspath(path)})
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("case", nargs="?", help="cases.yaml 里的哪一条")
+    ap.add_argument("--record", help="不跑流程，直接用这份记录（MCP 工具用）")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--route", action="store_true")
+    a = ap.parse_args()
+    if a.record:
+        with open(a.record, encoding="utf-8") as f:
+            rec = json.load(f)
+    else:
+        with open(os.path.join(ROOT, "examples", "ai-design", "cases.yaml"), encoding="utf-8") as f:
+            book = yaml.safe_load(f)
+        case = next(c for c in book["cases"] if c["key"] == a.case)
+        left = iter(case["answers"])
+        rec = loop.run(case["requirement"], lambda *_: next(left), loop.load_houses(ROOT), parts.Devices.load(),
+                       a.case.upper(), by=book["by"])
+    save(rec, a.out)
+    print(rec["name"], loop.WORDS[rec["status"]], rec["count"])
+    return board(rec, a.out, a.route) if rec["status"] == "ready" else 0
 
 
 if __name__ == "__main__":
