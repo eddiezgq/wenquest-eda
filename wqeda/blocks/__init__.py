@@ -105,6 +105,14 @@ def units(doc):
 
 
 def by_type(doc):
+    """{种类: 单元}；同一种放了几个的设计用 groups()"""
+    many = [t for t, us in groups(doc).items() if len(us) > 1]
+    if many:
+        raise BlockError("单元类型 {} 不止一个，不能按种类取".format("、".join(many)))
+    return {t: us[0] for t, us in groups(doc).items()}
+
+
+def groups(doc):
     """{种类: [单元…]}，同一种按文件里的先后"""
     out = {}
     for u in units(doc):
@@ -134,7 +142,7 @@ def generate(doc, d=None):
 def generate_by_unit(doc, d=None):
     """[(单元编号, 器件清单)]；一个生成器管几个单元的，编号写在一起"""
     spec = doc["spec"]
-    bt = by_type(doc)
+    bt = groups(doc)
     out = []
     for g in doc["circuit"].get("generate") or []:
         if g in GENERATORS:
@@ -195,7 +203,7 @@ def calculate(doc, devices, parts):
     """每个单元跑计算器 → [{块、单元类型、名称、items、checks}]"""
     d = {"derating": doc["spec"]["derating"], "devices": devices}
     out = []
-    many = {t for t, us in by_type(doc).items() if len(us) > 1}
+    many = {t for t, us in groups(doc).items() if len(us) > 1}
     for u in units(doc):
         tag = "（{}）".format(u["id"]) if u["type"] in many else ""
         items, checks = CALCULATORS[u["type"]](u, doc["spec"], d, parts)
@@ -203,6 +211,7 @@ def calculate(doc, devices, parts):
             {
                 "block": u["key"],
                 "type": u["type"],
+                "id": u["id"],
                 "name": NAMES[u["type"]][0] + tag,
                 "name_en": NAMES[u["type"]][1] + (" ({})".format(u["id"]) if tag else ""),
                 "items": items,

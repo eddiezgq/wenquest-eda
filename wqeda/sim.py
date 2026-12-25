@@ -44,7 +44,7 @@ def run(doc):
         if u["type"] in sim_ctrl.CASES:  # 第 159 轮：平缝机控制器的仿真核对，网表在 sim_ctrl.py
             if ctrl_dev is None:
                 ctrl_dev = parts.Devices.load()
-            out[u["type"]] = sim_ctrl.run_unit(u, doc["spec"], ctrl_dev, have)
+            out[u["id"]] = sim_ctrl.run_unit(u, doc["spec"], ctrl_dev, have)
             continue
         key = SIM.get(u["type"])
         if not key:
@@ -75,7 +75,7 @@ def run(doc):
                         note="" if row["diff"] is None else "相差 {:.2f}%".format(100 * row["diff"]),
                     )
                 )
-        out[u["type"]] = entry
+        out[u["id"]] = entry
     return out
 
 

@@ -55,7 +55,7 @@ def build(path, sim=True, devices=None):
 
         sims = simmod.run(doc)
     for u in units:
-        s = sims.get(u["type"])
+        s = sims.get(u["id"])
         u["sim"] = s
         if s:
             u["checks"] = u["checks"] + s["rows"]
@@ -96,11 +96,11 @@ def diff(base, new, devices):
             for k in ("value", "note", "pins"):
                 if pa[ref][k] != pb[ref][k]:
                     rows.append({"ref": ref, "field": FIELDS[k], "base": pa[ref][k], "new": pb[ref][k]})
-    ca = {(u["type"], i["key"]): i for u in blocks.calculate(base, devices, list(pa.values())) for i in u["items"]}
+    ca = {(u["id"], i["key"]): i for u in blocks.calculate(base, devices, list(pa.values())) for i in u["items"]}
     calc = []
     for u in blocks.calculate(new, devices, list(pb.values())):
         for i in u["items"]:
-            old = ca.get((u["type"], i["key"]))
+            old = ca.get((u["id"], i["key"]))
             if old and old["value"] != i["value"]:
                 calc.append(
                     {

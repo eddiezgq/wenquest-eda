@@ -42,6 +42,8 @@ def calc_items(book):
         for it in u.get("items") or []:
             if it.get("key") and isinstance(it.get("value"), (int, float)):
                 out["{}.{}".format(u["block"], it["key"])] = (float(it["value"]), it.get("name", ""))
+                # 同一页放几个同种单元时，用单元编号取
+                out.setdefault("{}.{}".format(u.get("id"), it["key"]), (float(it["value"]), it.get("name", "")))
     return out
 
 
