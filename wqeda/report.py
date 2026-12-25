@@ -472,7 +472,7 @@ def _json(rep):
     return out
 
 
-def write(out, rep, book_path=None, sim=True):
+def write(out, rep, book_path=None, sim=True, devices=None):
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as f:
         f.write(to_markdown(rep) + "\n")
@@ -482,7 +482,7 @@ def write(out, rep, book_path=None, sim=True):
         json.dump(_json(rep), f, ensure_ascii=False, indent=1, sort_keys=True, default=str)
         f.write("\n")
     if book_path:
-        calcbook.write(book_path, out, sim=sim)
+        calcbook.write(book_path, out, sim=sim, devices=devices)
 
 
 def main(argv=None):
@@ -498,12 +498,14 @@ def main(argv=None):
     ap.add_argument("--no-sim", action="store_true")
     ap.add_argument("--no-thermal", action="store_true")
     ap.add_argument("--calc", help="已有计算书网页的相对链接（给了就不在报告文件夹里再写一份计算书）")
+    ap.add_argument("--lib", help="自己的器件库文件夹；同一型号优先用自己的")
     a = ap.parse_args(argv)
     g = {"zip": a.gerber, "bom": a.bom, "cpl": a.cpl} if a.gerber else None
-    rep = build(a.design, a.factory, a.board, g, a.drc, sim=not a.no_sim, thermal=not a.no_thermal)
+    dev = parts.Devices.load_all(a.lib)
+    rep = build(a.design, a.factory, a.board, g, a.drc, sim=not a.no_sim, thermal=not a.no_thermal, devices=dev)
     if a.calc:
         rep["calc_link"] = a.calc
-    write(a.out, rep, None if a.calc else a.design, sim=not a.no_sim)
+    write(a.out, rep, None if a.calc else a.design, sim=not a.no_sim, devices=dev)
     n = rep["count"]
     print(
         "{}：通过 {}、不通过 {}、待核对 {}、未知 {}".format(
