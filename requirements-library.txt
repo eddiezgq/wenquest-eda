@@ -1,0 +1,1 @@
+pypdf  # 只有在本机读规格书建库才要（wqeda.library）
