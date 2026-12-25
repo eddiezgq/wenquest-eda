@@ -1,0 +1,118 @@
+# 自主设计的五条验收需求（前五条）、一条练“自己改到合格”的，和录下来的回答（E4 决定 6）。回答由做这个项目的 Claude（Opus 5.6，2026-12-25）按目录和格式写出，
+# 不是接口调用；真接口在 E5 接。answers 一条是一轮。
+by: 本窗口的 Claude 代答并录下，不是接口调用
+cases:
+- key: drive-36v
+  want: ready
+  requirement: 给机器人关节做一块三相伺服驱动板，母线 36 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。
+  answers:
+  - spec:
+    - {key: bus_voltage_v, value: 36, quote: 母线 36 V}
+    - {key: phase_current_a, value: 6, quote: 额定相电流 6 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 母线进板、滤波、测电压}
+    - {type: aux_supply, count: 1, why: 从母线降出 12 V、5 V、3.3 V}
+    - {type: half_bridge, count: 1, why: 三相桥驱动电机}
+    - {type: gate_drive, count: 1, why: 推功率管}
+    - {type: current_sense, count: 1, why: 电流环要相电流}
+    - {type: mcu_core, count: 1, why: 主控}
+    - {type: encoder, count: 1, quote: 增量编码器}
+    - {type: ssi_rs485, count: 1, quote: SSI 绝对值编码器}
+    - {type: can, count: 1, quote: CAN}
+    questions: [峰值相电流是多少？现在按额定的 3.5 倍算。, 编码器线数和最高转速是多少？现在照 2500 线、6000 r/min。]
+- key: mc-comm
+  want: ready
+  requirement: >-
+    多关节机器人的主控通信板，24 V 供电。一路 CAN 带关节驱动板，两路 RS-485 接上位机和仪表，
+    8 路 24 V 数字输入，8 路数字输出，每路 0.5 A。板子 100 × 80 mm。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 供电}
+    - {key: width_mm, value: 100, quote: 100 × 80 mm}
+    - {key: height_mm, value: 80, quote: 100 × 80 mm}
+    blocks:
+    - {type: dc_input, count: 1, why: 24 V 进板，防反接、浪涌}
+    - {type: buck, count: 1, why: 降到 5 V}
+    - {type: ldo, count: 1, why: 5 V 稳到 3.3 V}
+    - {type: mcu_core, count: 1, why: 主控}
+    - {type: can, count: 1, quote: 一路 CAN}
+    - {type: rs485, count: 2, quote: 两路 RS-485}
+    - {type: dio_in24, count: 1, quote: 8 路 24 V 数字输入,
+       params: [{key: channels, value: ['1', '2', '3', '4', '5', '6', '7', '8'], quote: 8 路 24 V 数字输入}]}
+    - {type: dio_out_low, count: 1, quote: 8 路数字输出,
+       params: [{key: channels, value: ['1', '2', '3', '4', '5', '6', '7', '8'], quote: 8 路数字输出},
+                {key: i_out_a, value: 0.5, quote: 每路 0.5 A}]}
+- key: remote-io
+  want: ready
+  requirement: RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 mm。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 供电}
+    - {key: width_mm, value: 80, quote: 80 × 60 mm}
+    - {key: height_mm, value: 60, quote: 80 × 60 mm}
+    blocks:
+    - {type: dc_input, count: 1, why: 24 V 进板，防反接、浪涌}
+    - {type: buck, count: 1, why: 降到 5 V}
+    - {type: ldo, count: 1, why: 5 V 稳到 3.3 V}
+    - {type: mcu_core, count: 1, why: 主控}
+    - {type: rs485, count: 1, quote: RS-485 远程输入输出站}
+    - {type: dio_in24, count: 1, quote: 12 路数字输入,
+       params: [{key: channels, value: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'], quote: 12 路数字输入}]}
+    - {type: dio_out_low, count: 1, quote: 4 路数字输出,
+       params: [{key: channels, value: ['1', '2', '3', '4'], quote: 4 路数字输出}, {key: i_out_a, value: 0.5, quote: 每路 0.5 A}]}
+- key: ethernet
+  want: cannot
+  requirement: 一块 24 V 供电的控制板，8 路数字输入，带以太网接口接工厂网络。
+  answers:
+  - spec: [{key: vin_v, value: 24, quote: 24 V 供电}]
+    blocks:
+    - {type: dc_input, count: 1, why: 24 V 进板}
+    - {type: buck, count: 1, why: 降到 5 V}
+    - {type: ldo, count: 1, why: 稳到 3.3 V}
+    - {type: mcu_core, count: 1, why: 主控}
+    - {type: dio_in24, count: 1, quote: 8 路数字输入}
+    unsupported: [{what: 以太网, quote: 带以太网接口}]
+- key: no-numbers
+  want: ask
+  requirement: 做个电机驱动。
+  answers:
+  - blocks:
+    - {type: bus_input, count: 1, why: 母线进板}
+    - {type: aux_supply, count: 1, why: 板上供电}
+    - {type: half_bridge, count: 1, why: 三相桥}
+    - {type: gate_drive, count: 1, why: 推功率管}
+    - {type: current_sense, count: 1, why: 测电流}
+    - {type: mcu_core, count: 1, why: 主控}
+    questions: [电机是几相的？, 要不要编码器和通信口？]
+- key: drive-60v
+  want: ready
+  requirement: 给机器人关节做一块三相伺服驱动板，母线 60 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。
+  answers:   # 第一轮照现有板子的取值，两条不通过；第二轮按检查结果改
+  - spec:
+    - {key: bus_voltage_v, value: 60, quote: 母线 60 V}
+    - {key: phase_current_a, value: 6, quote: 额定相电流 6 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 母线进板、滤波、测电压}
+    - {type: aux_supply, count: 1, why: 从母线降出 12 V、5 V、3.3 V}
+    - {type: half_bridge, count: 1, why: 三相桥驱动电机}
+    - {type: gate_drive, count: 1, why: 推功率管}
+    - {type: current_sense, count: 1, why: 电流环要相电流}
+    - {type: mcu_core, count: 1, why: 主控}
+    - {type: encoder, count: 1, quote: 增量编码器}
+    - {type: ssi_rs485, count: 1, quote: SSI 绝对值编码器}
+    - {type: can, count: 1, quote: CAN}
+  - spec:
+    - {key: bus_voltage_v, value: 60, quote: 母线 60 V}
+    - {key: phase_current_a, value: 6, quote: 额定相电流 6 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 母线进板、滤波、测电压,
+       params: [{key: c_bus_v, value: 80, why: 60 V 留 1.25 倍要 75 V，63 V 的不够}]}
+    - {type: aux_supply, count: 1, why: 从母线降出 12 V、5 V、3.3 V,
+       params: [{key: d_freewheel, value: 100V 1A, why: 60 V 留 1.25 倍要 75 V，60 V 的不够}]}
+    - {type: half_bridge, count: 1, why: 三相桥驱动电机}
+    - {type: gate_drive, count: 1, why: 推功率管}
+    - {type: current_sense, count: 1, why: 电流环要相电流}
+    - {type: mcu_core, count: 1, why: 主控}
+    - {type: encoder, count: 1, quote: 增量编码器}
+    - {type: ssi_rs485, count: 1, quote: SSI 绝对值编码器}
+    - {type: can, count: 1, quote: CAN}
