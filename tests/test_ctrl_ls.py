@@ -13,7 +13,7 @@ from wqeda.blocks import common as c
 from wqeda.schema import design
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DESIGN = os.path.join(HERE, "..", "..", "factory", "designs", "ctrl-ls", "design.yaml")
+DESIGN = os.path.join(HERE, "..", "designs", "ctrl-ls", "design.yaml")
 pytestmark = pytest.mark.skipif(not os.path.exists(DESIGN), reason="没有 CTRL-LS 设计描述")
 
 

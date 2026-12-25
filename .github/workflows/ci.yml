@@ -1,0 +1,31 @@
+# 每次 PR 和推 main：ruff（12-25 迁入时有存量问题，先只报告，E1 清零后改成必须过）+ 单元测试（不装 KiCad，要 pcbnew 的 4 项除外）。
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements-dev.txt
+      - name: ruff（只报告）
+        run: python -m ruff check . --statistics --exit-zero
+      - name: 单元测试
+        run: |
+          python -m pytest -q -rf tests \
+            --deselect tests/test_board_p4.py::test_net_classes_follow_the_board \
+            --deselect tests/test_route_fit.py::test_class_pairs_expand_once_each \
+            --deselect tests/test_route_fit.py::test_dsn_rules_drop_kicad_classes_and_add_pairs \
+            --deselect tests/test_route_fit.py::test_route_widths_go_to_router

@@ -1,0 +1,3232 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "847310d2-8996-594b-a37b-3cf708627a57")
+  (paper "A3")
+  (title_block
+    (title "DRV-JOINT · 48 V 输入与母线 48 V input and DC bus")
+    (date "2026-11-05")
+    (rev "示例 A")
+    (company "问渠数字工业园 · 电路板厂（示例设计，未经硬件验证，不能直接投产）")
+    (comment 1 "48 V 从 J1 进；C1 母线电容；R1–R3 分压测母线电压。B 版加抱闸（第 110 轮）：J6 接抱闸线圈，U16 + Q7 从母线 PWM 供电，D5 续流，R38 下拉（MCU 没输出就抱住）；R39 采样线圈电流经 R40、"))
+  (lib_symbols
+    (symbol "Connector:Screw_Terminal_01x02"
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Screw_Terminal_01x02"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "screw terminal"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "TerminalBlock*:*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Screw_Terminal_01x02_1_1"
+        (rectangle
+          (start -1.27 1.27)
+          (end 1.27 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (circle
+          (center 0 -2.54)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -2.2098)
+            (xy 0.3302 -3.048))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 0.3302)
+            (xy 0.3302 -0.508))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -2.032)
+            (xy 0.508 -2.8702))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 0.508)
+            (xy 0.508 -0.3302))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:NetTie_2"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0) hide)
+      (in_bom no)
+      (on_board yes)
+      (property "Reference" "NT"
+        (at 0 1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "NetTie_2"
+        (at 0 -1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "net tie short"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Net tie, 2 pins"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Net*Tie*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "NetTie_2_0_1"
+        (polyline
+          (pts
+            (xy -1.27 0)
+            (xy 1.27 0))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "NetTie_2_1_1"
+        (pin passive line
+          (at -2.54 0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:C_Polarized"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C_Polarized"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Polarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "CP_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C_Polarized_0_1"
+        (rectangle
+          (start -2.286 0.508)
+          (end 2.286 1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.778 2.286)
+            (xy -0.762 2.286))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 2.794)
+            (xy -1.27 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start 2.286 -0.508)
+          (end -2.286 -1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline))))
+      (symbol "C_Polarized_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:R"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:C"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Driver_FET:UCC27511ADBV"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 5.08 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "UCC27511ADBV"
+        (at 8.89 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+        (at 0 -12.065 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc27511a.pdf"
+        (at 0 19.05 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "single channel low side gate drive dual input split output"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Single-Channel High-Speed Low-Side Gate Driver With 4-A Peak Source and 8-A Peak Sink, SOT-23-6"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "SOT?23*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "UCC27511ADBV_0_1"
+        (rectangle
+          (start -7.62 5.08)
+          (end 7.62 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "UCC27511ADBV_1_1"
+        (pin power_in line
+          (at 0 7.62 270)
+          (length 2.54)
+          (name "V_{DD}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 10.16 2.54 180)
+          (length 2.54)
+          (name "OUTH"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 10.16 -2.54 180)
+          (length 2.54)
+          (name "OUTL"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -10.16 -2.54 0)
+          (length 2.54)
+          (name "IN-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -10.16 2.54 0)
+          (length 2.54)
+          (name "IN+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Transistor_FET:BSC040N08NS5"
+      (pin_names hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 5.08 1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "BSC040N08NS5"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+        (at 5.08 -1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27) italic)
+          (justify left) hide))
+      (property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BSC040N08NS5-DS-v02_00-EN.pdf?fileId=5546d4624ad04ef9014ae3065a7e2a05"
+        (at 5.08 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left) hide))
+      (property "ki_keywords" "OptiMOS Power MOSFET N-MOS"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "100A Id, 80V Vds, OptiMOS N-Channel Power MOSFET, 4.0mOhm Ron, Qg (typ) 43.0nC, PG-TDSON-8"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "TDSON*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "BSC040N08NS5_0_1"
+        (polyline
+          (pts
+            (xy 0.254 0)
+            (xy -2.54 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.254 1.905)
+            (xy 0.254 -1.905))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 -1.27)
+            (xy 0.762 -2.286))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 0.508)
+            (xy 0.762 -0.508))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 2.286)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 2.54)
+            (xy 2.54 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -2.54)
+            (xy 2.54 0)
+            (xy 0.762 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 -1.778)
+            (xy 3.302 -1.778)
+            (xy 3.302 1.778)
+            (xy 0.762 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.016 0)
+            (xy 2.032 0.381)
+            (xy 2.032 -0.381)
+            (xy 1.016 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 2.794 0.508)
+            (xy 2.921 0.381)
+            (xy 3.683 0.381)
+            (xy 3.81 0.254))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.302 0.381)
+            (xy 2.921 -0.254)
+            (xy 3.683 -0.254)
+            (xy 3.302 0.381))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.651 0)
+          (radius 2.794)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 2.54 -1.778)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (circle
+          (center 2.54 1.778)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline))))
+      (symbol "BSC040N08NS5_1_1"
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "S"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54) hide
+          (name "S"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54) hide
+          (name "S"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "G"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "D"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:D_Schottky"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "D_Schottky"
+        (at 0 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "diode Schottky"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Schottky diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "D_Schottky_0_1"
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.27 -1.27)
+            (xy -1.27 0)
+            (xy 1.27 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "D_Schottky_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Connector_Generic:Conn_01x02"
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x02"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Conn_01x02_1_1"
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 1.27)
+          (end 1.27 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Connector:TestPoint"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.762) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TP"
+        (at 0 6.858 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TestPoint"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "test point tp"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "test point"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Pin* Test*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "TestPoint_0_1"
+        (circle
+          (center 0 3.302)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "TestPoint_1_1"
+        (pin passive line
+          (at 0 0 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (symbol
+    (lib_id "Connector:Screw_Terminal_01x02")
+    (at 66.04 53.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5972a839-7b1c-5e8e-997b-46e89c03561b")
+    (property "Reference" "J1"
+      (at 66.04 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "48V IN"
+      (at 66.04 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"
+      (at 66.04 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 66.04 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CONN-PWR"
+      (at 66.04 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 66.04 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b664f2c3-76cd-5f67-9600-a94bc6d275c9"))
+    (pin "2"
+      (uuid "e10dab6a-0d69-5e59-ac7f-629f6abcdd8f"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "J1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 53.34)
+      (xy 58.42 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bbf6190e-c885-5d9e-8729-e283a37af015"))
+  (global_label "VBUS"
+    (shape passive)
+    (at 58.42 53.34 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "de2e15db-6869-57d1-9d8a-bdf53c70c494")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 55.88)
+      (xy 58.42 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8ca72d5a-15e7-5988-8e45-49a98d3de919"))
+  (global_label "GND"
+    (shape passive)
+    (at 58.42 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "aaddbe29-06c4-581a-968e-7fe72b4de254")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:NetTie_2")
+    (at 121.92 53.34 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "04b61877-a925-5862-ab7e-0b3ac8c18f3d")
+    (property "Reference" "NT10"
+      (at 121.92 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "NetTie"
+      (at 121.92 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
+      (at 121.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 121.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 121.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "辅助电源从母线单独引出"
+      (at 121.92 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b947da2b-1945-528f-a281-fa78eef610a6"))
+    (pin "2"
+      (uuid "38613e49-fd84-5ac5-ae6f-8ab1fa34fffd"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "NT10")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 53.34)
+      (xy 116.84 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "16921dec-904d-5f9b-9e22-3ca1b676ab8a"))
+  (global_label "VBUS"
+    (shape passive)
+    (at 116.84 53.34 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e789a1cf-c5e3-570d-a95d-e052fe34cf61")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 116.84 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 124.46 53.34)
+      (xy 127 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4500ced1-41a4-54d2-a53d-255d11ee210c"))
+  (global_label "VBUS_AUX"
+    (shape passive)
+    (at 127 53.34 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "c77898f3-e577-5916-9ef8-10fd88be427a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 127 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 185.42 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "99690c38-2def-5fe8-8247-85ae1eed8b3f")
+    (property "Reference" "C1"
+      (at 185.42 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "470u/63V"
+      (at 185.42 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:CP_Elec_16x17.5"
+      (at 185.42 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 185.42 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-BULK"
+      (at 185.42 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "母线电容（例题 3）"
+      (at 185.42 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "8912ccd0-00b5-5a68-9cd2-98c091bc24ca"))
+    (pin "2"
+      (uuid "586dbc8e-ab3f-5c39-8671-1110ecc2ddaf"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "C1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 185.42 54.61)
+      (xy 185.42 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fa37bdf3-7bc6-5d2c-9dbe-eedf711aef9f"))
+  (global_label "VBUS"
+    (shape passive)
+    (at 185.42 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8dfca73a-b63e-5cf9-b8f0-98962a2c488b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 185.42 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 185.42 62.23)
+      (xy 185.42 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3b75ec8b-366d-52d6-b523-54a552903787"))
+  (global_label "GND"
+    (shape passive)
+    (at 185.42 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c510b4ac-ebb3-51f9-aa57-8173dc6e0f54")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 185.42 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 243.84 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4cf89ffe-7fe3-5c66-8937-2792b258fd94")
+    (property "Reference" "R1"
+      (at 243.84 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "51k"
+      (at 243.84 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 243.84 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 243.84 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 243.84 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "母线电压分压"
+      (at 243.84 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b4a4bc54-b03b-5e43-8067-272cb4c33d9b"))
+    (pin "2"
+      (uuid "cd213103-a877-51f5-a608-e44680c567d0"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 243.84 54.61)
+      (xy 243.84 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "211ddd42-7062-5ea5-9a01-cca2b083fc64"))
+  (global_label "VBUS_AUX"
+    (shape passive)
+    (at 243.84 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "b67e96e0-46a2-50ac-8ba7-8c539ec5cee4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 243.84 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 243.84 62.23)
+      (xy 243.84 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "08054434-3753-596e-960d-51cbf6957f16"))
+  (global_label "VB_MID"
+    (shape passive)
+    (at 243.84 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c9a0b1d8-a4ef-566e-96fa-8489a80e356d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 243.84 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 304.8 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "61b5dc00-6aef-543a-920e-02be9bf86854")
+    (property "Reference" "R2"
+      (at 304.8 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "51k"
+      (at 304.8 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 304.8 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 304.8 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 304.8 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 304.8 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f65dcbae-cc7c-5c84-a422-2045be99c5ee"))
+    (pin "2"
+      (uuid "6fdd996b-c599-5344-a82f-2f679ae242fb"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 304.8 54.61)
+      (xy 304.8 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "eda17b4e-df55-52ae-8af2-e8fd02d96bdc"))
+  (global_label "VB_MID"
+    (shape passive)
+    (at 304.8 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8590c98b-196b-5bad-aa31-da5485ab75dc")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 304.8 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 304.8 62.23)
+      (xy 304.8 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f6e02b62-6080-59bc-95d3-566d9348693b"))
+  (global_label "VBUS_SNS"
+    (shape passive)
+    (at 304.8 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b4af2b6c-a060-5aad-a263-8d9192fafffe")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 304.8 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 365.76 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "507dbefb-6b63-5109-bafb-bd7a6970f908")
+    (property "Reference" "R3"
+      (at 365.76 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "6.8k"
+      (at 365.76 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9325f45e-013d-5aa0-a59a-9e0427e4f919"))
+    (pin "2"
+      (uuid "f24333ba-06bb-5da4-8e9c-88676df867ae"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 365.76 54.61)
+      (xy 365.76 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7a331305-2bec-5a21-afb9-113b5117e1b9"))
+  (global_label "VBUS_SNS"
+    (shape passive)
+    (at 365.76 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1388e2b5-5b15-5cc9-b664-0c9427cc1ffb")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 365.76 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 365.76 62.23)
+      (xy 365.76 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4a3c7f6d-fb5b-5ac6-b915-ae210904ac82"))
+  (global_label "GND"
+    (shape passive)
+    (at 365.76 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "12eb3f71-8abc-5fa7-947e-7d7c113ccab5")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 365.76 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 60.96 93.98 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1b7f6fcb-5e6c-58f0-ae52-c9a23f25cd0e")
+    (property "Reference" "C2"
+      (at 60.96 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10n"
+      (at 60.96 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 60.96 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0402"
+      (at 60.96 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 60.96 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7b2828bc-4cbe-5472-ad02-d0bf6f46eb7d"))
+    (pin "2"
+      (uuid "0303f5fd-25a9-55b9-ba48-e040bea81206"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "C2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 90.17)
+      (xy 60.96 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4c00fed4-cf1b-5979-af3b-45960991b31f"))
+  (global_label "VBUS_SNS"
+    (shape passive)
+    (at 60.96 87.63 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "e51440b6-ff3f-53a5-b94e-71979e461e5e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 97.79)
+      (xy 60.96 100.33))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5fe95054-4c3d-528f-b7f3-3af356db6c27"))
+  (global_label "GND"
+    (shape passive)
+    (at 60.96 100.33 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "cba7890e-4462-5e98-a060-0e6a2b45ea4d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Driver_FET:UCC27511ADBV")
+    (at 129.54 96.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e115b381-4f51-5115-924a-958e88cf4aa7")
+    (property "Reference" "U16"
+      (at 129.54 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "UCC27511ADBV"
+      (at 129.54 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 129.54 96.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 129.54 96.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "IC-GDRV-LS"
+      (at 129.54 96.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "抱闸栅极驱动（示例选型，第 110 轮）：12 V 供电，输入兼容 3.3 V"
+      (at 129.54 96.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "8779c32f-8b92-528b-9421-7ddf1236ae46"))
+    (pin "2"
+      (uuid "630b5b5b-23f8-5c7a-935d-9c88fdcc6685"))
+    (pin "3"
+      (uuid "f10b367a-e405-5532-8f80-52be5a624788"))
+    (pin "4"
+      (uuid "307437f0-474a-5841-8199-5e67ae6a83f8"))
+    (pin "5"
+      (uuid "7fab2a9b-8f37-536e-93af-2b0f464bb26a"))
+    (pin "6"
+      (uuid "e7733491-a5c5-5221-9382-08e528cbde1f"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "U16")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 129.54 88.9)
+      (xy 129.54 86.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1aa68d1a-cb49-557e-83ef-e105456f8872"))
+  (global_label "+12V"
+    (shape passive)
+    (at 129.54 86.36 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "38d0e805-7908-5149-9c9c-6406440f3069")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 129.54 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 139.7 93.98)
+      (xy 142.24 93.98))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "64018e17-07e9-5f14-a95f-00b94f3f39b0"))
+  (global_label "BRK_GD"
+    (shape passive)
+    (at 142.24 93.98 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "c5f6d393-e48f-543b-92d6-f52bd588d0ff")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 142.24 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 139.7 99.06)
+      (xy 142.24 99.06))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "471883f4-7c19-5870-ab02-a4277beeb446"))
+  (global_label "BRK_GD"
+    (shape passive)
+    (at 142.24 99.06 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "32c4fc8f-5124-598f-bb0a-861004bca2fe")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 142.24 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 129.54 104.14)
+      (xy 129.54 106.68))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a7927211-8252-5767-9530-88efe6761caa"))
+  (global_label "GND"
+    (shape passive)
+    (at 129.54 106.68 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fa6fa5c4-ce8a-5bfe-b342-682a182edb0a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 129.54 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 99.06)
+      (xy 116.84 99.06))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "afd6ee10-630b-5f18-a07b-0add7340128d"))
+  (global_label "GND"
+    (shape passive)
+    (at 116.84 99.06 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d2c51834-233c-564d-b565-c354bb64aeac")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 116.84 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 93.98)
+      (xy 116.84 93.98))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5e93debf-5bf7-5ba4-85e5-857a407509e8"))
+  (global_label "BRK_PWM"
+    (shape passive)
+    (at 116.84 93.98 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2874a7cf-6fcd-5c20-960a-ca8fa249baef")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 116.84 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:BSC040N08NS5")
+    (at 205.74 93.98 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ee8b55ca-f020-5582-89b2-4d63614a893a")
+    (property "Reference" "Q7"
+      (at 205.74 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BSC040N08NS5"
+      (at 205.74 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:TDSON-8-1"
+      (at 205.74 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 205.74 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-80V"
+      (at 205.74 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "抱闸低边开关（同三相桥的 MOSFET）：PWM 20 kHz，松闸先 100% 50 ms，再保持平均 24 V（示例）"
+      (at 205.74 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f0dda030-c3e7-5b20-b718-a390e27282f2"))
+    (pin "2"
+      (uuid "3ac0cfd6-e1b2-54e4-a92b-1ca9298fbb82"))
+    (pin "3"
+      (uuid "05a7385c-9053-5a91-86f9-bf2bc8bc2e42"))
+    (pin "4"
+      (uuid "f1e95284-20f9-5ab3-a5df-ee11e3b7c13c"))
+    (pin "5"
+      (uuid "01294170-ea1b-5ae2-bd85-84e05df31691"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "Q7")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 208.28 99.06)
+      (xy 208.28 101.6))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a062eff7-b9ce-529f-b908-dc5165eab40f"))
+  (global_label "BRK_S"
+    (shape passive)
+    (at 208.28 101.6 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "4b098541-e590-5cac-8c0e-50dfd7c80da5")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 208.28 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 200.66 93.98)
+      (xy 198.12 93.98))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "28a49503-0ea5-51f6-89b6-07c6fd668576"))
+  (global_label "BRK_G"
+    (shape passive)
+    (at 198.12 93.98 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fb3d19d2-3667-5360-ac7b-0e74f48e586e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 198.12 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 208.28 88.9)
+      (xy 208.28 86.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bee07a62-ec3d-5ec7-90cf-dcd392f8710e"))
+  (global_label "BRK_N"
+    (shape passive)
+    (at 208.28 86.36 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "fd2ab68a-0f59-5054-a423-0546368b6e52")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 208.28 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:D_Schottky")
+    (at 271.78 88.9 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3bc48671-abdc-589d-8304-b84717e1fa2d")
+    (property "Reference" "D5"
+      (at 271.78 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100V 1A"
+      (at 271.78 91.44 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMA"
+      (at 271.78 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 271.78 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "DIO-SMD-100"
+      (at 271.78 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "抱闸线圈续流"
+      (at 271.78 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "1f2c16fc-0061-5a80-ae23-47b9b3f896c2"))
+    (pin "2"
+      (uuid "60f98b3c-7ae5-5d1c-9c57-4abf9332b47c"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "D5")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 267.97 88.9)
+      (xy 265.43 88.9))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f3ac071f-5f86-574c-bfc6-22d855245c7a"))
+  (global_label "VBUS"
+    (shape passive)
+    (at 265.43 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f276b9a6-da37-5dc6-9d69-eee684083ed8")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 265.43 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 275.59 88.9)
+      (xy 278.13 88.9))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e6da35cf-e1c1-5427-a4f4-94642629aba6"))
+  (global_label "BRK_N"
+    (shape passive)
+    (at 278.13 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "35358970-3e87-5e3d-9efe-efbd7fec11b4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 278.13 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 335.28 93.98 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "06c37456-5bca-5675-98d1-1fdd1a384a3a")
+    (property "Reference" "R36"
+      (at 335.28 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10"
+      (at 335.28 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 335.28 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 335.28 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 335.28 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "抱闸 MOSFET 栅极电阻"
+      (at 335.28 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "99aa61d9-ef08-5c3c-91f2-0e160c702090"))
+    (pin "2"
+      (uuid "be2fee22-7aca-5c88-b867-19e0f3407f32"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R36")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 335.28 90.17)
+      (xy 335.28 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "cd0248a1-00b2-5337-828f-cd66eeae8e60"))
+  (global_label "BRK_GD"
+    (shape passive)
+    (at 335.28 87.63 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "481b84b1-4968-5a56-8dbc-9d54c9ac41c3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 335.28 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 335.28 97.79)
+      (xy 335.28 100.33))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c828a366-8fb9-5d1a-ab78-d7da05aa9dff"))
+  (global_label "BRK_G"
+    (shape passive)
+    (at 335.28 100.33 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "47b15881-445e-51aa-88cb-6b25c725d953")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 335.28 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 60.96 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f1d8df3c-866b-5477-b581-480a2f430847")
+    (property "Reference" "R37"
+      (at 60.96 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 60.96 144.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 60.96 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 60.96 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "栅源下拉：驱动没电时 MOSFET 关断"
+      (at 60.96 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "6d30d8ec-837c-5ae5-890d-d85cb2da9815"))
+    (pin "2"
+      (uuid "83de4553-b55a-577d-a220-e0a2a5f51c1a"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R37")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 133.35)
+      (xy 60.96 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "77d06bcf-6fdc-535a-be0b-0f5bdb14b3fb"))
+  (global_label "BRK_G"
+    (shape passive)
+    (at 60.96 130.81 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8311587e-6745-5afe-bb25-4ed90130502d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 140.97)
+      (xy 60.96 143.51))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "dc04c9d0-281f-5cc1-8ac3-b6c868a22f3d"))
+  (global_label "GND"
+    (shape passive)
+    (at 60.96 143.51 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e073efa1-41d9-5802-8e46-d27efd8f498e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 119.38 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "da7339e4-3cfc-5012-9bd5-1103e30a0d44")
+    (property "Reference" "R38"
+      (at 119.38 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100k"
+      (at 119.38 144.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 119.38 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 119.38 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "抱闸输入下拉：MCU 复位、没输出时线圈断电 → 抱住（失效安全）"
+      (at 119.38 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "251f9571-2d4d-52d5-b9b7-bf771bbb2b04"))
+    (pin "2"
+      (uuid "88f7bcc5-4d52-5a17-a46d-207684de938c"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R38")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 133.35)
+      (xy 119.38 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "19469c90-e7c7-5aee-ab9a-60f397e33bc6"))
+  (global_label "BRK_PWM"
+    (shape passive)
+    (at 119.38 130.81 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "72ec162a-79ba-5ac1-abf2-affa16afe0fd")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 140.97)
+      (xy 119.38 143.51))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "504757a5-4365-5e80-a942-1411e60a9bcc"))
+  (global_label "GND"
+    (shape passive)
+    (at 119.38 143.51 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fbab1d8e-fbe3-550b-947b-f7e596832502")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 180.34 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "36f2fb98-0934-5548-b1ca-8850411b333f")
+    (property "Reference" "C62"
+      (at 180.34 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1u"
+      (at 180.34 144.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 180.34 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0402"
+      (at 180.34 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "U16 去耦"
+      (at 180.34 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "cf8236f3-1b98-5bf3-ac80-5953817cb568"))
+    (pin "2"
+      (uuid "12e49e71-3e95-5024-88b8-db127895828a"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "C62")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 133.35)
+      (xy 180.34 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9c557625-184d-5c3b-bbed-0d8835bf3d1b"))
+  (global_label "+12V"
+    (shape passive)
+    (at 180.34 130.81 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "e37db7a5-ba4b-5f88-bab1-056abd7d47f0")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 180.34 140.97)
+      (xy 180.34 143.51))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "014239c2-71a4-5837-ba59-5fb0e2becd14"))
+  (global_label "GND"
+    (shape passive)
+    (at 180.34 143.51 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a9cf0e2d-1748-58f7-b49a-0191d4f39240")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x02")
+    (at 243.84 132.08 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c8bf9a62-dae2-5ca0-b10d-1c5a5c4e5a0f")
+    (property "Reference" "J6"
+      (at 243.84 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BRAKE"
+      (at 243.84 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
+      (at 243.84 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 243.84 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CONN-SIG"
+      (at 243.84 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "抱闸线圈（失电制动，24 V 0.42 A，示例）：1 = 母线 +、2 = 线圈 −"
+      (at 243.84 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ea7a5165-f8bd-541b-a1fa-bf535ede588b"))
+    (pin "2"
+      (uuid "c2380603-5f08-5f55-8f1d-0b4d799277c3"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "J6")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 238.76 132.08)
+      (xy 236.22 132.08))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e0db22b1-dbcc-5e27-a09c-efd356347c44"))
+  (global_label "VBUS"
+    (shape passive)
+    (at 236.22 132.08 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b314c89d-ba95-550c-b351-c782c824eafc")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 236.22 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 238.76 134.62)
+      (xy 236.22 134.62))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9bc31170-0586-5caf-9b01-4b114760ff27"))
+  (global_label "BRK_N"
+    (shape passive)
+    (at 236.22 134.62 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6ff822d8-e041-574b-ac4e-60df02d7ac6c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 236.22 134.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 299.72 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f675a3ef-e825-599f-80ae-d241efd769b4")
+    (property "Reference" "R39"
+      (at 299.72 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "0.5"
+      (at 299.72 144.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 299.72 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 299.72 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0805"
+      (at 299.72 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "抱闸线圈电流采样（第 114 轮）：0.5 Ω 在 Q7 源极，导通时电压 = 线圈电流 × 0.5 Ω（示例）"
+      (at 299.72 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "1bc12e4b-a39b-5bed-b4c3-ad0f9eb9d39e"))
+    (pin "2"
+      (uuid "4682add4-2db9-57d4-bfac-1cb661b16a54"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R39")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 299.72 133.35)
+      (xy 299.72 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "67ba0199-5573-55d0-9a47-093a9b423b71"))
+  (global_label "BRK_S"
+    (shape passive)
+    (at 299.72 130.81 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "7773c07f-50bb-54b4-9091-9843f9364d17")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 299.72 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 299.72 140.97)
+      (xy 299.72 143.51))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2a37d2be-6b37-515a-b8b2-68f4857762ca"))
+  (global_label "GND"
+    (shape passive)
+    (at 299.72 143.51 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "553687a7-197c-5039-8ff4-9b8dcd10cf6e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 299.72 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 360.68 137.16 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5d717f73-dfdc-5524-966a-434335ce4259")
+    (property "Reference" "R40"
+      (at 360.68 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 360.68 144.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 360.68 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 360.68 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 360.68 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "采样滤波（与 C63 约 160 Hz）"
+      (at 360.68 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7fc8d302-6aec-51c1-8a79-d24946850dd6"))
+    (pin "2"
+      (uuid "6970cc72-da05-546c-859c-c3f1b5a90f87"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "R40")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 360.68 133.35)
+      (xy 360.68 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ccb2a351-a0fe-565b-bb16-1fbf9d4565fe"))
+  (global_label "BRK_S"
+    (shape passive)
+    (at 360.68 130.81 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "55d6bd19-10f4-5d37-99e6-398201a7fb07")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 360.68 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 360.68 140.97)
+      (xy 360.68 143.51))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7e76e862-ea84-59d7-bf2b-40c3be5e997e"))
+  (global_label "BRK_ISEN"
+    (shape passive)
+    (at 360.68 143.51 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "eb06971e-4d7a-52c8-a7be-43338662ec81")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 360.68 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 60.96 172.72 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a5834d1f-4d38-53bb-bd36-6a8ea02d6aed")
+    (property "Reference" "C63"
+      (at 60.96 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1u"
+      (at 60.96 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 60.96 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0402"
+      (at 60.96 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "采样滤波：读到的是“线圈电流 × 占空比 × 0.5 Ω”的平均值"
+      (at 60.96 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "27f581d3-d28f-5b1b-9a9b-11bf5cb2d5b3"))
+    (pin "2"
+      (uuid "e4ee75cd-e2f3-52ae-9518-34513935e46c"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "C63")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 168.91)
+      (xy 60.96 166.37))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "947fa739-2fe9-53c4-bd63-ac476dc526ba"))
+  (global_label "BRK_ISEN"
+    (shape passive)
+    (at 60.96 166.37 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "92f646c0-e2c0-587c-82e1-3a759694f466")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 166.37 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 176.53)
+      (xy 60.96 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3ad4adb4-5aa4-5b8c-b1cb-bd31d0058c57"))
+  (global_label "GND"
+    (shape passive)
+    (at 60.96 179.07 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "993346b4-b3ea-50e4-b107-991afa49c295")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 119.38 167.64 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "9b851e9d-ef63-5106-be75-6485e934240c")
+    (property "Reference" "TP20"
+      (at 119.38 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "EN12"
+      (at 119.38 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 119.38 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 119.38 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 119.38 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "38d4d231-7c0b-52d1-b37b-6cbf0d3b7b79"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "TP20")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 167.64)
+      (xy 119.38 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f7a196a4-7f21-5ba0-8c73-4f4f0cffa663"))
+  (global_label "EN12"
+    (shape passive)
+    (at 119.38 170.18 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f493eede-ce53-5757-9124-d0806f7f349f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 180.34 167.64 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "9a6584f5-90d4-5014-a073-1115637081d1")
+    (property "Reference" "TP30"
+      (at 180.34 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "FB12"
+      (at 180.34 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 180.34 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 180.34 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 180.34 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "16d9f9f5-dcb7-5c2c-9fbb-39417a4e3171"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "TP30")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 167.64)
+      (xy 180.34 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "599b9f68-1caf-5f30-bfa8-c31537dea7e2"))
+  (global_label "FB12"
+    (shape passive)
+    (at 180.34 170.18 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "0ed470fc-89b3-5ea2-a37e-ebcf3a79b4e7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 238.76 167.64 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "8f495020-a05e-576a-af85-c397fe5e6ec8")
+    (property "Reference" "TP62"
+      (at 238.76 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SW12"
+      (at 238.76 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 238.76 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 238.76 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 238.76 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 238.76 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2b11aeb5-17a2-51e9-bef8-cd81c1c687ac"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "TP62")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 238.76 167.64)
+      (xy 238.76 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "300123fd-18e9-5d74-9493-f2bb625700ee"))
+  (global_label "SW12"
+    (shape passive)
+    (at 238.76 170.18 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a6a687c9-e238-50f2-901c-d0d70faa13d3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 299.72 167.64 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "b3b9847f-39a0-555b-9f0a-8a59d03fd0f0")
+    (property "Reference" "TP63"
+      (at 299.72 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SW_CB"
+      (at 299.72 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 299.72 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 299.72 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 299.72 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 299.72 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "c653a81e-dcd4-567e-b1a4-bce1a09eb49d"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "TP63")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 299.72 167.64)
+      (xy 299.72 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "28516cfe-60fb-5e6f-a372-846347488014"))
+  (global_label "SW_CB"
+    (shape passive)
+    (at 299.72 170.18 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c9a3f6ca-572f-57c0-9528-6ae820761407")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 299.72 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 360.68 167.64 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "ce991718-4cd4-57b4-a7cd-e1d08b346b81")
+    (property "Reference" "TP65"
+      (at 360.68 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "VBUS_SNS"
+      (at 360.68 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 360.68 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 360.68 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 360.68 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 360.68 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f3ae38a8-85e0-50bb-85a5-d27e0d4ca1ce"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "TP65")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 360.68 167.64)
+      (xy 360.68 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5295d191-596b-5fd4-a64b-7df72b134b19"))
+  (global_label "VBUS_SNS"
+    (shape passive)
+    (at 360.68 170.18 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e4e1ed60-743d-5dd7-890f-a886bbac241c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 360.68 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 60.96 203.2 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "67e73fca-f2f8-5a7f-a0ba-a102ba81f580")
+    (property "Reference" "TP69"
+      (at 60.96 200.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "VB_MID"
+      (at 60.96 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 60.96 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 60.96 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 60.96 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3b529535-570c-5ca1-a6e4-4884343b67d8"))
+    (instances
+      (project "drv-joint-b"
+        (path "/faa6da33-d21f-542d-ab64-7b87ee2f997f/ac783a1a-28e3-5a26-ba5e-38263e2733ba"
+          (reference "TP69")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 203.2)
+      (xy 60.96 205.74))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a77e10be-66c9-59b5-a7c9-161f8de0d05f"))
+  (global_label "VB_MID"
+    (shape passive)
+    (at 60.96 205.74 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "25a09791-6a65-559c-8e4b-08fe4e72b927")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (text "48 V 从 J1 进；C1 母线电容；R1–R3 分压测母线电压。B 版加抱闸（第 110 轮）：J6 接抱闸线圈，U16 + Q7 从母线 PWM 供电，D5 续流，R38 下拉（MCU 没输出就抱住）；R39 采样线圈电流经 R40、C63 滤波进 PB0（第 114 轮）。示例设计，未经硬件验证。"
+    (at 30 22 0)
+    (effects
+      (font
+        (size 2 2))
+      (justify left))
+    (uuid "da20210f-7572-5c1d-95f6-7f93f5756dac")))

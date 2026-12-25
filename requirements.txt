@@ -1,0 +1,4 @@
+pyyaml==6.0.3
+numpy>=2.0
+shapely==2.1.2
+gerbonara==1.6.3
