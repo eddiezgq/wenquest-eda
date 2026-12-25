@@ -262,6 +262,11 @@
        "each": {
         "type": "string",
         "minLength": 1
+       },
+       "role": {
+        "type": "string",
+        "minLength": 1,
+        "description": "哪一颗器件，例如“上管”。同一个 role（和同一个 each 值）的几条必须落在同一颗器件上；不写 = 同一个 param 的都是一颗"
        }
       },
       "required": [
