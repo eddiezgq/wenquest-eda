@@ -23,18 +23,18 @@ canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.le
 <h1>板子报告：DRV-JOINT（B 版）</h1>
 <p class='sub'>关节伺服驱动板 DRV-JOINT B 版（放上编码器接口芯片 WQ-ENCIF、加抱闸驱动；设计对照，不投产）</p>
 <div class='note'>示例设计，未经硬件验证，不能直接投产。器件为示例选型（KiCad 官方库里有的器件，引脚取自库）。<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、工艺、热一份报告。判定全由确定性代码做；待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>
-<div class='tally'><span class='pass'><b>64</b> 通过</span><span class='fail'><b>1</b> 不通过</span><span class='pending'><b>7</b> 待核对</span><span class='unknown'><b>11</b> 未知</span></div>
+<div class='tally'><span class='pass'><b>67</b> 通过</span><span class='fail'><b>1</b> 不通过</span><span class='pending'><b>7</b> 待核对</span><span class='unknown'><b>11</b> 未知</span></div>
 <p class='sub'>板子文件 kicad/drv-joint-b.kicad_pcb；工艺能力表：示例贴片厂（Example SMT Co.，虚构）；规格里还没定的：target_factory、acceptance_class</p>
 <h2>一、电气（计算书）</h2><p class='sub'>细节见<a href='calc.html'>计算书</a>。</p><div class='wrap'><table><tr><th>功能块</th><th>通过</th><th>不通过</th><th>待核对</th><th>未知</th></tr>
 <tr><td>母线输入与电压检测</td><td class='n pass'>5</td><td class='n fail'>0</td><td class='n pending'>0</td><td class='n unknown'>0</td></tr>
-<tr><td>辅助电源</td><td class='n pass'>2</td><td class='n fail'>0</td><td class='n pending'>1</td><td class='n unknown'>1</td></tr>
-<tr><td>三相半桥</td><td class='n pass'>1</td><td class='n fail'>0</td><td class='n pending'>2</td><td class='n unknown'>0</td></tr>
+<tr><td>辅助电源</td><td class='n pass'>3</td><td class='n fail'>0</td><td class='n pending'>1</td><td class='n unknown'>1</td></tr>
+<tr><td>三相半桥</td><td class='n pass'>2</td><td class='n fail'>0</td><td class='n pending'>2</td><td class='n unknown'>0</td></tr>
 <tr><td>栅极驱动与自举</td><td class='n pass'>5</td><td class='n fail'>0</td><td class='n pending'>0</td><td class='n unknown'>2</td></tr>
 <tr><td>相电流采样</td><td class='n pass'>4</td><td class='n fail'>0</td><td class='n pending'>2</td><td class='n unknown'>0</td></tr>
 <tr><td>MCU 最小系统与烧录口</td><td class='n pass'>1</td><td class='n fail'>0</td><td class='n pending'>1</td><td class='n unknown'>1</td></tr>
 <tr><td>编码器接口</td><td class='n pass'>5</td><td class='n fail'>0</td><td class='n pending'>0</td><td class='n unknown'>0</td></tr>
 <tr><td>绝对值编码器 SSI（RS-485）</td><td class='n pass'>1</td><td class='n fail'>0</td><td class='n pending'>1</td><td class='n unknown'>0</td></tr>
-<tr><td>CAN 总线</td><td class='n pass'>1</td><td class='n fail'>0</td><td class='n pending'>0</td><td class='n unknown'>2</td></tr>
+<tr><td>CAN 总线</td><td class='n pass'>2</td><td class='n fail'>0</td><td class='n pending'>0</td><td class='n unknown'>2</td></tr>
 </table></div>
 <h2>二、工艺</h2>
 <div class='wrap'><table><tr><th>项</th><th>结论</th><th>量到 / 限值</th><th>说明</th></tr>

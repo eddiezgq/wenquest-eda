@@ -166,6 +166,14 @@ def spec_rows(s):
     return rows
 
 
+def sim_line(sim):
+    """仿真核对用的是哪道题：例题带参数的写参数，标准题的网表由功能块参数直接给"""
+    prm = "，".join("{}={:g}".format(k, v) for k, v in sim["params"].items())
+    if prm:
+        return "仿真核对：数字工厂电路分析例题“{}”，参数 {}。{}".format(sim["example"], prm, sim["note"])
+    return "仿真核对：标准题“{}”，数值取自本块参数。{}".format(sim["example"], sim["note"])
+
+
 def to_markdown(b):
     L = ["# 计算书：{}（{} 版）".format(b["name"], b["rev"]), ""]
     if b["title"]:
@@ -228,11 +236,7 @@ def to_markdown(b):
         if u.get("sim"):
             L += [
                 "",
-                "仿真核对：数字工厂电路分析例题“{}”，参数 {}。{}".format(
-                    u["sim"]["example"],
-                    "，".join("{}={:g}".format(k, v) for k, v in u["sim"]["params"].items()),
-                    u["sim"]["note"],
-                ),
+                sim_line(u["sim"]),
             ]
         L.append("")
     if b["devices"]:
@@ -373,13 +377,7 @@ def to_html(b):
             + "</table></div>"
         )
         if u.get("sim"):
-            h.append(
-                "<p class='sub'>仿真核对：数字工厂电路分析例题“{}”，参数 {}。{}</p>".format(
-                    _e(u["sim"]["example"]),
-                    _e("，".join("{}={:g}".format(k, v) for k, v in u["sim"]["params"].items())),
-                    _e(u["sim"]["note"]),
-                )
-            )
+            h.append("<p class='sub'>{}</p>".format(_e(sim_line(u["sim"]))))
     if b["devices"]:
         h.append(
             "<h2>用到的器件数据</h2><div class='wrap'><table><tr><th>器件</th><th>厂家</th><th>规格书</th></tr>"

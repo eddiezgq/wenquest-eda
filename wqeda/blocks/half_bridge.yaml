@@ -21,7 +21,7 @@ spec: [bus_voltage_v, phase_current_a, phase_current_peak_a]
 envelope:
   near:
   - 每相的吸收电容紧靠这一相的上下管，功率回路面积小
-provides: {calculator: true, generator: phase_legs, sim: null, layout_rules: [loop]}
+provides: {calculator: true, generator: phase_legs, sim: half_bridge, layout_rules: [loop]}
 wiring:
 - {kind: between, name: 吸收电容跨在母线和地之间, parts: C, nets: [VBUS, GND], count: 1}
 - {kind: pin, name: 上管栅极, param: fet, role: 上管, pin: '4', net: 'GH_{}', each: phases}

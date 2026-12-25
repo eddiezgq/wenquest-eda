@@ -2,14 +2,14 @@
  "board_file": "kicad/ctrl-ls.kicad_pcb",
  "count": {
   "fail": 0,
-  "pass": 72,
+  "pass": 77,
   "pending": 30,
   "unknown": 1
  },
  "electrical": {
   "count": {
    "fail": 0,
-   "pass": 42,
+   "pass": 47,
    "pending": 30,
    "unknown": 1
   },
@@ -104,6 +104,14 @@
       "rule": "夹子额定 ≥ I_输入",
       "status": "pass",
       "unit": "A"
+     },
+     {
+      "have": 155.562,
+      "name": "仿真：浪涌电流峰值",
+      "need": 155.5634918610405,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "A"
      }
     ],
     "name": "交流输入、电磁兼容与浪涌",
@@ -133,6 +141,14 @@
       "name": "浪涌电流",
       "need": 155.5634918610405,
       "rule": "I_FSM ≥ 上电浪涌（热敏电阻冷态）",
+      "status": "pass",
+      "unit": "A"
+     },
+     {
+      "have": 7.014334,
+      "name": "仿真：整流后平均电流",
+      "need": 7.126495891392703,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
       "status": "pass",
       "unit": "A"
      }
@@ -365,6 +381,14 @@
       "rule": "占用 ≤ K_u",
       "status": "pending",
       "unit": ""
+     },
+     {
+      "have": 1.074609,
+      "name": "仿真：初级峰值电流",
+      "need": 1.0746173033404713,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "A"
      }
     ],
     "name": "反激辅助电源",
@@ -475,6 +499,14 @@
       "rule": "I_C ≥ I_跳",
       "status": "pass",
       "unit": "A"
+     },
+     {
+      "have": 2.353163,
+      "name": "仿真：半个保护电流时的输出",
+      "need": 2.353125,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "V"
      }
     ],
     "name": "下桥电流采样与片内运放",
@@ -631,6 +663,14 @@
       "rule": "V ≤ 3.3 V",
       "status": "pass",
       "unit": "V"
+     },
+     {
+      "have": 1.52503e-07,
+      "name": "仿真：升到一半的时间",
+      "need": 1.5249237972318795e-07,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "s"
      }
     ],
     "name": "编码器、霍尔与脚踏输入",

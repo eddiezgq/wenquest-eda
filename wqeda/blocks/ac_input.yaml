@@ -24,7 +24,7 @@ spec: [vin_max_vac, vin_min_vac, line_tolerance, bus_voltage_v, c_bus_f, vcc_aux
 envelope:
   near:
   - 危险电压与低压之间的距离按 safety.yaml
-provides: {calculator: true, generator: ac_input, sim: null, layout_rules: []}
+provides: {calculator: true, generator: ac_input, sim: ac_input, layout_rules: []}
 wiring:
 - {kind: between, name: 保险丝串在相线上, parts: F, nets: [L_IN, L_F]}
 - {kind: between, name: 压敏电阻在保险丝之后, parts: RV, nets: [L_F, N_IN]}

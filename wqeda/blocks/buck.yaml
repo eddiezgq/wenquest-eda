@@ -1,0 +1,34 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: buck
+name: 单级降压
+name_en: Buck converter
+summary: 一级降压电源（LMR16006 这类 SOT-23-6 芯片）。
+ports:
+  VIN: {kind: power, dir: in}
+  VOUT: {kind: power, dir: out}
+  GND: {kind: ground, dir: passive}
+params:
+  chip: {type: string, is_part: true, note: 降压芯片型号}
+  v_out: {type: number, unit: V, min: 0, note: 输出电压}
+  f_sw_mhz: {type: number, unit: MHz, min: 0, note: 开关频率}
+  ripple_ratio: {type: number, min: 0, note: 电感纹波 / 输出电流}
+  i_out_a: {type: number, unit: A, min: 0, note: 输出电流}
+  v_ref: {type: number, unit: V, min: 0, note: 反馈基准电压}
+  r_fb_bottom: {type: string, note: 反馈下电阻}
+  c_in: {type: string, note: 输入电容，容量/耐压}
+  c_out: {type: string, note: 输出电容，容量/耐压}
+  d_freewheel: {type: string, note: 续流二极管，耐压和电流}
+spec: [vin_v, vin_max_v]
+envelope:
+  near:
+  - 输入电容、续流二极管紧靠芯片
+provides: {calculator: true, generator: buck, sim: buck, layout_rules: [near]}
+wiring:
+- {kind: between, name: 续流二极管：阴极接开关点、阳极接地, parts: D, nets: [SW, GND], polar: true}
+- {kind: between, name: 储能电感, parts: L, nets: [SW, VOUT]}
+- {kind: between, name: 自举电容, parts: C, nets: [SW_CB, SW]}
+- {kind: between, name: 反馈上臂, parts: R, nets: [VOUT, FB]}
+- {kind: between, name: 反馈下臂, parts: R, nets: [FB, GND]}
+- {kind: pin, name: 芯片输入, param: chip, pin: '5', net: VIN}
+- {kind: pin, name: 芯片开关脚, param: chip, pin: '6', net: SW}

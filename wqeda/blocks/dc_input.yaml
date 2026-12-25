@@ -1,0 +1,30 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: dc_input
+name: 24 V 直流输入
+name_en: 24 V DC input
+summary: 直流输入：保险丝、防反接、浪涌钳位、储能电容。
+ports:
+  VIN: {kind: power, dir: out, note: 保护后的 24 V}
+  GND: {kind: ground, dir: passive}
+params:
+  fuse: {type: string, note: 保险丝，写额定电流，例如 2A}
+  d_reverse: {type: string, note: 防反接二极管，耐压和电流}
+  vf_reverse: {type: number, unit: V, min: 0, note: 防反接二极管压降（设计取值）}
+  tvs: {type: string, is_part: true, note: 浪涌管型号}
+  c_bulk: {type: string, note: 储能电容，容量/耐压}
+  c_hf: {type: string, note: 高频旁路电容}
+  v_after_max: {type: number, unit: V, min: 0, note: 后级最高输入电压}
+  v_hold_min: {type: number, unit: V, min: 0, note: 断电后放到多少伏算停}
+  t_hold_min_s: {type: number, unit: s, min: 0, note: 要求的保持时间}
+spec: [vin_v, vin_max_v, i_in_a]
+envelope:
+  near:
+  - 浪涌管紧靠输入端子
+provides: {calculator: true, generator: dc_input, sim: dc_input, layout_rules: []}
+wiring:
+- {kind: between, name: 保险丝串在输入上, parts: F, nets: [VIN_RAW, VIN_F]}
+- {kind: between, name: 防反接二极管：阳极接保险丝、阴极接后级, parts: D, nets: [VIN, VIN_F], polar: true}
+- {kind: pin, name: 浪涌管阴极接电源, param: tvs, pin: '1', net: VIN}
+- {kind: pin, name: 浪涌管阳极接地, param: tvs, pin: '2', net: GND}
+- {kind: between, name: 储能电容正极接电源, parts: C, nets: [VIN, GND], polar: true}

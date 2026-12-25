@@ -120,7 +120,9 @@ def solenoid_cases(spec, p, dev):
     }
 
 
-CASES = {"pfc_boost": pfc_cases, "solenoid_drive": solenoid_cases}
+from . import sim_io  # noqa: E402
+
+CASES = {"pfc_boost": pfc_cases, "solenoid_drive": solenoid_cases, **sim_io.CASES}
 
 
 def run_unit(u, spec, dev, have_ngspice=True):
@@ -148,7 +150,7 @@ def run_unit(u, spec, dev, have_ngspice=True):
         fm, sim = case["formulas"].get(name), meas.get(name)
         diff = None if sim is None or not fm else abs(sim - fm) / abs(fm)
         st = c.UNKNOWN if diff is None else (c.PASS if diff <= allow else c.FAIL)
-        lab, unit = READING[name]
+        lab, unit = (case.get("reading") or READING)[name]
         entry["rows"].append(
             c.judge(
                 name,

@@ -13,7 +13,7 @@ from wqeda.blocks import docs
 from wqeda.schema import design
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BOARDS = ["drv-joint", "ctrl-ls"]
+BOARDS = ["drv-joint", "ctrl-ls", "mc-comm"]
 
 
 def _board(name):

@@ -165,9 +165,13 @@ def test_spice_matches_formulas():
     """159c：校正级开关纹波、母线二倍工频纹波、掉电保持、电磁铁释放——仿真与公式相差都在容差里"""
     b = calcbook.build(DESIGN, sim=True)
     sims = {u["type"]: u["sim"] for u in b["units"] if u.get("sim")}
-    assert set(sims) == {"pfc_boost", "solenoid_drive"}
+    assert set(sims) == {"pfc_boost", "solenoid_drive"} | {
+        "ac_input", "bridge", "flyback_aux", "low_side_sense", "sensor_inputs"
+    }  # 后五题是 E3 加的
+    rows = [r for t in ("pfc_boost", "solenoid_drive") for r in sims[t]["rows"]]
+    assert len(rows) == 5
     rows = [r for s in sims.values() for r in s["rows"]]
-    assert len(rows) == 5 and all(r["status"] == c.PASS for r in rows)
+    assert len(rows) >= 10 and all(r["status"] == c.PASS for r in rows)
 
 
 def test_spice_formula_by_hand():

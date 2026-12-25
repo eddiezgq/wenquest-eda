@@ -2,14 +2,14 @@
  "board_file": "kicad/drv-joint-b.kicad_pcb",
  "count": {
   "fail": 1,
-  "pass": 64,
+  "pass": 67,
   "pending": 7,
   "unknown": 11
  },
  "electrical": {
   "count": {
    "fail": 0,
-   "pass": 25,
+   "pass": 28,
    "pending": 7,
    "unknown": 6
   },
@@ -95,6 +95,14 @@
       "rule": "≥ 12 V 输入",
       "status": "unknown",
       "unit": "V"
+     },
+     {
+      "have": 0.194709,
+      "name": "仿真：电感电流纹波（峰峰）",
+      "need": 0.1948051948051948,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 5%",
+      "status": "pass",
+      "unit": "A"
      }
     ],
     "name": "辅助电源",
@@ -126,6 +134,14 @@
       "rule": "耐压 ≥ 1.25 × V_母线",
       "status": "pass",
       "unit": "V"
+     },
+     {
+      "have": 0.2889906,
+      "name": "仿真：正弦电流下的导通损耗",
+      "need": 0.289,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "W"
      }
     ],
     "name": "三相半桥",
@@ -375,6 +391,14 @@
       "need": 3.3,
       "rule": "范围包含 3.3 V",
       "status": "unknown",
+      "unit": "V"
+     },
+     {
+      "have": 1.846154,
+      "name": "仿真：电缆远端电压最高（没有反射抬高）",
+      "need": 1.8461538461538463,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
       "unit": "V"
      }
     ],

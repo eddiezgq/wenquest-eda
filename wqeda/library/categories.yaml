@@ -7,6 +7,10 @@ mosfet:
   rds_on_max: {name: 导通电阻（最大）, unit: Ω, lo: 1.0e-4, hi: 100, key: true}
   tj_max: {name: 最高结温, unit: ℃, lo: 100, hi: 200, key: true}
   vgs_abs: {name: 栅源电压极限, unit: V, lo: -40, hi: 40}
+  vgs_th_min: {name: 开启电压（最小）, unit: V, lo: 0.2, hi: 10}
+  vgs_th_max: {name: 开启电压（最大）, unit: V, lo: 0.3, hi: 10}
+  rds_on_low_vgs: {name: 低栅压那一栏导通电阻的栅压, unit: V, lo: 1, hi: 10}
+  rds_on_max_low: {name: 低栅压时的导通电阻（最大）, unit: Ω, lo: 1.0e-4, hi: 100}
   id_100c: {name: 连续电流（壳温 100 ℃）, unit: A, lo: 0.05, hi: 1000}
   rds_on_max_hot: {name: 导通电阻（高温，最大）, unit: Ω, lo: 1.0e-4, hi: 200}
   rth_jc: {name: 结到壳热阻, unit: K/W, lo: 0.05, hi: 50}

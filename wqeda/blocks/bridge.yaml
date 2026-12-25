@@ -16,7 +16,7 @@ spec: [vin_max_vac, vin_min_vac, line_tolerance]
 envelope:
   near:
   - 整流桥贴散热器
-provides: {calculator: true, generator: bridge, sim: null, layout_rules: []}
+provides: {calculator: true, generator: bridge, sim: bridge, layout_rules: []}
 wiring:
 - {kind: pin, name: 正输出, param: bridge, pin: '1', net: VRECT}
 - {kind: pin, name: 负输出, param: bridge, pin: '4', net: RECT_N}

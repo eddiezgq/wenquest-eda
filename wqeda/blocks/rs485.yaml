@@ -1,0 +1,38 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: rs485
+name: 双向 RS-485
+name_en: Half-duplex RS-485
+summary: 半双工 RS-485，带终端电阻和空闲偏置。
+ports:
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  TX: {kind: signal, dir: in, note: 主控发}
+  RX: {kind: signal, dir: out, note: 主控收}
+  DE: {kind: signal, dir: in, note: 高电平发、低电平收}
+params:
+  xcvr: {type: string, is_part: true, note: 收发器型号}
+  r_term: {type: number, unit: Ω, min: 0, note: 终端电阻}
+  z_cable: {type: number, unit: Ω, min: 0, note: 电缆特性阻抗}
+  r_bias: {type: number, unit: Ω, min: 0, note: 偏置电阻}
+  esd: {type: string, is_part: true, note: 总线防静电器件型号}
+  v_idle_min: {type: number, unit: V, min: 0, note: 空闲时要求的最小差分电压}
+spec: []
+envelope:
+  near:
+  - 收发器靠近端子，A、B 两线并行
+provides: {calculator: true, generator: rs485, sim: rs485, layout_rules: [near]}
+wiring:
+- {kind: between, name: 总线终端电阻, parts: R, nets: [A, B]}
+- {kind: between, name: A 线上拉偏置, parts: R, nets: ['+3V3', A]}
+- {kind: between, name: B 线下拉偏置, parts: R, nets: [B, GND]}
+- {kind: between, name: 上电时不发送, parts: R, nets: [DE, GND]}
+- {kind: pin, name: 接收脚, param: xcvr, pin: '1', net: RX}
+- {kind: pin, name: 接收使能, param: xcvr, pin: '2', net: DE}
+- {kind: pin, name: 发送使能, param: xcvr, pin: '3', net: DE}
+- {kind: pin, name: 发送脚, param: xcvr, pin: '4', net: TX}
+- {kind: pin, name: A 线, param: xcvr, pin: '6', net: A}
+- {kind: pin, name: B 线, param: xcvr, pin: '7', net: B}
+- {kind: pin, name: 防静电 A 线, param: esd, pin: '1', net: A}
+- {kind: pin, name: 防静电 B 线, param: esd, pin: '2', net: B}
+- {kind: pin, name: 防静电接地, param: esd, pin: '3', net: GND}

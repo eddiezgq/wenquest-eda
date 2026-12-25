@@ -28,7 +28,7 @@ spec: [torque_peak_nm, torque_rms_nm]
 envelope:
   near:
   - 采样电阻紧靠模块的下桥发射极引脚
-provides: {calculator: true, generator: low_side_sense, sim: null, layout_rules: []}
+provides: {calculator: true, generator: low_side_sense, sim: low_side_sense, layout_rules: []}
 wiring:
 - {kind: between, name: U 相采样电阻, parts: R, nets: [N_U, GND]}
 - {kind: between, name: V 相采样电阻, parts: R, nets: [N_V, GND]}

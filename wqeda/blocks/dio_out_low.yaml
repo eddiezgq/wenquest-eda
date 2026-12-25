@@ -1,0 +1,31 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: dio_out_low
+name: 低边数字输出
+name_en: Low-side digital outputs
+summary: 多路低边开关，负载接在 24 V 和输出之间，每路带续流二极管。
+ports:
+  VLOAD: {kind: power, dir: in, note: 负载电源}
+  GND: {kind: ground, dir: passive}
+  'DO_{}': {kind: signal, dir: in, each: channels, note: 主控来，高 = 导通}
+params:
+  channels: {type: list, note: '各路的名字，例如 ["1", "2"]'}
+  fet: {type: string, is_part: true, note: 逻辑电平 N 沟道管型号}
+  r_gate: {type: string, note: 栅极电阻}
+  r_pulldown: {type: string, note: 栅极下拉}
+  d_flyback: {type: string, note: 续流二极管，耐压和电流}
+  vf_flyback: {type: number, unit: V, min: 0, note: 续流二极管压降（设计取值）}
+  i_out_a: {type: number, unit: A, min: 0, note: 每路电流}
+  load_l_h: {type: number, unit: H, min: 0, note: 负载电感（示例值）}
+spec: [vin_v, vin_max_v]
+envelope:
+  near:
+  - 续流二极管靠近端子
+provides: {calculator: true, generator: dio_out_low, sim: dio_out_low, layout_rules: []}
+wiring:
+- {kind: between, name: 栅极电阻, parts: R, nets: ['DO_{}', 'GO_{}'], each: channels}
+- {kind: between, name: 栅极下拉, parts: R, nets: ['GO_{}', GND], each: channels}
+- {kind: between, name: 续流二极管：阴极接负载电源、阳极接输出, parts: D, nets: [VLOAD, 'OUT_{}'], each: channels, polar: true}
+- {kind: pin, name: 管子栅极, param: fet, pin: '1', net: 'GO_{}', each: channels}
+- {kind: pin, name: 管子源极接地, param: fet, pin: '2', net: GND, each: channels}
+- {kind: pin, name: 管子漏极到输出, param: fet, pin: '3', net: 'OUT_{}', each: channels}
