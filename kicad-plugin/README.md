@@ -8,6 +8,6 @@ KiCad 9 起可用。工具栏上多一个按钮“WenQuest: check board”：按
 
 工艺能力表：工程文件夹里放 `wqeda-factory.yaml` 就按它查；没有就用插件自带的示例工厂（虚构，示例值）。
 
-判定全由确定性代码做，不调 AI、不联网。KiCad 7、8 用命令行：`python3 -m wqeda.report`、`python3 -m wqeda.readback`。
+判定全由确定性代码做，不调 AI、不联网。命令行：`python3 -m wqeda.report`、`python3 -m wqeda.readback`。只认 KiCad 9，KiCad 7、8 的工程先用 KiCad 9 打开另存。
 
 许可：插件代码属于问渠；用到的库 kicad-python（MIT）、shapely（BSD）、PyYAML（MIT）由 KiCad 按 requirements.txt 装进插件自己的 Python 环境。
