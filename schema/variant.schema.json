@@ -1,0 +1,198 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "wqeda.variant/1.0",
+ "title": "变体 1.0（在一份设计描述上的改动清单）",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "wqeda.variant/1.0"
+  },
+  "base": {
+   "type": "string",
+   "minLength": 1,
+   "description": "底稿设计描述的路径（相对本文件）"
+  },
+  "rev": {
+   "type": "string",
+   "minLength": 1
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "notice": {
+   "type": "string",
+   "minLength": 1
+  },
+  "spec_changes": {
+   "type": "object"
+  },
+  "pin_changes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "pin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "net": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "pin"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "note_changes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "item_changes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "add_parts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "ref": {
+      "type": "string",
+      "pattern": "^[A-Z]+[0-9]+[A-Z]?$",
+      "description": "位号"
+     },
+     "lib": {
+      "type": "string",
+      "pattern": "^[^:]+:[^:]+$",
+      "description": "KiCad 符号 库:名字"
+     },
+     "value": {
+      "type": "string",
+      "minLength": 1,
+      "description": "数值或型号"
+     },
+     "fp": {
+      "type": "string",
+      "pattern": "^[^:]+:[^:]+$",
+      "description": "KiCad 封装 库:名字"
+     },
+     "block": {
+      "type": "string",
+      "minLength": 1,
+      "description": "属于哪个功能块（blocks[].key）"
+     },
+     "pins": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minProperties": 1,
+      "description": "引脚号 → 网络名"
+     },
+     "item": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "物料编号；测试点、网络连接点这类不采购的写 null"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ref",
+     "lib",
+     "value",
+     "fp",
+     "block",
+     "pins"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "add_placement": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "type": "number"
+     },
+     {
+      "enum": [
+       "F",
+       "B"
+      ]
+     }
+    ],
+    "items": false,
+    "minItems": 4,
+    "description": "[x, y, 角度, F 顶面 / B 底面]，板子左上角为原点，mm"
+   }
+  },
+  "add_pours": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "net": {
+      "type": "string",
+      "minLength": 1
+     },
+     "layer": {
+      "type": "string",
+      "minLength": 1
+     },
+     "points": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "minItems": 3
+     }
+    },
+    "required": [
+     "net",
+     "layer",
+     "points"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "format",
+  "base",
+  "rev"
+ ],
+ "additionalProperties": false
+}
