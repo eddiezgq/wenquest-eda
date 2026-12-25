@@ -5,7 +5,11 @@
  "type": "object",
  "properties": {
   "format": {
-   "const": "wqeda.design/1.0"
+   "enum": [
+    "wqeda.design/1.0",
+    "wqeda.design/1.1"
+   ],
+   "description": "1.1 比 1.0 多单元的 ref_offset、suffix"
   },
   "name": {
    "type": "string",
@@ -128,6 +132,16 @@
         "params": {
          "type": "object",
          "description": "参数；有哪些、单位、范围见功能块说明文件"
+        },
+        "ref_offset": {
+         "type": "integer",
+         "minimum": 1,
+         "description": "1.1：这个单元的位号都加上这个数。同一种放第二个时必须写，免得位号重复"
+        },
+        "suffix": {
+         "type": "string",
+         "pattern": "^_[A-Za-z0-9]+$",
+         "description": "1.1：单元内部网络名的后缀，例如 _2。同一种放第二个时必须写，免得两个单元的内部网络连到一起"
         }
        },
        "required": [
