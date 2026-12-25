@@ -23,14 +23,12 @@ BOARDS = {
     "A": ("designs/drv-joint/design.yaml", "drv-joint"),
     "B": ("designs/drv-joint-b/variant.yaml", "drv-joint-b"),
     "LS": ("designs/ctrl-ls/design.yaml", "ctrl-ls"),
-    "MC": ("designs/mc-comm/design.yaml", "mc-comm"),  # 只有候选例子用
+    "MC": ("designs/mc-comm/design.yaml", "mc-comm"),
     "24V": ("examples/drv-joint-24v/variant.yaml", None),
 }
 FACTORY = {"smt": "example-smt.yaml", "economy": "example-smt-economy.yaml"}
 with open(os.path.join(GOLDEN, "cases.yaml"), encoding="utf-8") as _f:
     CASES = yaml.safe_load(_f)
-with open(os.path.join(GOLDEN, "candidates.yaml"), encoding="utf-8") as _f:
-    CANDIDATES = yaml.safe_load(_f)  # 没定稿的例子：照样跑，但不算进标准测试集
 
 
 @functools.lru_cache(maxsize=None)
@@ -172,7 +170,7 @@ class Bench:
 
 
 def _ids(kind):
-    return [pytest.param(c, id="{} {}".format(c["id"], c["name"])) for c in CASES[kind] + CANDIDATES[kind]]
+    return [pytest.param(c, id="{} {}".format(c["id"], c["name"])) for c in CASES[kind]]
 
 
 def _check(case):
@@ -202,8 +200,7 @@ def test_right_is_not_refused(case):
 
 
 def test_the_set_is_complete():
-    assert not {c["id"] for k in CASES for c in CASES[k]} & {c["id"] for k in CANDIDATES for c in CANDIDATES[k]}
-    assert [c["id"] for c in CASES["wrong"]] == ["W{:02d}".format(i) for i in range(1, 21)]
-    assert [c["id"] for c in CASES["right"]] == ["R{:02d}".format(i) for i in range(1, 21)]
+    assert [c["id"] for c in CASES["wrong"]] == ["W{:02d}".format(i) for i in range(1, 26)]
+    assert [c["id"] for c in CASES["right"]] == ["R{:02d}".format(i) for i in range(1, 23)]
     assert sum("unknown" in c["expect"].values() for c in CASES["right"]) >= 4
     assert all(c.get("reason") for k in CASES for c in CASES[k])

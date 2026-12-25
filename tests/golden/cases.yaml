@@ -1,5 +1,5 @@
 # 标准测试集 v1（2026-12-25）。定稿后预期只有 Eddie 能改，见 README.md。
-# board：A 驱动板 A 版，B 驱动板 B 版，LS 平缝机控制器，24V 驱动板 24 V 变体。factory：smt / economy 两家示例工厂。
+# board：A 驱动板 A 版，B 驱动板 B 版，LS 平缝机控制器，24V 驱动板 24 V 变体，MC 主控通信板。factory：smt / economy 两家示例工厂。
 # change：改坏哪一处（写法见 tests/test_golden.py 的 CHANGES）。look：要跑哪几类检查。
 # expect：{检查项: 结论}；no_fail：这几类里一条“不通过”都不许有；reason：不通过的说明里必须出现的话。
 wrong:
@@ -48,6 +48,17 @@ wrong:
 # ---- 资料 1 例
 - {id: W20, name: 缺物料编号, board: A, look: [netlist], change: {item: [C47, null]},
    expect: {N1: fail, N2: pass}, says: C47, reason: "进不了物料清单，买不到也贴不上"}
+# ---- 主控通信板 5 例（E3；Eddie 2026-12-25 17:45 定稿）
+- {id: W21, name: 保险丝太小, board: MC, look: [electrical], change: {param: [dc_input, fuse, 0.3A]},
+   expect: {dc_input.fuse: fail}, reason: "板子用 0.3 A，留 1.25 倍要 0.375 A"}
+- {id: W22, name: 防反接二极管耐压不够, board: MC, look: [electrical], change: {param: [dc_input, d_reverse, 30V 2A]},
+   expect: {dc_input.d_v: fail}, reason: "最高 30 V 留 1.25 倍要 37.5 V，只有 30 V"}
+- {id: W23, name: RS-485 偏置太弱, board: MC, look: [electrical], change: {param: [rs485_2, r_bias, 1000.0]},
+   expect: {rs485_2.v_idle: fail, rs485_1.v_idle: pass}, reason: "两头都有终端电阻时，1 kΩ 偏置只拉得出 96 mV，要 200 mV；只有第 2 路错"}
+- {id: W24, name: 第 2 路 RS-485 的 A、B 接反, board: MC, look: [netlist], change: {pins: {U192: {'6': B_2, '7': A_2}}},
+   expect: {N2: fail, N1: pass}, says: rs485_2, reason: "两根线对调，收到的全是反的；要指到第 2 路"}
+- {id: W25, name: 收发器去耦电容太远, board: MC, look: [layout], change: {move: [C197, -8, 0]},
+   expect: {L-near-C197: fail, L-near-C97: pass}, reason: "离电源脚超过 3 mm"}
 
 right:
 # ---- 四份设计的电气
@@ -93,3 +104,8 @@ right:
    expect: {D1: unknown, D2: unknown, F2: pass}, reason: "对不了位号"}
 - {id: R20, name: 设计没写板厚, board: A, look: [process], factory: smt, change: {stackup: [thickness_mm, null]},
    expect: {F11: unknown, F10: pass}, reason: "不知道做多厚"}
+# ---- 主控通信板（E3；Eddie 2026-12-25 17:45 定稿）
+- {id: R21, name: 主控通信板的电气, board: MC, look: [electrical, netlist], no_fail: true,
+   expect: {dc_input.fuse: pass, rs485_1.v_idle: pass, rs485_2.v_idle: pass, dio_in24.on: unknown, N1: pass, N2: pass}, reason: "器件数据没录的判未知，不拦也不放"}
+- {id: R22, name: 主控通信板的布局和工艺, board: MC, look: [layout, process], factory: smt, no_fail: true,
+   expect: {L-edge-conn: pass, F7: pass, F8: pass, T1: pass, C1: pass}, reason: "真板子"}
