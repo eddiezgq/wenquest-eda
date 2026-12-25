@@ -17,3 +17,5 @@ params:
     condition: rated AC voltage, 50 Hz to 60 Hz
     where: p.1 Quick Reference Data
     checked: true
+envelope:
+  footprint: Capacitor_THT:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3

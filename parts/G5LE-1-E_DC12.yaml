@@ -45,3 +45,12 @@ params:
     condition: must operate voltage, % of rated voltage (max.)
     where: p.2 Coil Ratings, 400-mW Type (G5LE-E)
     checked: true
+pins_source: {where: 'KiCad 9.0.9 官方符号 Relay:G5LE-1；CTRL-LS-器件核对表第 7 行对照规格书逐脚核对', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: '公共端', type: passive}
+- {num: '2', name: '线圈', type: passive}
+- {num: '3', name: '常开', type: passive}
+- {num: '4', name: '常闭', type: passive}
+- {num: '5', name: '线圈', type: passive}
+envelope:
+  footprint: Relay_THT:Relay_SPDT_Omron-G5LE-1

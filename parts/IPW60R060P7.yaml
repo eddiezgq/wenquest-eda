@@ -94,3 +94,10 @@ params:
     condition: operating junction temperature -55 … 150 °C
     where: p.3 Table 2
     checked: true
+pins_source: {where: '规格书引脚图，见 CTRL-LS-器件核对表第 10 行', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: 'G', type: signal_in}
+- {num: '2', name: 'D', type: power_stage}
+- {num: '3', name: 'S', type: power_stage}
+envelope:
+  footprint: Package_TO_SOT_THT:TO-247-3_Vertical

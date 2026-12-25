@@ -66,3 +66,9 @@ params:
     condition: non-repetitive peak forward surge current, T_C = 25 °C, 10 ms half sine
     where: p.1 Maximum Ratings
     checked: true
+pins_source: {where: '规格书引脚图，见 CTRL-LS-器件核对表第 9 行', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: 'K', type: passive}
+- {num: '2', name: 'A', type: passive}
+envelope:
+  footprint: Package_TO_SOT_THT:TO-220-2_Vertical

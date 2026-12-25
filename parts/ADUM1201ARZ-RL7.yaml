@@ -44,3 +44,15 @@ params:
     condition: supply voltage VDD1, VDD2 (standard 105 °C parts)
     where: p.23 Table 12
     checked: false
+pins_source: {where: 'KiCad 9.0.9 官方符号 Isolator:ADuM1201AR；没对照规格书', checked: false}
+pins:
+- {num: '1', name: 'VDD1', type: power_in}
+- {num: '2', name: 'VOA', type: signal_out}
+- {num: '3', name: 'VIB', type: signal_in}
+- {num: '4', name: 'GND1', type: ground}
+- {num: '5', name: 'GND2', type: ground}
+- {num: '6', name: 'VOB', type: signal_out}
+- {num: '7', name: 'VIA', type: signal_in}
+- {num: '8', name: 'VDD2', type: power_in}
+envelope:
+  footprint: Package_SO:SOIC-8_3.9x4.9mm_P1.27mm

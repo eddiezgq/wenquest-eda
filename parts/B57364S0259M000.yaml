@@ -45,3 +45,5 @@ params:
     condition: R_min at I_max, 25 °C
     where: p.4 Table 1
     checked: true
+envelope:
+  footprint: wq:NTC_Disc_D21.0mm_W7.0mm_P7.5mm_TDK_S364

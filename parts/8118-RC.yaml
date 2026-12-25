@@ -38,3 +38,5 @@ params:
     condition: dielectric strength, V rms
     where: p.1 specifications
     checked: true
+envelope:
+  footprint: Inductor_THT:L_CommonMode_Toroid_Vertical_L41.9mm_W20.3mm_Px15.24mm_Py22.86mm_Bourns_8100

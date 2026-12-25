@@ -15,3 +15,11 @@ params:
   esr_max: {value: 250, unit: Ω, kind: max, condition: resonant resistance RR, where: p.4 item 8, checked: true}
   c0_max: {value: 3.0e-12, unit: F, kind: max, condition: shunt (direct) capacitance C0, where: p.4 item 9, checked: true}
   drive_max: {value: 300.0e-6, unit: W, kind: max, condition: drive level DL (typ 100 µW), where: p.4 item 7, checked: true}
+pins_source: {where: '规格书引脚图，见 CTRL-LS-器件核对表第 16 行', checked: true, checked_on: "2026-11-16", checked_by: 第 159h 轮逐脚核对}
+pins:
+- {num: '1', name: '晶体', type: passive}
+- {num: '2', name: 'GND', type: ground}
+- {num: '3', name: '晶体', type: passive}
+- {num: '4', name: 'GND', type: ground}
+envelope:
+  footprint: Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm

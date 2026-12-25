@@ -31,3 +31,5 @@ params:
     condition: maximum surge current 8/20 µs
     where: ratings table
     checked: true
+envelope:
+  footprint: wq:RV_Disc_D15.5mm_W5.0mm_P7.5mm_TDK_S14
