@@ -31,6 +31,10 @@ SPEC_NAMES = {
     "phase_current_a": "额定相电流（A）",
     "phase_current_peak_a": "峰值相电流（A）",
     "motor_power_w": "电机功率（W）",
+    "vin_v": "输入电压（V）",
+    "vin_max_v": "最高输入电压（V）",
+    "i_in_a": "板子自己用电（A）",
+    "ambient_c": "环境温度（℃）",
     "target_factory": "目标工厂",
     "acceptance_class": "验收等级",
 }

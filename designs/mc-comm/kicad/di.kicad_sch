@@ -1,0 +1,4954 @@
+(kicad_sch
+  (version 20250114)
+  (generator "eeschema")
+  (generator_version "9.0")
+  (uuid "b9ec01a9-b79a-5a85-a648-7b80ee5fe046")
+  (paper "A2")
+  (title_block
+    (title "MC-COMM · 数字输入 Digital inputs")
+    (date "2026-12-25")
+    (rev "示例 A")
+    (company "问渠电子（示例设计，未经硬件验证，不能直接投产）")
+    (comment 1 "有 24 V 时给主控的是低电平，固件取反；认有、认无的电压是示例值"))
+  (lib_symbols
+    (symbol "Connector:Screw_Terminal_01x10"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 12.7 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Screw_Terminal_01x10"
+        (at 0 -15.24 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic screw terminal, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "screw terminal"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "TerminalBlock*:*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Screw_Terminal_01x10_1_1"
+        (rectangle
+          (start -1.27 11.43)
+          (end 1.27 -13.97)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -0.5334 10.4902)
+            (xy 0.3302 9.652))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 7.9502)
+            (xy 0.3302 7.112))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 5.4102)
+            (xy 0.3302 4.572))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 2.8702)
+            (xy 0.3302 2.032))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 0.3302)
+            (xy 0.3302 -0.508))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -2.2098)
+            (xy 0.3302 -3.048))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -4.7498)
+            (xy 0.3302 -5.588))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -7.2898)
+            (xy 0.3302 -8.128))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -9.8298)
+            (xy 0.3302 -10.668))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -12.3698)
+            (xy 0.3302 -13.208))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 10.668)
+            (xy 0.508 9.8298))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 8.128)
+            (xy 0.508 7.2898))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 5.588)
+            (xy 0.508 4.7498))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 3.048)
+            (xy 0.508 2.2098))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 0.508)
+            (xy 0.508 -0.3302))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -2.032)
+            (xy 0.508 -2.8702))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -4.572)
+            (xy 0.508 -5.4102))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -7.112)
+            (xy 0.508 -7.9502))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -9.652)
+            (xy 0.508 -10.4902))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -12.192)
+            (xy 0.508 -13.0302))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 10.16)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 7.62)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 5.08)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 2.54)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -2.54)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -5.08)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -7.62)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -10.16)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -12.7)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 10.16 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 7.62 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 5.08 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_7"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -7.62 0)
+          (length 3.81)
+          (name "Pin_8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -10.16 0)
+          (length 3.81)
+          (name "Pin_9"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -12.7 0)
+          (length 3.81)
+          (name "Pin_10"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:R"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:C"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Transistor_FET:2N7002"
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 5.08 1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "2N7002"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+        (at 5.08 -1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+            (italic yes))
+          (justify left)
+          (hide yes)))
+      (property "Datasheet" "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF"
+        (at 5.08 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)
+          (hide yes)))
+      (property "Description" "0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "N-Channel Switching MOSFET"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "2N7002_0_1"
+        (polyline
+          (pts
+            (xy 0.254 1.905)
+            (xy 0.254 -1.905))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.254 0)
+            (xy -2.54 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 2.286)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 0.508)
+            (xy 0.762 -0.508))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 -1.27)
+            (xy 0.762 -2.286))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.762 -1.778)
+            (xy 3.302 -1.778)
+            (xy 3.302 1.778)
+            (xy 0.762 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.016 0)
+            (xy 2.032 0.381)
+            (xy 2.032 -0.381)
+            (xy 1.016 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (circle
+          (center 1.651 0)
+          (radius 2.794)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 2.54)
+            (xy 2.54 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 2.54 1.778)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (circle
+          (center 2.54 -1.778)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 2.54 -2.54)
+            (xy 2.54 0)
+            (xy 0.762 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.921 0.381)
+            (xy 3.683 0.381))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.302 0.381)
+            (xy 2.921 -0.254)
+            (xy 3.683 -0.254)
+            (xy 3.302 0.381))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "2N7002_1_1"
+        (pin input line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "G"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "D"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "S"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no)
+      (property "ki_fp_filters" "SOT?23*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))))
+  (symbol
+    (lib_id "Connector:Screw_Terminal_01x10")
+    (at 66.04 63.5 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e5322f4c-eed0-52f4-978d-912f2e515d44")
+    (property "Reference" "J92"
+      (at 66.04 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "DI"
+      (at 66.04 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-10-3.5-H_1x10_P3.50mm_Horizontal"
+      (at 66.04 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 66.04 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CONN-PT35-10"
+      (at 66.04 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "24 V 数字输入"
+      (at 66.04 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e3ce3210-fa55-52e4-9dbb-9ec310771a68"))
+    (pin "2"
+      (uuid "daac1074-6ba2-591b-8aba-732beb95e8f2"))
+    (pin "3"
+      (uuid "23f0a08d-6d3f-5fe9-a413-720784967e9b"))
+    (pin "4"
+      (uuid "2a03dfb1-a490-5157-97ca-a31e1c9028e1"))
+    (pin "5"
+      (uuid "04a44f06-93a6-5c52-9fa4-77b2ff48bc06"))
+    (pin "6"
+      (uuid "31af74ee-3038-5607-b892-4f3eb98a5560"))
+    (pin "7"
+      (uuid "99ad134a-779f-5dc3-9369-bf641b82cc03"))
+    (pin "8"
+      (uuid "8d3e58ca-deaa-5e55-85de-9f0a91b9aff5"))
+    (pin "9"
+      (uuid "9cb6c801-ea32-586b-8d62-82bcec108fdc"))
+    (pin "10"
+      (uuid "a9d06b1a-25e5-5ceb-ab98-38eeb5d01563"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "J92")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 53.34)
+      (xy 58.42 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c09ccac8-9d34-5f3a-b225-1ffc38e703f9"))
+  (global_label "IN_1"
+    (shape passive)
+    (at 58.42 53.34 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "69e90ed4-f706-57f5-ab2b-c9e6ab119ffd")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 55.88)
+      (xy 58.42 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "854d334b-7210-59bb-8001-ce848d1f4933"))
+  (global_label "IN_2"
+    (shape passive)
+    (at 58.42 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3d78017f-85e9-5fec-889a-9d2f0512e69b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 58.42)
+      (xy 58.42 58.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6417b274-cdeb-542e-9984-898b08f06935"))
+  (global_label "IN_3"
+    (shape passive)
+    (at 58.42 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e15799ef-2e69-5524-93a1-e32ea95f8aa2")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 60.96)
+      (xy 58.42 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d23722c3-d7f8-5953-b6c9-be90b737904e"))
+  (global_label "IN_4"
+    (shape passive)
+    (at 58.42 60.96 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b931a757-6bda-5e75-9aa3-76c761a6bce6")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 63.5)
+      (xy 58.42 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9a4df32b-9a11-5050-bafc-d145ee540021"))
+  (global_label "IN_5"
+    (shape passive)
+    (at 58.42 63.5 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9906c54e-256a-572f-8121-3594c87660df")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 66.04)
+      (xy 58.42 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "92dc51db-2f4c-5fac-af17-c11e9f04f502"))
+  (global_label "IN_6"
+    (shape passive)
+    (at 58.42 66.04 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8c64194c-6e8a-5fe8-9abf-06664a4e722b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 68.58)
+      (xy 58.42 68.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e970c511-c290-5719-8085-531188ad1873"))
+  (global_label "IN_7"
+    (shape passive)
+    (at 58.42 68.58 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "09649126-de91-5ac7-a760-3a188b3e42be")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 71.12)
+      (xy 58.42 71.12))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7c4a705c-fa3d-5769-ac3d-2894046199b8"))
+  (global_label "IN_8"
+    (shape passive)
+    (at 58.42 71.12 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "0832b78b-a9b7-5191-b117-b216418d070e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 71.12 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 73.66)
+      (xy 58.42 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c0e40a6e-d546-50b9-8f7a-706d5aa26a5f"))
+  (global_label "GND"
+    (shape passive)
+    (at 58.42 73.66 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "bef49981-601c-5fc4-898e-f3df357a3b6b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 76.2)
+      (xy 58.42 76.2))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "dd6f234b-988f-539d-a430-00e8aafb5207"))
+  (global_label "GND"
+    (shape passive)
+    (at 58.42 76.2 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "eb55e596-9026-50a6-9665-384b9ab99cd2")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 119.38 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "27aeebbd-e1c0-5475-91ee-b6d564e10682")
+    (property "Reference" "R100"
+      (at 119.38 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 119.38 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 119.38 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 119.38 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "分压上臂"
+      (at 119.38 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a8b7e009-ccbd-54ea-8f06-7247ed98bede"))
+    (pin "2"
+      (uuid "1b1ff860-0c1d-5942-b4f7-745211fc88cf"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R100")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 54.61)
+      (xy 119.38 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2b23b050-5c11-585f-aace-395aefc86457"))
+  (global_label "IN_1"
+    (shape passive)
+    (at 119.38 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "611894de-a90b-5c81-8a87-4895fef3779b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 62.23)
+      (xy 119.38 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "55750d82-4f0b-5136-b6ff-52e79f1f7cf4"))
+  (global_label "DG_1"
+    (shape passive)
+    (at 119.38 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "29ed3100-40f4-5561-81d5-5136f604d2ee")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 180.34 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "47994793-f79e-5b31-af11-7e3a10c109d1")
+    (property "Reference" "R101"
+      (at 180.34 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 180.34 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 180.34 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 180.34 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "分压下臂"
+      (at 180.34 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2a25052f-2ee6-5a24-a3ce-af512ca296fb"))
+    (pin "2"
+      (uuid "6edba313-8fae-56a5-9228-2086782c31c4"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R101")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 54.61)
+      (xy 180.34 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f8a00e71-b865-5070-9254-474661a2bf83"))
+  (global_label "DG_1"
+    (shape passive)
+    (at 180.34 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "52454c22-5aaa-5af5-944e-1f3372a9c4be")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 180.34 62.23)
+      (xy 180.34 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "34ddae45-890a-5d08-bb40-863af8c0783e"))
+  (global_label "GND"
+    (shape passive)
+    (at 180.34 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "74e8edd5-d00f-5d56-8fec-987327ea5a80")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 238.76 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ac00589a-f7bc-59dd-b6f0-49b2fbb07426")
+    (property "Reference" "R102"
+      (at 238.76 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 238.76 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 238.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 238.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 238.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "上拉"
+      (at 238.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "50becd6b-03ee-5fa1-924a-33a44995a6a5"))
+    (pin "2"
+      (uuid "08875488-945c-5e19-bda0-73e7c7d2fcfb"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R102")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 238.76 54.61)
+      (xy 238.76 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b42f8dee-34a9-51e2-81c7-4a436114c3ba"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 238.76 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2cc5dc8b-a987-5533-ad53-455aa53a2fa2")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 238.76 62.23)
+      (xy 238.76 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d169c2d4-d5f3-548c-ac91-ac3960639dc5"))
+  (global_label "DI_1"
+    (shape passive)
+    (at 238.76 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "547e77ab-049f-5732-a146-adfaf9b7ecac")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 299.72 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3f8b62d9-5b43-5472-b3dd-e6cee1060be0")
+    (property "Reference" "C100"
+      (at 299.72 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 299.72 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 299.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 299.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 299.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "滤波"
+      (at 299.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ecd78bca-0798-50eb-95be-11ee8bdd3910"))
+    (pin "2"
+      (uuid "fa3d405b-1b6b-525b-a45a-47ab886789f2"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C100")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 299.72 54.61)
+      (xy 299.72 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1e091d95-07d6-5bee-a1f5-c63a09858e09"))
+  (global_label "DG_1"
+    (shape passive)
+    (at 299.72 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "40410705-c450-57c6-8246-88a01129bd5d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 299.72 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 299.72 62.23)
+      (xy 299.72 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c4f43f88-8805-5b1b-8562-bed203882ff2"))
+  (global_label "GND"
+    (shape passive)
+    (at 299.72 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "796b8266-4acd-54fc-820a-8fbfaf438283")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 299.72 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 365.76 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "98bbabda-fe08-565e-8039-694b046a9ace")
+    (property "Reference" "Q100"
+      (at 365.76 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 365.76 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "反相、电平转换"
+      (at 365.76 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b1928069-d5ea-5e6b-b52d-e8784669b2d6"))
+    (pin "2"
+      (uuid "0855dd9e-f0ea-5eeb-828f-a7d1876696bf"))
+    (pin "3"
+      (uuid "7ea74dcb-0e28-5da0-9ea3-16ea2bf25d82"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q100")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 360.68 58.42)
+      (xy 358.14 58.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "baf4f3b0-d76b-5009-a429-c25d44c43830"))
+  (global_label "DG_1"
+    (shape passive)
+    (at 358.14 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "cf0b9bb1-1e57-50e5-a254-fe52e77e3968")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 358.14 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 368.3 53.34)
+      (xy 368.3 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e2f36cc7-fb65-5df7-8011-f2f5c70096f6"))
+  (global_label "DI_1"
+    (shape passive)
+    (at 368.3 50.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d3a5058e-3c92-598d-8b0d-145e78536e10")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 368.3 63.5)
+      (xy 368.3 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "58b42a70-9937-52d9-be64-566e63394a57"))
+  (global_label "GND"
+    (shape passive)
+    (at 368.3 66.04 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "7d101f1a-3a44-54e0-959b-3ec605b25dc8")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 426.72 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2e3bb295-0f1d-59ce-b4fe-b83158a08e09")
+    (property "Reference" "R103"
+      (at 426.72 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 426.72 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 426.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 426.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 426.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 426.72 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "1b3490df-271c-5af6-bcf7-1796597aacb1"))
+    (pin "2"
+      (uuid "1b92a2e5-dddc-596e-886c-e782a7b77d31"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R103")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 426.72 54.61)
+      (xy 426.72 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3f942620-1b8d-536b-ae81-19f80952a386"))
+  (global_label "IN_2"
+    (shape passive)
+    (at 426.72 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "b0bfdf88-1f6a-5a31-9f70-f4493bed6869")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 426.72 62.23)
+      (xy 426.72 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8aecd0d4-a263-5eee-9be9-f420444e1edc"))
+  (global_label "DG_2"
+    (shape passive)
+    (at 426.72 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9c3452b4-dcd3-5170-b6b8-e7d11f613e22")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 487.68 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ace771b6-feaf-5ceb-9079-2066e3443bea")
+    (property "Reference" "R104"
+      (at 487.68 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 487.68 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 487.68 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 487.68 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 487.68 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 487.68 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "cde5d613-927b-5bd7-b6b9-5d91a440ea31"))
+    (pin "2"
+      (uuid "14ecec5a-8b1b-5e99-95b8-5726588ada7c"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R104")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 487.68 54.61)
+      (xy 487.68 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ae00a1eb-55c2-5b4f-9604-2f321b09b704"))
+  (global_label "DG_2"
+    (shape passive)
+    (at 487.68 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "fe61c090-9b28-5342-8347-b944c44f0f34")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 487.68 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 487.68 62.23)
+      (xy 487.68 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "40fc2f42-e308-5330-bb1e-51416336bb2e"))
+  (global_label "GND"
+    (shape passive)
+    (at 487.68 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "86274027-c751-52b8-876c-a67b66bd253f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 487.68 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 60.96 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "24067065-d001-54f1-bd8d-96f7c77cf1c7")
+    (property "Reference" "R105"
+      (at 60.96 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 60.96 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 60.96 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 60.96 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 60.96 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "800bc308-6090-59b7-afa0-d887f7ce4fee"))
+    (pin "2"
+      (uuid "581f7249-2561-5329-9021-c3f5d59ace36"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R105")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 105.41)
+      (xy 60.96 102.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9f759272-f69b-5623-aff0-f8b59528c40f"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 60.96 102.87 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "7ef27c13-5d66-5c67-bc61-fd22242d8de2")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 113.03)
+      (xy 60.96 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f93d07d6-04fc-5e1b-a839-548b08012a03"))
+  (global_label "DI_2"
+    (shape passive)
+    (at 60.96 115.57 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "65efbfc9-06d8-56da-b0c1-b0867254e972")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 119.38 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e6ee84fa-44f7-5c40-9421-5f620bf7f2c9")
+    (property "Reference" "C101"
+      (at 119.38 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 119.38 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 119.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 119.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 119.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "be3740e2-f89f-5fb2-ab44-ef087fe13105"))
+    (pin "2"
+      (uuid "9d4ba4ec-09c5-5eb9-8bec-785bf8327893"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C101")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 105.41)
+      (xy 119.38 102.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "69a3558e-8ad6-5e0b-a701-336701739b73"))
+  (global_label "DG_2"
+    (shape passive)
+    (at 119.38 102.87 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "520c057b-cba9-52af-a642-13eaf13982ef")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 113.03)
+      (xy 119.38 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0895dfb6-b391-5e5b-a773-4c8d06dc84b0"))
+  (global_label "GND"
+    (shape passive)
+    (at 119.38 115.57 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2f2617ff-3367-5f5d-9cd0-1722b667737d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 185.42 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b813f64a-7c90-5a09-a7b4-a34e4e0f930f")
+    (property "Reference" "Q101"
+      (at 185.42 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 185.42 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 185.42 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 185.42 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 185.42 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 185.42 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "c5baba87-d14a-59cb-8f62-095f89c38454"))
+    (pin "2"
+      (uuid "1def81ad-2038-5f9a-a31f-b2fd09233295"))
+    (pin "3"
+      (uuid "71358a98-2769-5ebf-87c8-eaf9b4e712b3"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q101")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 109.22)
+      (xy 177.8 109.22))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "974e93bc-b687-57a8-ab17-b2df34d54ce4"))
+  (global_label "DG_2"
+    (shape passive)
+    (at 177.8 109.22 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3c7835ae-fb16-5ce7-87ce-058dcb784a04")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 177.8 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 187.96 104.14)
+      (xy 187.96 101.6))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "cdc29e36-27e2-5ee1-8d77-1fdf6200865a"))
+  (global_label "DI_2"
+    (shape passive)
+    (at 187.96 101.6 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "aa9518ad-719e-536f-a561-709a58e32e0b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 187.96 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 187.96 114.3)
+      (xy 187.96 116.84))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2f38be10-af4a-5c23-91e0-f16e837ff9b0"))
+  (global_label "GND"
+    (shape passive)
+    (at 187.96 116.84 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2da6abf2-c7d7-57ea-9b36-aea8266023fa")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 187.96 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 246.38 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "63d661f7-0589-5a38-b520-a2837e5e421c")
+    (property "Reference" "R106"
+      (at 246.38 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 246.38 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 246.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 246.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 246.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 246.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "c9ccf682-4ad2-5f43-b2a1-dbaf850092f3"))
+    (pin "2"
+      (uuid "63995108-12d3-5bb8-b966-5ae0ce9dade6"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R106")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 246.38 105.41)
+      (xy 246.38 102.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "990bfc33-7bb8-54f1-8ff1-f91fc455eb41"))
+  (global_label "IN_3"
+    (shape passive)
+    (at 246.38 102.87 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "26d98092-c12f-5e4b-8f47-fc06df11a2de")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 246.38 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 246.38 113.03)
+      (xy 246.38 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "deecb283-4abc-5a6f-be94-5c5dd8a1f8db"))
+  (global_label "DG_3"
+    (shape passive)
+    (at 246.38 115.57 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "4b4257bc-c1a9-5e8c-a0fe-b543a98788ba")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 246.38 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 307.34 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8eecbd0c-a44f-5ed9-a269-48728685ea63")
+    (property "Reference" "R107"
+      (at 307.34 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 307.34 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 307.34 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 307.34 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 307.34 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 307.34 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "780bd109-85bd-5ff3-9f31-03a05752be79"))
+    (pin "2"
+      (uuid "39158c3e-8e5c-5103-9464-201753e5dabc"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R107")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 307.34 105.41)
+      (xy 307.34 102.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "af5e81e4-2da5-5242-b81a-0968e86032d5"))
+  (global_label "DG_3"
+    (shape passive)
+    (at 307.34 102.87 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f57af5fe-90a3-5d65-936b-bc84e6066cf6")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 307.34 113.03)
+      (xy 307.34 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "36533595-6ce7-5b5c-ac9f-e785496ef81a"))
+  (global_label "GND"
+    (shape passive)
+    (at 307.34 115.57 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "66f32f8a-cf29-5be7-8c52-41bb002ab90a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 368.3 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "82eef918-54ac-5eb0-993c-d0e622cf96c2")
+    (property "Reference" "R108"
+      (at 368.3 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 368.3 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 368.3 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 368.3 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 368.3 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 368.3 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "992142ff-6f07-535b-a3d2-7b73ac637229"))
+    (pin "2"
+      (uuid "0152e3a0-8ddf-58ef-9bf7-903193057a0b"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R108")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 368.3 105.41)
+      (xy 368.3 102.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f079189b-4efe-57a2-94dc-40b8bf1a40f4"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 368.3 102.87 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "22865c84-eb95-500c-938f-ac5ecfcb9443")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 368.3 113.03)
+      (xy 368.3 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bcffedf7-3cda-568f-921b-b503b1f98619"))
+  (global_label "DI_3"
+    (shape passive)
+    (at 368.3 115.57 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "38153186-c6e7-5866-afc7-05e5076a7faf")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 426.72 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6150ab7f-f6a1-57e3-ba29-11213af2ce5f")
+    (property "Reference" "C102"
+      (at 426.72 104.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 426.72 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 426.72 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 426.72 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 426.72 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 426.72 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "12bcfec8-f9d0-507f-a684-15c8d012af69"))
+    (pin "2"
+      (uuid "ca5fbd5a-1766-5953-bdef-2dd620603cd0"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C102")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 426.72 105.41)
+      (xy 426.72 102.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d230b308-93a7-57bc-81e5-058b4e457e06"))
+  (global_label "DG_3"
+    (shape passive)
+    (at 426.72 102.87 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "5dd5c41a-ca5a-561e-bc45-a2d7f9de8b54")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 426.72 113.03)
+      (xy 426.72 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "acfeddd0-ef20-58e0-9725-b9f3e73c9c3e"))
+  (global_label "GND"
+    (shape passive)
+    (at 426.72 115.57 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "12e99f72-4105-52bc-96ce-cab6c0b780ae")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 492.76 109.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "250aa168-234a-58ff-99ff-d0fc4e90cc7b")
+    (property "Reference" "Q102"
+      (at 492.76 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 492.76 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 492.76 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 492.76 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 492.76 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 492.76 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0d61c10e-ff9d-5102-973d-9814bf9b5add"))
+    (pin "2"
+      (uuid "caa37952-bc82-5228-8d04-3abfb2fbfc5d"))
+    (pin "3"
+      (uuid "12b20716-f011-5ba5-9d07-8f199674d11f"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q102")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 487.68 109.22)
+      (xy 485.14 109.22))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6b328bf9-b376-587b-b5e5-8058e61b9c4c"))
+  (global_label "DG_3"
+    (shape passive)
+    (at 485.14 109.22 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "05338678-cf87-5c49-b599-5f1d3e199230")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 485.14 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 495.3 104.14)
+      (xy 495.3 101.6))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b4953b95-07ad-5a31-aeba-2d8e8dbbcb28"))
+  (global_label "DI_3"
+    (shape passive)
+    (at 495.3 101.6 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "aaa5ca9b-ba29-5ef6-b970-299075620a11")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 495.3 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 495.3 114.3)
+      (xy 495.3 116.84))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fba9b1cf-faa1-5b47-852c-c2b8e7fa8884"))
+  (global_label "GND"
+    (shape passive)
+    (at 495.3 116.84 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a6d7cd84-c321-52ec-b80d-7393f4afae65")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 495.3 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 60.96 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b407815e-cfa6-5ce6-80b4-e2cfff2957b5")
+    (property "Reference" "R109"
+      (at 60.96 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 60.96 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 60.96 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 60.96 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 60.96 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "11b0ede5-a09d-5584-a2ba-6ddf80786983"))
+    (pin "2"
+      (uuid "2b9a3a73-8733-51dc-a7ef-e01421c8359b"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R109")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 143.51)
+      (xy 60.96 140.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "00c58954-bfd8-56b8-b87b-62191b7bf2ac"))
+  (global_label "IN_4"
+    (shape passive)
+    (at 60.96 140.97 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "6c94ea7c-d427-5b84-8266-c8b6d6819b53")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 140.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 151.13)
+      (xy 60.96 153.67))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9e3c1b72-bcf9-507d-8665-423616b419d7"))
+  (global_label "DG_4"
+    (shape passive)
+    (at 60.96 153.67 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "668b0d65-bfb3-560c-b981-edbaa7bdfd1f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 119.38 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "61dd30ff-afe2-516f-aaf0-c13ff18eaa59")
+    (property "Reference" "R110"
+      (at 119.38 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 119.38 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 119.38 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 119.38 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 119.38 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2ce6a230-a400-578e-b38b-049b18bf8c4f"))
+    (pin "2"
+      (uuid "03eceace-a332-546b-9c46-729089d3c5e8"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R110")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 143.51)
+      (xy 119.38 140.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fde85016-47df-5267-98da-03d3f1356764"))
+  (global_label "DG_4"
+    (shape passive)
+    (at 119.38 140.97 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "e1d3a0d7-92d6-53c5-b49b-2dbed195d132")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 140.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 151.13)
+      (xy 119.38 153.67))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "459ce6fc-ae2f-5d6b-864b-850c8d83e709"))
+  (global_label "GND"
+    (shape passive)
+    (at 119.38 153.67 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9a83b501-0d8d-5b77-b0ab-e1b0a7855622")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 180.34 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "081297fd-39d2-5abe-a122-7ed9ff6a244f")
+    (property "Reference" "R111"
+      (at 180.34 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 180.34 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 180.34 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 180.34 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 180.34 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "50248f92-43ba-5bb7-8d79-251843fcf11c"))
+    (pin "2"
+      (uuid "9f4bffb6-68cd-5f3a-b46f-3d71d04cb1a6"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R111")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 143.51)
+      (xy 180.34 140.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "16668cf3-877d-55d2-b6a9-d57503216284"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 180.34 140.97 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "22efd1d9-67b5-5c87-be0f-fd609380dacd")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 140.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 180.34 151.13)
+      (xy 180.34 153.67))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c957fea8-602e-5428-9c61-86cba70a7fed"))
+  (global_label "DI_4"
+    (shape passive)
+    (at 180.34 153.67 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b41fc8f2-0b51-57b6-b106-19db86455d5c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 238.76 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bdb59eda-ba33-584c-85e2-afa67adfd94d")
+    (property "Reference" "C103"
+      (at 238.76 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 238.76 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 238.76 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 238.76 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 238.76 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 238.76 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "cec2e905-e60d-5bfa-a0d9-eb4be295b1cf"))
+    (pin "2"
+      (uuid "8a884564-78f4-50c9-9079-2487d471c101"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C103")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 238.76 143.51)
+      (xy 238.76 140.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "25f59754-a5dc-59c3-ad94-908ef6e8a727"))
+  (global_label "DG_4"
+    (shape passive)
+    (at 238.76 140.97 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "cf475a7e-2bf3-5b87-8fae-29cffde7775c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 140.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 238.76 151.13)
+      (xy 238.76 153.67))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9e37c84f-32e3-552e-9294-fd47867e3ddb"))
+  (global_label "GND"
+    (shape passive)
+    (at 238.76 153.67 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "4864696e-643c-5cf7-8a8e-bc61f0ff2855")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 304.8 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bdf230f2-91f5-5a87-8c9a-84bef1d71304")
+    (property "Reference" "Q103"
+      (at 304.8 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 304.8 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 304.8 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 304.8 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 304.8 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 304.8 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "80dc9787-071d-5d4f-ab6f-973de45db5f9"))
+    (pin "2"
+      (uuid "c4e5356c-e326-5b63-aa39-480a70879118"))
+    (pin "3"
+      (uuid "e0793b43-4af6-5ceb-9e06-6bdb6580f075"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q103")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 299.72 147.32)
+      (xy 297.18 147.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f75cad73-00a8-58b9-88e8-e90273f01a0d"))
+  (global_label "DG_4"
+    (shape passive)
+    (at 297.18 147.32 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "efa1bf9f-aa65-5e16-9ec0-a8333fc6f7f1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 297.18 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 307.34 142.24)
+      (xy 307.34 139.7))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1eca08d0-7b61-56f3-856b-082252f8631f"))
+  (global_label "DI_4"
+    (shape passive)
+    (at 307.34 139.7 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "cc704601-6da8-57d7-9809-cdd34619bcb8")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 307.34 152.4)
+      (xy 307.34 154.94))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c733020b-b2a1-517e-9158-8781f9c7819f"))
+  (global_label "GND"
+    (shape passive)
+    (at 307.34 154.94 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e4e5424e-8200-5c03-9c69-eaed035cdcd1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 368.3 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0d13e985-9210-56fc-a62c-69e345a7a2b2")
+    (property "Reference" "R112"
+      (at 368.3 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 368.3 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 368.3 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 368.3 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 368.3 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 368.3 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0210dba5-872d-522f-add0-c0ac112a85c6"))
+    (pin "2"
+      (uuid "d4a29214-5ff9-5ecd-a5e5-ac97d417ffc2"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R112")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 368.3 143.51)
+      (xy 368.3 140.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "48e5b6c7-d975-5ed4-b5c1-63680e8c68bd"))
+  (global_label "IN_5"
+    (shape passive)
+    (at 368.3 140.97 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8198cc08-6234-5d65-aef6-d90d00e7f4b3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 140.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 368.3 151.13)
+      (xy 368.3 153.67))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6af98da8-6e83-576d-b586-e9385a3119a9"))
+  (global_label "DG_5"
+    (shape passive)
+    (at 368.3 153.67 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "32f5949a-aff9-5f71-8bb7-86573e258093")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 426.72 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "abb47c4e-f0d8-5c55-8c09-0c9b3cfde618")
+    (property "Reference" "R113"
+      (at 426.72 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 426.72 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 426.72 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 426.72 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 426.72 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 426.72 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "bfd7de8b-a20c-5b4a-b51f-4c0998e62e23"))
+    (pin "2"
+      (uuid "99330be5-9db8-5200-8f44-af2dbe8fb867"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R113")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 426.72 143.51)
+      (xy 426.72 140.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a6a9ad0a-0b9f-51cd-9a1b-d9d32f1b4f7a"))
+  (global_label "DG_5"
+    (shape passive)
+    (at 426.72 140.97 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "62fea761-f609-5564-bb3f-a4a4e5a1af9b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 140.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 426.72 151.13)
+      (xy 426.72 153.67))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c76178e0-0d65-5a6e-b8e0-6c92ce551b0b"))
+  (global_label "GND"
+    (shape passive)
+    (at 426.72 153.67 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5d1d17b1-f710-51d5-acbe-bd29a322d50a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 487.68 147.32 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "134e488b-1dd3-5346-a63b-d68bdbe0e5f0")
+    (property "Reference" "R114"
+      (at 487.68 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 487.68 154.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 487.68 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 487.68 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 487.68 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 487.68 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e190ee6a-a415-517e-9cf1-09d50d7ab5f7"))
+    (pin "2"
+      (uuid "dc8fb1e7-6409-5579-9cf9-c55106cb6631"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R114")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 487.68 143.51)
+      (xy 487.68 140.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d59325b1-19ef-5ffd-abc4-c727b0cec4dc"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 487.68 140.97 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "797d7fa1-cb72-5947-9532-f13341b576dd")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 487.68 140.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 487.68 151.13)
+      (xy 487.68 153.67))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5a97e2c7-e7dc-5982-8e6d-68210e493262"))
+  (global_label "DI_5"
+    (shape passive)
+    (at 487.68 153.67 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6e60b2f8-df0e-5b6c-aedf-3a1a769a0950")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 487.68 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 60.96 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8696a10d-39d4-5792-9933-7a81263f117a")
+    (property "Reference" "C104"
+      (at 60.96 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 60.96 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 60.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 60.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 60.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a2c4aea8-fe36-5bf6-92e2-705789eae196"))
+    (pin "2"
+      (uuid "236d828d-4093-5d1f-b933-3bddb614d7e1"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C104")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 181.61)
+      (xy 60.96 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8f2eb273-1745-5319-bfc5-cf487adf0bff"))
+  (global_label "DG_5"
+    (shape passive)
+    (at 60.96 179.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "ec0c1779-e7b4-5039-b827-2b0fbeb997f4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 189.23)
+      (xy 60.96 191.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1e65f358-0631-577d-b505-03837f5d45d6"))
+  (global_label "GND"
+    (shape passive)
+    (at 60.96 191.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5ffe2664-b169-5c9f-a325-9722d4d34f83")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 191.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 124.46 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1b160112-0a9e-56c3-a5db-58f4551b93cc")
+    (property "Reference" "Q104"
+      (at 124.46 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 124.46 193.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 124.46 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 124.46 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 124.46 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 124.46 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0f3ac2dc-aa27-5b7e-af7e-261c88f54f84"))
+    (pin "2"
+      (uuid "0c97a6f5-9d64-5795-be76-7a2d92fe4557"))
+    (pin "3"
+      (uuid "10141423-f7a9-5e1b-ab4b-e6135fca2438"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q104")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 185.42)
+      (xy 116.84 185.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8bfa1651-fa7f-5306-92d1-3cae43641a7d"))
+  (global_label "DG_5"
+    (shape passive)
+    (at 116.84 185.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6cb55ebe-4efb-57cb-8ce9-191b8c60f9ba")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 116.84 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 127 180.34)
+      (xy 127 177.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ad5793fd-3caa-509a-8507-8b1ff5b4dc2b"))
+  (global_label "DI_5"
+    (shape passive)
+    (at 127 177.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "6760e079-9232-5bf6-99fc-91cdb040277c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 127 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 127 190.5)
+      (xy 127 193.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bb7d0f78-0a63-533f-b69a-2bead1c9f3cd"))
+  (global_label "GND"
+    (shape passive)
+    (at 127 193.04 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "81f92ca2-ea29-5ab1-bfbd-28088bfadbb4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 127 193.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 187.96 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a77458e8-104f-5b30-aaae-8058cf2d6cf6")
+    (property "Reference" "R115"
+      (at 187.96 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 187.96 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 187.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 187.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 187.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 187.96 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "8fe47d10-08c9-5aab-90a2-c67094641a81"))
+    (pin "2"
+      (uuid "ae302f40-2b79-5dab-a76b-69ea562cd23b"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R115")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 187.96 181.61)
+      (xy 187.96 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "13cac0bd-7814-5e51-9d3c-f147e2c06902"))
+  (global_label "IN_6"
+    (shape passive)
+    (at 187.96 179.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "60f0a291-9eaf-5c8f-a893-ccb14d556527")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 187.96 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 187.96 189.23)
+      (xy 187.96 191.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "253ec470-2cf6-592f-a265-931d9ae46556"))
+  (global_label "DG_6"
+    (shape passive)
+    (at 187.96 191.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a1b86c5b-f94f-5439-81fd-d8df163b4b62")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 187.96 191.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 246.38 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6b13bf7a-7109-577c-9180-7cd070581623")
+    (property "Reference" "R116"
+      (at 246.38 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 246.38 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 246.38 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 246.38 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 246.38 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 246.38 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "abde47e2-46a4-5c91-a5d3-35acc882b6d4"))
+    (pin "2"
+      (uuid "dc60f0c8-279a-573f-aa6d-cfee1ce2f9b6"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R116")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 246.38 181.61)
+      (xy 246.38 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "46abce89-5f8a-56ca-b741-e0875ff73f63"))
+  (global_label "DG_6"
+    (shape passive)
+    (at 246.38 179.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "eb298cf9-de3d-5699-bf44-31b16acdbcb0")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 246.38 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 246.38 189.23)
+      (xy 246.38 191.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0c61dbe2-bb9f-54f3-b635-3f4beb67c835"))
+  (global_label "GND"
+    (shape passive)
+    (at 246.38 191.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "70f81bca-20cb-544d-8601-436cff4d0189")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 246.38 191.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 307.34 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a35e3258-b4d2-5d9e-8772-044395685cec")
+    (property "Reference" "R117"
+      (at 307.34 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 307.34 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 307.34 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 307.34 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 307.34 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 307.34 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "aa487a55-e2f5-54dc-bb47-fb59ee0b88a1"))
+    (pin "2"
+      (uuid "0eb7be77-dcb2-5329-a74d-626ec9a10971"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R117")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 307.34 181.61)
+      (xy 307.34 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4b8a45e8-56e3-5689-bbe6-fcb0435e5d1b"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 307.34 179.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "ec7c8ba4-36d0-561f-987d-a417c1ba77aa")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 307.34 189.23)
+      (xy 307.34 191.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "47ae6905-8054-5e44-bb8b-f750e720d8a1"))
+  (global_label "DI_6"
+    (shape passive)
+    (at 307.34 191.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d902ee86-eafc-5355-85a4-571a6293aec6")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 191.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 368.3 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ee9c8018-800c-5f54-bf3e-edfd94248aff")
+    (property "Reference" "C105"
+      (at 368.3 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 368.3 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 368.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 368.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 368.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 368.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "500bfc54-1e62-5f36-bbe9-0c424afff03e"))
+    (pin "2"
+      (uuid "7a0c1719-518a-53ff-902e-ea7f284966e1"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C105")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 368.3 181.61)
+      (xy 368.3 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4fec8f09-8e16-5696-83e3-b001369aca63"))
+  (global_label "DG_6"
+    (shape passive)
+    (at 368.3 179.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "c9eda965-0777-5c14-b05a-038ad910e646")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 368.3 189.23)
+      (xy 368.3 191.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "07edb6f9-182d-558f-bfec-417df41e2137"))
+  (global_label "GND"
+    (shape passive)
+    (at 368.3 191.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6be5bfe6-4120-50f3-91a2-9c0e2d72bded")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 191.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 431.8 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "37b6cff1-2ef7-500a-9612-36d350fce78f")
+    (property "Reference" "Q105"
+      (at 431.8 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 431.8 193.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 431.8 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 431.8 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 431.8 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 431.8 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "73431988-04f7-59c0-a5a0-5f0084929884"))
+    (pin "2"
+      (uuid "eeb89fbc-6140-5e2a-a133-0027c79ad52a"))
+    (pin "3"
+      (uuid "06293bf4-9fc2-5360-9b4f-7a886cd8ad02"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q105")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 426.72 185.42)
+      (xy 424.18 185.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3a3a1852-fd15-5770-b2c6-34057c55bb8d"))
+  (global_label "DG_6"
+    (shape passive)
+    (at 424.18 185.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "bd98c62a-3cc1-5ebc-b025-bae16200109b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 424.18 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 434.34 180.34)
+      (xy 434.34 177.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2852b441-e638-523b-8480-c5a46509cf6a"))
+  (global_label "DI_6"
+    (shape passive)
+    (at 434.34 177.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "eb231d66-f785-5ce4-8acf-1940f24e3de7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 434.34 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 434.34 190.5)
+      (xy 434.34 193.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "db8fed6f-6ee9-5086-9498-08f0acca81d3"))
+  (global_label "GND"
+    (shape passive)
+    (at 434.34 193.04 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f4e983c3-98b8-530e-a9f3-2f600fde39fa")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 434.34 193.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 495.3 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "62048194-a797-5d5d-aff5-3330123c10e3")
+    (property "Reference" "R118"
+      (at 495.3 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 495.3 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 495.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 495.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 495.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 495.3 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4c75ad85-c334-55b3-a469-609701083bc3"))
+    (pin "2"
+      (uuid "867bf592-b686-5f24-b185-72fb236f895c"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R118")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 495.3 181.61)
+      (xy 495.3 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2d7cdaf9-3248-5906-b557-194a9bd61cc0"))
+  (global_label "IN_7"
+    (shape passive)
+    (at 495.3 179.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1a231841-df2a-5146-a2c6-97d15268149c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 495.3 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 495.3 189.23)
+      (xy 495.3 191.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d34293ec-0481-5a4f-8bcb-f381dca8883e"))
+  (global_label "DG_7"
+    (shape passive)
+    (at 495.3 191.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2c6bcc42-c17e-5cda-bf11-df3687d2f359")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 495.3 191.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 60.96 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c4987db5-ea39-590a-af19-b16ff622dd83")
+    (property "Reference" "R119"
+      (at 60.96 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 60.96 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 60.96 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 60.96 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 60.96 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5ab629b9-ce75-59db-b9a3-f53f4f59d8cc"))
+    (pin "2"
+      (uuid "2adacc91-655d-5ba7-8aae-fa608297236b"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R119")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 219.71)
+      (xy 60.96 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "76987a49-3e44-5600-9476-7ee5ac8d5c18"))
+  (global_label "DG_7"
+    (shape passive)
+    (at 60.96 217.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "23808d9f-b49f-5e2f-b144-766587e5359c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 227.33)
+      (xy 60.96 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "debe60c7-97c0-52bc-8b56-acdfa571a8b5"))
+  (global_label "GND"
+    (shape passive)
+    (at 60.96 229.87 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3afa35ca-c460-5f44-a76f-e3a4551d2506")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 119.38 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8c436d52-9cd8-5a6f-be0a-40f497995cda")
+    (property "Reference" "R120"
+      (at 119.38 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 119.38 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 119.38 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 119.38 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 119.38 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "236c35b6-8ea2-5be6-8125-9d5283cb51a1"))
+    (pin "2"
+      (uuid "029ebc6e-85ca-5eeb-9dd8-0d8963f2be72"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R120")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 219.71)
+      (xy 119.38 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "09199c08-a8b0-5943-9681-03528aae3b52"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 119.38 217.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "75aa6919-542c-524c-8e6e-7af1e1a88ee1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 227.33)
+      (xy 119.38 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "41f99c5a-ee28-5a79-be4b-f39a6f689c7b"))
+  (global_label "DI_7"
+    (shape passive)
+    (at 119.38 229.87 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2f653777-7e8d-59e1-adb0-e33405115874")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 180.34 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "87c91868-cf8d-5c14-a142-a2078b8ede50")
+    (property "Reference" "C106"
+      (at 180.34 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 180.34 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 180.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 180.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 180.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a35c60f4-e315-5c7c-ad6b-1809b591f069"))
+    (pin "2"
+      (uuid "6099ad70-9ffa-516f-b4b7-3f9627002003"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C106")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 219.71)
+      (xy 180.34 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6a8fadf4-fbf2-51de-8df9-0cd9154fd798"))
+  (global_label "DG_7"
+    (shape passive)
+    (at 180.34 217.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "460656b5-6d39-5430-9baf-026925bc75f1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 180.34 227.33)
+      (xy 180.34 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9da5ad81-22bd-5fcc-b5ff-ee56eca616b3"))
+  (global_label "GND"
+    (shape passive)
+    (at 180.34 229.87 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e1cdb3d8-babd-59db-a9e8-b86577433f3b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 243.84 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f8572111-f654-5adb-addd-ffbbda9cbdd3")
+    (property "Reference" "Q106"
+      (at 243.84 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 243.84 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 243.84 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 243.84 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 243.84 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 243.84 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a8585594-d34f-57ba-adbb-62b685131e65"))
+    (pin "2"
+      (uuid "d151d8bc-ca04-5da9-b61f-7b3b225da235"))
+    (pin "3"
+      (uuid "0b24e09b-5b4f-5722-8250-c5a8560be29d"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q106")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 238.76 223.52)
+      (xy 236.22 223.52))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "91e1e1a4-e1cf-52be-9d86-191ef6c075d1"))
+  (global_label "DG_7"
+    (shape passive)
+    (at 236.22 223.52 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d98fcdd5-d60e-543e-b37b-63ed9b1ce535")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 236.22 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 246.38 218.44)
+      (xy 246.38 215.9))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c8364806-7ab9-59b1-84a8-77f624b56925"))
+  (global_label "DI_7"
+    (shape passive)
+    (at 246.38 215.9 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a3de5204-4b2a-5c51-aa5c-b4f7fca39c91")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 246.38 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 246.38 228.6)
+      (xy 246.38 231.14))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "79c34ae6-2e01-5fb1-b7be-36971212bf29"))
+  (global_label "GND"
+    (shape passive)
+    (at 246.38 231.14 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "76484a7c-a683-5793-ae99-19112cac2fe4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 246.38 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 307.34 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f6c82e42-f007-5645-b011-34f2e58880a6")
+    (property "Reference" "R121"
+      (at 307.34 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "47k"
+      (at 307.34 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 307.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 307.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 307.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 307.34 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "c0763aa5-06d5-509e-b3b5-1246e58e04d5"))
+    (pin "2"
+      (uuid "ffca7840-ab25-5875-82eb-01a481af30fa"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R121")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 307.34 219.71)
+      (xy 307.34 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "83856b27-cb8d-56cf-8266-a44c71455373"))
+  (global_label "IN_8"
+    (shape passive)
+    (at 307.34 217.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "de63d4d2-2eb3-5b0b-bb28-364971b53592")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 307.34 227.33)
+      (xy 307.34 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c028a52e-6780-5c62-b90e-3f5d6cba8561"))
+  (global_label "DG_8"
+    (shape passive)
+    (at 307.34 229.87 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "7c9dd3ab-858f-5067-b70b-0c8739f26a79")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 307.34 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 368.3 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c4975218-88cb-5231-8a0b-1ff25c53de82")
+    (property "Reference" "R122"
+      (at 368.3 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 368.3 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 368.3 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 368.3 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 368.3 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 368.3 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "479c5c51-603c-5101-a995-fc556e25a30a"))
+    (pin "2"
+      (uuid "38df2b64-ca5a-559e-8312-30bc9d839955"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R122")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 368.3 219.71)
+      (xy 368.3 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "49699bf2-112d-5ad8-a2d2-e9d6c7d01a6f"))
+  (global_label "DG_8"
+    (shape passive)
+    (at 368.3 217.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a68910d3-dbaf-5e78-a471-f55d779b9792")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 368.3 227.33)
+      (xy 368.3 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2d4c7f8b-921b-5423-bfda-8aa1681570dd"))
+  (global_label "GND"
+    (shape passive)
+    (at 368.3 229.87 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5e518805-97be-5f97-8e86-d00a432e2994")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 368.3 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 426.72 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3b7b642e-da71-543c-9418-7dc414a99ef3")
+    (property "Reference" "R123"
+      (at 426.72 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 426.72 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 426.72 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 426.72 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 426.72 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 426.72 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "57a7f330-f03c-59cc-b39f-a001367a7972"))
+    (pin "2"
+      (uuid "128f78a3-df1c-5d97-85e6-d9c2025fdb58"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "R123")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 426.72 219.71)
+      (xy 426.72 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e4248dd7-92e5-5ee3-9413-d44b3cf50220"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 426.72 217.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a5c304f9-2768-56dd-a9f1-f7b53a062d44")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 426.72 227.33)
+      (xy 426.72 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7c47a949-81e9-5128-8d18-1bfba853759e"))
+  (global_label "DI_8"
+    (shape passive)
+    (at 426.72 229.87 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "ffd088ed-2c1d-5828-b550-2d39a425e218")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 426.72 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 487.68 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "99ec54d0-a296-59e2-874f-6fbabf39e511")
+    (property "Reference" "C107"
+      (at 487.68 215.9 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 487.68 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 487.68 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 487.68 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 487.68 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 487.68 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "09c37db6-c4b6-56c1-b4d9-f4762e669ad2"))
+    (pin "2"
+      (uuid "a7e36a0b-4833-5d83-8612-b7ed2d53bfc1"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "C107")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 487.68 219.71)
+      (xy 487.68 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1084d9cd-961d-5fed-8da2-c2d49c0c9bc7"))
+  (global_label "DG_8"
+    (shape passive)
+    (at 487.68 217.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "b57853f7-7512-57e1-b22d-f54aa190b551")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 487.68 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 487.68 227.33)
+      (xy 487.68 229.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a7951fc6-4f2d-5771-b56c-b0c9c4ddefde"))
+  (global_label "GND"
+    (shape passive)
+    (at 487.68 229.87 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "098b7a85-0f43-5d0c-98f8-92db9a6c5580")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 487.68 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Transistor_FET:2N7002")
+    (at 66.04 261.62 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3d3c7907-64e7-5ba1-8395-26fc577fc047")
+    (property "Reference" "Q107"
+      (at 66.04 254 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "2N7002"
+      (at 66.04 269.24 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 66.04 261.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 66.04 261.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "MOS-SMALL"
+      (at 66.04 261.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 66.04 261.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "70fc6362-068d-5e55-b540-35ad25b3d82b"))
+    (pin "2"
+      (uuid "45f8fe08-fa1c-5696-8686-43f76d291a40"))
+    (pin "3"
+      (uuid "4523c30a-7461-5f3c-a26d-fddcb68ecb1d"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/b23b493a-2676-5f5e-8bc6-96f2d729b014"
+          (reference "Q107")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 261.62)
+      (xy 58.42 261.62))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c9a3f595-c211-5ac4-9e4e-c4cd858770c9"))
+  (global_label "DG_8"
+    (shape passive)
+    (at 58.42 261.62 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "45b37e8b-ba4a-5634-b24d-7d3241817b98")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 261.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 68.58 256.54)
+      (xy 68.58 254))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b46229dc-eb8d-552a-bd72-54d7a4d62272"))
+  (global_label "DI_8"
+    (shape passive)
+    (at 68.58 254 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a4a54062-7251-506a-9fca-6745de508add")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 68.58 254 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 68.58 266.7)
+      (xy 68.58 269.24))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f626f88e-6b9c-50d3-bfc4-925fbbd15027"))
+  (global_label "GND"
+    (shape passive)
+    (at 68.58 269.24 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "46a94920-cb3d-5f3e-a575-9e3183348a8e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 68.58 269.24 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (text "有 24 V 时给主控的是低电平，固件取反；认有、认无的电压是示例值"
+    (at 30 22 0)
+    (effects
+      (font
+        (size 2 2))
+      (justify left))
+    (uuid "28f1f41c-68e9-53fa-bb7b-6d27e4cdc9bc")))

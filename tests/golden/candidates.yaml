@@ -1,0 +1,17 @@
+# 候选例子（E3，2026-12-25）：主控通信板 MC-COMM。**还没定稿**——Eddie 点头后才并进 cases.yaml；在那以前照样跑，写法相同。
+wrong:
+- {id: MW01, name: 保险丝太小, board: MC, look: [electrical], change: {param: [dc_input, fuse, 0.3A]},
+   expect: {dc_input.fuse: fail}, reason: "板子用 0.3 A，留 1.25 倍要 0.375 A"}
+- {id: MW02, name: 防反接二极管耐压不够, board: MC, look: [electrical], change: {param: [dc_input, d_reverse, 30V 2A]},
+   expect: {dc_input.d_v: fail}, reason: "最高 30 V 留 1.25 倍要 37.5 V，只有 30 V"}
+- {id: MW03, name: RS-485 偏置太弱, board: MC, look: [electrical], change: {param: [rs485_2, r_bias, 1000.0]},
+   expect: {rs485_2.v_idle: fail, rs485_1.v_idle: pass}, reason: "两头都有终端电阻时，1 kΩ 偏置只拉得出 96 mV，要 200 mV；只有第 2 路错"}
+- {id: MW04, name: 第 2 路 RS-485 的 A、B 接反, board: MC, look: [netlist], change: {pins: {U192: {'6': B_2, '7': A_2}}},
+   expect: {N2: fail, N1: pass}, says: rs485_2, reason: "两根线对调，收到的全是反的；要指到第 2 路"}
+- {id: MW05, name: 收发器去耦电容太远, board: MC, look: [layout], change: {move: [C197, -8, 0]},
+   expect: {L-near-C197: fail, L-near-C97: pass}, reason: "离电源脚超过 3 mm"}
+right:
+- {id: MR01, name: 主控通信板的电气, board: MC, look: [electrical, netlist], no_fail: true,
+   expect: {dc_input.fuse: pass, rs485_1.v_idle: pass, rs485_2.v_idle: pass, dio_in24.on: unknown, N1: pass, N2: pass}, reason: "器件数据没录的判未知，不拦也不放"}
+- {id: MR02, name: 主控通信板的布局和工艺, board: MC, look: [layout, process], factory: smt, no_fail: true,
+   expect: {L-edge-conn: pass, F7: pass, F8: pass, T1: pass, C1: pass}, reason: "真板子"}

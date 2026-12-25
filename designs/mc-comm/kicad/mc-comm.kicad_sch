@@ -1,0 +1,152 @@
+(kicad_sch
+  (version 20250114)
+  (generator "eeschema")
+  (generator_version "9.0")
+  (uuid "66d4a3ff-a135-57fb-b5ce-51b6dbacd96d")
+  (paper "A3")
+  (title_block
+    (title "主控通信板 MC-COMM Main control and communication board（示例设计，未经硬件验证）")
+    (date "2026-12-25")
+    (rev "示例 A")
+    (company "问渠电子（示例设计，未经硬件验证，不能直接投产）"))
+  (lib_symbols)
+  (sheet
+    (at 40 60)
+    (size 70 30)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "77169668-e221-5fb8-a115-286b44c21fbe")
+    (property "Sheetname" "1 24 V 输入与电源"
+      (at 40 59.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "power.kicad_sch"
+      (at 40 90.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d"
+          (page "2")))))
+  (sheet
+    (at 130 60)
+    (size 70 30)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "10eeda88-fce2-5c95-b945-d6c957a552e3")
+    (property "Sheetname" "2 主控与烧录口"
+      (at 130 59.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "mcu.kicad_sch"
+      (at 130 90.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d"
+          (page "3")))))
+  (sheet
+    (at 220 60)
+    (size 70 30)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268")
+    (property "Sheetname" "3 CAN 与 RS-485"
+      (at 220 59.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "comm.kicad_sch"
+      (at 220 90.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d"
+          (page "4")))))
+  (sheet
+    (at 310 60)
+    (size 70 30)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "b23b493a-2676-5f5e-8bc6-96f2d729b014")
+    (property "Sheetname" "4 数字输入"
+      (at 310 59.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "di.kicad_sch"
+      (at 310 90.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d"
+          (page "5")))))
+  (sheet
+    (at 40 120)
+    (size 70 30)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "72488572-3357-52d0-81de-e9f3f16801ea")
+    (property "Sheetname" "5 数字输出"
+      (at 40 119.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "do.kicad_sch"
+      (at 40 150.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d"
+          (page "6")))))
+  (text "主控通信板 MC-COMM：24 V 直流输入 → 5 V → 3.3 V；STM32G431 主控；CAN 1 路、RS-485 2 路、24 V 数字输入 8 路、低边数字输出 8 路。示例设计，未经硬件验证。"
+    (at 40 35 0)
+    (effects
+      (font
+        (size 2.5 2.5))
+      (justify left))
+    (uuid "0292df97-5dd6-52e7-b21a-f68dc0d9b8c8"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

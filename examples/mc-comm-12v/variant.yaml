@@ -1,0 +1,9 @@
+# 12 V 示例（E3 第 6 步）：主控通信板只改输入电压 24 V → 12 V，其余不动，看各处怎么跟着变、哪里报不合格。
+# 只出计算书和差异表，不出板子、不投产。示例设计，数值为示例值。
+format: wqeda.variant/1.0
+base: ../../designs/mc-comm/design.yaml
+rev: 12V
+title: 主控通信板 MC-COMM 12 V 示例（只改输入电压；不出板子、不投产）
+spec_changes:
+  vin_v: 12.0
+  vin_max_v: 15.0

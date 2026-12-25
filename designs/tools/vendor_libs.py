@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把三块板子用到的符号、封装从 KiCad 官方库里抽出来，放进 ../libs/kicad9/（ADR-0008：不靠系统里装的库，换电脑、换小版本产物不变）。
+"""把四块板子用到的符号、封装从 KiCad 官方库里抽出来，放进 ../libs/kicad9/（ADR-0008：不靠系统里装的库，换电脑、换小版本产物不变）。
 
     python3 vendor_libs.py            # 从系统里装的 KiCad 官方库抽（KICAD9_SYMBOL_DIR、KICAD9_FOOTPRINT_DIR 可指定）
     python3 vendor_libs.py --check    # 只核对：用到的都在、没有多余的
@@ -28,12 +28,13 @@ MOVED = {("Device", "Q_NMOS_GDS"): "Transistor_FET"}
 
 
 def used():
-    """三块板子用到的 (符号 {库: {名字}}, 封装 {库: {名字}})；工程自带的 wq 库不算"""
+    """四块板子用到的 (符号 {库: {名字}}, 封装 {库: {名字}})；工程自带的 wq 库不算"""
     import ctrl_ls
     import drv_joint
     import drv_joint_b
+    import mc_comm
     syms, fps = {}, {}
-    for d in (drv_joint, drv_joint_b, ctrl_ls):
+    for d in (drv_joint, drv_joint_b, ctrl_ls, mc_comm):
         for p in d.PARTS:
             for ident, box in ((p["lib"], syms), (p["fp"], fps)):
                 lib, name = ident.split(":", 1)

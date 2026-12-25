@@ -1,0 +1,3986 @@
+(kicad_sch
+  (version 20250114)
+  (generator "eeschema")
+  (generator_version "9.0")
+  (uuid "8cecacd9-1215-56c5-a818-14a9eb353dfd")
+  (paper "A2")
+  (title_block
+    (title "MC-COMM · CAN 与 RS-485 CAN and RS-485")
+    (date "2026-12-25")
+    (rev "示例 A")
+    (company "问渠电子（示例设计，未经硬件验证，不能直接投产）")
+    (comment 1 "主站总在 CAN 总线一头，终端电阻固定焊上；空闲差分电压要求 0.2 V 是示例值，按收发器规格书核对"))
+  (lib_symbols
+    (symbol "Interface_CAN_LIN:MCP2562-E-SN"
+      (pin_names
+        (offset 1.016))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -10.16 8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "MCP2562-E-SN"
+        (at 2.54 8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+        (at 0 -12.7 0)
+        (effects
+          (font
+            (size 1.27 1.27)
+            (italic yes))
+          (hide yes)))
+      (property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/25167A.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "High-Speed CAN Transceiver, 1Mbps, 5V supply, Vio pin, -40C to +125C, SOIC-8"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "High-Speed CAN Transceiver"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "MCP2562-E-SN_0_1"
+        (rectangle
+          (start -10.16 7.62)
+          (end 10.16 -7.62)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "MCP2562-E-SN_1_1"
+        (pin input line
+          (at -12.7 5.08 0)
+          (length 2.54)
+          (name "TXD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -12.7 2.54 0)
+          (length 2.54)
+          (name "RXD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -12.7 -2.54 0)
+          (length 2.54)
+          (name "Vio"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -12.7 -5.08 0)
+          (length 2.54)
+          (name "STBY"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 10.16 270)
+          (length 2.54)
+          (name "VDD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -10.16 90)
+          (length 2.54)
+          (name "VSS"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 12.7 2.54 180)
+          (length 2.54)
+          (name "CANH"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 12.7 -2.54 180)
+          (length 2.54)
+          (name "CANL"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:C"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0.254))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:R"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Connector_Generic:Conn_01x04"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x04"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Conn_01x04_1_1"
+        (rectangle
+          (start -1.27 3.81)
+          (end 1.27 -6.35)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 -4.953)
+          (end 0 -5.207)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Power_Protection:NUP2105L"
+      (pin_names
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 5.715 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "NUP2105L"
+        (at 5.715 0.635 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+        (at 5.715 -1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)
+          (hide yes)))
+      (property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF"
+        (at 3.175 3.175 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Dual Line CAN Bus Protector, 24Vrwm"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "can esd protection suppression transient"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "SOT?23*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "NUP2105L_0_0"
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "NUP2105L_0_1"
+        (rectangle
+          (start -4.445 2.54)
+          (end 4.445 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -3.81 1.27)
+            (xy -3.175 0.635)
+            (xy -1.905 0.635)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 2.54)
+            (xy -2.54 0.635))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 0.635)
+            (xy -2.54 -1.27)
+            (xy 2.54 -1.27)
+            (xy 2.54 0.635))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 0.635)
+            (xy -1.905 -0.635)
+            (xy -3.175 -0.635)
+            (xy -2.54 0.635))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 0.635)
+            (xy -3.175 1.905)
+            (xy -1.905 1.905)
+            (xy -2.54 0.635)
+            (xy -2.54 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 -1.27)
+            (xy 0 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.905 0.635)
+            (xy 2.54 0.635)
+            (xy 3.175 0.635)
+            (xy 3.81 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 2.54)
+            (xy 2.54 0.635))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 0.635)
+            (xy 1.905 -0.635)
+            (xy 3.175 -0.635)
+            (xy 2.54 0.635))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 0.635)
+            (xy 3.175 1.905)
+            (xy 1.905 1.905)
+            (xy 2.54 0.635))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "NUP2105L_1_1"
+        (pin passive line
+          (at -2.54 5.08 270)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Interface_UART:MAX3485"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -6.985 13.97 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MAX3485"
+        (at 1.905 13.97 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0 -17.78 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://datasheets.maximintegrated.com/en/ds/MAX3483-MAX3491.pdf"
+        (at 0 1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "True RS-485/RS-422, 10Mbps, Slew-Rate Limited, with low-power shutdown, with receiver/driver enable, 32 receiver drive capacitity, DIP-8 and SOIC-8"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "RS-485 RS-422 UART line-driver transceiver"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "DIP*W7.62mm* SOIC*3.9x4.9mm*P1.27mm*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "MAX3485_0_1"
+        (rectangle
+          (start -7.62 12.7)
+          (end 7.62 -12.7)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -4.191 2.54)
+            (xy -1.27 2.54))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -4.191 0)
+            (xy -0.889 0)
+            (xy -0.889 -2.286))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.175 5.08)
+            (xy -4.191 5.08)
+            (xy -4.064 5.08))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -5.08)
+            (xy -4.191 -5.08))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.413 -5.08)
+            (xy -2.413 -1.27)
+            (xy 2.667 -4.826)
+            (xy -2.413 -8.89)
+            (xy -2.413 -5.08))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.635 -7.62)
+            (xy 5.08 -7.62))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0.381 -2.54)
+          (radius 0.508)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.889 -2.54)
+            (xy 3.81 -2.54))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.032 7.62)
+            (xy 5.715 7.62))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.048 2.54)
+            (xy 5.715 2.54))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 3.81 2.54)
+          (radius 0.2794)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 3.81 -2.54)
+            (xy 3.81 2.54))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 5.08 -7.62)
+            (xy 5.08 7.62))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "MAX3485_1_1"
+        (circle
+          (center -0.762 2.54)
+          (radius 0.508)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.032 4.826)
+            (xy 2.032 8.636)
+            (xy -3.048 5.08)
+            (xy 2.032 1.016)
+            (xy 2.032 4.826))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 2.54 2.54)
+          (radius 0.508)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 5.08 7.62)
+          (radius 0.2794)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type outline)))
+        (pin output line
+          (at -10.16 5.08 0)
+          (length 2.54)
+          (name "RO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -10.16 2.54 0)
+          (length 2.54)
+          (name "~{RE}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -10.16 0 0)
+          (length 2.54)
+          (name "DE"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -10.16 -5.08 0)
+          (length 2.54)
+          (name "DI"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 15.24 270)
+          (length 2.54)
+          (name "VCC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -15.24 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 10.16 7.62 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 10.16 2.54 180)
+          (length 2.54)
+          (name "B"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Diode:SM712_SOT23"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 4.445 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "SM712_SOT23"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+        (at 0 -8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.littelfuse.com/~/media/electronics/datasheets/tvs_diode_arrays/littelfuse_tvs_diode_array_sm712_datasheet.pdf.pdf"
+        (at -3.81 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "7V/12V, 600W Asymmetrical TVS Diode Array, SOT-23"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "transient voltage suppressor thyrector transil"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "SOT?23*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "SM712_SOT23_0_0"
+        (polyline
+          (pts
+            (xy 0 -1.27)
+            (xy 0 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "SM712_SOT23_0_1"
+        (polyline
+          (pts
+            (xy -6.35 0)
+            (xy 6.35 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -6.35 -1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -6.35 1.27)
+            (xy -6.35 -1.27))
+          (stroke
+            (width 0.2032)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.302 1.27)
+            (xy -3.81 1.27)
+            (xy -3.81 -1.27)
+            (xy -4.318 -1.27))
+          (stroke
+            (width 0.2032)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 1.27 -1.27)
+            (xy 1.27 1.27)
+            (xy 6.35 -1.27)
+            (xy 6.35 1.27)
+            (xy 1.27 -1.27))
+          (stroke
+            (width 0.2032)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 4.318 1.27)
+            (xy 3.81 1.27)
+            (xy 3.81 -1.27)
+            (xy 3.302 -1.27))
+          (stroke
+            (width 0.2032)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "SM712_SOT23_1_1"
+        (pin passive line
+          (at -8.89 0 0)
+          (length 2.54)
+          (name "A1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 0 -3.81 90)
+          (length 2.54)
+          (name "common"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 8.89 0 180)
+          (length 2.54)
+          (name "A2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Connector:Screw_Terminal_01x04"
+      (pin_names
+        (offset 1.016)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Screw_Terminal_01x04"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "screw terminal"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_fp_filters" "TerminalBlock*:*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "Screw_Terminal_01x04_1_1"
+        (rectangle
+          (start -1.27 3.81)
+          (end 1.27 -6.35)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -0.5334 2.8702)
+            (xy 0.3302 2.032))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 0.3302)
+            (xy 0.3302 -0.508))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -2.2098)
+            (xy 0.3302 -3.048))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.5334 -4.7498)
+            (xy 0.3302 -5.588))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 3.048)
+            (xy 0.508 2.2098))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 0.508)
+            (xy 0.508 -0.3302))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -2.032)
+            (xy 0.508 -2.8702))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.3556 -4.572)
+            (xy 0.508 -5.4102))
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 2.54)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -2.54)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 -5.08)
+          (radius 0.635)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no)))
+  (symbol
+    (lib_id "Interface_CAN_LIN:MCP2562-E-SN")
+    (at 73.66 63.5 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7c4c946c-a994-5fd8-9233-67ee5f750f54")
+    (property "Reference" "U13"
+      (at 73.66 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "MCP2562-E/SN"
+      (at 73.66 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+      (at 73.66 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 73.66 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "IC-CAN"
+      (at 73.66 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "CAN 收发（示例选型）"
+      (at 73.66 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "30514315-e31b-56eb-aa94-5f4353f3ede2"))
+    (pin "2"
+      (uuid "3fc92da7-c5de-5fc9-b2d1-9de1dd6adea1"))
+    (pin "3"
+      (uuid "f7a3c85a-8625-5b7e-94c5-0867d37bf8bb"))
+    (pin "4"
+      (uuid "f9097a27-bb85-5721-a402-ceb6b11e58c6"))
+    (pin "5"
+      (uuid "eb0cfcd6-833e-5b4f-b358-93b8deb91362"))
+    (pin "6"
+      (uuid "d4c3f77c-bb26-5326-8383-6e6c682ca5ad"))
+    (pin "7"
+      (uuid "d7027c7e-8cb6-5086-91bc-cc5105d33e37"))
+    (pin "8"
+      (uuid "fd321e73-83a3-53a7-baa5-02d326b8823a"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "U13")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 58.42)
+      (xy 58.42 58.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0490dd83-5b28-5f5e-aced-784145abfe47"))
+  (global_label "CAN_TXD"
+    (shape passive)
+    (at 58.42 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c39b47c5-f512-55b5-92b1-7ebc0d708c06")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 60.96)
+      (xy 58.42 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "45aebcaa-dfc0-5961-89ae-fc5dc1594241"))
+  (global_label "CAN_RXD"
+    (shape passive)
+    (at 58.42 60.96 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5d653fc9-9e51-5b99-a391-f8ecd87b4876")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 66.04)
+      (xy 58.42 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5db0b191-e96f-5b6f-9eb7-2a6604cf2721"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 58.42 66.04 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "68df3cfb-0ce4-5df8-b7c9-7f99706d040f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 68.58)
+      (xy 58.42 68.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d16315f8-3e9d-5efb-a5dc-03ef6ccf4b3a"))
+  (global_label "GND"
+    (shape passive)
+    (at 58.42 68.58 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "44416a25-b9a2-58dc-8e0e-d27c0351e380")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 58.42 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 73.66 53.34)
+      (xy 73.66 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f8679413-a9b0-5d2d-bee5-34df4114431a"))
+  (global_label "+5V"
+    (shape passive)
+    (at 73.66 50.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "12510977-28ef-58a2-b96c-7f43735d33a5")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 73.66 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 73.66 73.66)
+      (xy 73.66 76.2))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c6b71349-5ba0-5cca-85f7-a13fcf15eb95"))
+  (global_label "GND"
+    (shape passive)
+    (at 73.66 76.2 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "81d1eb27-725d-5fc7-8f3c-66ac307f335f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 73.66 76.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 86.36 60.96)
+      (xy 88.9 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7e776d24-34fb-5b2e-9adb-e42e1a2314fb"))
+  (global_label "CANH"
+    (shape passive)
+    (at 88.9 60.96 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d1813bbb-e774-5d3e-923b-a789195bd3fa")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 88.9 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 86.36 66.04)
+      (xy 88.9 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5a5258a7-0393-5360-9896-0be040b8d776"))
+  (global_label "CANL"
+    (shape passive)
+    (at 88.9 66.04 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "befc4d3e-3157-57c0-8d15-76e158a7b088")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 88.9 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 144.78 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ac8ff11a-19f0-5a80-a7de-4e8b182e9bbd")
+    (property "Reference" "C55"
+      (at 144.78 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 144.78 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 144.78 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 144.78 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0402"
+      (at 144.78 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 144.78 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e12b117b-5c22-5254-9339-9e231aee84fd"))
+    (pin "2"
+      (uuid "9cb8bcce-a10e-5293-9c6f-8939b6bfc001"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "C55")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 144.78 54.61)
+      (xy 144.78 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2a7f6b3a-0d87-5b23-89f6-ec772d1cf46c"))
+  (global_label "+5V"
+    (shape passive)
+    (at 144.78 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "54fd20b7-c33e-5176-9cf6-ada56d598b5e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 144.78 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 144.78 62.23)
+      (xy 144.78 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "52bf5538-1ef4-519a-af75-f350b5b2200a"))
+  (global_label "GND"
+    (shape passive)
+    (at 144.78 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "74785953-4b63-5ce5-8cd2-20baa82defb1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 144.78 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 205.74 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f8cbc900-64c5-5b20-9665-43ac546dd148")
+    (property "Reference" "C56"
+      (at 205.74 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 205.74 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+      (at 205.74 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 205.74 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0402"
+      (at 205.74 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 205.74 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5f80d56f-2de8-5a8e-a1fd-db1da9adfda9"))
+    (pin "2"
+      (uuid "44115961-09c1-5ff8-9b54-3a5c080cc8fb"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "C56")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 205.74 54.61)
+      (xy 205.74 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "cfeeb400-5148-5761-a397-e32b6c87a126"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 205.74 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1da2c151-1daa-538d-8357-9e10db5ca085")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 205.74 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 205.74 62.23)
+      (xy 205.74 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "882a175f-0a0a-515d-9895-6a037c334c87"))
+  (global_label "GND"
+    (shape passive)
+    (at 205.74 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "82648fd8-e11d-5020-aa22-6ed9054f5768")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 205.74 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 264.16 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8741a59f-1d7e-5cc2-af0c-91ad6ec8b904")
+    (property "Reference" "R35"
+      (at 264.16 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "120"
+      (at 264.16 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+      (at 264.16 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 264.16 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0402"
+      (at 264.16 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "CAN 终端电阻"
+      (at 264.16 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2ad08450-e24b-538c-a955-d65051eb6a2d"))
+    (pin "2"
+      (uuid "d17b53b7-9a5b-53cd-a5b9-4079409e0c30"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R35")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 264.16 54.61)
+      (xy 264.16 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6a8ded3b-c962-5316-8b7a-ad010713f1b6"))
+  (global_label "CANH"
+    (shape passive)
+    (at 264.16 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a2e5e67d-5992-59ee-82b5-5afb635ffdad")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 264.16 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 264.16 62.23)
+      (xy 264.16 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f8ad5dff-38f9-5dc4-9d6f-cb2ca97761ce"))
+  (global_label "CANL"
+    (shape passive)
+    (at 264.16 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f48fb2dc-4d64-51fa-a851-1478a680bff7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 264.16 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x04")
+    (at 330.2 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b44a0413-466e-517c-aebf-10b93924ed0d")
+    (property "Reference" "J5"
+      (at 330.2 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "CAN"
+      (at 330.2 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+      (at 330.2 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 330.2 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CONN-SIG"
+      (at 330.2 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 330.2 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4d7fd674-9881-5230-b505-6d7c6cc2b138"))
+    (pin "2"
+      (uuid "88cfc20b-11a3-5de6-b89f-088c923d06a8"))
+    (pin "3"
+      (uuid "5a2fe5de-e6b7-561e-a17e-2f39f56bb999"))
+    (pin "4"
+      (uuid "97c9714e-5953-51f0-a190-de1d50c1fd62"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "J5")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 325.12 53.34)
+      (xy 322.58 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "64b031d6-98c7-5018-ad56-d5353dc1c292"))
+  (global_label "CANH"
+    (shape passive)
+    (at 322.58 53.34 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "199819a9-d59c-5e64-aeb1-62703720339c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 322.58 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 325.12 55.88)
+      (xy 322.58 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "eac87f77-7773-5316-ab85-1dd10bf91d4a"))
+  (global_label "CANL"
+    (shape passive)
+    (at 322.58 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "012ba2c3-d285-5c42-8420-75f9861a55a4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 322.58 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 325.12 58.42)
+      (xy 322.58 58.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f6fb285f-fe5e-5865-b4af-a02b8f7e6bda"))
+  (global_label "GND"
+    (shape passive)
+    (at 322.58 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "ee3df0b1-de49-507b-9f8d-8411736459f1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 322.58 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 325.12 60.96)
+      (xy 322.58 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e61f166e-5898-5d31-96c3-244c188d29df"))
+  (global_label "+5V"
+    (shape passive)
+    (at 322.58 60.96 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e1d47f6a-e629-57eb-bad1-7683d17050a4")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 322.58 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Power_Protection:NUP2105L")
+    (at 388.62 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8125136c-981b-5931-8288-769dee8df18b")
+    (property "Reference" "D93"
+      (at 388.62 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "NUP2105L"
+      (at 388.62 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 388.62 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 388.62 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "ESD-CAN"
+      (at 388.62 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "防静电"
+      (at 388.62 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "03c898a4-daab-5b74-8be7-6952acd17152"))
+    (pin "2"
+      (uuid "c92f88f5-f346-5b34-a9d2-aeca050ef6fd"))
+    (pin "3"
+      (uuid "369bf331-4ed5-5545-857d-90c2e98fe4b1"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "D93")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 388.62 63.5)
+      (xy 388.62 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8764f00f-76f1-541a-91ac-6448f35e45a4"))
+  (global_label "GND"
+    (shape passive)
+    (at 388.62 66.04 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e53bee92-6a65-5cb6-8c42-eb4fd68af330")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 388.62 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 386.08 53.34)
+      (xy 386.08 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d09389d9-21f7-5936-9594-c46135f7c889"))
+  (global_label "CANH"
+    (shape passive)
+    (at 386.08 50.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "be157b66-6efd-5156-a1cc-d807469fc8cc")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 386.08 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 391.16 53.34)
+      (xy 391.16 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a12ea6d1-1043-5cb8-a160-fc46c0ac3b78"))
+  (global_label "CANL"
+    (shape passive)
+    (at 391.16 50.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "60d5ef40-3d4f-5f2a-8e48-210b52090a4a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 391.16 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Interface_UART:MAX3485")
+    (at 459.74 68.58 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "417fcd3a-c8b5-5eee-b052-2d6b35c24bcc")
+    (property "Reference" "U92"
+      (at 459.74 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "MAX3485"
+      (at 459.74 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+      (at 459.74 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 459.74 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "IC-RS485"
+      (at 459.74 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "RS-485 收发（示例选型）"
+      (at 459.74 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0125b551-5f09-591b-b228-f8e02d2a1728"))
+    (pin "2"
+      (uuid "08e33e54-fc23-50d0-80fd-30444c539d58"))
+    (pin "3"
+      (uuid "6a235caa-95c4-5317-84ea-80c332b74e4b"))
+    (pin "4"
+      (uuid "9d51c78c-a3fd-5918-83db-613e913bdfc0"))
+    (pin "5"
+      (uuid "056186a7-0b54-564d-9f74-9cc6c2830a95"))
+    (pin "6"
+      (uuid "a986dba4-1580-55bd-a7e8-2682ec415606"))
+    (pin "7"
+      (uuid "f9d26376-0c43-5706-9f6d-eb0cbc2eed61"))
+    (pin "8"
+      (uuid "650cb8dd-1485-53b7-a1ed-1a7d93ab31a0"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "U92")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 449.58 63.5)
+      (xy 447.04 63.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a9332c9d-0b3f-5dab-bfbe-80d35eca2f78"))
+  (global_label "RX1"
+    (shape passive)
+    (at 447.04 63.5 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "02ce6245-8853-5ca3-a74c-e2f83048c359")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 447.04 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 449.58 66.04)
+      (xy 447.04 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0c5882a9-afa6-549b-b801-c64874883a0b"))
+  (global_label "DE1"
+    (shape passive)
+    (at 447.04 66.04 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "ebe42e67-c41d-55ce-9d20-07a31795decf")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 447.04 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 449.58 68.58)
+      (xy 447.04 68.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6b6e2e12-6e96-5897-bda4-1c57a919d66f"))
+  (global_label "DE1"
+    (shape passive)
+    (at 447.04 68.58 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8604ca7b-d628-5c13-bc84-6c52ae8679a8")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 447.04 68.58 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 449.58 73.66)
+      (xy 447.04 73.66))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6390e75e-34a9-586d-8471-b527575c835e"))
+  (global_label "TX1"
+    (shape passive)
+    (at 447.04 73.66 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "1cd00783-78c3-5a9c-8ac1-7ed1cc607e16")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 447.04 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 459.74 53.34)
+      (xy 459.74 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a1dce6e5-4573-5c7b-b289-ed74bd7c11b1"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 459.74 50.8 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "69dd1686-2d91-5f03-9656-ed20f16580a7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 459.74 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 459.74 83.82)
+      (xy 459.74 86.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4cf0f771-4592-5b07-8ec5-86e615af1b5a"))
+  (global_label "GND"
+    (shape passive)
+    (at 459.74 86.36 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "cd5253ff-bdbd-52eb-b91c-154739e81905")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 459.74 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 469.9 60.96)
+      (xy 472.44 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b7e342ca-7e6e-5a33-9dc7-c2e0fbe15b2e"))
+  (global_label "A_1"
+    (shape passive)
+    (at 472.44 60.96 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "e6326884-2703-5c7f-972c-e09672d15ad3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 472.44 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 469.9 66.04)
+      (xy 472.44 66.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "35508486-2512-5718-83c1-ef767c4a8657"))
+  (global_label "B_1"
+    (shape passive)
+    (at 472.44 66.04 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8de827dd-ad87-5522-a29f-0fa84b6f11f6")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 472.44 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 530.86 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c0a8e439-90d2-531d-b81b-8419d1eb8d42")
+    (property "Reference" "C97"
+      (at 530.86 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 530.86 63.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 530.86 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 530.86 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 530.86 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 530.86 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "11a72662-c035-50b0-9d05-06e29f69004a"))
+    (pin "2"
+      (uuid "4b592581-b545-5c36-aff8-6675a68037d5"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "C97")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 530.86 54.61)
+      (xy 530.86 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1ae19493-6574-5fae-a735-529e9877179e"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 530.86 52.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2732675c-ca78-519e-9129-95529b7d8b9e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 530.86 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 530.86 62.23)
+      (xy 530.86 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f806e286-6827-5cf1-be9b-ff6e3dd668e6"))
+  (global_label "GND"
+    (shape passive)
+    (at 530.86 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "73dad9c1-ffe1-5a5f-b64a-0c6ceb338183")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 530.86 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 60.96 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b14d04cd-3c88-57bf-9c84-71379035763a")
+    (property "Reference" "R93"
+      (at 60.96 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 60.96 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 60.96 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 60.96 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "上电时不发送"
+      (at 60.96 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "21cdfb0b-ebf3-5c19-a5e2-8f05c742d239"))
+    (pin "2"
+      (uuid "cecbba0a-bab0-5f24-bc6f-3d7870188161"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R93")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 113.03)
+      (xy 60.96 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "afd15de7-134a-5100-bbb6-655a9da72032"))
+  (global_label "DE1"
+    (shape passive)
+    (at 60.96 110.49 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1251ede2-d486-5087-b157-b73584d4773d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 120.65)
+      (xy 60.96 123.19))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f9340e69-6054-5ab7-8439-ecd0f3b190b1"))
+  (global_label "GND"
+    (shape passive)
+    (at 60.96 123.19 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c071d0ce-9072-5333-8e05-b11bfdb8c560")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 119.38 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4de8bb9b-a445-51ce-93a9-c2cb41a1cdc1")
+    (property "Reference" "R94"
+      (at 119.38 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "120"
+      (at 119.38 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 119.38 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 119.38 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "终端电阻"
+      (at 119.38 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "52a0ce1a-dcf8-517f-9c8b-6157b369d735"))
+    (pin "2"
+      (uuid "7fa5dc9b-a94d-5f05-96e7-12d1f85f7e30"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R94")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 113.03)
+      (xy 119.38 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f35d2911-9c60-5956-9c1e-55d77ecce9af"))
+  (global_label "A_1"
+    (shape passive)
+    (at 119.38 110.49 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f6b74d33-12dc-5b11-b617-8bb70f94c05a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 120.65)
+      (xy 119.38 123.19))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "28c99231-4546-5ade-9812-b1563a412edb"))
+  (global_label "B_1"
+    (shape passive)
+    (at 119.38 123.19 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "4c1181ac-aa8f-574c-9c42-5544113ecb07")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 180.34 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "30407e6c-ada8-530d-9468-c270bffe44ef")
+    (property "Reference" "R95"
+      (at 180.34 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "390"
+      (at 180.34 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 180.34 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 180.34 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "空闲偏置"
+      (at 180.34 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a539f8f8-d8eb-5ee2-896a-f465567f8ff0"))
+    (pin "2"
+      (uuid "2eba9d14-92cb-51c5-b7e1-b0518d9ffc4c"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R95")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 113.03)
+      (xy 180.34 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "57310eb3-2123-513c-9fac-c61026a8c407"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 180.34 110.49 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "16f10c38-906c-5a24-b52b-36b33a819090")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 180.34 120.65)
+      (xy 180.34 123.19))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d44075a1-63fe-5f15-af75-04179470b20a"))
+  (global_label "A_1"
+    (shape passive)
+    (at 180.34 123.19 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "619b5e1a-0f2c-5e2f-89ba-16fb2ac9dd82")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 238.76 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7204c668-222c-5db5-a014-026eab25974c")
+    (property "Reference" "R96"
+      (at 238.76 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "390"
+      (at 238.76 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 238.76 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 238.76 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 238.76 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "空闲偏置"
+      (at 238.76 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3e364c3b-b136-5c40-9489-dd311ae7cd99"))
+    (pin "2"
+      (uuid "e2143194-07d4-5aeb-b6d2-fa7b88b47c62"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R96")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 238.76 113.03)
+      (xy 238.76 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7c054e00-c8ad-5bee-9a9b-36b164ea325a"))
+  (global_label "B_1"
+    (shape passive)
+    (at 238.76 110.49 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "83f2ed33-2419-566f-a503-a641525a53b0")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 238.76 120.65)
+      (xy 238.76 123.19))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ad617cda-923d-51d3-9d8f-51c4ca846ea0"))
+  (global_label "GND"
+    (shape passive)
+    (at 238.76 123.19 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "83540e1c-89dd-5f7e-bf37-1ce0551a517d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Diode:SM712_SOT23")
+    (at 309.88 111.76 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d9499ac7-0a6f-5c51-bb4d-cf3b314477d2")
+    (property "Reference" "D94"
+      (at 309.88 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SM712"
+      (at 309.88 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 309.88 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 309.88 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "ESD-485"
+      (at 309.88 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "防静电"
+      (at 309.88 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "dec7c3cd-b96e-5e67-82de-ac09d2e94964"))
+    (pin "2"
+      (uuid "e242324c-8bd5-5804-b715-fad75e28c16e"))
+    (pin "3"
+      (uuid "c40038d8-f993-5b9a-94e0-50ed4317f912"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "D94")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 300.99 111.76)
+      (xy 298.45 111.76))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f853d755-bdfc-58d2-b02b-3c1b0d3bef67"))
+  (global_label "A_1"
+    (shape passive)
+    (at 298.45 111.76 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9d08fa39-00cf-59ce-87e2-aa7492406bb6")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 298.45 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 309.88 115.57)
+      (xy 309.88 118.11))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "341507f7-5581-58f5-82f9-b7645e7df063"))
+  (global_label "GND"
+    (shape passive)
+    (at 309.88 118.11 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "098ccdae-9b4d-5d3e-8985-c51bf529c43b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 309.88 118.11 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 318.77 111.76)
+      (xy 321.31 111.76))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4c622946-d3a3-526c-8241-8bba875ccda9"))
+  (global_label "B_1"
+    (shape passive)
+    (at 321.31 111.76 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "738f8f32-380e-564f-8fdf-4841796f34a2")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 321.31 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:Screw_Terminal_01x04")
+    (at 383.54 114.3 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e1394b98-b809-59b5-a777-a6fe338533d0")
+    (property "Reference" "J91"
+      (at 383.54 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "RS-485"
+      (at 383.54 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal"
+      (at 383.54 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 383.54 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CONN-PT35-4"
+      (at 383.54 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "RS-485"
+      (at 383.54 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b90e66b8-4292-57f7-8187-245e4bfb0704"))
+    (pin "2"
+      (uuid "8c6d62ff-8f97-5949-93a5-5753d7ed07de"))
+    (pin "3"
+      (uuid "56fcd424-d915-5762-ab1f-5fa1440d2a62"))
+    (pin "4"
+      (uuid "708fc15f-bc4b-5349-b7bb-97a532ea32b0"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "J91")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 378.46 111.76)
+      (xy 375.92 111.76))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9500d26a-d937-52f9-a7c0-7f278413e4d1"))
+  (global_label "A_1"
+    (shape passive)
+    (at 375.92 111.76 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8343b080-67b9-5840-9484-d2aa68310da5")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 111.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 378.46 114.3)
+      (xy 375.92 114.3))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ef8534a5-f814-57a3-b6b9-8d461d3d7332"))
+  (global_label "B_1"
+    (shape passive)
+    (at 375.92 114.3 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "88c0e619-c711-59e4-8a84-247d490c93fa")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 378.46 116.84)
+      (xy 375.92 116.84))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6bef1e0f-385c-525c-91f6-ca5bd2047d26"))
+  (global_label "GND"
+    (shape passive)
+    (at 375.92 116.84 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "62ae52e6-4b82-5f62-af2d-8b04ffa40cc0")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 378.46 119.38)
+      (xy 375.92 119.38))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "47ca63b4-70c6-5bc5-81e4-391f55ae6233"))
+  (global_label "GND"
+    (shape passive)
+    (at 375.92 119.38 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "95f8fe69-1f95-5a2b-9796-d426d0eadef3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Interface_UART:MAX3485")
+    (at 447.04 127 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d0f06219-6767-560c-a260-863b06fbf06d")
+    (property "Reference" "U192"
+      (at 447.04 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "MAX3485"
+      (at 447.04 144.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+      (at 447.04 127 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 447.04 127 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "IC-RS485"
+      (at 447.04 127 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "RS-485 收发（示例选型）"
+      (at 447.04 127 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7d4e868d-b797-5e94-9ca3-f3575c314cc9"))
+    (pin "2"
+      (uuid "9104d012-23e6-5a92-b665-f94c727a9b07"))
+    (pin "3"
+      (uuid "772afaa7-3556-5b6a-a8ac-862b83335ff5"))
+    (pin "4"
+      (uuid "4c0aa8b5-0008-5677-ae19-77f6c5e41a14"))
+    (pin "5"
+      (uuid "b3492a58-3cdf-51e7-834d-cc73d4b53c18"))
+    (pin "6"
+      (uuid "42c0c0cf-051b-5675-99e2-df941d3a01ee"))
+    (pin "7"
+      (uuid "4b678bac-4a02-5324-bb7e-ab9c7ade8507"))
+    (pin "8"
+      (uuid "93876fff-2dda-5e7f-9143-65b0082cc5a3"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "U192")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 436.88 121.92)
+      (xy 434.34 121.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "888d2a49-1ee0-50a2-bcc2-a0d60015dd62"))
+  (global_label "RX2"
+    (shape passive)
+    (at 434.34 121.92 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "67533f2b-b8f1-55ab-9d16-fb76d130cbad")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 434.34 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 436.88 124.46)
+      (xy 434.34 124.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2401b1da-5348-5370-a382-216cc9269c15"))
+  (global_label "DE2"
+    (shape passive)
+    (at 434.34 124.46 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9779dd40-7777-5ba3-94e9-da2a59ad703b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 434.34 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 436.88 127)
+      (xy 434.34 127))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "dc424ba7-f2e8-568b-b227-a85a95a2ff19"))
+  (global_label "DE2"
+    (shape passive)
+    (at 434.34 127 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "40559f1c-7331-5374-b73e-d7bbbbaa18a6")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 434.34 127 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 436.88 132.08)
+      (xy 434.34 132.08))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "05d6d8ab-39e9-5458-aa4a-2c3e40143bd5"))
+  (global_label "TX2"
+    (shape passive)
+    (at 434.34 132.08 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "dbeedfcb-5a1f-53cb-9449-880c02439d47")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 434.34 132.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 447.04 111.76)
+      (xy 447.04 109.22))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ea501d2d-db57-5ca4-9e68-b00478ad4577"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 447.04 109.22 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "6c4190df-26ad-55a2-b5ad-97a99fd4558b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 447.04 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 447.04 142.24)
+      (xy 447.04 144.78))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "be1f0041-06bb-5ce3-a258-886e7e46c63a"))
+  (global_label "GND"
+    (shape passive)
+    (at 447.04 144.78 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "543e7db6-14df-5920-a106-da0a6021a64a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 447.04 144.78 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 457.2 119.38)
+      (xy 459.74 119.38))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b76f42af-8230-5c77-ab1f-515dbfe6c253"))
+  (global_label "A_2"
+    (shape passive)
+    (at 459.74 119.38 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "fcd135d0-d48d-56bd-90ad-9b563f96c92b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 459.74 119.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 457.2 124.46)
+      (xy 459.74 124.46))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6c8e1f4e-9822-5bba-bd93-7a51b03f44b5"))
+  (global_label "B_2"
+    (shape passive)
+    (at 459.74 124.46 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "be7d1722-711c-5009-8436-828376118c59")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 459.74 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:C")
+    (at 518.16 116.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "52ce2f37-c152-5c7c-89ab-808b802ff39f")
+    (property "Reference" "C197"
+      (at 518.16 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 518.16 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 518.16 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 518.16 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CAP-0603"
+      (at 518.16 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" ""
+      (at 518.16 116.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5ace4ef6-d17e-5ecd-959c-a61ed63e139c"))
+    (pin "2"
+      (uuid "c29bf8af-4528-50fc-91df-a831673cf4e2"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "C197")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 518.16 113.03)
+      (xy 518.16 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "82750275-4cb9-5804-b908-86b52f0a5296"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 518.16 110.49 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "496a1718-ad1f-5ab4-81a7-d8b34e37f6dc")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 518.16 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 518.16 120.65)
+      (xy 518.16 123.19))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "851d5919-b287-53cd-ba0f-29403f86d80a"))
+  (global_label "GND"
+    (shape passive)
+    (at 518.16 123.19 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5aba436c-5853-563e-bd0b-4a47ea2d6cae")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 518.16 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 60.96 175.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d4b3068a-7f26-52dd-b275-92875efb504f")
+    (property "Reference" "R193"
+      (at 60.96 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 60.96 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 60.96 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 60.96 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "上电时不发送"
+      (at 60.96 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7cde4699-7756-5cdc-a3de-da79f0c234f8"))
+    (pin "2"
+      (uuid "fe6bae54-5bdf-54b8-a125-6583bb31e687"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R193")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 171.45)
+      (xy 60.96 168.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b2afb4ec-498b-51c3-af64-4cd94369f6a9"))
+  (global_label "DE2"
+    (shape passive)
+    (at 60.96 168.91 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d54acb66-9f79-5a0f-95f0-773e18e5ac5d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 168.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 60.96 179.07)
+      (xy 60.96 181.61))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "73518834-e3ad-5fef-aa67-5fbd715391ea"))
+  (global_label "GND"
+    (shape passive)
+    (at 60.96 181.61 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e671f08f-9334-5969-96b8-291cf4e65f09")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 181.61 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 119.38 175.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1c415568-7ca6-5290-a6a2-193f556b949a")
+    (property "Reference" "R194"
+      (at 119.38 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "120"
+      (at 119.38 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 119.38 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 119.38 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "终端电阻"
+      (at 119.38 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "10dac721-e052-5be8-8890-6ca0f44fe524"))
+    (pin "2"
+      (uuid "39c9bd20-224b-5138-bc0e-2aed1c1d3bf1"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R194")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 171.45)
+      (xy 119.38 168.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "896bba98-a605-5132-b27c-548f433e7cb1"))
+  (global_label "A_2"
+    (shape passive)
+    (at 119.38 168.91 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "37182f3b-ad57-5da2-ad6a-6aef90526aca")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 168.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 119.38 179.07)
+      (xy 119.38 181.61))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c22b8a6c-a93f-5128-9360-7e14730e4abd"))
+  (global_label "B_2"
+    (shape passive)
+    (at 119.38 181.61 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2fda36ca-149f-5568-b772-4f6b40bec13d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 119.38 181.61 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 180.34 175.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "50c0035b-f330-5301-8757-5b62eef0166e")
+    (property "Reference" "R195"
+      (at 180.34 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "390"
+      (at 180.34 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 180.34 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 180.34 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "空闲偏置"
+      (at 180.34 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "43268dc2-6200-5603-8590-640e4f889f31"))
+    (pin "2"
+      (uuid "0cd91c27-a097-5763-9214-9461f37635f4"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R195")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 180.34 171.45)
+      (xy 180.34 168.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "cefcecb3-e01b-5ac3-9dce-8dc8b63f17ce"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 180.34 168.91 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "47bb12c6-1540-59f0-ab27-26b60ea4f465")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 168.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 180.34 179.07)
+      (xy 180.34 181.61))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9c03784d-1a29-56fe-9499-ea52e407edde"))
+  (global_label "A_2"
+    (shape passive)
+    (at 180.34 181.61 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2a61071a-fb04-52f5-bb09-b425c74a6643")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 180.34 181.61 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Device:R")
+    (at 238.76 175.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "982298a5-3aa7-5afc-a13c-4d7dbfef47bc")
+    (property "Reference" "R196"
+      (at 238.76 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "390"
+      (at 238.76 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 238.76 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 238.76 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "RES-0603"
+      (at 238.76 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "空闲偏置"
+      (at 238.76 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "1842f485-af09-537d-bc1a-6685f626978b"))
+    (pin "2"
+      (uuid "c8f93b12-68a6-5952-b36a-388ac4427e9b"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "R196")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 238.76 171.45)
+      (xy 238.76 168.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2b991834-80b4-5cda-984d-8f0daba6a0c9"))
+  (global_label "B_2"
+    (shape passive)
+    (at 238.76 168.91 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "37974574-ad13-5498-8ae4-e961ad0329e7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 168.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 238.76 179.07)
+      (xy 238.76 181.61))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3abeaf44-53e2-56b1-a00e-cbea23ade4b6"))
+  (global_label "GND"
+    (shape passive)
+    (at 238.76 181.61 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "51e5baed-fbba-5d7a-8638-c452707882e7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 238.76 181.61 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Diode:SM712_SOT23")
+    (at 309.88 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "99111e9c-5b8c-5d3b-b873-8be02f691599")
+    (property "Reference" "D194"
+      (at 309.88 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SM712"
+      (at 309.88 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 309.88 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 309.88 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "ESD-485"
+      (at 309.88 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "防静电"
+      (at 309.88 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a0e6c10c-c890-51ea-a98b-9e661fd46b64"))
+    (pin "2"
+      (uuid "7e6fb1b6-5194-5af0-9c78-b62e46f99d09"))
+    (pin "3"
+      (uuid "7ee1600c-a07e-5421-b8f6-36bfa527017a"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "D194")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 300.99 170.18)
+      (xy 298.45 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4f015d93-6c6f-571a-8c08-3521bf012235"))
+  (global_label "A_2"
+    (shape passive)
+    (at 298.45 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "123c6ba7-f537-5e93-8a2b-d9cc7a4bb41d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 298.45 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 309.88 173.99)
+      (xy 309.88 176.53))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "696d96c4-958f-5ef6-adaf-513789d5e27d"))
+  (global_label "GND"
+    (shape passive)
+    (at 309.88 176.53 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "dfe512af-872d-57d3-bd81-42df1fd8addb")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 309.88 176.53 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 318.77 170.18)
+      (xy 321.31 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1e41548c-dcba-5819-ab16-e4b989ad74f6"))
+  (global_label "B_2"
+    (shape passive)
+    (at 321.31 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "0693b0b0-c383-56c3-a430-d9bb8b230812")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 321.31 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:Screw_Terminal_01x04")
+    (at 383.54 172.72 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "43906267-c699-5c09-887e-cc11f6f4e1f4")
+    (property "Reference" "J191"
+      (at 383.54 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "RS-485"
+      (at 383.54 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal"
+      (at 383.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 383.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" "CONN-PT35-4"
+      (at 383.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "RS-485"
+      (at 383.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b17c8365-7c4c-5c3b-90f5-0f50ce4b4dea"))
+    (pin "2"
+      (uuid "5b1891d6-188d-5b7a-80d9-9713f64f3866"))
+    (pin "3"
+      (uuid "a5bc32ff-327d-5bb1-a034-541cea5b36fb"))
+    (pin "4"
+      (uuid "3a835dc1-c592-54d2-a744-dd34e0b6246c"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/8ae24a48-2e28-5bbd-b6d5-2e8f3bc61268"
+          (reference "J191")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 378.46 170.18)
+      (xy 375.92 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "547f10f2-eb59-5eca-a9e5-3ace29404b32"))
+  (global_label "A_2"
+    (shape passive)
+    (at 375.92 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "0e8e4619-648e-53fa-92cb-d5eb1f3cc368")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 378.46 172.72)
+      (xy 375.92 172.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e4ce7b39-eac1-554c-b5ae-ccfb72147271"))
+  (global_label "B_2"
+    (shape passive)
+    (at 375.92 172.72 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "e04c8ed8-b917-55fc-b2ae-11f20bd6c79f")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 378.46 175.26)
+      (xy 375.92 175.26))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "dfbf4ab8-b2f1-5ca8-8f8a-3abb4e2c1baa"))
+  (global_label "GND"
+    (shape passive)
+    (at 375.92 175.26 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "cfee5ce1-baa2-572e-b2a7-e9ea4cae7c4c")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 378.46 177.8)
+      (xy 375.92 177.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "82dbc2bd-6138-56a5-9642-6b5bbaa59866"))
+  (global_label "GND"
+    (shape passive)
+    (at 375.92 177.8 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "200fbacf-763e-5a56-943a-656dc03f5c1b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 375.92 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (text "主站总在 CAN 总线一头，终端电阻固定焊上；空闲差分电压要求 0.2 V 是示例值，按收发器规格书核对"
+    (at 30 22 0)
+    (effects
+      (font
+        (size 2 2))
+      (justify left))
+    (uuid "19db2075-5929-5457-a8c0-c7f1969d74db")))

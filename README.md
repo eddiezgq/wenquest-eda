@@ -28,9 +28,9 @@ AI 原生电子设计与制造平台的本体（方案：`docs/方案/AI原生�
 | `examples/factories/` | 演示工厂的工艺能力表（虚构，数值为示例值） |
 | `tests/` | `python3 -m pytest -q tests`（读 KiCad 文件的测试要 KiCad 9 的 pcbnew，没有就跳过；仿真、热分析要 ngspice、CalculiX） |
 
-第一个例子：关节伺服驱动板 `designs/drv-joint/design.yaml`（A 版）与 `designs/drv-joint-b/variant.yaml`（B 版改动清单）；`designs/ctrl-ls/design.yaml` 是平缝机控制器。
+第一个例子：关节伺服驱动板 `designs/drv-joint/design.yaml`（A 版）与 `designs/drv-joint-b/variant.yaml`（B 版改动清单）；`designs/ctrl-ls/design.yaml` 是平缝机控制器；`designs/mc-comm/design.yaml` 是主控通信板（E3，只改输入电压的 12 V 例子在 `examples/mc-comm-12v/`）。
 
-重新导出三块板子（要 KiCad 9.0.9）：`sh designs/tools/build_all.sh`。没改设计时结果和仓库里的一字不差；换 KiCad 版本时用 `designs/tools/compare_outputs.py` 按 ADR-0008 的合格线核对。用到的符号、封装在 `designs/libs/kicad9/`，加了新的就运行 `designs/tools/vendor_libs.py`。
+重新导出四块板子（要 KiCad 9.0.9）：`sh designs/tools/build_all.sh`。没改设计时结果和仓库里的一字不差；换 KiCad 版本时用 `designs/tools/compare_outputs.py` 按 ADR-0008 的合格线核对。用到的符号、封装在 `designs/libs/kicad9/`，加了新的就运行 `designs/tools/vendor_libs.py`。
 
 ## 布局约束怎么写（第 111 轮）
 

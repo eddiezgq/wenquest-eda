@@ -2,6 +2,7 @@
 """E3：六种新功能块、仿真标准题、主控通信板的设计描述。"""
 
 import copy
+import json
 import os
 import shutil
 from collections import defaultdict
@@ -122,7 +123,9 @@ def test_one_change_in_the_spec_moves_everything(mc):
     m["params"]["required_nets"] = [n for n in m["params"]["required_nets"] if n not in ("TX2", "RX2", "DE2")]
     for n in ("TX2", "RX2", "DE2"):
         del m["ports"][n]
-    assert design.validate_design({**one, "board": {**one["board"], "placement": {}}}) == []
+    del one["circuit"]["ict_test_points"]
+    one["board"] = {k: one["board"][k] for k in ("outline_mm", "layers")}  # 摆放、约束按位号写，另改
+    assert design.validate_design(one) == []
     gone = {q["ref"] for q in design.all_parts(mc)} - {q["ref"] for q in design.all_parts(one)}
     assert gone == {"U192", "C197", "R193", "R194", "R195", "R196", "J191", "D194"}
 
@@ -153,3 +156,69 @@ def test_all_problems_agree_with_the_formulas(path):
 def test_a_wrong_formula_would_be_caught(mc, monkeypatch):
     monkeypatch.setattr(io24, "idle_diff", lambda p, vcc=3.3: 0.3)
     assert sim.run(mc)["rs485_1"]["rows"][0]["status"] == "fail"
+
+
+# ------------------------------------------------------------------------------------------------- 板子产物
+
+P = os.path.join(ROOT, "designs", "mc-comm")
+
+
+def _json(*path):
+    with open(os.path.join(P, *path), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_board_is_routed_and_checked():
+    nc, dr, d = _json("out", "netcheck.json"), _json("out", "drc.json"), _json("out", "design.json")
+    assert nc["pass"] and nc["parts_design"] == nc["parts_schematic"]
+    assert dr["errors"] == 0 and dr["unconnected"] == 0
+    assert d["disclaimer"].startswith("示例设计") and all(s["svg"] for s in d["sheets"])
+    for f in ("gerber.zip", "pos.csv", "bom.csv", "kicad-project.zip"):
+        assert os.path.exists(os.path.join(P, "out", f)), f
+
+
+def test_report_has_no_failure_and_unknowns_are_about_missing_data():
+    r = _json("report", "report.json")
+    assert r["count"]["fail"] == 0 and r["count"]["pass"] >= 60 and r["status"] == "unknown"
+
+
+def test_the_12v_example_says_what_no_longer_works():
+    base, var = design.load_variant(os.path.join(ROOT, "examples", "mc-comm-12v", "variant.yaml"))
+    new, changes = design.apply_variant(base, var)
+    assert ("规格", "输入电压（V）：24 → 12") in changes
+    bad = {k for k, c in _checks(new).items() if c["status"] == "fail"}
+    assert bad == {("dc_input", "t_hold"), ("dio_in24", "vin_on")}
+
+
+def test_placement_check_finds_overlaps_and_edges():
+    pcbnew = pytest.importorskip("pcbnew")
+    from wqeda.gen import placement
+
+    lib = os.path.join(ROOT, "designs", "libs", "kicad9", "footprints")
+    fp = "Resistor_SMD:R_0603_1608Metric"
+    fps = {"R1": fp, "R2": fp, "R3": fp, "R4": fp}
+    place = {"R1": (20, 20, 0, "F"), "R2": (21, 20, 0, "F"), "R3": (1, 20, 0, "F"), "R4": (6, 6, 0, "F")}
+    got = placement.problems(pcbnew, lib, fps, place, (50, 40), [(5, 5)])
+    assert len(got) == 3 and "重叠" in got[0] and "R3 离板边" in got[1] and "R4 离安装孔 1" in got[2]
+    good = {**place, "R2": (25, 20, 0, "F"), "R3": (3, 20, 0, "F"), "R4": (20, 30, 0, "F")}
+    assert placement.problems(pcbnew, lib, fps, good, (50, 40), [(5, 5)]) == []
+
+
+def test_board_file_ids_follow_the_content(tmp_path):
+    """编号按内容重发：内容一样、先后和随机编号不同的两份文件，发出来的编号一样"""
+    import sys
+
+    sys.path.insert(0, os.path.join(ROOT, "designs", "tools"))
+    import stable
+
+    u = "{:08x}-0000-4000-8000-000000000000"
+    rows = ['(segment (start 0 {}) (net 1) (uuid "{}"))', '(via (at 1 {}) (net 1) (uuid "{}"))']
+    a = [rows[0].format(1, u.format(1)), rows[0].format(2, u.format(2)), rows[1].format(3, u.format(3))]
+    b = [rows[1].format(3, u.format(7)), rows[0].format(2, u.format(8)), rows[0].format(1, u.format(9))]
+    out = []
+    for i, rs in enumerate((a, b)):
+        f = tmp_path / "{}.kicad_pcb".format(i)
+        f.write_text("(kicad_pcb\n" + "\n".join(rs) + "\n)", encoding="utf-8")
+        assert stable.renumber(str(f)) == 3
+        out.append(sorted(f.read_text(encoding="utf-8").split("\n")))
+    assert out[0] == out[1] and u.format(1) not in "".join(out[0])

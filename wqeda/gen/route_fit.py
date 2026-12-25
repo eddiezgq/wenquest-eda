@@ -596,9 +596,9 @@ def shrink_close(board, clearance, min_w=0.15, most=0.06):
     mm = pcbnew.ToMM
     pads = []
     for fp in board.GetFootprints():
-        fc = mm(fp.GetLocalClearance()) if hasattr(fp, "GetLocalClearance") else 0.0
+        fc = mm((fp.GetLocalClearance() if hasattr(fp, "GetLocalClearance") else 0) or 0)  # KiCad 9 没设时给 None
         for p in fp.Pads():
-            pc = mm(p.GetLocalClearance()) if hasattr(p, "GetLocalClearance") else 0.0
+            pc = mm((p.GetLocalClearance() if hasattr(p, "GetLocalClearance") else 0) or 0)
             pads.append((p.GetNetname(), _pad_poly(p), max(fc, pc), p))
     tree = STRtree([g for _, g, _, _ in pads])
     n = 0

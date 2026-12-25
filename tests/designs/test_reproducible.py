@@ -14,9 +14,11 @@ TOOLS = os.path.join(DES, "tools")
 RUN = """
 import sys
 sys.path.insert(0, {tools!r})
-import build, ctrl_ls_build as C
 which, out = sys.argv[1:]
-if which == "ctrl-ls":
+if which == "mc-comm":
+    import mc_comm_build
+import build, ctrl_ls_build as C
+if which in ("ctrl-ls", "mc-comm"):
     C.KDIR = out
     C.schematic()
     C.bom(out + "/bom.csv")
@@ -34,7 +36,7 @@ def _read(path):
         return f.read()
 
 
-@pytest.mark.parametrize("name", ["drv-joint", "drv-joint-b", "ctrl-ls"])
+@pytest.mark.parametrize("name", ["drv-joint", "drv-joint-b", "ctrl-ls", "mc-comm"])
 def test_schematic_and_bom_are_current(name, tmp_path):
     r = subprocess.run([sys.executable, "-c", RUN.format(tools=TOOLS), name, str(tmp_path)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-2000:]
@@ -47,7 +49,7 @@ def test_schematic_and_bom_are_current(name, tmp_path):
 
 
 @pytest.mark.skipif(shutil.which("ngspice") is None, reason="没有 ngspice")
-@pytest.mark.parametrize("name", ["drv-joint", "ctrl-ls"])
+@pytest.mark.parametrize("name", ["drv-joint", "ctrl-ls", "mc-comm"])
 def test_calculation_book_is_current(name, tmp_path):
     from wqeda import calcbook
     calcbook.write(os.path.join(DES, name, "design.yaml"), str(tmp_path))
