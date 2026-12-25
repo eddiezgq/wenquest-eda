@@ -1,0 +1,623 @@
+{
+ "by": "本窗口的 Claude 代答并录下，不是接口调用",
+ "cannot": [],
+ "count": {
+  "fail": 0,
+  "pass": 14,
+  "pending": 7,
+  "unknown": 6
+ },
+ "design": {
+  "blocks": [
+   {
+    "key": "power",
+    "name": "输入与电源",
+    "name_en": "Input and supplies",
+    "units": [
+     {
+      "id": "bus_input",
+      "params": {
+       "C_BUS_UF": 470.0,
+       "c_bus_v": 80,
+       "c_filter": "10n",
+       "r_div_bottom": "6.8k",
+       "v_adc_fs": 3.3,
+       "v_adc_target": 3.0
+      },
+      "ports": {
+       "GND": "GND",
+       "VBUS": "VBUS",
+       "VBUS_AUX": "VBUS_AUX",
+       "VBUS_SNS": "VBUS_SNS"
+      },
+      "type": "bus_input"
+     },
+     {
+      "id": "aux_supply",
+      "params": {
+       "c_in": "2.2u/100V",
+       "c_out": "22u/25V",
+       "d_freewheel": "100V 1A",
+       "f_sw_mhz": 2.1,
+       "i_out_a": 0.6,
+       "r_fb_bottom": "10k",
+       "ripple_ratio": 0.3,
+       "v_out": 12.0,
+       "v_ref": 0.765,
+       "v_ref_source": "LMR16006 规格书 V_FB 典型值（eda/parts/LMR16006YQ.yaml，待核对）"
+      },
+      "ports": {
+       "+12V": "+12V",
+       "+3V3": "+3V3",
+       "+5V": "+5V",
+       "GND": "GND",
+       "VBUS_AUX": "VBUS_AUX"
+      },
+      "type": "aux_supply"
+     }
+    ]
+   },
+   {
+    "key": "drive",
+    "name": "电机驱动",
+    "name_en": "Motor drive",
+    "units": [
+     {
+      "id": "half_bridge",
+      "params": {
+       "c_snub": "2.2u/100V",
+       "fet": "BSC040N08NS5",
+       "fet_fp": "Package_TO_SOT_SMD:TDSON-8-1",
+       "fet_item": "MOS-80V",
+       "fet_lib": "Transistor_FET:BSC040N08NS5",
+       "phases": [
+        "A",
+        "B",
+        "C"
+       ]
+      },
+      "ports": {
+       "GH_A": "GH_A",
+       "GH_B": "GH_B",
+       "GH_C": "GH_C",
+       "GL_A": "GL_A",
+       "GL_B": "GL_B",
+       "GL_C": "GL_C",
+       "GND": "GND",
+       "SW_A": "SW_A",
+       "SW_B": "SW_B",
+       "SW_C": "SW_C",
+       "VBUS": "VBUS"
+      },
+      "type": "half_bridge"
+     },
+     {
+      "id": "gate_drive",
+      "params": {
+       "RG_OHM": 10.0,
+       "VDRV": 12.0,
+       "c_boot": "1u/25V",
+       "c_vcc": "1u/25V",
+       "d_boot": "100V 1A",
+       "driver": "IR2101S"
+      },
+      "ports": {
+       "+12V": "+12V",
+       "GH_A": "GH_A",
+       "GH_B": "GH_B",
+       "GH_C": "GH_C",
+       "GL_A": "GL_A",
+       "GL_B": "GL_B",
+       "GL_C": "GL_C",
+       "GND": "GND",
+       "PWM_AH": "PWM_AH",
+       "PWM_AL": "PWM_AL",
+       "PWM_BH": "PWM_BH",
+       "PWM_BL": "PWM_BL",
+       "PWM_CH": "PWM_CH",
+       "PWM_CL": "PWM_CL",
+       "SW_A": "SW_A",
+       "SW_B": "SW_B",
+       "SW_C": "SW_C"
+      },
+      "type": "gate_drive"
+     },
+     {
+      "id": "current_sense",
+      "params": {
+       "GAIN": 20.0,
+       "RS_MOHM": 2.0,
+       "amp": "INA240A1D",
+       "c_aa": "1n",
+       "gbw_mhz": 10.0,
+       "shunt_tol": "1%",
+       "v_adc_fs": 3.3
+      },
+      "ports": {
+       "+3V3": "+3V3",
+       "GND": "GND",
+       "ISNS_A": "ISNS_A",
+       "ISNS_B": "ISNS_B",
+       "ISNS_C": "ISNS_C",
+       "SW_A": "SW_A",
+       "SW_B": "SW_B",
+       "SW_C": "SW_C"
+      },
+      "type": "current_sense"
+     }
+    ]
+   },
+   {
+    "key": "mcu",
+    "name": "主控与烧录口",
+    "name_en": "MCU and programming",
+    "units": [
+     {
+      "id": "mcu_core",
+      "params": {
+       "c_load": "10p",
+       "mcu": "STM32G431CBT6",
+       "mcu_note": "主控（示例选型）",
+       "pin_map": {
+        "1": "+3V3",
+        "10": "ISNS_B",
+        "11": "ISNS_C",
+        "12": "ENC_B_F",
+        "13": "ENC_Z_F",
+        "14": "ENC_A_F",
+        "15": "PWM_AL",
+        "16": "PWM_BL",
+        "17": "PWM_CL",
+        "19": "GND",
+        "20": "+3V3",
+        "21": "+3V3",
+        "23": "GND",
+        "24": "+3V3",
+        "30": "PWM_AH",
+        "31": "PWM_BH",
+        "32": "PWM_CH",
+        "33": "CAN_RXD",
+        "34": "CAN_TXD",
+        "35": "GND",
+        "36": "+3V3",
+        "37": "SWDIO",
+        "38": "SWCLK",
+        "40": "SSI_CLK",
+        "41": "SSI_DATA",
+        "45": "BOOT0",
+        "47": "GND",
+        "48": "+3V3",
+        "5": "OSC_IN",
+        "6": "OSC_OUT",
+        "7": "NRST",
+        "8": "VBUS_SNS",
+        "9": "ISNS_A"
+       },
+       "required_nets": [
+        "PWM_AH",
+        "PWM_AL",
+        "PWM_BH",
+        "PWM_BL",
+        "PWM_CH",
+        "PWM_CL",
+        "ENC_A_F",
+        "ENC_B_F",
+        "SSI_CLK",
+        "SSI_DATA",
+        "CAN_TXD",
+        "CAN_RXD",
+        "SWDIO",
+        "SWCLK",
+        "NRST"
+       ],
+       "xtal": "8MHz"
+      },
+      "ports": {
+       "+3V3": "+3V3",
+       "BOOT0": "BOOT0",
+       "CAN_RXD": "CAN_RXD",
+       "CAN_TXD": "CAN_TXD",
+       "ENC_A_F": "ENC_A_F",
+       "ENC_B_F": "ENC_B_F",
+       "ENC_Z_F": "ENC_Z_F",
+       "GND": "GND",
+       "ISNS_A": "ISNS_A",
+       "ISNS_B": "ISNS_B",
+       "ISNS_C": "ISNS_C",
+       "NRST": "NRST",
+       "OSC_IN": "OSC_IN",
+       "OSC_OUT": "OSC_OUT",
+       "PWM_AH": "PWM_AH",
+       "PWM_AL": "PWM_AL",
+       "PWM_BH": "PWM_BH",
+       "PWM_BL": "PWM_BL",
+       "PWM_CH": "PWM_CH",
+       "PWM_CL": "PWM_CL",
+       "SSI_CLK": "SSI_CLK",
+       "SSI_DATA": "SSI_DATA",
+       "SWCLK": "SWCLK",
+       "SWDIO": "SWDIO",
+       "VBUS_SNS": "VBUS_SNS"
+      },
+      "type": "mcu_core"
+     }
+    ]
+   },
+   {
+    "key": "comm",
+    "name": "通信",
+    "name_en": "Communication",
+    "units": [
+     {
+      "id": "can",
+      "params": {
+       "r_term": 120,
+       "xcvr": "MCP2562-E/SN",
+       "z_cable": 120
+      },
+      "ports": {
+       "+3V3": "+3V3",
+       "+5V": "+5V",
+       "CAN_RXD": "CAN_RXD",
+       "CAN_TXD": "CAN_TXD",
+       "GND": "GND"
+      },
+      "type": "can"
+     }
+    ]
+   },
+   {
+    "key": "io",
+    "name": "传感器输入",
+    "name_en": "Sensor inputs",
+    "units": [
+     {
+      "id": "encoder",
+      "params": {
+       "ENC_C_PF": 220.0,
+       "ENC_R_OHM": 1000.0,
+       "fc_margin": 2.0,
+       "lines": 2500,
+       "rpm_max": 6000
+      },
+      "ports": {
+       "+5V": "+5V",
+       "ENC_A_F": "ENC_A_F",
+       "ENC_B_F": "ENC_B_F",
+       "ENC_Z_F": "ENC_Z_F",
+       "GND": "GND"
+      },
+      "type": "encoder"
+     },
+     {
+      "id": "ssi_rs485",
+      "params": {
+       "r_term": 120,
+       "xcvr": "MAX3485",
+       "z_cable": 120
+      },
+      "ports": {
+       "+3V3": "+3V3",
+       "+5V": "+5V",
+       "GND": "GND",
+       "SSI_CLK": "SSI_CLK",
+       "SSI_DATA": "SSI_DATA"
+      },
+      "type": "ssi_rs485"
+     }
+    ]
+   }
+  ],
+  "board": {
+   "layers": 4,
+   "outline_mm": [
+    100.0,
+    80.0
+   ],
+   "placement": {}
+  },
+  "circuit": {
+   "back_end_items": [
+    "CONN-PWR",
+    "CONN-SIG"
+   ],
+   "footprints": {},
+   "generate": [
+    "bus_input",
+    "aux_supply",
+    "phase_legs",
+    "mcu_core",
+    "can",
+    "encoder",
+    "ssi_rs485"
+   ],
+   "nets": {
+    "high_current": {},
+    "nc": [],
+    "power": [
+     "VBUS",
+     "VBUS_AUX",
+     "+12V",
+     "+5V",
+     "+3V3",
+     "GND"
+    ]
+   },
+   "parts": []
+  },
+  "format": "wqeda.design/1.1",
+  "name": "DRIVE-60V",
+  "notice": "AI 起草，未经硬件验证，不能直接投产。规格和选块由 AI 提出、程序核对，等人确认。",
+  "rev": "A",
+  "spec": {
+   "acceptance_class": null,
+   "bus_voltage_v": 60.0,
+   "derating": {
+    "capacitor": 1.25,
+    "diode": 1.25,
+    "fuse": 1.25,
+    "mosfet": 1.25,
+    "sense_headroom": 1.05
+   },
+   "example_values": true,
+   "phase_current_a": 6.0,
+   "phase_current_peak_a": 21.0,
+   "target_factory": null
+  },
+  "title": "AI 起草（待确认）：给机器人关节做一块三相伺服驱动板，母线 60 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。"
+ },
+ "family": "motor",
+ "filled": [
+  {
+   "key": "phase_current_peak_a",
+   "value": 21.0,
+   "why": "phase_current_a 的 3.5 倍：照关节驱动板峰值与额定之比"
+  }
+ ],
+ "format": "wqeda.plan-run/1.0",
+ "missing": [],
+ "name": "DRIVE-60V",
+ "questions": [],
+ "requirement": "给机器人关节做一块三相伺服驱动板，母线 60 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。",
+ "rounds": [
+  {
+   "answer": {
+    "blocks": [
+     {
+      "count": 1,
+      "type": "bus_input",
+      "why": "母线进板、滤波、测电压"
+     },
+     {
+      "count": 1,
+      "type": "aux_supply",
+      "why": "从母线降出 12 V、5 V、3.3 V"
+     },
+     {
+      "count": 1,
+      "type": "half_bridge",
+      "why": "三相桥驱动电机"
+     },
+     {
+      "count": 1,
+      "type": "gate_drive",
+      "why": "推功率管"
+     },
+     {
+      "count": 1,
+      "type": "current_sense",
+      "why": "电流环要相电流"
+     },
+     {
+      "count": 1,
+      "type": "mcu_core",
+      "why": "主控"
+     },
+     {
+      "count": 1,
+      "quote": "增量编码器",
+      "type": "encoder"
+     },
+     {
+      "count": 1,
+      "quote": "SSI 绝对值编码器",
+      "type": "ssi_rs485"
+     },
+     {
+      "count": 1,
+      "quote": "CAN",
+      "type": "can"
+     }
+    ],
+    "spec": [
+     {
+      "key": "bus_voltage_v",
+      "quote": "母线 60 V",
+      "value": 60
+     },
+     {
+      "key": "phase_current_a",
+      "quote": "额定相电流 6 A",
+      "value": 6
+     }
+    ]
+   },
+   "count": {
+    "fail": 2,
+    "pass": 12,
+    "pending": 7,
+    "unknown": 6
+   },
+   "fails": [
+    {
+     "can_change": [
+      "C_BUS_UF",
+      "c_bus_v",
+      "v_adc_target",
+      "r_div_bottom"
+     ],
+     "have": 63,
+     "id": "bus_input.c_bus_v",
+     "name": "母线电容耐压",
+     "need": 75.0,
+     "note": "",
+     "rule": "耐压 ≥ 1.25 × V_母线",
+     "type": "bus_input",
+     "unit": "V"
+    },
+    {
+     "can_change": [
+      "ripple_ratio",
+      "c_in",
+      "c_out",
+      "d_freewheel"
+     ],
+     "have": 60.0,
+     "id": "aux_supply.d_v",
+     "name": "续流二极管反向耐压",
+     "need": 75.0,
+     "note": "",
+     "rule": "耐压 ≥ 1.25 × V_母线",
+     "type": "aux_supply",
+     "unit": "V"
+    }
+   ],
+   "problems": [],
+   "rejected": [],
+   "status": "ok"
+  },
+  {
+   "answer": {
+    "blocks": [
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "c_bus_v",
+        "value": 80,
+        "why": "60 V 留 1.25 倍要 75 V，63 V 的不够"
+       }
+      ],
+      "type": "bus_input",
+      "why": "母线进板、滤波、测电压"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "d_freewheel",
+        "value": "100V 1A",
+        "why": "60 V 留 1.25 倍要 75 V，60 V 的不够"
+       }
+      ],
+      "type": "aux_supply",
+      "why": "从母线降出 12 V、5 V、3.3 V"
+     },
+     {
+      "count": 1,
+      "type": "half_bridge",
+      "why": "三相桥驱动电机"
+     },
+     {
+      "count": 1,
+      "type": "gate_drive",
+      "why": "推功率管"
+     },
+     {
+      "count": 1,
+      "type": "current_sense",
+      "why": "电流环要相电流"
+     },
+     {
+      "count": 1,
+      "type": "mcu_core",
+      "why": "主控"
+     },
+     {
+      "count": 1,
+      "quote": "增量编码器",
+      "type": "encoder"
+     },
+     {
+      "count": 1,
+      "quote": "SSI 绝对值编码器",
+      "type": "ssi_rs485"
+     },
+     {
+      "count": 1,
+      "quote": "CAN",
+      "type": "can"
+     }
+    ],
+    "spec": [
+     {
+      "key": "bus_voltage_v",
+      "quote": "母线 60 V",
+      "value": 60
+     },
+     {
+      "key": "phase_current_a",
+      "quote": "额定相电流 6 A",
+      "value": 6
+     }
+    ]
+   },
+   "count": {
+    "fail": 0,
+    "pass": 14,
+    "pending": 7,
+    "unknown": 6
+   },
+   "fails": [],
+   "problems": [],
+   "rejected": [],
+   "status": "ok"
+  }
+ ],
+ "sources": {
+  "aux_supply": {
+   "why": "从母线降出 12 V、5 V、3.3 V"
+  },
+  "aux_supply.d_freewheel": {
+   "source": "ai",
+   "why": "60 V 留 1.25 倍要 75 V，60 V 的不够"
+  },
+  "bus_input": {
+   "why": "母线进板、滤波、测电压"
+  },
+  "bus_input.c_bus_v": {
+   "source": "ai",
+   "why": "60 V 留 1.25 倍要 75 V，63 V 的不够"
+  },
+  "bus_voltage_v": {
+   "quote": "母线 60 V",
+   "source": "requirement"
+  },
+  "can": {
+   "quote": "CAN"
+  },
+  "current_sense": {
+   "why": "电流环要相电流"
+  },
+  "encoder": {
+   "quote": "增量编码器"
+  },
+  "gate_drive": {
+   "why": "推功率管"
+  },
+  "half_bridge": {
+   "why": "三相桥驱动电机"
+  },
+  "mcu_core": {
+   "why": "主控"
+  },
+  "phase_current_a": {
+   "quote": "额定相电流 6 A",
+   "source": "requirement"
+  },
+  "ssi_rs485": {
+   "quote": "SSI 绝对值编码器"
+  }
+ },
+ "status": "ready"
+}

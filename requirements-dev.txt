@@ -2,3 +2,4 @@
 pytest
 ruff==0.16.9
 jsonschema
+fastmcp>=2.10  # 只有给外部 AI 客户端用的 MCP 服务才要（mcp_server）

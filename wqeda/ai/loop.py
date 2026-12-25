@@ -59,22 +59,34 @@ def _build(name, requirement, rep):
     return doc
 
 
-def run(requirement, model, houses, devices, name="AI-DRAFT", rounds=ROUNDS, by="没写"):
-    """→ 记录 {format, requirement, by, name, status, rounds: [...], design, count}"""
-    cat, feedback, before = plan.catalog(houses, devices), None, None
-    rec = {
-        "format": FORMAT,
-        "requirement": requirement,
-        "by": by,
-        "name": name,
-        "status": "stuck",
-        "rounds": [],
-        "design": None,
-        "count": None,
-    }
-    for _ in range(rounds):
-        ans = copy.deepcopy(model(requirement, copy.deepcopy(cat), copy.deepcopy(feedback)))
-        rep = plan.check(ans, requirement, houses, devices, before)
+class Session:
+    """一次设计：先有需求，再一轮一轮交回答。需求定了不能换；到了结局就不再收"""
+
+    def __init__(self, requirement, houses, devices, name="AI-DRAFT", rounds=ROUNDS, by="没写"):
+        self.houses, self.devices, self.left = houses, devices, rounds
+        self.catalog, self.feedback, self.before = plan.catalog(houses, devices), None, None
+        self.rec = {
+            "format": FORMAT,
+            "requirement": requirement,
+            "by": by,
+            "name": name,
+            "status": "stuck",
+            "rounds": [],
+            "design": None,
+            "count": None,
+        }
+
+    @property
+    def over(self):
+        return self.left <= 0 or self.rec["status"] != "stuck"
+
+    def submit(self, answer):
+        """交一轮回答；→ 这一轮的结果"""
+        if self.over:
+            raise ValueError("这次设计已经结束：{}".format(WORDS[self.rec["status"]]))
+        self.left -= 1
+        rec, ans = self.rec, copy.deepcopy(answer)
+        rep = plan.check(ans, rec["requirement"], self.houses, self.devices, self.before)
         row = {
             "answer": ans,
             "status": rep["status"],
@@ -87,22 +99,29 @@ def run(requirement, model, houses, devices, name="AI-DRAFT", rounds=ROUNDS, by=
         rec.update({k: rep[k] for k in ("sources", "filled", "missing", "cannot", "questions", "family")})
         if rep["status"] in ("ask", "cannot"):
             rec["status"] = rep["status"]
-            return rec
+            return row
         if rep["status"] == "ok":
-            before = rep["asked_spec"]
+            self.before = rep["asked_spec"]
             try:
-                doc = _build(name, requirement, rep)
+                doc = _build(rec["name"], rec["requirement"], rep)
                 row["problems"] = design.validate_design(doc)
             except compose.ComposeError as e:
                 row["problems"] = e.problems
             if not row["problems"]:
-                row["count"], row["fails"] = evaluate(doc, devices)
+                row["count"], row["fails"] = evaluate(doc, self.devices)
                 rec["design"], rec["count"] = doc, row["count"]
                 if not row["fails"]:
                     rec["status"] = "ready"
-                    return rec
-        feedback = {"previous": ans, **{k: row[k] for k in ("rejected", "problems", "fails")}}
-    return rec
+        self.feedback = {"previous": ans, **{k: row[k] for k in ("rejected", "problems", "fails")}}
+        return row
+
+
+def run(requirement, model, houses, devices, name="AI-DRAFT", rounds=ROUNDS, by="没写"):
+    """→ 记录 {format, requirement, by, name, status, rounds: [...], design, count}"""
+    s = Session(requirement, houses, devices, name, rounds, by)
+    while not s.over:
+        s.submit(model(requirement, copy.deepcopy(s.catalog), copy.deepcopy(s.feedback)))
+    return s.rec
 
 
 def replay(rec, houses, devices):
