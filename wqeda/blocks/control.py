@@ -102,10 +102,7 @@ def calc_mcu_core(block, spec, d, parts):
         c.item("c_load_eff", "实际负载（取 {}）".format(p["c_load"]), cl_eff, "F", "C_L' = C / 2 + C_杂散"),
     ]
     err = abs(cl_eff - cl)
-    if not dev.checked(xt, "c_load"):
-        st = c.PENDING
-    else:
-        st = c.PASS if err <= 1e-12 + 1e-15 else c.FAIL
+    st = c.verdict(err <= 1e-12 + 1e-15, dev.checked(xt, "c_load"))
     checks.append(
         c.judge(
             "c_load",

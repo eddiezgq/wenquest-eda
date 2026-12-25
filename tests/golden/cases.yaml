@@ -1,0 +1,95 @@
+# 标准测试集 v1（2026-12-25）。定稿后预期只有 Eddie 能改，见 README.md。
+# board：A 驱动板 A 版，B 驱动板 B 版，LS 平缝机控制器，24V 驱动板 24 V 变体。factory：smt / economy 两家示例工厂。
+# change：改坏哪一处（写法见 tests/test_golden.py 的 CHANGES）。look：要跑哪几类检查。
+# expect：{检查项: 结论}；no_fail：这几类里一条“不通过”都不许有；reason：不通过的说明里必须出现的话。
+wrong:
+# ---- 电气 6 例
+- {id: W01, name: 母线电容耐压不够, board: A, look: [electrical], change: {param: [bus_input, c_bus_v, 50]},
+   expect: {bus_input.c_bus_v: fail}, reason: "48 V 母线要留 1.25 倍，至少 60 V，换成 50 V 的"}
+- {id: W02, name: 功率管耐压不够（数据还没核对）, board: A, look: [electrical], change: {param: [half_bridge, fet, TEST-FET-40V]},
+   expect: {half_bridge.vds: fail}, says: 数据待核对, reason: "要 60 V，只有 40 V；没核对过也要判不通过"}
+- {id: W03, name: 整流桥耐压不够, board: LS, look: [electrical], change: {param: [bridge, bridge, TEST-BRIDGE-400V]},
+   expect: {bridge.vrrm: fail}, reason: "275 V 交流的峰值加余量要 486 V，只有 400 V"}
+- {id: W04, name: 电流采样量程不够, board: A, look: [electrical], change: {param: [current_sense, GAIN, 50.0]},
+   expect: {current_sense.range: fail}, reason: "增益从 20 加到 50，量程只剩 16.5 A，峰值要 29.7 A"}
+- {id: W05, name: 采样电阻功率不够, board: LS, look: [electrical], change: {param: [low_side_sense, shunt, TEST-SHUNT-QUARTER-W]},
+   expect: {low_side_sense.p_70c: fail}, reason: "要 0.46 W，只有 0.25 W"}
+- {id: W06, name: 自举二极管耐压不够, board: A, look: [electrical], change: {param: [gate_drive, d_boot, 40V 1A]},
+   expect: {gate_drive.d_boot_v: fail}, reason: "要 60 V，只有 40 V"}
+# ---- 接线 3 例
+- {id: W07, name: 上下管栅极电阻接反, board: A, look: [netlist], change: {pins: {R10: {'2': GL_A}, R11: {'2': GH_A}}},
+   expect: {N2: fail, N1: pass}, says: 上管栅极电阻, reason: "上管的驱动送到了下管，上下管直通烧管子"}
+- {id: W08, name: 两相采样线对调, board: A, look: [netlist], change: {pins: {U7: {'8': SNSP_B}, U8: {'8': SNSP_A}}},
+   expect: {N2: fail, N1: pass}, says: 放大器正输入, reason: "A、B 两相放大器的正输入互换，电流全错"}
+- {id: W09, name: CAN 少终端电阻, board: A, look: [netlist], change: {drop: [CANH, CANL]},
+   expect: {N2: fail, N1: pass}, says: 总线终端电阻, reason: "总线两端没有 120 Ω，长线上通信会出错"}
+# ---- 布局 5 例
+- {id: W10, name: 去耦电容太远, board: A, look: [layout], change: {move: [C40, -12, 0]},
+   expect: {L-near-C40: fail, L-near-C41: pass}, reason: "离主控电源脚超过 3 mm"}
+- {id: W11, name: 采样线没从电阻焊盘引出, board: A, look: [layout], change: {move: [NT1, 6, 0]},
+   expect: {L-kelvin-A: fail, L-kelvin-B: pass}, says: NT1, reason: "功率电流的压降混进采样信号"}
+- {id: W12, name: 功率回路太大, board: A, look: [layout], change: {move: [C11, 0, 15]},
+   expect: {L-loop-A: fail, L-loop-B: pass}, reason: "吸收电容离开半桥，回路面积超过 80 mm²"}
+- {id: W13, name: 电解电容挨着功率管, board: A, look: [layout], change: {move_to: [C1, Q1, 8, 0]},
+   expect: {L-apart-hot: fail}, says: C1, reason: "离发热件不到 5 mm，电解电容寿命大减"}
+- {id: W14, name: 接插件不在板边, board: A, look: [layout], change: {move: [J3, 0, 20]},
+   expect: {L-edge-conn: fail}, says: J3, reason: "线缆会压到别的器件"}
+# ---- 工厂 5 例
+- {id: W15, name: 线距太小, board: A, look: [process], factory: smt, change: {track_beside: [C2, '1', 0.08]},
+   expect: {F2: fail, F4: pass}, reason: "工厂最小 0.127 mm，只有 0.08 mm"}
+- {id: W16, name: 阻焊桥太窄, board: A, look: [process], factory: smt, change: {opening_beside: [C2, '1', 0.05]},
+   expect: {F4: fail, F2: pass}, reason: "工厂最小 0.1 mm，只有 0.05 mm，会连锡"}
+- {id: W17, name: 大电流线太窄, board: A, look: [process], factory: smt, change: {thin: [SW_A, 0.5]},
+   expect: {C1: fail}, says: SW_A, reason: "8.5 A 外层至少要 1.89 mm"}
+- {id: W18, name: 元件外框重叠, board: A, look: [process], factory: smt, change: {move_to: [C3, U1, 0, 0]},
+   expect: {F6: fail}, says: C3, reason: "两个件叠在一起，贴不上"}
+- {id: W19, name: 层数超过工厂能力, board: A, look: [process], factory: economy, change: {layers: 6},
+   expect: {F9: fail, F11: pass}, reason: "经济线最多 4 层，板子 6 层"}
+# ---- 资料 1 例
+- {id: W20, name: 缺物料编号, board: A, look: [netlist], change: {item: [C47, null]},
+   expect: {N1: fail, N2: pass}, says: C47, reason: "进不了物料清单，买不到也贴不上"}
+
+right:
+# ---- 四份设计的电气
+- {id: R01, name: 驱动板 A 版的电气, board: A, look: [electrical], no_fail: true,
+   expect: {bus_input.c_bus_v: pass, half_bridge.vds: pending, current_sense.range: pass}, reason: "功率管数据够但没核对，只到待核对"}
+- {id: R02, name: 驱动板 B 版的电气, board: B, look: [electrical], no_fail: true,
+   expect: {bus_input.v_fs: pass, half_bridge.vds: pending, can.r_term: pass}, reason: "真板子"}
+- {id: R03, name: 平缝机控制器的电气, board: LS, look: [electrical], no_fail: true,
+   expect: {bridge.vrrm: pass, pfc_boost.vds: pass, ipm_inverter.tj_pk: pass, low_side_sense.p_70c: pending}, reason: "真板子"}
+- {id: R04, name: 24 V 变体的电气, board: 24V, look: [electrical], no_fail: true,
+   expect: {bus_input.c_bus_v: pass, gate_drive.d_boot_v: pass}, reason: "只降母线电压，余量更大"}
+# ---- 接线和资料
+- {id: R05, name: 驱动板 A 版的接线, board: A, look: [netlist], expect: {N1: pass, N2: pass}, reason: "真板子"}
+- {id: R06, name: 驱动板 B 版的接线, board: B, look: [netlist], expect: {N1: pass, N2: pass}, reason: "改过引脚、加过抱闸的真板子"}
+- {id: R07, name: 平缝机控制器的接线, board: LS, look: [netlist], expect: {N1: pass, N2: pass}, reason: "真板子，另有手写器件"}
+# ---- 工厂
+- {id: R08, name: 驱动板 A 版给示例厂做, board: A, look: [process], factory: smt, no_fail: true,
+   expect: {F2: pass, F6: pass, C1: pass, F9: pass, F10: pass, F11: pass}, reason: "真板子"}
+- {id: R09, name: 驱动板 B 版给示例厂做, board: B, look: [process], factory: smt, no_fail: true,
+   expect: {F2: pass, F6: pass, C1: pass, F9: pass}, reason: "真板子"}
+- {id: R10, name: 平缝机控制器给示例厂做, board: LS, look: [process], factory: smt, no_fail: true,
+   expect: {F2: pass, C1: pass, F10: pass}, reason: "真板子，外层 3 oz 正好在能力上限"}
+- {id: R11, name: 驱动板的层数铜厚板厚，经济线也能做, board: A, look: [process], factory: economy,
+   expect: {F9: pass, F10: pass, F11: pass}, reason: "4 层、2 oz、1.6 mm 都正好在上限，等于上限算过"}
+# ---- 布局
+- {id: R12, name: 驱动板 A 版的布局约束, board: A, look: [layout], no_fail: true,
+   expect: {L-loop-A: pass, L-kelvin-A: pass, L-apart-hot: pass, L-edge-conn: pass}, reason: "真板子"}
+- {id: R13, name: 驱动板 B 版的布局约束, board: B, look: [layout], no_fail: true,
+   expect: {L-loop-A: pass, L-kelvin-C: pass, L-near-C40: pass}, reason: "真板子"}
+# ---- 功能块单独成例
+- {id: R14, name: CAN 单独一块, board: A, only: [can], look: [electrical, netlist], no_fail: true,
+   expect: {can.r_term: pass, N1: pass, N2: pass}, reason: "功能块离开整板也站得住"}
+- {id: R15, name: 半桥、驱动、采样单独一组, board: A, only: [half_bridge, gate_drive, current_sense], look: [electrical, netlist], no_fail: true,
+   expect: {gate_drive.c_boot_v: pass, N2: pass}, reason: "一个生成器管三个单元"}
+- {id: R16, name: 功率因数校正单独一块, board: LS, only: [pfc_boost], look: [electrical, netlist], no_fail: true,
+   expect: {pfc_boost.vds: pass, pfc_boost.r_shunt: pass, N2: pass}, reason: "功能块离开整板也站得住"}
+# ---- 缺数据必须判未知
+- {id: R17, name: 功率管没录耐压, board: A, look: [electrical], change: {param: [half_bridge, fet, TEST-FET-NOVDS]},
+   expect: {half_bridge.vds: unknown, half_bridge.id_25c: pass}, reason: "缺数据不能判通过，也不能判不通过"}
+- {id: R18, name: 工厂没填最多层数, board: A, look: [process], factory: smt, change: {factory: [layers_max, null]},
+   expect: {F9: unknown, F10: pass}, reason: "工厂没说能不能做"}
+- {id: R19, name: 没给物料清单, board: A, look: [process], factory: smt, change: {no_bom: true},
+   expect: {D1: unknown, D2: unknown, F2: pass}, reason: "对不了位号"}
+- {id: R20, name: 设计没写板厚, board: A, look: [process], factory: smt, change: {stackup: [thickness_mm, null]},
+   expect: {F11: unknown, F10: pass}, reason: "不知道做多厚"}

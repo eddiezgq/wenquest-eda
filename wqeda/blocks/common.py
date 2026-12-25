@@ -84,10 +84,24 @@ def item(key, name, value, unit="", formula="", source="", note=""):
     return {"key": key, "name": name, "value": value, "unit": unit, "formula": formula, "source": source, "note": note}
 
 
+class _Unverified(str):
+    """“不通过”，但用到的数据还没核对过（judge 据此在说明里注明）"""
+
+
+def verdict(ok, checked):
+    """数据核对过：按 ok 判；没核对过：数不够就是不通过，够的也只判“待核对”（ADR-0007 第 3 条）"""
+    if not ok:
+        return FAIL if checked else _Unverified(FAIL)
+    return PASS if checked else PENDING
+
+
 def judge(key, name, need, have, unit="", rule="", status=None, source="", note=""):
     """计算书的一行判定：need 要求、have 实有；have 为 None 判未知。status 给定时直接用（例如 pending）"""
     if status is None:
         status = UNKNOWN if have is None or need is None else (PASS if have >= need - 1e-12 else FAIL)
+    if isinstance(status, _Unverified):
+        status = FAIL
+        note = "数据待核对" + ("；" + note if note and note != "待核对" else "")
     return {
         "key": key,
         "name": name,

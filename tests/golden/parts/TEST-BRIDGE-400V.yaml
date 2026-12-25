@@ -1,0 +1,12 @@
+# 测试用的假器件，不是真货，不能拿去设计。只有反向耐压不够。
+format: wqeda.part/1.0
+part: TEST-BRIDGE-400V
+maker: 测试用
+category: bridge
+datasheet: {title: 测试用，没有规格书, url: 测试用}
+params:
+  vrrm: {value: 400, unit: V, kind: abs_max, where: 测试用, checked: true}
+  if_av_100c: {value: 10.0, unit: A, kind: abs_max, where: 测试用, checked: true}
+  ifsm: {value: 220, unit: A, kind: abs_max, where: 测试用, checked: true}
+  vf_10a: {value: 1.1, unit: V, kind: max, where: 测试用, checked: true}
+  rth_jc_leg: {value: 2.0, unit: K/W, kind: typ, where: 测试用, checked: true}

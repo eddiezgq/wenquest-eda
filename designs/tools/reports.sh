@@ -1,0 +1,18 @@
+#!/bin/sh
+# 三块板子的计算书、板子报告、板子模型文件全部重写。要 KiCad 9.0.9、ngspice、CalculiX。
+# 改了检查规则、器件数据、工艺能力表之后跑。用法：sh designs/tools/reports.sh [python]
+set -e
+cd "$(dirname "$0")/../.."
+PY=${1:-python3}
+CAP=examples/factories/example-smt.yaml
+model() { $PY -m wqeda.model_io designs/$1/kicad/$1.kicad_pcb designs/$1/report/board-model.json.gz; }
+for n in drv-joint drv-joint-b ctrl-ls; do model $n; done
+for n in drv-joint ctrl-ls; do $PY -m wqeda.calcbook designs/$n/design.yaml --out designs/$n/calc; done
+A=designs/drv-joint
+$PY -m wqeda.report $A/design.yaml --factory $CAP --out $A/report --calc ../calc/calc.html --drc $A/out/drc.json \
+  --gerber $A/out/gerber.zip --bom $A/out/bom.csv --cpl $A/out/pos.csv
+B=designs/drv-joint-b
+$PY -m wqeda.report $B/variant.yaml --factory $CAP --out $B/report --drc $B/out/drc.json \
+  --gerber $B/out/gerber.zip --bom $B/out/bom.csv --cpl $B/out/pos.csv
+C=designs/ctrl-ls
+$PY -m wqeda.report $C/design.yaml --factory $CAP --out $C/report --calc ../calc/calc.html --drc $C/out/drc.json

@@ -19,15 +19,13 @@ SQ2 = math.sqrt(2.0)
 
 
 def stat(dev, refs, ok):
-    """一条判定用到若干器件参数：任何一个没录 → 未知；都录了但有没核对的 → 待核对；否则按 ok 判"""
+    """一条判定用到若干器件参数：任何一个没录 → 未知；都录了但有没核对的 → 够的判待核对、不够的判不通过；否则按 ok 判"""
     for part, key in refs:
         if dev.value(part, key) is None and not (dev._p(part, key) or {}).get("max"):
             return c.UNKNOWN
     if ok is None:
         return c.UNKNOWN
-    if any(not dev.checked(part, key) for part, key in refs):
-        return c.PENDING
-    return c.PASS if ok else c.FAIL
+    return c.verdict(ok, all(dev.checked(part, key) for part, key in refs))
 
 
 def src(dev, refs):
@@ -172,7 +170,11 @@ def calc_ac_input(block, spec, d, parts):
                 v_coil,
                 "V",
                 "V_线圈 ≥ 吸合电压（额定的 {} %）".format("—" if pick is None else "{:g}".format(pick)),
-                status=c.PENDING if pick is not None and not dev.checked(p["relay"], "must_operate_pct") else None,
+                status=stat(
+                    dev,
+                    [(p["relay"], "must_operate_pct")],
+                    None if pick is None else v_coil >= p["relay_coil_v"] * pick / 100 - 1e-12,
+                ),
                 source=dev.source(p["relay"], "must_operate_pct"),
                 note=dev.note(p["relay"], "must_operate_pct"),
             )

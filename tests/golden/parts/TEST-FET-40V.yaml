@@ -1,0 +1,9 @@
+# 测试用的假器件，不是真货，不能拿去设计。耐压不够，而且没核对过：必须判不通过，不能只判待核对。
+format: wqeda.part/1.0
+part: TEST-FET-40V
+maker: 测试用
+category: mosfet
+datasheet: {title: 测试用，没有规格书, url: 测试用}
+params:
+  vds: {value: 40, unit: V, kind: abs_max, where: 测试用, checked: false}
+  id_25c: {value: 121, unit: A, kind: abs_max, where: 测试用, checked: false}

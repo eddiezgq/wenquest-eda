@@ -1,0 +1,113 @@
+# -*- coding: utf-8 -*-
+"""资料和接线两项（E1，ADR-0007）：只看展开后的电路和功能块说明，不用板子。
+
+    N1 要贴、要采购的件都有物料编号        N2 每个功能块的端口和必接关系都接对了
+
+N2 查的是“这个功能块该怎么接”：栅极电阻、自举电容、采样线、终端电阻……规则写在 wqeda/blocks/<种类>.yaml。"""
+
+from __future__ import annotations
+
+import re
+
+from ..blocks import docs
+from .basic import FAIL, MAX_AT, PASS, UNKNOWN
+
+NOT_BOUGHT = re.compile(r"^(TP|NT|H|FID)\d")  # 测试点、网络连接点、安装孔、定位点：不买、不贴
+WHY = {
+    "N1": "没有物料编号，这个件进不了物料清单：买不到、也贴不上，板子就少一个件",
+    "N2": "功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子",
+}
+NAME = {"N1": "要贴、要采购的件都有物料编号", "N2": "功能块接线"}
+
+
+def _r(key, status, value, limit, unit, at=(), detail=""):
+    return {
+        "key": key,
+        "name": NAME[key],
+        "status": status,
+        "why": WHY[key],
+        "value": value,
+        "limit": limit,
+        "unit": unit,
+        "at": list(at)[:MAX_AT],
+        "count": len(at),
+        "detail": detail,
+    }
+
+
+def n1_items(x):
+    need = [q for q in x["parts"] if not NOT_BOUGHT.match(q["ref"])]
+    miss = [[q["ref"], q["value"]] for q in need if not q.get("item")]
+    if not need:
+        return _r("N1", UNKNOWN, None, None, "个", detail="电路里没有要采购的器件")
+    return _r(
+        "N1",
+        FAIL if miss else PASS,
+        len(need) - len(miss),
+        len(need),
+        "个",
+        miss,
+        "没有物料编号：" + "、".join("{}（{}）".format(*m) for m in miss[:MAX_AT]) if miss else "",
+    )
+
+
+def _want(w):
+    if w["kind"] == "between":
+        a, b = w["nets"]
+        return "要有 {}{} 接在 {} 和 {} 之间{}".format(
+            "{} 个 ".format(w["count"]) if w.get("count", 1) > 1 else "",
+            w["parts"],
+            a,
+            b,
+            "，第 1 脚接 {}".format(a) if w.get("polar") else "",
+        )
+    return "{} 的 {} 脚要接 {}".format(w.get("value") or w.get("lib"), w["pin"], w["net"])
+
+
+def unit_problems(unit, units, parts):
+    """一个单元接错、漏接的地方：[(哪一条, 说明)]；parts = 它所在功能块的器件"""
+    out, chips = [], {}
+    nets = {n for q in parts for n in q["pins"].values()}
+    for port, net in (unit.get("ports") or {}).items():
+        if net not in nets:
+            out.append(("端口 " + port, "没有器件接到 {}".format(net)))
+    for w in docs.wiring(unit, units):
+        if w["kind"] == "between":
+            if len(docs.meets(w, parts)) < w.get("count", 1):
+                out.append((w["name"], _want(w)))
+        else:
+            chips.setdefault((w.get("role") or w.get("param") or w.get("lib"), w["at"]), []).append(w)
+    for rules in chips.values():
+        # 同一颗器件的几个脚要一起对：只各自成立不算（两相的线对调时，每一条在另一颗上都“成立”）
+        hits = [set(docs.meets(w, parts)) for w in rules]
+        if set.intersection(*hits):
+            continue
+        best = max(sorted(set.union(*hits)), key=lambda r: sum(r in h for h in hits), default=None)
+        for w, h in zip(rules, hits, strict=True):
+            if best not in h:
+                out.append((w["name"], _want(w) + ("（{}）".format(best) if best else "")))
+    return out
+
+
+def n2_wiring(doc, x):
+    units = [u for b in doc["blocks"] for u in b.get("units") or []]
+    if not units:
+        return _r("N2", UNKNOWN, None, None, "处", detail="设计描述里没有功能块单元，不知道该怎么接")
+    bad, blind, n = [], [], 0
+    for b in doc["blocks"]:
+        mine = [q for q in x["parts"] if q["block"] == b["key"]]
+        for u in b.get("units") or []:
+            if u["type"] not in docs.load():
+                blind.append(u["type"])
+                continue
+            n += len(docs.wiring(u, units)) + len(u.get("ports") or {})
+            if mine or docs.wiring(u, units):
+                bad += [[u["id"], what, why] for what, why in unit_problems(u, units, mine)]
+    text = "；".join("{}：{}，{}".format(*a) for a in bad[:MAX_AT])
+    if blind:
+        text += ("；" if text else "") + "没有说明文件的功能块：" + "、".join(blind)
+    return _r("N2", FAIL if bad else UNKNOWN if blind else PASS, n - len(bad), n, "处", bad, text)
+
+
+def run(doc, x):
+    return [n1_items(x), n2_wiring(doc, x)]

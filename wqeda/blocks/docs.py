@@ -62,7 +62,7 @@ def wiring(unit, units=()):
                 s = s if x is None else s.replace("{}", str(x))
                 return net.get(s, s)
 
-            r = {**w, "name": w["name"] + ("" if x is None else "（{}）".format(x))}
+            r = {**w, "name": w["name"] + ("" if x is None else "（{}）".format(x)), "at": x}
             r.pop("each", None)
             if "nets" in w:
                 r["nets"] = [put(s) for s in w["nets"]]

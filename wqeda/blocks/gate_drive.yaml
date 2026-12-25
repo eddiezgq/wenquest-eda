@@ -33,3 +33,7 @@ wiring:
 - {kind: between, name: 驱动参考点从半桥中点单独引出, parts: NT, nets: ['SW_{}', 'VS_{}'], each: phases}
 - {kind: pin, name: 驱动高边输入接上管 PWM, param: driver, pin: '2', net: 'PWM_{}H', each: phases}
 - {kind: pin, name: 驱动低边输入接下管 PWM, param: driver, pin: '3', net: 'PWM_{}L', each: phases}
+- {kind: pin, name: 驱动高边输出, param: driver, pin: '7', net: 'HO_{}', each: phases}
+- {kind: pin, name: 驱动低边输出, param: driver, pin: '5', net: 'LO_{}', each: phases}
+- {kind: pin, name: 驱动浮动参考点, param: driver, pin: '6', net: 'VS_{}', each: phases}
+- {kind: pin, name: 驱动浮动电源, param: driver, pin: '8', net: 'VB_{}', each: phases}

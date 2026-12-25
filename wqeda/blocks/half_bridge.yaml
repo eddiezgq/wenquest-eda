@@ -24,3 +24,9 @@ envelope:
 provides: {calculator: true, generator: phase_legs, sim: null, layout_rules: [loop]}
 wiring:
 - {kind: between, name: 吸收电容跨在母线和地之间, parts: C, nets: [VBUS, GND], count: 1}
+- {kind: pin, name: 上管栅极, param: fet, role: 上管, pin: '4', net: 'GH_{}', each: phases}
+- {kind: pin, name: 上管漏极接母线, param: fet, role: 上管, pin: '5', net: VBUS, each: phases}
+- {kind: pin, name: 上管源极接半桥中点, param: fet, role: 上管, pin: '1', net: 'SW_{}', each: phases}
+- {kind: pin, name: 下管栅极, param: fet, role: 下管, pin: '4', net: 'GL_{}', each: phases}
+- {kind: pin, name: 下管漏极接半桥中点, param: fet, role: 下管, pin: '5', net: 'SW_{}', each: phases}
+- {kind: pin, name: 下管源极接地, param: fet, role: 下管, pin: '1', net: GND, each: phases}

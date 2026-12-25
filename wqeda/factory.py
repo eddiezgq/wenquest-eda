@@ -10,7 +10,7 @@ import re
 import warnings
 
 from . import quantity
-from .checks import assembly, basic, process
+from .checks import assembly, basic, limits, process
 from .checks.basic import UNKNOWN, _r
 from .readers import gerber
 
@@ -64,7 +64,7 @@ def check_package(gerbers, cap, bom=None, cpl=None, layers=None, bom_map=None, c
         elif r["key"] in NEEDS_DESIGN and r["status"] == UNKNOWN:
             r["detail"] = "资料包里没有{}，查不了：要客户给网表或设计文件".format(NEEDS_DESIGN[r["key"]])
         res.append(r)
-    res += assembly.run(board, cap)
+    res += limits.run(board, cap) + assembly.run(board, cap)
     cpl = {c.ref: c for c in board.components}
     for i, r in enumerate(res, 1):
         r["id"] = "R{}".format(i)
