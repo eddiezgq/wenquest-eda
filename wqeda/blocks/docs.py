@@ -54,13 +54,13 @@ def ports(unit, units=()):
 
 def wiring(unit, units=()):
     """这个单元的必接关系，展开成一条一条；网络名按单元的端口接法换成板上的名字"""
-    d, net = load()[unit["type"]], unit.get("ports") or {}
+    d, net, tail = load()[unit["type"]], unit.get("ports") or {}, unit.get("suffix", "")
     out = []
     for w in d.get("wiring") or []:
         for x in _values(w["each"], unit, units) if "each" in w else [None]:
             def put(s, x=x):
                 s = s if x is None else s.replace("{}", str(x))
-                return net.get(s, s)
+                return net.get(s, s + tail)
 
             r = {**w, "name": w["name"] + ("" if x is None else "（{}）".format(x)), "at": x}
             r.pop("each", None)
