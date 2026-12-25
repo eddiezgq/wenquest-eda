@@ -1,0 +1,16 @@
+# 摆放积木（E4 决定 3）：每种功能块的摆法照主控通信板 MC-COMM 抄（位置从 designs/mc-comm/design.yaml 读），这里只写怎么分块、靠哪边。
+#   edge     这一块的接插件靠哪条板边；没写的可以放在板子中间任何地方
+#   refs     这一块包括哪些件（位号照主控通信板）；没写就是这种功能块的全部
+#   channel  每路一列：头一个是端子，后面每几个件是一路，列距 pitch
+format: wqeda.tiles/1.0
+house: mc-comm
+types:
+  dc_input: [{edge: left, refs: [J90, F90, D90, D91]}, {refs: [C90, C91]}]
+  buck: [{}]
+  ldo: [{}]
+  mcu_core: [{refs: [U10, C40, C41, C42, C43, C44, C45, C46, R30, Y1, C47, C48]}, {refs: [TP1, TP2, TP3, TP4, TP5]}]
+  can: [{edge: right}]
+  rs485: [{edge: right}]
+  dio_in24: [{edge: top, channel: {parts: 5, pitch: -4.2}}]
+  dio_out_low: [{edge: bottom, channel: {parts: 4, pitch: 4.2}}]
+terminal_pitch_mm: 3.5

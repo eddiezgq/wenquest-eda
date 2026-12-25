@@ -747,6 +747,14 @@ def add_test_points(board, tps, load_fp, clearance, outline, keepouts=(), pitch=
                     return False
             return True
 
+        own = {L: [g for g, n, z in cu[L] if n == net and not z] for L in lays}
+        holes = [(mm(t.GetPosition().x), mm(t.GetPosition().y)) for t in board.GetTracks()
+                 if t.GetClass() == "PCB_VIA" and t.GetNetname() == net]
+
+        def sliver(geom, L, _own=own):
+            """和自己网络的铜差一点没碰上：只剩一条细缝，板厂做不出（工艺检查 F2）"""
+            return any(0 < g.distance(geom) < SAME_NET_GAP for g in _own[L])
+
         mine = [g for g, n, _z in cu[pcbnew.F_Cu] if n == net]
         if not mine:
             failed.append(ref)
@@ -788,6 +796,9 @@ def add_test_points(board, tps, load_fp, clearance, outline, keepouts=(), pitch=
                             avoid is not None and avoid.distance(v) < avoid_mm):
                         continue
                     if not all(free(v.buffer(via[0] / 2), L, 0.0) for L in lays):
+                        continue
+                    if any(math.hypot(vx - a, vy - b) < via[0] + SAME_NET_GAP for a, b in holes) or any(
+                            sliver(v.buffer(via[0] / 2), L) for L in lays) or sliver(t.buffer(0.5), pcbnew.B_Cu):
                         continue
                     leg = LineString([(tx, ty), (vx, vy)]).buffer(width / 2)
                     if not free(leg, pcbnew.B_Cu, 0.0):

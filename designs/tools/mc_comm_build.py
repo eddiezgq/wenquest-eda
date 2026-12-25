@@ -21,8 +21,8 @@ import ctrl_ls_build as C  # noqa: E402
 import mc_comm as D  # noqa: E402
 import stable  # noqa: E402
 
-NAME = "mc-comm"
 PROJ = os.path.dirname(os.path.abspath(D.DESIGN_PATH))
+NAME = os.path.basename(PROJ)  # 工程名跟着文件夹；仓库里的就是 mc-comm
 C.D, C.NAME, C.PROJ, C.DATE, C.STAGE = D, NAME, PROJ, "2026-12-25", "E3 主控通信板"
 C.KDIR, C.OUT, C.TMP = (os.path.join(PROJ, n) for n in ("kicad", "out", ".route"))
 B.KDIR, B.NAME, B.PROJ = C.KDIR, NAME, PROJ
@@ -37,6 +37,7 @@ def route(jar, passes):
     from wqeda.gen import board as gb
     from wqeda.gen import route_fit as RF
     gb.FPDIR = C.FPDIR
+    os.makedirs(C.KDIR, exist_ok=True)
     title = {"title": D.TITLE, "company": COMPANY, "rev": "示例 A", "date": C.DATE}
     ict = {q["ref"] for q in ict_parts()}  # 底面测试点布完线再放
     x = {**D.X, "parts": [q for q in D.X["parts"] if q["ref"] not in ict]}
@@ -50,14 +51,62 @@ def route(jar, passes):
     lays = {n: q.get("layers") or ["F.Cu", "In2.Cu", "B.Cu"] for q in D.X["net_classes"] for n in q["nets"]}
     print("补线：", RF.finish(board, class_of, clearance, lambda n: width.get(n, 0.25),
                              lambda n: lays.get(n, ["F.Cu", "In2.Cu", "B.Cu"])))
-    print("用不上的线头：", RF.drop_dangling(board))
+    poured = {"GND", *(q[0] for q in D.X["pours"])}  # 这几个网络靠铺铜连
+
+    def left():
+        return [n for n in sorted(D.nets()) if n not in poured and len(RF._pieces(board, n)) > 1]
+
+    mended = ()
+    if left():
+        print("还没连上：", left())
+        RF.finish(board, class_of, clearance, lambda n: width.get(n, 0.25), lambda n: lays.get(n, ["F.Cu", "In2.Cu", "B.Cu"]),
+                  skip=poured)
+        w_, h_ = D.X["board_mm"]
+        area = box(gb.ORIGIN[0], gb.ORIGIN[1], gb.ORIGIN[0] + w_, gb.ORIGIN[1] + h_)
+        zones = [(RF._poly(z.Outline()), set(z.GetLayerSet().CuStack())) for z in board.Zones() if z.GetNetname() != "GND"]
+        got = RF.preroute(board, left(), class_of, clearance, lambda n: width.get(n, 0.25),
+                          lambda n: lays.get(n, ["F.Cu", "In2.Cu", "B.Cu"]), area, zones)
+        mended = got[2]
+        print("按网格找路补上：", got[0], "；还差：", left() or "无")
+    print("用不上的线头：", RF.drop_dangling(board, keep=mended))
     print("差一点点的线收细：", RF.shrink_close(board, clearance))
     print("同网络细缝补上：", RF.close_slivers(board))
     testpoints(board, box, gb, RF, clearance)
+    print("测试点的线留下的细缝补上：", RF.close_slivers(board))
     board.BuildConnectivity()
     gb.fill_zones(board)
     C.pcbnew().SaveBoard(PCB, board)
     print("编号按内容重发：", stable.renumber(PCB))
+
+
+def copy_board(src):
+    """块和摆放都照现有板子抄的（autoboard 的 copy）：布好的线也照抄，只换标注。网表有一处不一样就不许抄"""
+    from wqeda.gen import board as gb
+    m = C.pcbnew()
+    board = m.LoadBoard(src)
+    fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    bad = []
+    for p in D.PARTS:
+        fp = fps.get(p["ref"])
+        if fp is None or fp.GetFPID().GetUniStringLibItemName() != p["fp"].split(":")[1]:
+            bad.append(p["ref"])
+            continue
+        fp.SetValue(p["value"])
+        for pad in fp.Pads():
+            want = p["pins"].get(pad.GetNumber())
+            if want and want not in D.NC_NETS and pad.GetNetname() != want:
+                bad.append("{}.{}".format(p["ref"], pad.GetNumber()))
+    extra = [r for r in fps if r[0] != "H" and r not in {p["ref"] for p in D.PARTS}]
+    if bad or extra:
+        raise SystemExit("和现有板子对不上，不能照抄布线：{}".format(bad + extra))
+    tb = board.GetTitleBlock()
+    tb.SetTitle(D.TITLE)
+    tb.SetCompany(COMPANY)
+    tb.SetDate(C.DATE)
+    os.makedirs(C.KDIR, exist_ok=True)
+    gb.fill_zones(board)
+    m.SaveBoard(PCB, board)
+    print("布线照抄 {}：{} 个件逐脚一致".format(os.path.basename(src), len(D.PARTS)))
 
 
 def ict_parts():
@@ -82,11 +131,37 @@ def testpoints(board, box, gb, RF, clearance):
     todo = [(p["ref"], p["pins"]["1"], p["fp"]) for p in ict_parts()]
     ox, oy = gb.ORIGIN
     w, h = D.X["board_mm"]
-    placed, failed = RF.add_test_points(board, todo, gb.load_fp, clearance, box(ox, oy, ox + w, oy + h), [])
+    area = box(ox, oy, ox + w, oy + h)
+    placed, failed = RF.add_test_points(board, todo, gb.load_fp, clearance, area, [])
+    for wider in ({}, {"pour_ok": True}):  # 板子挤时找远一点；再不行可以放进别的低压网络的铺铜里
+        if failed:
+            more, failed = RF.add_test_points(board, [t for t in todo if t[0] in failed], gb.load_fp, clearance, area, [],
+                                              reach=30.0, tries=120, **wider)
+            placed.update(more)
     print("测试点：放好 {} 个；放不下：{}".format(len(placed), failed or "无"))
+    if failed and os.environ.get("WQ_MC_DESIGN"):  # 自主设计的板子：放不下的从单子里去掉，剩下的重新编号，覆盖率由检查判
+        placed = _drop(board, todo, placed, set(failed))
     place = {r: v for r, v in D.X["placement"].items() if r not in {t[0] for t in todo}}
     place.update({r: (round(x - ox, 2), round(y - oy, 2), 0, "B") for r, (x, y) in placed.items()})
     PM.write(D.DESIGN_PATH, place)
+
+
+def _drop(board, todo, placed, failed):
+    """放不下的测试点从设计描述里去掉；剩下的位号按新单子重排，板上的一起改"""
+    import yaml
+    with open(D.DESIGN_PATH, encoding="utf-8") as f:
+        head, doc = f.readline(), yaml.safe_load(f)
+    keep = [t for t in todo if t[0] not in failed]
+    rule = doc["circuit"]["ict_test_points"]
+    rule["nets"] = sorted(t[1] for t in keep)
+    new = {t[0]: "TP{}".format(rule["ref_start"] + rule["nets"].index(t[1])) for t in keep}
+    for fp in list(board.GetFootprints()):
+        if fp.GetReference() in new:
+            fp.SetReference(new[fp.GetReference()])
+    with open(D.DESIGN_PATH, "w", encoding="utf-8") as f:
+        f.write(head)
+        yaml.safe_dump(doc, f, allow_unicode=True, sort_keys=False, width=200)
+    return {new[r]: v for r, v in placed.items()}
 
 
 def dump(name, data):
@@ -119,11 +194,15 @@ def main():
     ap.add_argument("--route", action="store_true")
     ap.add_argument("--refill", action="store_true", help="铺铜重新填（刚布完线时自动带上）")
     ap.add_argument("--passes", type=int, default=40)
+    ap.add_argument("--copy", help="照抄这块布好线的板子，只换标注")
     a = ap.parse_args()
-    if not a.route:
+    if a.copy:
+        copy_board(a.copy)
+    elif not a.route:
         return export(a.refill)
     jar = os.environ.get("FREEROUTING_JAR") or os.path.join(HERE, "freerouting-1.9.0.jar")
-    route(jar, a.passes)
+    if not a.copy:
+        route(jar, a.passes)
     # 导出和检查换一个新进程：KiCad 的工程设置在同一进程里会沿用布线前读到的旧值
     # 第二遍不重填：KiCad 存过板子以后工程文件要再写一次才稳定
     me = [sys.executable, os.path.abspath(__file__)]

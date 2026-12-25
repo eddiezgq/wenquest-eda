@@ -40,6 +40,10 @@ def used():
                 lib, name = ident.split(":", 1)
                 if lib != "wq":
                     box.setdefault(lib, set()).add(name)
+    for n in range(2, 17):  # 端子 2–16 位都备着：自主设计（E4）的输入输出路数由需求定
+        syms.setdefault("Connector", set()).add("Screw_Terminal_01x{:02d}".format(n))
+        fps.setdefault("TerminalBlock_Phoenix", set()).add(
+            "TerminalBlock_Phoenix_PT-1,5-{0}-3.5-H_1x{0:02d}_P3.50mm_Horizontal".format(n))
     lib, name = HOLE_FP.split(":")
     fps.setdefault(lib, set()).add(name)
     return syms, fps

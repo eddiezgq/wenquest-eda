@@ -41,15 +41,15 @@
  "files": {
   "bom.csv": "d34c3bd662224195",
   "drc.json": "b5169996930f4c00",
-  "gerber.zip": "72c9c166e6e42762",
-  "kicad-project.zip": "a8c251322b5f1c96",
+  "gerber.zip": "1bd3a69eb5a94d13",
+  "kicad-project.zip": "fe768103183b02b5",
   "netcheck.json": "fd20919ebf6d009c",
-  "pcb/B_Cu.svg": "6ba455bc98373b43",
+  "pcb/B_Cu.svg": "1566b07f08df8712",
   "pcb/B_Silk.svg": "3ea38d4559a6b1c9",
-  "pcb/F_Cu.svg": "5d47a227fbe4dc9e",
+  "pcb/F_Cu.svg": "130a0866fea1c690",
   "pcb/F_Silk.svg": "dd9e3d3b3ce20a6d",
-  "pcb/In1_Cu.svg": "cd098d8ceb567d5a",
-  "pcb/In2_Cu.svg": "c43ea8276650b85b",
+  "pcb/In1_Cu.svg": "be2ebe5d89fdc694",
+  "pcb/In2_Cu.svg": "9e0c2a39a186d21d",
   "pos.csv": "2b202874d02bd76d",
   "schematic/mc-comm-1 24 V 输入与电源.svg": "8f07ee9553fac57d",
   "schematic/mc-comm-2 主控与烧录口.svg": "60cc3db574ebed8b",
@@ -1707,8 +1707,8 @@
  "stage": "E3 主控通信板",
  "stats": {
   "parts": 173,
-  "track_mm": 1855.0,
-  "tracks": 920,
+  "track_mm": 1920.2,
+  "tracks": 1082,
   "vias": 179
  },
  "tool": "KiCad 9.0.9"
