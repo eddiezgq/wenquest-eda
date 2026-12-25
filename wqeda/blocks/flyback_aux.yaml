@@ -1,0 +1,41 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: flyback_aux
+name: 反激辅助电源
+name_en: Flyback auxiliary supply
+summary: 反激辅助电源：母线出 24 V、15 V、5 V，再线性稳压出 3.3 V。
+ports:
+  VBUS: {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  '+24V': {kind: power, dir: out}
+  '+15V': {kind: power, dir: out}
+  '+5V': {kind: power, dir: out}
+  '+3V3': {kind: power, dir: out}
+params:
+  ic: {type: string, is_part: true, note: 反激控制器型号}
+  out_diode: {type: string, is_part: true, note: 输出整流管型号}
+  core: {type: string, is_part: true, note: 变压器磁芯型号}
+  outputs: {type: list, note: '每路输出 {name, v, i}'}
+  eta: {type: number, min: 0, max: 1, note: 效率}
+  v_or: {type: number, unit: V, min: 0, note: 反射电压}
+  f_sw: {type: number, unit: Hz, min: 0, note: 开关频率}
+  vf_out: {type: number, unit: V, min: 0, note: 整流管压降}
+  v_clamp: {type: number, unit: V, min: 0, note: 钳位电压}
+  clamp_ratio_min: {type: number, min: 1, note: 钳位电压 ÷ 反射电压的下限}
+  ilim_margin: {type: number, min: 0, note: 限流余量}
+  ku: {type: number, min: 0, max: 1, note: 窗口利用系数}
+  llk_ratio: {type: number, min: 0, max: 1, note: 漏感 ÷ 初级电感}
+spec: [bus_voltage_v, vin_min_vac, line_tolerance, magnetics]
+envelope:
+  near:
+  - 初级开关回路、钳位回路小
+  - 线路检测电阻离芯片 10 mm 以内（规格书 p.21）
+provides: {calculator: true, generator: flyback_aux, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: '24 V 整流管：阴极接输出', parts: D, nets: ['+24V', FLY_24], polar: true}
+- {kind: between, name: '15 V 整流管：阴极接输出', parts: D, nets: ['+15V', FLY_15], polar: true}
+- {kind: between, name: '5 V 整流管：阴极接输出', parts: D, nets: ['+5V', FLY_5], polar: true}
+- {kind: between, name: 钳位二极管：阳极接漏极, parts: D, nets: [CLAMP, FLY_D], polar: true}
+- {kind: between, name: 钳位电容, parts: C, nets: [VBUS, CLAMP]}
+- {kind: between, name: '24 V 输出电容', parts: C, nets: ['+24V', GND]}
+- {kind: between, name: 反馈下臂, parts: R, nets: [FB_REF, GND]}

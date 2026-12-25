@@ -1,8 +1,9 @@
 # 反激控制器（集成 725 V 开关管，eSOP-12B）。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: false（判定显示“待核对”，不算通过）。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: TOP266KG
 maker: Power Integrations
+category: power_ic
 datasheet:
   title: TOP264-271 TOPSwitch-JX Family, Integrated Off-Line Switcher with EcoSmart Technology
   revision: Rev. E 08/12

@@ -1,0 +1,35 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: gate_drive
+name: 栅极驱动与自举
+name_en: Gate drive and bootstrap
+summary: 每相一片半桥驱动，栅极串电阻，上管靠自举供电。
+ports:
+  '+12V': {kind: power, dir: in, note: 驱动供电}
+  GND: {kind: ground, dir: passive}
+  'PWM_{}H': {kind: signal, dir: in, each: phases, note: 上管 PWM}
+  'PWM_{}L': {kind: signal, dir: in, each: phases, note: 下管 PWM}
+  'GH_{}': {kind: signal, dir: out, each: phases, note: 上管栅极}
+  'GL_{}': {kind: signal, dir: out, each: phases, note: 下管栅极}
+  'SW_{}': {kind: power_stage, dir: in, each: phases, note: 上管驱动的参考点}
+params:
+  RG_OHM: {type: number, unit: Ω, min: 0, note: 栅极电阻}
+  VDRV: {type: number, unit: V, min: 0, note: 驱动电压}
+  driver: {type: string, is_part: true, note: 驱动芯片型号}
+  d_boot: {type: string, note: 自举二极管，耐压 电流}
+  c_boot: {type: string, note: 自举电容，容量/耐压}
+  c_vcc: {type: string, note: 供电去耦，容量/耐压}
+spec: [bus_voltage_v]
+envelope:
+  near:
+  - 驱动芯片靠近它驱动的管子
+  - 自举电容紧靠驱动芯片
+provides: {calculator: true, generator: phase_legs, sim: gate, layout_rules: [near]}
+wiring:
+- {kind: between, name: 上管栅极电阻：驱动高边输出 → 上管栅极, parts: R, nets: ['HO_{}', 'GH_{}'], each: phases}
+- {kind: between, name: 下管栅极电阻：驱动低边输出 → 下管栅极, parts: R, nets: ['LO_{}', 'GL_{}'], each: phases}
+- {kind: between, name: 自举电容, parts: C, nets: ['VB_{}', 'VS_{}'], each: phases}
+- {kind: between, name: 自举二极管：阳极接驱动供电、阴极接浮动电源, parts: D, nets: ['VB_{}', '+12V'], each: phases, polar: true}
+- {kind: between, name: 驱动参考点从半桥中点单独引出, parts: NT, nets: ['SW_{}', 'VS_{}'], each: phases}
+- {kind: pin, name: 驱动高边输入接上管 PWM, param: driver, pin: '2', net: 'PWM_{}H', each: phases}
+- {kind: pin, name: 驱动低边输入接下管 PWM, param: driver, pin: '3', net: 'PWM_{}L', each: phases}

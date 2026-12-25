@@ -1,7 +1,8 @@
 # 面板口数字隔离（平缝机控制器 CTRL-LS，第 159 轮 159d2）。数值摘自 ADI 官网规格书，网页工具读出文字录入，未逐页对照原图：checked: false。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: ADUM1201ARZ-RL7
 maker: Analog Devices
+category: isolator
 datasheet:
   title: ADuM1200/ADuM1201 Dual-Channel Digital Isolators
   revision: Rev. L, 3/2025

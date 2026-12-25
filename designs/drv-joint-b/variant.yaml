@@ -1,6 +1,6 @@
-# 关节伺服驱动板 DRV-JOINT B 版：A 版设计描述上的改动清单（问渠电子 wqeda.variant/1；第 102 轮由 drv_joint.py 的 B 版补丁迁来）
+# 关节伺服驱动板 DRV-JOINT B 版：A 版设计描述上的改动清单（问渠电子 wqeda.variant/1.0；第 102 轮由 drv_joint.py 的 B 版补丁迁来）
 # 放上编码器接口芯片 WQ-ENCIF（第 92 轮设计，未流片）；第 110 轮加抱闸驱动（U16、Q7、D5、J6）；第 114 轮加线圈电流采样（R39、R40、C63 → PB0）。设计对照，不投产。“A→B 改了什么”由这里自动列出。
-format: wqeda.variant/1
+format: wqeda.variant/1.0
 base: ../drv-joint/design.yaml
 rev: B
 title: 关节伺服驱动板 DRV-JOINT B 版（放上编码器接口芯片 WQ-ENCIF、加抱闸驱动；设计对照，不投产）

@@ -1,8 +1,9 @@
 # 半桥栅极驱动。数值摘自厂家规格书（International Rectifier，现属 Infineon）的副本；checked: false = 待核对。
 # 第 104 轮时官方网址打不开；第 111 轮用的是 CERN 网站存的同一份规格书（Data Sheet No. PD60043 Rev.O）。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: IR2101S
 maker: International Rectifier (Infineon)
+category: gate_driver
 datasheet:
   title: IR2101(S)/IR2102(S) & (PbF) High and Low Side Driver, Data Sheet No. PD60043
   revision: Rev.O

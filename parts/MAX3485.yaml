@@ -1,7 +1,8 @@
 # RS-485 收发器 MAX3485。数值摘自厂家规格书；checked: false = 待核对。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: MAX3485
 maker: Analog Devices (Maxim)
+category: transceiver
 datasheet:
   title: MAX3483–MAX3491
   revision: 19-0333 Rev 2, 2024-05

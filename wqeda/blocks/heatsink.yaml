@@ -1,0 +1,17 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: heatsink
+name: 散热器
+name_en: Heatsink
+summary: 整流桥、升压管、升压二极管、功率模块共用的散热器，只算热阻，没有电气器件。
+ports: {}
+params:
+  r_cs: {type: number, unit: K/W, min: 0, note: 导热垫热阻}
+  r_sa_selected: {type: number, unit: K/W, min: 0, note: 选定散热器的热阻}
+  heatsink: {type: string, is_part: true, note: 散热器型号}
+spec: [ambient_c, tj_margin_c, tc_ipm_max_c]
+envelope:
+  near:
+  - 发热器件排在散热器一侧
+provides: {calculator: true, generator: null, sim: null, layout_rules: []}
+wiring: []

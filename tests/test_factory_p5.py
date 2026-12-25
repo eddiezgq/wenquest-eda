@@ -50,7 +50,7 @@ def test_assembly_checks_two_factories(cap, eco):
     assert st["P1"]["status"] == "fail" and st["P1"]["value"] == "100 × 70"
     assert st["P2"]["status"] == "fail" and [a[2] for a in st["P2"]["at"]] == ["U10"]
     assert st["P3"]["status"] == "fail" and st["P3"]["value"] == pytest.approx(0.3, abs=0.01)
-    empty = {"format": "wqeda.capability/1", "factory": "x", "pcb": {}}
+    empty = {"format": "wqeda.capability/1.0", "factory": "x", "pcb": {}}
     assert {r["status"] for r in assembly.run(b, empty)} == {"unknown"}
 
 

@@ -173,7 +173,7 @@ def test_missing_data_is_unknown_not_pass(board, cap, xa):
     x = dict(xa, stackup={})
     assert process.c1_current(board, x)["status"] == "unknown"
     assert process.f7_polarity(board, None)["status"] == "unknown"
-    empty = {"format": "wqeda.capability/1", "factory": "x", "pcb": {}}
+    empty = {"format": "wqeda.capability/1.0", "factory": "x", "pcb": {}}
     assert {r["status"] for r in process.run(board, empty, xa)[:2]} == {"unknown"}
 
 

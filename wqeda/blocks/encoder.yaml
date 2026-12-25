@@ -1,0 +1,30 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: encoder
+name: 编码器接口
+name_en: Encoder interface
+summary: 增量编码器 A/B/Z 接口，每路一级 RC 滤波。
+ports:
+  '+5V': {kind: power, dir: in, note: 编码器供电}
+  GND: {kind: ground, dir: passive}
+  ENC_A_F: {kind: signal, dir: out}
+  ENC_B_F: {kind: signal, dir: out}
+  ENC_Z_F: {kind: signal, dir: out}
+params:
+  ENC_R_OHM: {type: number, unit: Ω, min: 0, note: 滤波电阻}
+  ENC_C_PF: {type: number, unit: pF, min: 0, note: 滤波电容}
+  lines: {type: integer, min: 1, note: 编码器线数}
+  rpm_max: {type: number, unit: r/min, min: 0, note: 最高转速}
+  fc_margin: {type: number, min: 0, note: 截止频率 ÷ 脉冲频率的最小余量}
+spec: []
+envelope:
+  near:
+  - 滤波电容靠近主控引脚
+provides: {calculator: true, generator: encoder, sim: encoder, layout_rules: []}
+wiring:
+- {kind: between, name: A 相滤波电阻, parts: R, nets: [ENC_A, ENC_A_F]}
+- {kind: between, name: B 相滤波电阻, parts: R, nets: [ENC_B, ENC_B_F]}
+- {kind: between, name: Z 相滤波电阻, parts: R, nets: [ENC_Z, ENC_Z_F]}
+- {kind: between, name: A 相滤波电容, parts: C, nets: [ENC_A_F, GND]}
+- {kind: between, name: B 相滤波电容, parts: C, nets: [ENC_B_F, GND]}
+- {kind: between, name: Z 相滤波电容, parts: C, nets: [ENC_Z_F, GND]}

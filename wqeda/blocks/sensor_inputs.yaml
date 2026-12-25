@@ -1,0 +1,37 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: sensor_inputs
+name: 编码器、霍尔与脚踏输入
+name_en: 'Encoder, Hall and pedal inputs'
+summary: 编码器、霍尔、脚踏板输入：上拉、滤波、施密特整形。
+ports:
+  '+5V': {kind: power, dir: in, note: 传感器供电}
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  PEDAL: {kind: signal, dir: out, note: 脚踏板分压，进 ADC}
+  ENC_A_F: {kind: signal, dir: out}
+  ENC_B_F: {kind: signal, dir: out}
+  ENC_Z_F: {kind: signal, dir: out}
+  HALL_U_F: {kind: signal, dir: out}
+  HALL_V_F: {kind: signal, dir: out}
+  HALL_W_F: {kind: signal, dir: out}
+params:
+  r_pullup: {type: number, unit: Ω, min: 0, note: 上拉电阻}
+  r_filter: {type: number, unit: Ω, min: 0, note: 滤波电阻}
+  c_filter: {type: number, unit: F, min: 0, note: 滤波电容}
+  encoder_lines: {type: integer, min: 1, note: 编码器线数}
+  fc_margin: {type: number, min: 0, note: 截止频率余量}
+  pedal_v_max: {type: number, unit: V, min: 0, note: 脚踏板最高输出}
+spec: [speed_max_rpm]
+envelope:
+  near:
+  - 滤波电容靠近整形芯片
+provides: {calculator: true, generator: sensor_inputs, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: ENC_A 滤波电阻, parts: R, nets: [ENC_A, ENC_A_RC]}
+- {kind: between, name: ENC_B 滤波电阻, parts: R, nets: [ENC_B, ENC_B_RC]}
+- {kind: between, name: ENC_Z 滤波电阻, parts: R, nets: [ENC_Z, ENC_Z_RC]}
+- {kind: between, name: HALL_U 滤波电阻, parts: R, nets: [HALL_U, HALL_U_RC]}
+- {kind: between, name: HALL_V 滤波电阻, parts: R, nets: [HALL_V, HALL_V_RC]}
+- {kind: between, name: HALL_W 滤波电阻, parts: R, nets: [HALL_W, HALL_W_RC]}
+- {kind: between, name: 脚踏板分压下臂, parts: R, nets: [PEDAL, GND]}

@@ -1,0 +1,23 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: ssi_rs485
+name: 绝对值编码器 SSI（RS-485）
+name_en: SSI encoder (RS-485)
+summary: 绝对值编码器的 SSI 接口：一片 RS-485 发时钟，一片收数据。
+ports:
+  '+3V3': {kind: power, dir: in}
+  '+5V': {kind: power, dir: in, note: 编码器供电}
+  GND: {kind: ground, dir: passive}
+  SSI_CLK: {kind: signal, dir: in}
+  SSI_DATA: {kind: signal, dir: out}
+params:
+  xcvr: {type: string, is_part: true, note: 收发器型号}
+  r_term: {type: number, unit: Ω, min: 0, note: 终端电阻}
+  z_cable: {type: number, unit: Ω, min: 0, note: 电缆特性阻抗}
+spec: []
+envelope:
+  near:
+  - 终端电阻靠近接插件
+provides: {calculator: true, generator: ssi_rs485, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: 数据线终端电阻, parts: R, nets: [SSID_P, SSID_N]}

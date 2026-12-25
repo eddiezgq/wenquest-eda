@@ -1,0 +1,35 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: ac_input
+name: 交流输入、电磁兼容与浪涌
+name_en: 'AC input, EMI and inrush'
+summary: 交流进线：保险丝、压敏、X/Y 电容、共模电感、限流热敏电阻，母线充好后继电器短接热敏电阻。
+ports:
+  L_R: {kind: power_stage, dir: out, note: 限流后的相线}
+  N_C: {kind: power_stage, dir: out, note: 滤波后的零线}
+  '+15V': {kind: power, dir: in, note: 继电器线圈}
+  GND: {kind: ground, dir: passive}
+  VB_OK: {kind: signal, dir: in, note: 母线充好}
+params:
+  fuse: {type: string, is_part: true, note: 保险丝型号}
+  ntc: {type: string, is_part: true, note: 限流热敏电阻型号}
+  mov: {type: string, is_part: true, note: 压敏电阻型号}
+  x_cap: {type: string, is_part: true, note: X 电容型号}
+  relay: {type: string, is_part: true, note: 继电器型号}
+  cmc: {type: string, is_part: true, note: 共模电感型号}
+  fuse_clip: {type: string, is_part: true, note: 保险丝夹型号}
+  relay_coil_v: {type: number, unit: V, min: 0, note: 继电器线圈额定电压}
+  relay_coil_series_ohm: {type: number, unit: Ω, min: 0, required: false, note: 线圈串联电阻}
+spec: [vin_max_vac, vin_min_vac, line_tolerance, bus_voltage_v, c_bus_f, vcc_aux_v]
+envelope:
+  near:
+  - 危险电压与低压之间的距离按 safety.yaml
+provides: {calculator: true, generator: ac_input, sim: null, layout_rules: []}
+wiring:
+- {kind: between, name: 保险丝串在相线上, parts: F, nets: [L_IN, L_F]}
+- {kind: between, name: 压敏电阻在保险丝之后, parts: RV, nets: [L_F, N_IN]}
+- {kind: between, name: X 电容, parts: C, nets: [L_F, N_IN]}
+- {kind: between, name: Y 电容（相线）, parts: C, nets: [L_C, PE]}
+- {kind: between, name: Y 电容（零线）, parts: C, nets: [N_C, PE]}
+- {kind: between, name: 限流热敏电阻, parts: TH, nets: [L_C, L_R]}
+- {kind: between, name: 继电器线圈续流二极管：阴极接正端, parts: D, nets: [RLY_A, RLY_K], polar: true}

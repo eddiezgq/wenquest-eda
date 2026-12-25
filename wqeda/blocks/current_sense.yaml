@@ -1,0 +1,32 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: current_sense
+name: 相电流采样
+name_en: Phase current sensing
+summary: 相线上串采样电阻，放大后给 ADC；电阻两端用开尔文引线。
+ports:
+  '+3V3': {kind: power, dir: in}
+  GND: {kind: ground, dir: passive}
+  'SW_{}': {kind: power_stage, dir: in, each: phases, note: 半桥中点}
+  'ISNS_{}': {kind: signal, dir: out, each: phases, note: 放大后的相电流}
+params:
+  RS_MOHM: {type: number, unit: mΩ, min: 0, note: 采样电阻}
+  GAIN: {type: number, min: 0, note: 放大倍数}
+  shunt_tol: {type: string, note: 采样电阻精度}
+  amp: {type: string, is_part: true, note: 放大器型号}
+  c_aa: {type: string, unit: F, note: 抗混叠电容}
+  v_adc_fs: {type: number, unit: V, min: 0, note: ADC 满量程}
+  gbw_mhz: {type: number, unit: MHz, min: 0, note: 仿真例题里运放模型的增益带宽积}
+spec: [bus_voltage_v, phase_current_a, phase_current_peak_a]
+envelope:
+  near:
+  - 采样线从采样电阻焊盘内侧引出（开尔文）
+  - 放大器靠近采样电阻
+provides: {calculator: true, generator: phase_legs, sim: sense, layout_rules: [kelvin]}
+wiring:
+- {kind: between, name: 采样电阻串在相线上, parts: R, nets: ['SW_{}', 'MOT_{}'], each: phases}
+- {kind: between, name: 正采样线取自电源端, parts: NT, nets: ['SW_{}', 'SNSP_{}'], each: phases}
+- {kind: between, name: 负采样线取自电机端, parts: NT, nets: ['MOT_{}', 'SNSN_{}'], each: phases}
+- {kind: pin, name: 放大器负输入, param: amp, pin: '1', net: 'SNSN_{}', each: phases}
+- {kind: pin, name: 放大器正输入, param: amp, pin: '8', net: 'SNSP_{}', each: phases}
+- {kind: pin, name: 放大器输出, param: amp, pin: '5', net: 'ISNS_{}', each: phases}

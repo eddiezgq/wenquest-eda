@@ -1,7 +1,8 @@
 # 功率 MOSFET。数值摘自厂家规格书；checked: false = 待核对（录入时经网页工具读取，未逐页对照 PDF），判定显示“待核对”，不算通过。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: BSC040N08NS5
 maker: Infineon
+category: mosfet
 datasheet:
   title: BSC040N08NS5 OptiMOS 5 Power-Transistor, 80 V, Final Data Sheet
   revision: Rev. 2.2, 2020-05-15

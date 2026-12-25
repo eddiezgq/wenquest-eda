@@ -1,0 +1,46 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: pfc_boost
+name: 功率因数校正（连续导通升压）
+name_en: PFC boost (CCM)
+summary: 连续导通升压式功率因数校正，把整流后的电压升到母线电压。
+ports:
+  VRECT: {kind: power_stage, dir: in}
+  RECT_N: {kind: power_stage, dir: in}
+  L_R: {kind: signal, dir: in, note: 欠压取样}
+  N_C: {kind: signal, dir: in, note: 欠压取样}
+  '+15V': {kind: power, dir: in, note: 控制器供电}
+  GND: {kind: ground, dir: passive}
+  VBUS: {kind: power, dir: out, note: 直流母线}
+  PFC_OFF: {kind: signal, dir: in, note: 拉高关断}
+  VB_OK: {kind: signal, dir: out, note: 母线充好}
+params:
+  controller: {type: string, is_part: true, note: 校正控制器型号}
+  fet: {type: string, is_part: true, note: 开关管型号}
+  diode: {type: string, is_part: true, note: 升压二极管型号}
+  cap: {type: string, is_part: true, note: 母线电容型号}
+  core: {type: string, is_part: true, note: 电感磁芯型号}
+  n_caps: {type: integer, min: 1, note: 母线电容只数}
+  f_sw: {type: number, unit: Hz, min: 0, note: 开关频率}
+  ripple_ratio: {type: number, min: 0, max: 1, note: 电感纹波电流 ÷ 峰值电流}
+  pcl_margin: {type: number, min: 1, note: 限流余量}
+  r_shunt: {type: string, unit: Ω, note: 电流采样电阻}
+  v_holdup_min: {type: number, unit: V, min: 0, note: 掉电保持的最低母线电压}
+  r_vs_bottom: {type: string, unit: Ω, note: 母线分压下臂}
+  dv_bus_max: {type: number, unit: V, min: 0, note: 允许的母线纹波}
+  t_hold_min_s: {type: number, unit: s, min: 0, note: 要求的掉电保持时间}
+spec: [bus_voltage_v, vin_min_vac, vin_max_vac, line_tolerance, f_line_min_hz, motor_power_w, eta_motor, eta_inverter, eta_pfc, power_factor, aux_power_w, magnetics]
+envelope:
+  near:
+  - 开关管、升压二极管、母线电容围成的回路小
+  - 开关管和二极管贴散热器
+provides: {calculator: true, generator: pfc_boost, sim: pfc_boost, layout_rules: []}
+wiring:
+- {kind: between, name: 升压电感, parts: L, nets: [VRECT, SW_PFC]}
+- {kind: between, name: 升压二极管：阴极接母线, parts: D, nets: [VBUS, SW_PFC], polar: true}
+- {kind: between, name: 旁路二极管：阴极接母线, parts: D, nets: [VBUS, VRECT], polar: true}
+- {kind: between, name: 母线电容，正极接母线, parts: C, nets: [VBUS, GND], polar: true}
+- {kind: between, name: 栅极电阻, parts: R, nets: [GATE_IC, GATE_PFC]}
+- {kind: between, name: 栅源下拉, parts: R, nets: [GATE_PFC, GND]}
+- {kind: between, name: 电流采样电阻, parts: R, nets: [RECT_N, GND]}
+- {kind: between, name: 关断脚下拉, parts: R, nets: [PFC_OFF, GND]}

@@ -1,9 +1,10 @@
 # 升压开关管（600 V CoolMOS P7，TO-247）。平缝机控制器 CTRL-LS（第 159 轮）用；159b 计算后由 IPA60R180P7S 换来（FullPAK 18.7 W 导通损耗、热阻 4.85 K/W 散不掉）。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: true（判定显示“待核对”，不算通过）。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: IPW60R060P7
 maker: Infineon
+category: mosfet
 datasheet:
   title: IPW60R060P7 600V CoolMOS P7 Power Transistor, Final Data Sheet
   revision: Rev. 2.1, 2018-05-15

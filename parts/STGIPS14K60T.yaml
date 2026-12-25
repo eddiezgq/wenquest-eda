@@ -1,9 +1,10 @@
 # 智能功率模块（三相逆变，内带驱动、自举二极管、热敏电阻）。平缝机控制器 CTRL-LS（第 159 轮）。
 # 数值摘自厂家规格书；经立创转存的同一份 PDF 用网页工具读出文字录入，未逐页对照原图，checked: true（判定显示“待核对”，不算通过）。
 # 159h（2026-11-16）：逐项对照立创（或注明的转存处）同一份规格书核对，checked 改 true；核对记录见 factory/designs/ctrl-ls/order/核对表.md。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: STGIPS14K60T
 maker: STMicroelectronics
+category: ipm
 datasheet:
   title: STGIPS14K60T SLLIMM small low-loss intelligent molded module IPM, 3-phase inverter, 14 A, 600 V, Datasheet - production data
   revision: DocID018534 Rev 5, April 2015

@@ -1,8 +1,9 @@
 # 瞬态抑制二极管（600 W），电磁铁关断钳位。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: false（判定显示“待核对”，不算通过）。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: SMBJ24A
 maker: Littelfuse
+category: tvs
 datasheet:
   title: Surface Mount - 600 W > SMBJ series TVS Diodes
   revision: 'Revised: JC.07/04/25 v4'

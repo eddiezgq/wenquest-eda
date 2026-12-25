@@ -76,6 +76,7 @@ def test_variant_errors_are_reported():
     base = flat()
     var = {
         "format": design.VARIANT_FORMAT,
+        "base": "design.yaml",
         "rev": "C",
         "pin_changes": {"U99": []},
         "add_parts": [dict(base["circuit"]["parts"][0])],
@@ -85,6 +86,7 @@ def test_variant_errors_are_reported():
     # 第 110 轮（freecad-ai-parts ADR-0088）：新增铺铜
     bad = {
         "format": design.VARIANT_FORMAT,
+        "base": "design.yaml",
         "rev": "C",
         "add_pours": [
             {"net": "VBUS", "points": [[0, 0], [1, 0], [1, 1]]},
@@ -100,6 +102,7 @@ def test_variant_errors_are_reported():
     )
     ok = {
         "format": design.VARIANT_FORMAT,
+        "base": "design.yaml",
         "rev": "C",
         "add_pours": [{"net": "VBUS", "layer": "F.Cu", "points": [[0, 0], [1, 0], [1, 1]]}],
     }

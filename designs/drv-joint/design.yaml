@@ -1,7 +1,7 @@
-# 关节伺服驱动板 DRV-JOINT 的设计描述（问渠电子 wqeda.design/1；第 102 轮由 drv_joint.py 迁来，第 104 轮改成功能块单元 + 生成器）
+# 关节伺服驱动板 DRV-JOINT 的设计描述（问渠电子 wqeda.design/1.0；第 102 轮由 drv_joint.py 迁来，第 104 轮改成功能块单元 + 生成器）
 # 四层：spec 规格 → blocks 功能块 → circuit 电路 → board 板子。KiCad 工程和全部产物由 factory/designs/tools/build.py 从这里生成。
 # 改设计改这个文件，然后本机跑 build.py 重新生成再提交（CI 核对产物一致）。示例设计，未经硬件验证，不能直接投产。
-format: wqeda.design/1
+format: wqeda.design/1.0
 name: DRV-JOINT
 rev: A
 title: null
@@ -30,6 +30,8 @@ blocks:
   name_en: 48 V input and DC bus
   units:
   - type: bus_input
+    id: bus_input
+    ports: {VBUS: VBUS, GND: GND, VBUS_AUX: VBUS_AUX, VBUS_SNS: VBUS_SNS}
     params:
       C_BUS_UF: 470.0
       c_bus_v: 63
@@ -46,6 +48,8 @@ blocks:
   name_en: Auxiliary supplies
   units:
   - type: aux_supply
+    id: aux_supply
+    ports: {VBUS_AUX: VBUS_AUX, GND: GND, '+12V': '+12V', '+5V': '+5V', '+3V3': '+3V3'}
     params:
       v_out: 12.0
       f_sw_mhz: 2.1
@@ -65,6 +69,9 @@ blocks:
   name_en: Three-phase bridge
   units:
   - type: half_bridge
+    id: half_bridge
+    ports: {VBUS: VBUS, GND: GND, GH_A: GH_A, GH_B: GH_B, GH_C: GH_C, GL_A: GL_A, GL_B: GL_B, GL_C: GL_C, SW_A: SW_A,
+       SW_B: SW_B, SW_C: SW_C}
     params:
       phases: [A, B, C]
       fet: BSC040N08NS5
@@ -78,6 +85,10 @@ blocks:
   name_en: Gate drivers
   units:
   - type: gate_drive
+    id: gate_drive
+    ports: {'+12V': '+12V', GND: GND, PWM_AH: PWM_AH, PWM_BH: PWM_BH, PWM_CH: PWM_CH, PWM_AL: PWM_AL, PWM_BL: PWM_BL,
+       PWM_CL: PWM_CL, GH_A: GH_A, GH_B: GH_B, GH_C: GH_C, GL_A: GL_A, GL_B: GL_B, GL_C: GL_C, SW_A: SW_A,
+       SW_B: SW_B, SW_C: SW_C}
     params:
       RG_OHM: 10.0
       VDRV: 12.0
@@ -91,6 +102,8 @@ blocks:
   name_en: Phase current sensing
   units:
   - type: current_sense
+    id: current_sense
+    ports: {'+3V3': '+3V3', GND: GND, SW_A: SW_A, SW_B: SW_B, SW_C: SW_C, ISNS_A: ISNS_A, ISNS_B: ISNS_B, ISNS_C: ISNS_C}
     params:
       RS_MOHM: 2.0
       GAIN: 20.0
@@ -107,6 +120,11 @@ blocks:
   name_en: MCU and programming
   units:
   - type: mcu_core
+    id: mcu_core
+    ports: {'+3V3': '+3V3', GND: GND, OSC_IN: OSC_IN, OSC_OUT: OSC_OUT, NRST: NRST, ISNS_A: ISNS_A, ISNS_B: ISNS_B,
+       ISNS_C: ISNS_C, VBUS_SNS: VBUS_SNS, ENC_A_F: ENC_A_F, ENC_B_F: ENC_B_F, ENC_Z_F: ENC_Z_F, PWM_AL: PWM_AL,
+       PWM_BL: PWM_BL, PWM_CL: PWM_CL, PWM_AH: PWM_AH, PWM_BH: PWM_BH, PWM_CH: PWM_CH, CAN_RXD: CAN_RXD,
+       CAN_TXD: CAN_TXD, SWDIO: SWDIO, SWCLK: SWCLK, SSI_CLK: SSI_CLK, SSI_DATA: SSI_DATA, BOOT0: BOOT0}
     params:
       mcu: STM32G431CBT6
       mcu_note: 电机控制 MCU（示例选型）：TIM1 三相互补 PWM、ADC 采三相电流与母线、TIM3 编码器、SPI1 读 SSI、FDCAN1
@@ -152,6 +170,8 @@ blocks:
   name_en: Encoder and CAN
   units:
   - type: encoder
+    id: encoder
+    ports: {'+5V': '+5V', GND: GND, ENC_A_F: ENC_A_F, ENC_B_F: ENC_B_F, ENC_Z_F: ENC_Z_F}
     params:
       ENC_R_OHM: 1000.0
       ENC_C_PF: 220.0
@@ -159,11 +179,15 @@ blocks:
       rpm_max: 6000
       fc_margin: 2.0
   - type: ssi_rs485
+    id: ssi_rs485
+    ports: {'+3V3': '+3V3', '+5V': '+5V', GND: GND, SSI_CLK: SSI_CLK, SSI_DATA: SSI_DATA}
     params:
       xcvr: MAX3485
       r_term: 120
       z_cable: 120
   - type: can
+    id: can
+    ports: {'+5V': '+5V', '+3V3': '+3V3', GND: GND, CAN_TXD: CAN_TXD, CAN_RXD: CAN_RXD}
     params:
       xcvr: MCP2562-E/SN
       r_term: 120

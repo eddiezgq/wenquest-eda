@@ -1,7 +1,8 @@
 # 电流采样放大器 INA240A1。数值摘自厂家规格书（TI 官方日文版，对应英文 SBOS662C）；checked: false = 待核对。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: INA240A1D
 maker: Texas Instruments
+category: amplifier
 datasheet:
   title: INA240 (JAJSCL0C, TI 官方日文版，对应 SBOS662C)
   revision: Rev. C, 2021-12

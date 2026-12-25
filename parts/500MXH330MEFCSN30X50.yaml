@@ -1,8 +1,9 @@
 # 母线电容（330 µF 500 V，卡扣式铝电解）。平缝机控制器 CTRL-LS（第 159 轮）用。
 # 数值摘自厂家规格书：立创转存的同一份 PDF，用网页里的 PDF 阅读器读出文字录入（2026-11-11），未逐页对照原图，checked: false（判定显示“待核对”，不算通过）。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: 500MXH330MEFCSN30X50
 maker: Rubycon
+category: capacitor
 datasheet:
   title: Rubycon MXH series SNAP-IN aluminum electrolytic capacitors
   revision: catalog page 115-116 (no revision printed)

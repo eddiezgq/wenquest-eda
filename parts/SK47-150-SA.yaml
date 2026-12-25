@@ -2,9 +2,10 @@
 # 整流桥、升压管、升压二极管、功率模块一排装在板子上边，贴在散热器基板上（基板 10 mm 厚）。
 # 热阻 0.53 K/W：厂家网站的产品页要过人机验证、本会话打不开，数取自 Conrad 商品页（厂家货号 10020505）转引的厂家数据；
 # 厂家曲线原图没对照，checked: false（判定显示“待核对”，不算通过）。打样时按调试步骤书满载测散热器温升，实测热阻写回这里。
-format: wqeda.part/1
+format: wqeda.part/1.0
 part: SK47-150-SA
 maker: Fischer Elektronik
+category: heatsink
 datasheet:
   title: SK 47 150 SA standard extruded heatsink（Conrad 商品页 188824 转引厂家数据）
   revision: (product page, checked 2026-11-16)
