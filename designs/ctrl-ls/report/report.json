@@ -1,6 +1,5 @@
 {
  "board_file": "kicad/ctrl-ls.kicad_pcb",
- "calc_link": "../calc/calc.html",
  "count": {
   "fail": 0,
   "pass": 72,

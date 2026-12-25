@@ -88,3 +88,10 @@ def test_ict_test_points_on_bottom_and_t1_pass():
         rep = json.load(f)
     t1 = next(r for r in rep["process"] if r["key"] == "T1")
     assert t1["status"] == "pass" and t1["value"] >= doc["board"]["rules"]["ict_coverage_min"]
+
+
+def test_both_copies_of_the_calc_book_are_the_same():
+    """数字工厂的页面打开 report/calc.html；和 calc/ 里那份必须是同一次写出来的"""
+    for f in ("calc.html", "calc.md"):
+        a, b = (open(os.path.join(P, d, f), encoding="utf-8").read() for d in ("calc", "report"))
+        assert a == b, "重新运行 sh designs/tools/reports.sh"
