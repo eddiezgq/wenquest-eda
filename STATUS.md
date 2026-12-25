@@ -19,7 +19,7 @@
 ## 卡点：无
 
 ## 跨仓库需求
-- → WenQuest：第 207 轮已改成 1.0.0 的只读拷贝（`eda.lock`）。改引擎、改板子数值都到本仓库，再在那边 `python3 tools/eda_sync.py fetch <提交号>`。
+- → WenQuest：第 208 轮已改成 1.0.0 的只读拷贝（`eda.lock`）。改引擎、改板子数值都到本仓库，再在那边 `python3 tools/eda_sync.py fetch <提交号>`。
 
 ## 待议
 - 大电流检查看不出铺铜的细脖子；板温判定没带“数据待核对”（E3 或 E6 处理）。
