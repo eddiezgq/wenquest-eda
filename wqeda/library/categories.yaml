@@ -11,12 +11,12 @@ mosfet:
   rds_on_max_hot: {name: 导通电阻（高温，最大）, unit: Ω, lo: 1.0e-4, hi: 200}
   rth_jc: {name: 结到壳热阻, unit: K/W, lo: 0.05, hi: 50}
   rth_jc_bottom: {name: 结到底面热阻, unit: K/W, lo: 0.05, hi: 50}
-  qg: {name: 总栅极电荷, unit: C, lo: 1.0e-10, hi: 2.0e-6}
-  qsw: {name: 开关电荷, unit: C, lo: 1.0e-11, hi: 1.0e-6}
+  qg: {name: 总栅极电荷（典型）, unit: C, lo: 1.0e-10, hi: 2.0e-6}
+  qsw: {name: 开关电荷（典型）, unit: C, lo: 1.0e-11, hi: 1.0e-6}
 diode:
   vrrm: {name: 反向重复峰值耐压, unit: V, lo: 10, hi: 5000, key: true}
   vf_max: {name: 正向压降（最大）, unit: V, lo: 0.1, hi: 5, key: true}
-  if_av: {name: 平均正向电流, unit: A, lo: 0.01, hi: 200, key: [if_av, if_135c]}
+  if_av: {name: 正向电流（平均或连续，条件里写清是哪种）, unit: A, lo: 0.01, hi: 200, key: [if_av, if_135c]}
   if_135c: {name: 正向电流（壳温 135 ℃）, unit: A, lo: 0.01, hi: 200}
   ifsm: {name: 浪涌电流, unit: A, lo: 0.1, hi: 5000}
   tj_max: {name: 最高结温, unit: ℃, lo: 100, hi: 200}
