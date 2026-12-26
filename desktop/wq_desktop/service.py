@@ -17,10 +17,15 @@ MAX_BODY = 2_000_000
 STATIC = {"/": ("panel.html", "text/html; charset=utf-8")}
 
 
+OPEN = ("/api/state", "/api/licence", "/api/update")  # 没授权码也能调的
+
+
 def routes(core):
     """{路径: 函数(请求 JSON) → 结果}"""
     return {
         "/api/state": lambda q: core.state(),
+        "/api/licence": lambda q: core.licence_put(q.get("code")),
+        "/api/update": lambda q: core.update(),
         "/api/check": lambda q: core.check(q.get("path")),
         "/api/jump": lambda q: core.jump(int(q["i"])),
         "/api/examples": lambda q: core.examples(),
@@ -77,9 +82,12 @@ def make_server(core, port=0, token=None):
         def do_POST(self):  # noqa: N802
             if not self._local() or not hmac.compare_digest(self.headers.get("X-WQ-Token", ""), token):
                 return self._send(403, {"error": "口令不对"})
-            fn = table.get(urlparse(self.path).path)
+            where = urlparse(self.path).path
+            fn = table.get(where)
             if fn is None:
                 return self._send(404, {"error": "没有这个操作"})
+            if where not in OPEN and not core.licence()["ok"]:
+                return self._send(403, {"error": "先填授权码 / Enter the licence code first"})
             try:
                 n = int(self.headers.get("Content-Length") or 0)
                 if not 0 <= n <= MAX_BODY:

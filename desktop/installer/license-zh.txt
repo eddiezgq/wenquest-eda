@@ -1,0 +1,12 @@
+﻿问渠电子 测试版 使用说明与许可
+
+1. 本软件是测试版，供注册用户试用，授权有效期一年；到期后可在问渠官网下载页续期或更新到新版本。
+2. 问渠电子的原理图、电路板编辑器由开源软件 KiCad 9.0.9.1 改来（GPL 3.0 或更高版本），不是 KiCad 官方发布的，也没有得到 KiCad 项目认可。
+   这部分您可以按 GPL 自由使用、修改、分发，不受上面一年期限的限制。改动的源代码（补丁）和编译方法在
+   https://github.com/eddiezgq/wenquest-eda 的 desktop/patches 和 .github/workflows/desktop-build.yml；KiCad 原源代码在 https://gitlab.com/kicad/code/kicad 。
+3. 元件符号库和封装库来自 KiCad 官方库 9.0.9.1（CC-BY-SA 4.0，带设计例外），未经修改，许可说明在 share\kicad\symbols、share\kicad\footprints。
+4. 随附、作为单独程序调用的开源软件，未经修改：布线器 Freerouting 1.9.0（GPL 3.0，https://github.com/freerouting/freerouting ）、
+   电路仿真 ngspice（BSD，https://ngspice.sourceforge.io ）、热分析 CalculiX（GPL 2.0，http://www.calculix.de ）、
+   Java 运行环境 Eclipse Temurin 17（GPL 2.0，带类路径例外，https://adoptium.net ）。Python 和各 Python 库适用各自的许可证。
+5. 问渠引擎（wenquest 文件夹里除上面几项以外的部分）是单独的程序，版权归问渠所有，仅供您本人在授权期内使用，不得复制、转售。
+6. 测试版按“现状”提供。AI 只起草，由人确认；检查结果里的“未知”不是通过；设计未经硬件验证，不能直接投产。示例工厂和示例数据是虚构的。

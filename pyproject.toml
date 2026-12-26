@@ -5,6 +5,7 @@ line-length = 120
 select = ["E", "F", "W", "B"]
 
 [tool.ruff.lint.per-file-ignores]
+"desktop/wq_desktop/wq_license.py" = ["E501"]  # 各问渠软件共用一份，原样拷自 wenquest-cad/installer，不在这里改
 # 从 WenQuest 迁来的生成脚本和仿真例题，沿用原来的长行；其余规则照查
 "designs/tools/*.py" = ["E501", "B007"]
 "wqeda/cae/*.py" = ["E501", "E741", "B905"]

@@ -24,4 +24,7 @@ if ($LASTEXITCODE -ne 0) { throw "装 Python 包" }
 Remove-Item "$bin\Scripts" -Recurse -Force -ErrorAction SilentlyContinue   # 里面写死了编译机的路径
 & "$bin\python.exe" -c "import pcbnew, wx, sys; print(pcbnew.GetBuildVersion(), wx.version(), sys.version)"
 if ($LASTEXITCODE -ne 0) { throw "KiCad 的 Python 接口跑不起来" }
+# 微软 C++ 运行库随程序带，不另装
+if (-not $env:VCToolsRedistDir) { throw "没有 VCToolsRedistDir（先设好编译环境）" }
+Get-ChildItem "$env:VCToolsRedistDir\x64" -Directory | Where-Object Name -match "\.(CRT|OpenMP)$" | Get-ChildItem -Filter *.dll | Copy-Item -Destination $bin -Force
 "WebView2 组件：" + ((Get-ChildItem $bin -Filter WebView2Loader*.dll | ForEach-Object Name) -join " ")

@@ -1,0 +1,12 @@
+﻿WenQuest Electronics beta: terms of use
+
+1. This is a beta for registered users, licensed for one year. Renew or update from the WenQuest download page.
+2. The schematic and board editors are a modified version of the open-source KiCad 9.0.9.1 (GPL 3.0 or later). They are not released or endorsed by the KiCad project.
+   You may use, change and share this part under the GPL; the one-year term above does not apply to it. The changes (patches) and the build recipe are at
+   https://github.com/eddiezgq/wenquest-eda in desktop/patches and .github/workflows/desktop-build.yml. The original KiCad source is at https://gitlab.com/kicad/code/kicad .
+3. The symbol and footprint libraries are the official KiCad libraries 9.0.9.1 (CC-BY-SA 4.0 with the design exception), unmodified. Their terms are in share\kicad\symbols and share\kicad\footprints.
+4. Open-source programs included unmodified and run as separate programs: Freerouting 1.9.0 router (GPL 3.0, https://github.com/freerouting/freerouting ),
+   ngspice circuit simulator (BSD, https://ngspice.sourceforge.io ), CalculiX thermal solver (GPL 2.0, http://www.calculix.de ),
+   Eclipse Temurin 17 Java runtime (GPL 2.0 with the classpath exception, https://adoptium.net ). Python and the Python packages have their own licences.
+5. The WenQuest engine (the wenquest folder, except the items above) is a separate program. It belongs to WenQuest and is for your own use during the licence term. You may not copy or resell it.
+6. The beta is provided as is. AI drafts, people confirm. "Unknown" in a check result is not a pass. Designs are not verified on hardware and are not ready for production. The example factory and example data are fictional.

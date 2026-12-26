@@ -190,3 +190,47 @@ def test_patches_listed():
     with open(os.path.join(folder, "series.txt"), encoding="utf-8") as f:
         listed = f.read().split()
     assert listed == sorted(n for n in os.listdir(folder) if n.endswith(".patch"))
+
+
+def test_an_installed_copy_asks_for_a_licence(app, tmp_path, monkeypatch):
+    monkeypatch.setenv("APPDATA", str(tmp_path / "用户"))
+    lic = core.wq_license
+    assert app("/api/state")[1]["licence"] == {"need": False, "ok": True}  # 源码直接跑不要
+    app.core.release = "0.1.0"
+    s, got = app("/api/state")
+    assert s == 200 and got["licence"]["need"] and not got["licence"]["ok"]
+    assert app("/api/examples")[0] == 403 and app("/api/check", {"path": "x"})[0] == 403
+    assert app("/api/licence", {"code": "WQ1.e30.e30"})[0] == 400 and not lic.path().exists()
+
+    real = lic.check
+    monkeypatch.setattr(
+        lic, "check", lambda c: {"ok": True, "reason": "ok", "days_left": 300} if c == "好码" else real(c)
+    )
+    monkeypatch.setattr(lic, "status", lambda: lic.check("好码"))
+    assert app("/api/licence", {"code": "WQ1.e30.e30"})[0] == 200  # 本机已有好码，填错的不影响
+    assert app("/api/examples")[0] == 200
+
+
+def test_the_licence_signature_is_checked():
+    """RFC 8032 第 7.1 节的第二组标准数据"""
+    lic = core.wq_license
+    pub = bytes.fromhex("3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c")
+    sig = bytes.fromhex(
+        "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da"
+        "085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+    )
+    assert lic.verify(pub, b"\x72", sig)
+    assert not lic.verify(pub, b"\x73", sig) and not lic.verify(pub, b"\x72", sig[:-1] + b"\x01")
+
+
+def test_the_editor_is_found_later(tmp_path):
+    """面板先起来、编辑器后就绪：第一次连不上，后面再问就连上"""
+    tries = []
+
+    class B:
+        def path(self):
+            return "C:/a.kicad_pcb"
+
+    c = core.Core(tmp_path / "w", lambda: tries.append(1) or (B() if len(tries) > 1 else None))
+    assert c.state()["kicad"] is False
+    assert c.state()["board"] == "C:/a.kicad_pcb"

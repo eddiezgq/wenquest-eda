@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -55,6 +56,45 @@ def follow(pid, every=2.0):
     os._exit(0)
 
 
+def own_tools():
+    """安装包把 ngspice、CalculiX、布线器和 Java 放在 tools/ 里；放到最前面，不用电脑上别的版本"""
+    t = os.path.join(ROOT, "tools")
+    have = [
+        p
+        for p in (os.path.join(t, "ngspice"), os.path.join(t, "ccx"), os.path.join(t, "java", "bin"))
+        if os.path.isdir(p)
+    ]
+    if os.name == "nt":
+        have.append(os.path.dirname(sys.executable))  # kicad-cli
+        # 引擎用 pythonw（没有黑窗口）；它叫起来的脚本用 python，下面再叫的命令行程序才跟着不弹窗
+        os.environ["WQEDA_KICAD_PYTHON"] = os.path.join(os.path.dirname(sys.executable), "python.exe")
+    os.environ["PATH"] = os.pathsep.join(have + [os.environ.get("PATH", "")])
+    jar = os.path.join(t, "freerouting.jar")
+    if os.path.isfile(jar):
+        os.environ["FREEROUTING_JAR"] = jar
+
+
+def quiet_children():
+    """Windows 上引擎没有窗口，它叫起来的命令行程序也不许弹黑窗口"""
+    if os.name != "nt":
+        return
+    old = subprocess.Popen.__init__
+
+    def init(self, *a, **k):
+        k["creationflags"] = k.get("creationflags", 0) | subprocess.CREATE_NO_WINDOW
+        old(self, *a, **k)
+
+    subprocess.Popen.__init__ = init
+
+
+def release():
+    try:
+        with open(core.RELEASE, encoding="utf-8") as f:
+            return f.read().strip() or None
+    except FileNotFoundError:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser(prog="wq_desktop")
     ap.add_argument("--work", default=default_work())
@@ -62,8 +102,10 @@ def main():
     ap.add_argument("--parent", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
+    own_tools()
+    quiet_children()
     os.environ.setdefault("WQEDA_NO_GLB", "1")  # 网页看三维用的文件，桌面版不出（KiCad 自己能看三维）
-    srv, _, url = service.make_server(core.Core(a.work, bridge.connect()))
+    srv, _, url = service.make_server(core.Core(a.work, bridge.connect, release()))
     print(json.dumps({"url": url}), flush=True)
     if a.parent:
         threading.Thread(target=follow, args=(a.parent,), daemon=True).start()

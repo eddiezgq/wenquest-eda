@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把引擎收成一个文件夹（E5 第 2 步）：python desktop/bundle.py 输出文件夹
+"""把引擎收成一个文件夹（E5 第 2 步）：python desktop/bundle.py 输出文件夹 [安装包版本号]
 
 只带跑起来要的：wqeda、器件库、符号封装、三块样板的设计描述、出图程序、例子、面板。
 第三方库另装进 lib/（见 requirements.txt）。
@@ -33,7 +33,7 @@ TAKE = [
 ]
 
 
-def main(out):
+def main(out, release=None):
     if os.path.exists(out):
         raise SystemExit("{} 已经有了，先删掉".format(out))
     skip = shutil.ignore_patterns("__pycache__", "*.pyc", ".route")
@@ -44,10 +44,13 @@ def main(out):
             shutil.copytree(a, b, ignore=skip)
         else:
             shutil.copy2(a, b)
+    if release:
+        with open(os.path.join(out, "desktop", "RELEASE"), "w", encoding="utf-8") as f:
+            f.write(release)
     n = sum(len(fs) for _, _, fs in os.walk(out))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs)
     print("{} 个文件，{:.1f} MB".format(n, size / 1e6))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
