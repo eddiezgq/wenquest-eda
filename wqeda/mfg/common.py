@@ -53,6 +53,11 @@ def csv_text(head, rows):
     return f.getvalue()
 
 
+def sig(v):
+    """统一到 9 位有效数字：解方程的末几位随 CPU 型号变，存档会对不上；远比公差细，不影响判定"""
+    return v if v is None else float("{:.9g}".format(v))
+
+
 def show(v):
     if v is None:
         return "未知"

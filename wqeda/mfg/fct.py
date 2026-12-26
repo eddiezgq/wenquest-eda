@@ -12,7 +12,7 @@ from ..blocks import common as c
 from ..blocks import io24
 from ..blocks.drive import sense
 from ..blocks.power import buck, bus_divider
-from .common import corners, csv_text, rules, show, tol
+from .common import corners, csv_text, rules, show, sig, tol
 
 HEAD = ["步", "功能块", "试什么", "怎么做", "量哪里", "标称", "下限", "上限", "单位", "限值从哪来"]
 UNKNOWN = "未知，要人定"
@@ -318,7 +318,7 @@ def run(doc, dev):
             continue
         steps += [{"id": u["id"], "name": blocks.NAMES[u["type"]][0], **s} for s in fn(u, doc["spec"], dev)]
     for i, s in enumerate(steps, 1):
-        s["n"] = i
+        s.update(n=i, **{k: sig(s[k]) for k in ("nominal", "lo", "hi")})
     mains = any(k in doc["spec"] for k in ("vin_max_vac",))
     return {
         "steps": steps,

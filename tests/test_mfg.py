@@ -163,3 +163,11 @@ def test_kept_files_are_current(made, name, tmp_path):
         assert json.load(f)["format"] == "wqeda.mfg/1.0"
     with open(os.path.join(kept, "贴片程序.csv"), encoding="utf-8-sig") as f:
         assert len(list(csv.reader(io.StringIO(f.read())))) == len(made[name]["place"]["rows"]) + 1
+
+
+def test_numbers_do_not_depend_on_the_cpu(made):
+    """末几位小数随 CPU 型号变，存档比对会时过时不过：统一到 9 位有效数字"""
+    for m in made.values():
+        for t in m["ict"]["tests"] + m["fct"]["steps"]:
+            for k in ("nominal", "lo", "hi"):
+                assert t[k] is None or t[k] == float("{:.9g}".format(t[k]))
