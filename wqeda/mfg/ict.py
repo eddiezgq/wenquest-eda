@@ -15,7 +15,7 @@ from __future__ import annotations
 import numpy as np
 
 from ..blocks import common as c
-from .common import csv_text, eng, placed, rules, show, tol
+from .common import csv_text, eng, placed, rules, show, sig, tol
 
 NET_HEAD = ["网络", "扎哪里", "位号.脚", "X_mm", "Y_mm", "说明"]
 TEST_HEAD = ["序号", "测什么", "位号", "网络甲", "网络乙", "标称", "下限", "上限", "单位", "说明"]
@@ -129,6 +129,7 @@ def run(x, board):
         if lost:
             blind.append({"refs": refs, "kind": kind, "nets": lost})
             return
+        nom, lo, hi = sig(nom), sig(lo), sig(hi)
         tests.append(
             {"kind": kind, "refs": refs, "a": a, "b": b, "nominal": nom, "lo": lo, "hi": hi, "unit": unit, "note": note}
         )
