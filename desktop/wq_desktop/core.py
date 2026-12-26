@@ -95,6 +95,7 @@ class Core:
         os.makedirs(self.work, exist_ok=True)
         self.keys = ai.Keys(self.work)
         self.desk, self.jobs, self.last = Desk(os.path.join(self.work, "草稿")), Jobs(), None
+        self.now_issue = None
 
     @property
     def bridge(self):
@@ -185,6 +186,41 @@ class Core:
             "example_factory": factory == FACTORY,
             "count": {s: sum(r["status"] == s for r in out) for s in rank},
         }
+
+    # ---------------------------------------------------------------- 工厂的问题单（ADR-0011）
+    def issue(self, issue, path=None):
+        """打开一张问题单：格式不对不收；和打开的板子对一对——是不是这块板、设计改过没有、现在的设计这一项算出来多少"""
+        from wqeda.mfg import __main__ as mfg
+        from wqeda.mfg import product
+        from wqeda.schema import structure
+
+        bad = structure.check("issue", issue)
+        if bad:
+            raise ToolInputError("这不是问题单，或格式不对：" + "；".join(bad[:3]))
+        self.now_issue = issue
+        out = {"issue": issue, "board": None, "same_design": None, "now": None}
+        path = os.path.abspath(path) if path else self.bridge.path() if self.bridge else None
+        design = near(os.path.dirname(path), ("design.yaml", "variant.yaml")) if path else None
+        if design is None:
+            return out
+        doc, x = mfg.load(design)
+        out["board"] = x["name"]
+        if x["name"] != issue["board"]:
+            raise ToolInputError("这张单子是 {} 的，现在打开的是 {}".format(issue["board"], x["name"]))
+        out["same_design"] = product.digest(doc) == issue["design_sha256"]
+        t = issue["test"]
+        steps = {s["code"]: s for s in product.fct_tests({"fct": mfg.fct.run(doc, self.devices())}, doc)}
+        s = steps.get(t["code"])
+        if s and s["nominal"] is not None and t["unit"] == s["unit"] and None not in (t["lo"], t["hi"]):
+            out["now"] = {"value": s["nominal"], "ok": t["lo"] <= s["nominal"] <= t["hi"]}
+        return out
+
+    def issue_jump(self):
+        if not self.bridge:
+            raise ToolInputError("没连着 KiCad，跳不过去")
+        if not self.now_issue:
+            raise ToolInputError("先打开一张问题单")
+        return self.bridge.select(self.now_issue["refs"])
 
     def jump(self, i):
         if not self.bridge:

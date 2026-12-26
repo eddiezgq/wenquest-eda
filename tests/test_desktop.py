@@ -236,3 +236,71 @@ def test_the_editor_is_found_later(tmp_path):
     c = core.Core(tmp_path / "w", lambda: tries.append(1) or (B() if len(tries) > 1 else None))
     assert c.state()["kicad"] is False
     assert c.state()["board"] == "C:/a.kicad_pcb"
+
+
+def test_a_factory_issue_comes_back_to_the_design(app, tmp_path):
+    """埋错 → 工厂开的单子在面板里打开：认得出设计改没改过，现在的设计这一项算出来多少"""
+    import shutil
+
+    from wqeda.mfg import __main__ as mfg
+    from wqeda.mfg import product
+
+    shutil.copy(os.path.join(MC, "design.yaml"), tmp_path / "design.yaml")
+    text = (tmp_path / "design.yaml").read_text(encoding="utf-8")
+    pcb = str(tmp_path / "mc-comm.kicad_pcb")
+
+    def rs485_2(doc):
+        return next(u for b in doc["blocks"] for u in b["units"] if u["id"] == "rs485_2")
+
+    import yaml
+
+    doc = yaml.safe_load(text)
+    good = rs485_2(doc)["params"].get("r_bias")
+    rs485_2(doc)["params"]["r_bias"] = 680
+    (tmp_path / "design.yaml").write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    wrong = product.digest(mfg.load(str(tmp_path / "design.yaml"))[0])
+    issue = {
+        "format": "wqeda.issue/1.0",
+        "id": "MC-COMM-1",
+        "ts": "2026-12-26 09:00",
+        "state": "open",
+        "board": "MC-COMM",
+        "rev": "A",
+        "design_sha256": wrong,
+        "unit_id": "rs485_2",
+        "refs": ["U192", "R193", "R194", "R195", "R196"],
+        "consecutive": 12,
+        "test": {
+            "code": "fct_rs485_2_idle_v",
+            "name": "总线空闲电压（rs485_2）",
+            "unit": "V",
+            "lo": 0.2314,
+            "hi": 0.2401,
+            "source": "偏置分压公式",
+            "how": "没人发",
+            "tests": [],
+        },
+        "measured": [{"serial": "S1", "value": 0.139, "work_order": "WO-1"}],
+        "simulated": True,
+        "why": "连着不合格",
+        "confirmed_by": "张三",
+    }
+    got = app("/api/issue", {"issue": issue, "path": pcb})[1]
+    assert got["same_design"] and not got["now"]["ok"] and got["now"]["value"] == pytest.approx(3.3 * 60 / 1420)
+    rs485_2(doc)["params"]["r_bias"] = good
+    (tmp_path / "design.yaml").write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    got = app("/api/issue", {"issue": issue, "path": pcb})[1]
+    assert got["same_design"] is False and got["now"]["ok"]
+    assert app("/api/issue", {"issue": issue})[1]["now"] is None  # 没打开板子：只看单子
+    assert "没连着 KiCad" in app("/api/issue/jump")[1]["error"]
+    assert "不是问题单" in app("/api/issue", {"issue": {"format": "x"}})[1]["error"]
+    assert "是 OTHER 的" in app("/api/issue", {"issue": dict(issue, board="OTHER"), "path": pcb})[1]["error"]
+
+
+def test_issue_jump_selects_the_parts(app):
+    class Bridge:
+        def select(self, refs):
+            return {"selected": refs}
+
+    app.core._bridge, app.core.now_issue = Bridge(), {"refs": ["U192"]}
+    assert app("/api/issue/jump")[1] == {"selected": ["U192"]}
