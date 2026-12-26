@@ -11,6 +11,7 @@ shots:
   zh: 一句话的需求，要变成工厂能用的资料，中间有多少步？这段视频，把一块真实设计的板子从头走到尾。
   en: How many steps are there between one sentence and the files a factory needs? This video takes one board all the way.
 - do: ask
+  note: {zh: AI 的回答是事先录好的, en: The AI answers were recorded earlier}
   from: win
   zoom: top
   zh: 需求是一个温室控制柜：二十四伏供电，十路输入，四路输出，还要和上位机通信。AI 选好电路，并且列出需求里没说的数。

@@ -88,7 +88,8 @@ def main():
                 continue
             path = os.path.join(out, q["do"] + ".mp4")
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS),
-                   "-i", "-", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", path]  # fmt: skip
+                   "-i", "-", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
+                   "-pix_fmt", "yuv420p", path]  # fmt: skip
             p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
             for i in range(round(secs * FPS)):
                 pg.evaluate("(t) => seek(t)", i / FPS)
