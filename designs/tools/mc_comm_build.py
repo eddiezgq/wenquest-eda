@@ -16,6 +16,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+LIB = os.path.join(os.path.dirname(os.path.dirname(HERE)), "lib")  # 桌面版的第三方库放这里；KiCad 自带的 Python 不认 PYTHONPATH（E5 在 Windows 上查出）
+if os.path.isdir(LIB):
+    sys.path.insert(0, LIB)
 import build as B  # noqa: E402
 import ctrl_ls_build as C  # noqa: E402
 import mc_comm as D  # noqa: E402

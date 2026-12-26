@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""python -m wq_desktop [--work 文件夹] [--no-browser]
+"""python desktop/wq_desktop [--work 文件夹] [--no-browser]（KiCad 自带的 Python 不认 PYTHONPATH，所以按文件夹跑）
 
 启动后打印一行 JSON：{"url": 面板地址}。KiCad 里的面板和测试都读这一行。"""
 
@@ -12,7 +12,7 @@ import sys
 import webbrowser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, ROOT)
+sys.path[:0] = [p for p in (os.path.join(ROOT, "desktop"), ROOT, os.path.join(ROOT, "lib")) if os.path.isdir(p)]
 
 from wq_desktop import bridge, core, service  # noqa: E402
 

@@ -18,14 +18,9 @@ def main(app, py, out):
     out = os.path.abspath(out)
     proj = os.path.join(out, "我的工程")  # 故意带中文
     os.makedirs(proj, exist_ok=True)
-    env = {
-        **os.environ,
-        "PYTHONPATH": os.pathsep.join([os.path.join(app, "desktop"), app, os.path.join(app, "lib")]),
-        "PYTHONUTF8": "1",
-        "PYTHONNOUSERSITE": "1",
-    }
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONNOUSERSITE": "1"}
     p = subprocess.Popen(
-        [py, "-m", "wq_desktop", "--no-browser", "--work", os.path.join(out, "work")],
+        [py, os.path.join(app, "desktop", "wq_desktop"), "--no-browser", "--work", os.path.join(out, "work")],
         stdout=subprocess.PIPE,
         text=True,
         encoding="utf-8",

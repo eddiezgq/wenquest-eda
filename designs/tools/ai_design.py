@@ -13,12 +13,14 @@ import os
 import subprocess
 import sys
 
-import yaml
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
+LIB = os.path.join(ROOT, "lib")  # 桌面版的第三方库放这里；KiCad 自带的 Python 不认 PYTHONPATH（E5 在 Windows 上查出）
+if os.path.isdir(LIB):
+    sys.path.insert(0, LIB)
+import yaml  # noqa: E402
 from sexp import FPDIR  # noqa: E402
 
 from wqeda import parts  # noqa: E402
