@@ -13,7 +13,12 @@ jobs:
       - name: 装官方 KiCad
         shell: pwsh
         run: |
-          choco install kicad --version=9.0.9.1 -y --no-progress | Select-Object -Last 4
+          $ProgressPreference = "SilentlyContinue"
+          iwr -useb https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.9/kicad-9.0.9-x86_64.exe -OutFile C:\kicad.exe
+          $sig = Get-AuthenticodeSignature C:\kicad.exe
+          "签名：$($sig.Status) $($sig.SignerCertificate.Subject)"
+          if ($sig.Status -ne "Valid") { throw "安装包签名不对" }
+          Start-Process C:\kicad.exe -ArgumentList "/S", "/allusers" -Wait
           $b = (Get-ChildItem "C:\Program Files\KiCad" -Directory | Select-Object -First 1).FullName + "\bin"
           & "$b\kicad-cli.exe" version
           "KBIN=$b" >> $env:GITHUB_ENV
