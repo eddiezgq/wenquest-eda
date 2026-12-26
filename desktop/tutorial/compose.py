@@ -6,6 +6,7 @@
 
 import argparse
 import os
+import re
 import subprocess
 import wave
 
@@ -15,8 +16,17 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VOICE = {"zh": 52, "en": 16}  # 和问渠其他视频同一把声音
-SAY = {"RS-485": "RS 四八五", "KiCad": "Ki CAD"}  # 中文配音的读法
+SAY = {"zh": {"RS-485": "R S 四八五"}, "en": {"RS-485": "R S four eighty five"}}
+# 词库里没有的词，配音会直接跳过不念（“is not verified”少念一个词意思就变了）：在这里补读法；还查不到就报错
+WORDS = {
+    "wenquest": "w ˈ ɛ n k w ˌ ɛ s t", "kicad": "k ˈ i k ˌ æ d", "routes": "ɹ ˈ u t s", "minutes": "m ˈ ɪ n ə t s",
+    "selects": "s ə l ˈ ɛ k t s", "datasheet": "d ˈ A ɾ ə ʃ ˌ i t", "gerbers": "ɡ ˈ ɜ ɹ b ə ɹ z",
+    "materials": "m ə t ˈ ɪ ɹ i ə l z", "verified": "v ˈ ɛ ɹ ə f ˌ I d",
+}  # fmt: skip
 FONT = "Noto Sans CJK SC"
+ZOOM = {"top": "crop=1440:810:480:0,", "bottom": "crop=1440:810:480:230,"}  # 面板字小，放大 1.33 倍
+TAIL = 3.0  # 话说完最多再等几秒；画面还没完就加快，并在画面上注明
+NOTE = {"zh": ("等待已加快 {:.1f} 倍", "配音由 AI 合成"), "en": ("Wait sped up {:.1f}×", "Voice: AI-generated")}
 
 
 def seconds(path):
@@ -25,11 +35,23 @@ def seconds(path):
     return float(r.stdout)
 
 
-def tts(folder):
+def lexicon(folder, out):
+    """英文词库加上 WORDS → (新词库路径, 认得的词)"""
+    with open(os.path.join(folder, "lexicon-us-en.txt"), encoding="utf-8") as f:
+        rows = f.read().rstrip("\n").split("\n")
+    known = {r.split(" ", 1)[0].lower() for r in rows}
+    rows += ["{} {}".format(w, p) for w, p in WORDS.items() if w not in known]
+    path = os.path.join(out, "lexicon-us-en.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(rows) + "\n")
+    return path, known | set(WORDS)
+
+
+def tts(folder, words):
     d = folder.rstrip("/") + "/"
     k = so.OfflineTtsKokoroModelConfig(
         model=d + "model.int8.onnx", voices=d + "voices.bin", tokens=d + "tokens.txt", data_dir=d + "espeak-ng-data",
-        dict_dir=d + "dict", lexicon=d + "lexicon-us-en.txt," + d + "lexicon-zh.txt")  # fmt: skip
+        dict_dir=d + "dict", lexicon=words + "," + d + "lexicon-zh.txt")  # fmt: skip
     fst = ",".join(d + n for n in ("date-zh.fst", "number-zh.fst", "phone-zh.fst"))
     model = so.OfflineTtsModelConfig(kokoro=k, num_threads=2)
     return so.OfflineTts(so.OfflineTtsConfig(model=model, rule_fsts=fst, max_num_sentences=1))
@@ -59,20 +81,25 @@ def main():
     a = ap.parse_args()
     with open(os.path.join(HERE, "script.yaml"), encoding="utf-8") as f:
         doc = yaml.safe_load(f)
-    voice, t, subs, parts = tts(a.model), 0.0, [], []
     tmp = a.out + ".parts"
     os.makedirs(tmp, exist_ok=True)
+    words, known = lexicon(a.model, tmp)
+    voice, t, subs, parts, notes = tts(a.model, words), 0.0, [], [], []
     for i, q in enumerate(doc["shots"]):
         text = q[a.lang]
         spoken = text.replace("“", "").replace("”", "")
-        if a.lang == "zh":
-            for k, v in SAY.items():
-                spoken = spoken.replace(k, v)
+        for k, v in SAY[a.lang].items():
+            spoken = spoken.replace(k, v)
+        lost = [w for w in re.findall(r"[A-Za-z']+", spoken) if w.lower() not in known]
+        if lost:
+            raise SystemExit("词库里没有，配音会跳过不念，在 WORDS 里补读法：" + "、".join(lost))
         g = voice.generate(spoken, sid=VOICE[a.lang], speed=1.0)
         wav = np.asarray(g.samples, np.float32)
         src = os.path.join(a.shots, q["do"] + ".mp4")
         talk = len(wav) / g.sample_rate
-        long = max(seconds(src), talk + 0.9)
+        raw = seconds(src)
+        fast = max(1.0, raw / (talk + 0.4 + TAIL))
+        long = max(raw / fast, talk + 0.9)
         pad = np.zeros(int(long * g.sample_rate), np.float32)
         at = int(0.4 * g.sample_rate)
         pad[at : at + len(wav)] = wav[: len(pad) - at]
@@ -88,21 +115,28 @@ def main():
             d = talk * len(ln) / n
             subs.append((at, at + d, ln))
             at += d
-        parts.append((src, w, long))
+        parts.append((src, w, long, fast, ZOOM.get(q.get("zoom"), "")))
+        if fast > 1.15:
+            notes.append((t, t + long, NOTE[a.lang][0].format(fast)))
+        if i == len(doc["shots"]) - 1:
+            notes.append((t, t + long, NOTE[a.lang][1]))
         t += long
     ass = os.path.join(tmp, "sub.ass")
     with open(ass, "w", encoding="utf-8") as f:
         f.write("[Script Info]\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,"
                 "OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\n"
-                "Style: d,{},44,&H00FFFFFF,&H96000000,&H96000000,0,3,10,0,2,60,60,64\n\n[Events]\nFormat: Start,End,Style,Text\n"
-                .format(FONT))  # fmt: skip
+                "Style: d,{},44,&H00FFFFFF,&H96000000,&H96000000,0,3,10,0,2,60,60,64\n"
+                "Style: n,{},30,&H00FFFFFF,&H96000000,&H96000000,0,3,8,0,7,40,40,40\n\n[Events]\nFormat: Start,End,Style,Text\n"
+                .format(FONT, FONT))  # fmt: skip
         for x, y, ln in subs:
             f.write("Dialogue: {},{},d,{}\n".format(stamp(x), stamp(y), ln))
+        for x, y, ln in notes:
+            f.write("Dialogue: {},{},n,{}\n".format(stamp(x), stamp(y), ln))
     cmd, chain, tags = ["ffmpeg", "-y", "-loglevel", "error"], [], ""
-    for i, (v, w, d) in enumerate(parts):
+    for i, (v, w, d, fast, zoom) in enumerate(parts):
         cmd += ["-i", v, "-i", w]
-        chain.append("[{}:v]fps=30,scale=1920:1080,setsar=1,tpad=stop_mode=clone:stop_duration=60,trim=duration={:.3f},"
-                     "setpts=PTS-STARTPTS[v{}]".format(2 * i, d, i))  # fmt: skip
+        chain.append("[{}:v]setpts=PTS/{:.4f},fps=30,{}scale=1920:1080:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=60,trim=duration={:.3f},"
+                     "setpts=PTS-STARTPTS[v{}]".format(2 * i, fast, zoom, d, i))  # fmt: skip
         tags += "[v{}][{}:a]".format(i, 2 * i + 1)
     chain.append("{}concat=n={}:v=1:a=1[v][s]".format(tags, len(parts)))
     chain.append("[v]ass={}[o]".format(ass.replace("\\", "/").replace(":", "\\:")))

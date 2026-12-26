@@ -1,22 +1,27 @@
-# 桌面版教程（E5 第 7 步）：真界面录屏，一句配音一个镜头。do 是 record.py 里的动作名。
+# 桌面版教程（E5 第 7 步）：真界面录屏，一句配音一个镜头。do 是 record.py 里的动作名；zoom 是放大右边面板的上半 / 下半。
 title: {zh: 问渠电子桌面版：从一句话到资料包, en: "WenQuest Electronics: from one sentence to a manufacturing package"}
 shots:
 - do: manager
   zh: 这是问渠电子。它由开源软件 KiCad 改来，画原理图、画电路板的用法都一样。
   en: This is WenQuest Electronics, a modified version of the open-source KiCad. You draw schematics and boards the same way.
 - do: gate
+  zoom: top
   zh: 打开电路板编辑器，右边多了一栏问渠面板。第一次用，把官网领到的测试授权码粘贴进来。不填也能画图。
   en: Open the board editor. The WenQuest panel is on the right. The first time, paste the beta licence code from our website. You can still draw without it.
 - do: example
+  zoom: top
   zh: 先试一个例子，不用密钥，也不用联网。选“RS-485 远程站”，点“放一遍”。回答是事先录好的。
   en: Try an example first. It needs no key and no internet. Choose the RS-485 remote station and press Play. The answers are recorded.
 - do: read
+  zoom: bottom
   zh: 往下看。需求里没说、程序补上的数，都列在这里，请逐条看，不对就改需求。
   en: Scroll down. Every value you did not give, and the program filled in, is listed here. Read each one, and change your request if something is wrong.
 - do: make
+  zoom: bottom
   zh: 点“出板子”。程序自动摆放、布线、检查，大约三分钟，这里剪掉了等待。
   en: Press Make the board. The program places, routes and checks it in about three minutes. The wait is cut here.
 - do: confirm
+  zoom: bottom
   zh: 板子出好了。填工程文件夹和你的名字，点“确认”，才会放进你的工程。原来的文件不动。
   en: The board is ready. Enter your project folder and your name, then confirm. Only then does it go into your project. Your own files are not touched.
 - do: board
@@ -29,6 +34,7 @@ shots:
   zh: 点“定位”，编辑器会选中有关的器件。“未知”是器件数据没录，不是通过，要自己查规格书。
   en: Press Show, and the editor selects the parts. Unknown means the part data is missing. It is not a pass, so look it up in the datasheet.
 - do: export
+  zoom: top
   zh: 最后到“导出”，把光绘、物料清单、坐标和报告打成一个包。
   en: Finally, the Export tab packs the Gerbers, the bill of materials, the placement file and the report.
 - do: end
