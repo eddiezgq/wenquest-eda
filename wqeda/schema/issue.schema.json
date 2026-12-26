@@ -1,0 +1,178 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/eddiezgq/wenquest-eda/wqeda/schema/issue.schema.json",
+ "title": "wqeda.issue/1.0 问题单：工厂测出连着不合格，人确认后送回设计",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "ts",
+  "state",
+  "board",
+  "rev",
+  "design_sha256",
+  "test",
+  "unit_id",
+  "refs",
+  "consecutive",
+  "measured",
+  "simulated",
+  "why",
+  "confirmed_by"
+ ],
+ "properties": {
+  "format": {
+   "const": "wqeda.issue/1.0"
+  },
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ts": {
+   "type": "string",
+   "minLength": 1
+  },
+  "state": {
+   "enum": [
+    "open",
+    "closed"
+   ]
+  },
+  "board": {
+   "type": "string",
+   "minLength": 1
+  },
+  "rev": {
+   "type": "string",
+   "minLength": 1
+  },
+  "design_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "不合格的那一批是按哪份设计做的（产品包里的同名字段）"
+  },
+  "test": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "code",
+    "name",
+    "unit",
+    "lo",
+    "hi",
+    "source",
+    "how",
+    "tests"
+   ],
+   "properties": {
+    "code": {
+     "type": "string",
+     "pattern": "^(ict|fct)_[a-z0-9_]+$",
+     "description": "产品包里的测试代号；ict_fail 是在线测试合计，坏的几条在 tests"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lo": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "hi": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "how": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tests": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "unit_id": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "设计描述里的功能块单元"
+  },
+  "refs": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "先看哪些器件"
+  },
+  "consecutive": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "measured": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "serial",
+     "value",
+     "work_order"
+    ],
+    "properties": {
+     "serial": {
+      "type": "string",
+      "minLength": 1
+     },
+     "value": {
+      "type": "number"
+     },
+     "work_order": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "simulated": {
+   "type": "boolean",
+   "description": "true：读数是虚拟工厂的仿真值，不是真机数据"
+  },
+  "why": {
+   "type": "string",
+   "minLength": 1
+  },
+  "confirmed_by": {
+   "type": "string",
+   "minLength": 1,
+   "description": "谁确认开单；AI 和程序只起草"
+  }
+ }
+}
