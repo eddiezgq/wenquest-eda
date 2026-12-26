@@ -89,7 +89,9 @@ def main():
     ap.add_argument("--times", type=int, default=3)
     ap.add_argument("--budget", type=float, default=10.0)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--paper", choices=("cases", "exam2"), default="cases", help="cases 出题时用过的六条；exam2 十二条新题")
+    ap.add_argument(
+        "--paper", choices=("cases", "exam2"), default="cases", help="cases 出题时用过的六条；exam2 十二条新题"
+    )
     a = ap.parse_args()
     if not 0 < a.budget <= 10:
         raise SystemExit("上限最多 10 美元（Eddie 2026-12-25 定）")
