@@ -5,6 +5,7 @@ AI 的回答：
     {"spec":   [{"key", "value", "quote"}],                       # 每个数引用需求原文
      "blocks": [{"type", "count", "quote" | "why", "params": [{"key", "value", "quote" | "why"}]}],
      "skipped": [{"type", "quote", "why"}],                        # 需求里提到、但说了不要的
+     "conflicts": [{"what", "quotes": [原话, 原话], "ask"}],         # 需求自相矛盾、要人先定的（ADR-0013）
      "unsupported": [{"what", "quote"}], "questions": [文字]}
 quote 必须是需求里的一段，并且含有那个数；没有 quote 的只许动 plan_rules.yaml 里 free 的参数，并写 why。
 其余规格、参数、限值都由程序从规则和现有板子补，AI 碰不到。"""
@@ -18,8 +19,9 @@ import re
 
 import yaml
 
-from .. import blocks
+from .. import blocks, compose
 from ..blocks import docs
+from ..compose import pins
 from .check import _norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,6 +70,32 @@ def _parts(devices, kind, key, now):
     return sorted({now, *same})
 
 
+def _rails(kind, ports, way, params):
+    """这个块供（out）或要（in）哪几路电源：按缺省参数算出网络名；跟着规格走的写“输入电压”"""
+    where = pins.roles()["types"].get(kind, {}).get("rails") or {}
+    out = []
+    for k, m in ports.items():
+        if m["kind"] == "power" and m["dir"] == way:
+            box, _, key = where.get(k, "").partition(".")
+            out.append(k if not box else "输入电压" if box == "spec" else compose.rail(params[key]))
+    return out
+
+
+def who_gives(problem, cat, fam):
+    """“+3V3 没有谁供：……” → 后面接上能供的块和它自己要的电源"""
+    m = re.match(r"(\S+) 没有谁供", problem)
+    if not m:
+        return problem
+    r = rules()
+    can = [b for b in cat["blocks"] if m[1] in b["gives"] and (fam == "mains" or b["type"] not in r["mains"])]
+    if not can:
+        return problem
+    return "{}。能供它的块：{}".format(
+        problem,
+        "；".join("{}（{}，要 {}）".format(b["type"], b["name"], "、".join(b["needs"]) or "外部电源") for b in can),
+    )
+
+
 def catalog(houses, devices):
     """交给 AI 的目录：有哪些块、哪些参数能动、现在取多少"""
     r, base = rules(), {}
@@ -95,8 +123,8 @@ def catalog(houses, devices):
                 "name": d["name"],
                 "summary": d["summary"],
                 "params": prm,
-                "gives": [k for k, m in d["ports"].items() if m["kind"] == "power" and m["dir"] == "out"],
-                "needs": [k for k, m in d["ports"].items() if m["kind"] == "power" and m["dir"] == "in"],
+                "gives": _rails(t, d["ports"], "out", base[t]),
+                "needs": _rails(t, d["ports"], "in", base[t]),
             }
         )
     spec = [
@@ -250,6 +278,21 @@ def _blocks(ans, chk):
     return out, base, fam, src
 
 
+def _conflicts(ans, chk):
+    """需求里对不上的两句话：两句都要是原话、不是同一句，并写明要人定什么"""
+    out = []
+    for e in _rows(ans, "conflicts", chk):
+        what, qs = str(e.get("what") or "").strip(), e.get("quotes")
+        if not isinstance(qs, list) or len({_norm(q) for q in qs if isinstance(q, str)}) < 2:
+            chk.no("矛盾", what, None, "要引用需求里对不上的两句话")
+        elif all([chk.quoted({"quote": q}, "矛盾", what) for q in qs]):
+            if what and str(e.get("ask") or "").strip():
+                out.append({"what": what[:60], "quotes": qs[:4], "ask": str(e["ask"]).strip()[:300]})
+            else:
+                chk.no("矛盾", what, None, "没写哪里对不上，或没写要人定什么")
+    return out
+
+
 def _said(patterns, text):
     return next((m.group(0) for p in patterns for m in [re.search(p, text)] if m), None)
 
@@ -268,6 +311,7 @@ def check(ans, requirement, houses, devices, before=None):
         "rejected": chk.bad,
         "missing": [],
         "cannot": [],
+        "conflicts": [],
         "questions": [],
         "family": None,
     }
@@ -290,11 +334,15 @@ def check(ans, requirement, houses, devices, before=None):
             else:
                 rep["cannot"].append({"what": str(e["what"])[:60], "quote": e["quote"]})
     rep["questions"] = [str(q)[:300] for q in ans.get("questions") or [] if isinstance(q, str)][:20]
+    rep["conflicts"] = _conflicts(ans, chk)
     spec, board, src = _spec(ans, chk)
     picks, base, fam, src2 = _blocks(ans, chk)
     rep["sources"], rep["family"] = {**src, **src2}, fam
     if rep["cannot"]:
         rep["status"] = "cannot"
+        return rep
+    if rep["conflicts"]:  # 自己挑一个往下做不算数，先停下来问（ADR-0013）
+        rep["status"] = "ask"
         return rep
     types = {q["type"] for q in picks}
     for t, ps in r["words"].items():
