@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
           sudo apt-get update -q
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends kicad default-jre-headless xvfb xauth >/dev/null
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends kicad default-jre-headless xvfb xauth ngspice calculix-ccx >/dev/null
           python3 -m pip install --break-system-packages -q shapely==2.1.2 pyyaml numpy gerbonara==1.6.3 jsonschema
           curl -fsSL -o /tmp/fr.jar https://github.com/freerouting/freerouting/releases/download/v1.9.0/freerouting-1.9.0.jar
           echo "9084a4888937a7f31f857ecc12aa7a37407f51160e4d2892dff9c9bb47ae3102  /tmp/fr.jar" | sha256sum -c
