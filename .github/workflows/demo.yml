@@ -29,7 +29,7 @@ jobs:
           echo "9084a4888937a7f31f857ecc12aa7a37407f51160e4d2892dff9c9bb47ae3102  /tmp/fr.jar" | sha256sum -c
           kicad-cli version
       - name: 走全程
-        env: { FREEROUTING_JAR: /tmp/fr.jar }
+        env: { FREEROUTING_JAR: /tmp/fr.jar, WQEDA_NO_GLB: "1" }  # 网页三维不出，和 kicad.yml 一样
         run: xvfb-run -a python3 -m wqeda.demo ${{ matrix.case }} --out /tmp/demo --factory .wenquest
       - uses: actions/upload-artifact@v4
         if: always()
