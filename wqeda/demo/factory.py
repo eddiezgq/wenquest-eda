@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 N = 10  # 每批投几块；连着 5 块同一项不合格才起草
 
@@ -65,8 +66,15 @@ def _batch(home, plant, name):
     return json.loads(r.stdout)
 
 
-def run(repo, good, wrong):
-    """repo：WenQuest 仓库；good、wrong：两份产品包的路径 → 两批的结果"""
+def ticket(draft):
+    """起草的问题单 → 能在面板里打开的一张（wqeda.issue/1.0）。演示里没有人确认，照实写"""
+    d = {k: v for k, v in draft.items() if k != "after_seq"}
+    now = time.strftime("%Y-%m-%d %H:%M:%S")
+    return {**d, "id": draft["board"] + "-演示", "ts": now, "state": "open", "confirmed_by": "演示程序（没有人确认）"}
+
+
+def run(repo, good, wrong, out=None):
+    """repo：WenQuest 仓库；good、wrong：两份产品包的路径；out：问题单写到哪 → 两批的结果"""
     home = os.path.join(os.path.abspath(repo), "factory")
     for p in (home, os.path.join(home, "digital")):
         if p not in sys.path:
@@ -77,13 +85,16 @@ def run(repo, good, wrong):
     with tempfile.TemporaryDirectory() as tmp:
         plant = os.path.join(tmp, "wenquest-pcb.yaml")
         shutil.copy(os.path.join(home, "plants", "wenquest-pcb.yaml"), plant)
-        out = {}
+        got = {}
         for key, built in (("wrong", wrong), ("good", None)):
             _, made = board_pack.add(good, plant, built)
             b = made["board"]
             board_issue._plant = lambda b=b: {b["name"]: b}
             o = board_issue.overview(Records(_batch(home, plant, b["name"])), "teach")[0]
-            out[key] = {
+            for i, d in enumerate(o["drafts"] if out else [], 1):
+                with open(os.path.join(out, "问题单{}.json".format(i)), "w", encoding="utf-8") as f:
+                    json.dump(ticket(d), f, ensure_ascii=False, indent=1)
+            got[key] = {
                 "boards": o["boards"],
                 "bad": o["bad"],
                 "state": b["state"],
@@ -102,4 +113,4 @@ def run(repo, good, wrong):
                     for d in o["drafts"]
                 ],
             }
-        return out
+        return got

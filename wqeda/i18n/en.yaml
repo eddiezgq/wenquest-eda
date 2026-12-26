@@ -208,6 +208,15 @@ exact:
   编码器线数和最高转速是多少？现在照 2500 线、6000 r/min。: How many encoder lines and what top speed? 2500 lines and 6000 r/min are assumed.
   电机是几相的？: How many phases does the motor have?
   要不要编码器和通信口？: Do you need an encoder and a communication port?
+  "继电器的 24 V 负载电源按目录要从输出端子单独接入，不经过板子输入口的保险丝。这样接可以吗？外部是否另有保险？": "The 24 V supply for the relays comes in on the output terminal and does not pass through the board’s input fuse. Is that acceptable? Is there a separate external fuse?"
+  "继电器线圈电感没有给，暂按目录示例值 0.1 H。有实际型号或电感值吗？": "No relay coil inductance was given, so the example value 0.1 H is used. Do you have the relay model or its inductance?"
+  "干接点的判定门限和响应时间暂按示例值：高于 15 V 认为接通，低于 5 V 认为断开，3 ms 内响应。是否合适？": "The input thresholds and response time are example values: above 15 V is on, below 5 V is off, response within 3 ms. Are they suitable?"
+  "RS-485 是否需要隔离？线缆多长？目前按不隔离做。": "Does RS-485 need isolation? How long is the cable? It is not isolated for now."
+  "12 路数字输入是否都是 24 V 信号？目前按 24 V 输入做，动作门限 15 V / 5 V、响应 3 ms 是目录示例值。": "Are all 12 digital inputs 24 V signals? They are designed for 24 V. The 15 V / 5 V thresholds and the 3 ms response are example values."
+  "6 路输出按低边开关（负载接在负载电源和输出之间）做，可以吗？如果现场要求高边（输出给出 24 V），目录里现在没有。": "The 6 outputs are low-side switches, with each load between the load supply and the output. Is that acceptable? High-side outputs that supply 24 V are not available yet."
+  "输出的负载电源从输出端子单独进，不经过板子输入口的保险丝。这样接可以吗？外部是否另有保护？": "The load supply comes in on the output terminal and does not pass through the board’s input fuse. Is that acceptable? Is there separate external protection?"
+  "负载是什么（继电器、电磁阀等）？负载电感目前按示例值 0.1 H。": "What are the loads (relays, solenoid valves or others)? The example value 0.1 H is used for load inductance."
+  "这块板是否在 CAN 总线末端？目录里的 CAN 块板上带 120 Ω 终端电阻。": "Is this board at the end of the CAN bus? The CAN block has a 120 Ω terminating resistor on the board."
   Claude 事先作答并录下，不是接口调用: Claude answered beforehand and it was recorded, not a live call
   以太网: Ethernet
   无线: Wireless

@@ -109,7 +109,7 @@ def run(name, out, repo=None):
     )
     if repo:
         bad = wrong_pack(os.path.join(home, "design.yaml"), pcb, case["wrong"], os.path.join(out, "埋错"))
-        got["factory"] = factory.run(repo, pack["pack"], bad)
+        got["factory"] = factory.run(repo, pack["pack"], bad, out)
     return case, got
 
 

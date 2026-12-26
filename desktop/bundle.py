@@ -19,6 +19,7 @@ TAKE = [
     "desktop/wq_desktop",
     "examples/factories",
     "examples/ai-design/cases.yaml",
+    "examples/demo",
     "designs/tools",
     "designs/libs",
     "designs/drv-joint/design.yaml",
