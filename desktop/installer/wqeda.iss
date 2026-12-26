@@ -39,6 +39,7 @@ Type: filesandordirs; Name: "{app}\share"
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\bin"
 Type: filesandordirs; Name: "{app}\wenquest"
+Type: filesandordirs; Name: "{app}\share"
 [Icons]
 Name: "{group}\问渠电子"; Filename: "{app}\bin\kicad.exe"; WorkingDir: "{userdocs}"
 Name: "{autodesktop}\问渠电子"; Filename: "{app}\bin\kicad.exe"; WorkingDir: "{userdocs}"
