@@ -132,6 +132,20 @@ def test_export_one_package(app, tmp_path):
     assert got["count"]["fail"] == 0
 
 
+def test_without_the_heat_solver_it_is_unknown_not_a_crash(app, tmp_path, monkeypatch):
+    """新装的 Windows 上没有 CalculiX：照样导出，热这一项写“未知”"""
+    pytest.importorskip("pcbnew")
+    from wqeda.thermal import ccx
+
+    monkeypatch.setattr(ccx, "CCX", "没有这个程序")
+    mine = tmp_path / "mc-comm"
+    shutil.copytree(MC, mine, ignore=shutil.ignore_patterns(".route", "calc"))
+    got = app("/api/export", {"board": str(mine / "kicad" / "mc-comm.kicad_pcb")})[1]
+    with zipfile.ZipFile(got["file"]) as z:
+        assert "没有热分析求解器" in z.read("mc-comm/报告/report.md").decode("utf-8")
+    assert got["count"]["fail"] == 0 and got["count"]["unknown"] >= 14
+
+
 def test_own_parts_win(app):
     folder = app("/api/library")[1]["folder"]
     shutil.copy(os.path.join(ROOT, "parts", "MAX3485.yaml"), folder)

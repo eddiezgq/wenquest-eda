@@ -119,6 +119,8 @@ def build(path, cap_path, board_path=None, gerbers=None, drc=None, sim=True, the
     for r in (th or {}).get("rows", []):
         if r["model"] in ("mosfet", "calc"):
             count[r["status"]] += 1
+    if th and not th["rows"]:  # 热没算成：不能悄悄少一项
+        count[th["status"]] += 1
     return {
         "name": doc["name"],
         "rev": x["rev"],
@@ -176,6 +178,8 @@ def board_checks(doc, x, board, cap, devices, thermal=True, dx=None, book=None):
     for r in (th or {}).get("rows", []):
         if r["model"] in ("mosfet", "calc"):
             count[r["status"]] += 1
+    if th and not th["rows"]:  # 热没算成：不能悄悄少一项
+        count[th["status"]] += 1
     return {"process": proc, "layout": lay, "thermal": th, "count": count}
 
 
