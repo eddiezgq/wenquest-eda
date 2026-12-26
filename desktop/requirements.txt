@@ -1,6 +1,6 @@
 pyyaml==6.0.3
 numpy>=1.26,<3
 shapely==2.1.2
-gerbonara==1.6.3
+gerbonara==1.5.0  # KiCad 自带的 Python 是 3.11，1.6 起要 3.12
 pypdf
 kicad-python>=0.3.0,<0.9
