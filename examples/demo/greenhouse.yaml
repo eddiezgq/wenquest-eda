@@ -1,0 +1,136 @@
+# 演示用的一条需求（E7）。answers 是真模型 2026-12-26 考第三份考卷时的原话（运行 51979543528，第 1 遍），一字没改。
+# wrong：故意埋的错。expect：应有结果，程序跑完逐项比。产物未经硬件验证。
+name: GREENHOUSE
+by: claude-sonnet-5-6，2026-12-26 录下
+requirement: 温室控制柜里用的板子，24 V 供电。10 个干接点从 24 V 接进来做状态输入，另外 4 路输出各带一个 0.4 A 的 24 V 继电器线圈。和上位机走 RS-485，板子 110 × 80 mm。
+wrong:
+  unit: rs485
+  param: r_bias
+  value: 680
+  say: RS-485 偏置电阻用成 680 Ω，总线空闲电压不够
+answers:
+- spec:
+  - key: vin_v
+    value: 24
+    quote: 24 V 供电
+  - key: width_mm
+    value: 110
+    quote: 板子 110 × 80 mm
+  - key: height_mm
+    value: 80
+    quote: 板子 110 × 80 mm
+  blocks:
+  - type: dc_input
+    count: 1
+    quote: 24 V 供电
+  - type: buck
+    count: 1
+    why: 从 24 V 输入降出 5 V，供线性稳压
+  - type: ldo
+    count: 1
+    why: 供主控、数字输入和 RS-485 的 3.3 V
+  - type: mcu_core
+    count: 1
+    why: 读输入、控输出、与上位机通信需要主控
+  - type: dio_in24
+    count: 1
+    quote: 10 个干接点从 24 V 接进来做状态输入
+    params:
+    - key: channels
+      value:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      quote: 10 个干接点从 24 V 接进来做状态输入
+  - type: dio_out_low
+    count: 1
+    quote: 另外 4 路输出各带一个 0.4 A 的 24 V 继电器线圈
+    params:
+    - key: channels
+      value:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      quote: 另外 4 路输出各带一个 0.4 A 的 24 V 继电器线圈
+    - key: i_out_a
+      value: 0.4
+      quote: 另外 4 路输出各带一个 0.4 A 的 24 V 继电器线圈
+  - type: rs485
+    count: 1
+    quote: 和上位机走 RS-485
+  questions:
+  - 继电器的 24 V 负载电源按目录要从输出端子单独接入，不经过板子输入口的保险丝。这样接可以吗？外部是否另有保险？
+  - 继电器线圈电感没有给，暂按目录示例值 0.1 H。有实际型号或电感值吗？
+  - 干接点的判定门限和响应时间暂按示例值：高于 15 V 认为接通，低于 5 V 认为断开，3 ms 内响应。是否合适？
+  - RS-485 是否需要隔离？线缆多长？目前按不隔离做。
+expect:
+  status: ready
+  kicad:
+    errors: 0
+    unconnected: 0
+  checks:
+    fail: 0
+    pass: 56
+    pending: 3
+    unknown: 16
+  making:
+    back: 4
+    covered: 0.906
+    fct: 16
+    fiducials: 3
+    ict: 50
+    smt: 102
+  gaps:
+  - 在线测试要在底面开窗的过孔所在网络：+5V
+  - 在线测试扎不到、没测的器件：R90、R91、R92、R95、R102、R105、R108、R111、R114、R117、R120、R123、R126、R129、C90、C91、C92、C93、C94、C95、C96、C40、C41、C42、C43、C44、C45、C97、D90、D91、D92
+  - 功能测试第 4 步限值要人定：24 V 直流输入 反接不通电
+  - 功能测试第 8 步限值要人定：MCU 最小系统与烧录口 晶振频率
+  - 功能测试第 14 步限值要人定：低边数字输出 导通压降
+  factory:
+    wrong:
+      boards: 10
+      bad: 10
+      issues:
+      - code: fct_rs485_idle_v
+        hi: 0.240129683
+        lo: 0.231373938
+        name: 双向 RS-485：总线空闲电压
+        read: 0.1396
+        refs:
+        - U92
+        - C97
+        - R93
+        - R94
+        - R95
+        - R96
+        - D94
+        - J91
+        tests: []
+        unit_id: rs485
+      - code: ict_fail
+        hi: 0
+        lo: 0
+        name: 在线测试不合格条数（共 50 条）
+        read: 1.0
+        refs:
+        - R96
+        tests:
+        - ict_r_r96
+        unit_id: null
+    good:
+      boards: 10
+      bad: 0
+      state: 试产
+      pending:
+      - 24 V 直流输入：反接不通电
+      - MCU 最小系统与烧录口：晶振频率
+      - 低边数字输出：导通压降
+      issues: []
