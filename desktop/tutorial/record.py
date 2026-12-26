@@ -71,6 +71,7 @@ class Show:
                 {
                     "system": {"language": "简体中文" if self.lang == "zh" else "English"},
                     "api": {"enable_server": True},
+                    "do_not_show_again": {"update_check_prompt": True},
                 },
                 f,
             )

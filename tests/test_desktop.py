@@ -110,6 +110,8 @@ def test_check_a_board_file(app):
     assert got["count"]["fail"] == 0 and got["count"]["pass"] > 40 and got["design"].endswith("design.yaml")
     ranks = [r["status"] for r in got["rows"]]
     assert ranks == sorted(ranks, key=["fail", "unknown", "pending", "pass"].index)
+    fuse = next(r for r in got["rows"] if r["key"] == "dc_input.fuse")
+    assert "F90" in fuse["refs"] and "J5" not in fuse["refs"]  # 电气检查也能定位：选中整个功能块
     assert "没连着 KiCad" in app("/api/jump", {"i": 0})[1]["error"]
     assert "没有打开的板子" in app("/api/check")[1]["error"]
     assert ".kicad_pcb" in app("/api/check", {"path": os.path.join(MC, "design.yaml")})[1]["error"]
