@@ -22,11 +22,14 @@ WORDS = {
     "wenquest": "w ˈ ɛ n k w ˌ ɛ s t", "kicad": "k ˈ i k ˌ æ d", "routes": "ɹ ˈ u t s", "minutes": "m ˈ ɪ n ə t s",
     "selects": "s ə l ˈ ɛ k t s", "datasheet": "d ˈ A ɾ ə ʃ ˌ i t", "gerbers": "ɡ ˈ ɜ ɹ b ə ɹ z",
     "materials": "m ə t ˈ ɪ ɹ i ə l z", "verified": "v ˈ ɛ ɹ ə f ˌ I d",
+    "inputs": "ˈ ɪ n p ˌ ʊ t s", "outputs": "ˈ W t p ˌ ʊ t s", "circuits": "s ˈ ɜ ɹ k ə t s", "errors": "ˈ ɛ ɹ ə ɹ z",
+    "exported": "ɛ k s p ˈ ɔ ɹ t ə d", "programs": "p ɹ ˈ O ɡ ɹ ˌ æ m z", "resistors": "ɹ ə z ˈ ɪ s t ə ɹ z",
 }  # fmt: skip
 FONT = "Noto Sans CJK SC"
 ZOOM = {"top": "crop=1440:810:480:0,", "bottom": "crop=1440:810:480:230,"}  # 面板字小，放大 1.33 倍
 TAIL = 3.0  # 话说完最多再等几秒；画面还没完就加快，并在画面上注明
-NOTE = {"zh": ("等待已加快 {:.1f} 倍", "配音由 AI 合成"), "en": ("Wait sped up {:.1f}×", "Voice: AI-generated")}
+CUT = {"zh": "等待已剪掉", "en": "Wait cut"}
+NOTE = {"zh": ("画面加快 {:.1f} 倍", "配音由 AI 合成"), "en": ("Sped up {:.1f}×", "Voice: AI-generated")}
 
 
 def seconds(path):
@@ -78,8 +81,9 @@ def main():
     ap.add_argument("model")
     ap.add_argument("out")
     ap.add_argument("--lang", choices=["zh", "en"], required=True)
+    ap.add_argument("--script", default="script.yaml")
     a = ap.parse_args()
-    with open(os.path.join(HERE, "script.yaml"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, a.script), encoding="utf-8") as f:
         doc = yaml.safe_load(f)
     tmp = a.out + ".parts"
     os.makedirs(tmp, exist_ok=True)
@@ -96,6 +100,12 @@ def main():
         g = voice.generate(spoken, sid=VOICE[a.lang], speed=1.0)
         wav = np.asarray(g.samples, np.float32)
         src = os.path.join(a.shots, q["do"] + ".mp4")
+        if q.get("keep"):  # [头几秒, 尾几秒]：中间是等待，剪掉
+            whole, (x, y) = src, q["keep"]
+            src = os.path.join(tmp, q["do"] + ".mp4")
+            flt = "select='lt(t,{})+gt(t,{:.3f})',setpts=N/30/TB".format(x, seconds(whole) - y)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", whole, "-vf", "fps=30," + flt, "-c:v", "libx264",
+                            "-crf", "14", "-preset", "veryfast", src], check=True)  # fmt: skip
         talk = len(wav) / g.sample_rate
         raw = seconds(src)
         fast = max(1.0, raw / (talk + 0.4 + TAIL))
@@ -116,7 +126,11 @@ def main():
             subs.append((at, at + d, ln))
             at += d
         parts.append((src, w, long, fast, ZOOM.get(q.get("zoom"), "")))
-        if fast > 1.15:
+        if q.get("note"):
+            notes.append((t, t + long, q["note"][a.lang]))
+        elif q.get("keep"):
+            notes.append((t, t + long, CUT[a.lang]))
+        elif fast > 1.15:
             notes.append((t, t + long, NOTE[a.lang][0].format(fast)))
         if i == len(doc["shots"]) - 1:
             notes.append((t, t + long, NOTE[a.lang][1]))
@@ -125,8 +139,8 @@ def main():
     with open(ass, "w", encoding="utf-8") as f:
         f.write("[Script Info]\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,"
                 "OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\n"
-                "Style: d,{},44,&H00FFFFFF,&H96000000,&H96000000,0,3,10,0,2,60,60,64\n"
-                "Style: n,{},30,&H00FFFFFF,&H96000000,&H96000000,0,3,8,0,7,40,40,40\n\n[Events]\nFormat: Start,End,Style,Text\n"
+                "Style: d,{},44,&H00FFFFFF,&H30000000,&H30000000,0,3,10,0,2,60,60,64\n"
+                "Style: n,{},30,&H00FFFFFF,&H30000000,&H30000000,0,3,8,0,7,40,40,40\n\n[Events]\nFormat: Start,End,Style,Text\n"
                 .format(FONT, FONT))  # fmt: skip
         for x, y, ln in subs:
             f.write("Dialogue: {},{},d,{}\n".format(stamp(x), stamp(y), ln))

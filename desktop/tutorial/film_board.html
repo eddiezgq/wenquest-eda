@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+// 真板子的三维模型（kicad-cli pcb export vrml），打光、慢慢转；film_pages.py 一帧一帧取，透明底
+import * as THREE from 'three';
+import { VRMLLoader } from 'three/addons/loaders/VRMLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setSize(1920, 1080, false); r.setClearColor(0, 0); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; document.body.append(r.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 16 / 9, 120, 340), turn = new THREE.Group(); scene.add(turn);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(-70, 150, 60); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 400 }); sun.shadow.bias = -0.0006; scene.add(sun);
+const rim = new THREE.DirectionalLight(0x7fb6ff, 1.1); rim.position.set(90, 60, -90); scene.add(rim);
+const g = (await new VRMLLoader().loadAsync('/board.wrl')); g.rotation.x = -Math.PI / 2;
+const all = new THREE.Group(); all.add(g); turn.add(all); all.updateMatrixWorld(true);
+all.position.sub(new THREE.Box3().setFromObject(all).getCenter(new THREE.Vector3()));
+const seen = new Map();
+g.traverse((o) => {
+  if (!o.isMesh) return;
+  const old = Array.isArray(o.material) ? o.material[0] : o.material;
+  if (!seen.has(old)) {
+    const k = old.color.clone(), m = new THREE.MeshStandardMaterial({ color: k, roughness: 0.55, metalness: 0, side: THREE.DoubleSide, transparent: old.transparent, opacity: old.opacity });
+    const [x, y, z] = k.toArray(), grey = Math.max(x, y, z) - Math.min(x, y, z) < 0.06;
+    if (grey && x > 0.55) { m.metalness = 0.75; m.roughness = 0.34; }                  // 引脚、焊端
+    if (x > 0.6 && z < 0.4) { m.metalness = 1; m.roughness = 0.3; }                      // 铜、镀金
+    if (k.g > k.r * 1.8 && k.g < 0.3) { m.roughness = 0.38; }                            // 阻焊
+    seen.set(old, m);
+  }
+  o.material = seen.get(old); o.castShadow = !o.material.transparent; o.receiveShadow = true;
+});
+window.frame = (deg) => {
+  turn.rotation.y = deg * Math.PI / 180; cam.position.set(0, 122, 190); cam.lookAt(0, -4, 6); r.render(scene, cam);
+  return r.domElement.toDataURL('image/webp', 0.93);
+};
+window.ready = true;
+</script>

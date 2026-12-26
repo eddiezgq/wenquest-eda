@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # ruff: noqa: E501
-"""在 Windows 上录教程（真界面，不用截图）：python record.py <安装文件夹> <输出文件夹> --lang zh|en
+"""在 Windows 上录教程（真界面，不用截图）：python record.py <安装文件夹> <输出文件夹> --lang zh|en [--script film.yaml]
 
 面板里的位置由调试口读出来，鼠标是真移过去、真点的。每个镜头一段 mp4；等布线的三分钟不录。"""
 
@@ -172,9 +172,11 @@ class Show:
         self.click("#code", 3)
         self.stop()
         self.close()
-        os.replace(
-            os.path.join(self.root, "wenquest", "desktop", "RELEASE"), os.path.join(self.out, "RELEASE")
-        )  # 录的是测试，没有真授权码
+        self.unlock()
+
+    def unlock(self):
+        """录的是测试，没有真授权码：先把授权门拿掉，录完放回去"""
+        os.replace(os.path.join(self.root, "wenquest", "desktop", "RELEASE"), os.path.join(self.out, "RELEASE"))
 
     def example(self, pw):
         self.open("pcbnew.exe")
@@ -266,14 +268,106 @@ class Show:
         self.stop()
 
 
+    # ---------------------------------------------------------------- 演示视频（film.yaml）
+    def ask(self, pw):
+        self.unlock()
+        self.open("pcbnew.exe")
+        self.panel(pw)
+        self.page.select_option("#ex", "greenhouse")
+        time.sleep(0.5)
+        self.start("ask")
+        time.sleep(3.5)
+        self.click("#play", 0.5)
+        self.page.wait_for_selector("#out .end", timeout=60000)
+        time.sleep(1)
+        self.glide(1100, 7)
+        self.stop()
+
+    def route(self, pw):
+        self.spot("#out button.go")
+        self.start("route")
+        time.sleep(1.5)
+        self.click("#out button.go", 1)
+        self.page.evaluate("scrollTo(0,0)")
+        time.sleep(4)
+        self.stop()
+        self.page.wait_for_selector("#cf", timeout=1500000)
+        self.page.fill("#cf", self.proj)
+        self.page.fill("#cp", "Eddie")
+        self.click("#out button.go", 3)
+        self.board_file = os.path.join(self.proj, "greenhouse", "kicad", "greenhouse.kicad_pcb")
+        if not os.path.isfile(self.board_file):
+            raise SystemExit("没放进工程：" + self.page.inner_text("#msg"))
+
+    def layout(self, pw):
+        self.open("pcbnew.exe", self.board_file)
+        self.panel(pw)
+        self.page.click("#t-check")
+        time.sleep(3)
+        self.start("layout")
+        r = next(w[3] for w in windows() if w[0] == self.top)
+        x, y = r[0] + (r[2] - r[0]) * 0.33, (r[1] + r[3]) / 2
+        pyautogui.moveTo(x, y, duration=1)
+        for d in (1, 1, -1, -1):
+            pyautogui.scroll(120 * d)
+            time.sleep(0.9)
+        self.click("#run", 0.5)
+        self.page.wait_for_selector("#rows .sum", timeout=300000)
+        time.sleep(2)
+        self.stop()
+
+    def pack(self, pw):
+        self.page.click("#t-export")
+        self.page.fill("#efile", self.board_file)
+        self.start("pack")
+        time.sleep(1)
+        self.click("#pack", 0.5)
+        self.page.wait_for_selector("#packed .say", timeout=300000)
+        self.spot("#packed .say")
+        time.sleep(4)
+        self.stop()
+
+    def issue(self, pw):
+        """设计里真的换上错的电阻，再打开虚拟工厂那张问题单"""
+        text = os.path.join(self.proj, "greenhouse", "design.yaml")
+        with open(text, encoding="utf-8") as f:
+            good = f.read()
+        assert good.count("r_bias: 390") == 1
+        with open(text, "w", encoding="utf-8", newline="\n") as f:
+            f.write(good.replace("r_bias: 390", "r_bias: 680"))
+        # 板上这两个电阻的值也跟着改，和“从原理图更新电路板”一样；不然画面上还标着 390
+        self.close()
+        with open(self.board_file, encoding="utf-8") as f:
+            pcb = f.read()
+        assert pcb.count('"Value" "390"') == 2
+        with open(self.board_file, "w", encoding="utf-8", newline="\n") as f:
+            f.write(pcb.replace('"Value" "390"', '"Value" "680"'))
+        self.open("pcbnew.exe", self.board_file)
+        self.panel(pw)
+        time.sleep(3)
+        self.page.click("#t-check")
+        self.page.evaluate("scrollTo(0,0)")
+        self.start("issue")
+        time.sleep(1)
+        self.page.set_input_files("#ifile", os.path.join(
+            self.root, "wenquest", "examples", "demo", "样例", "温室控制_问题单.json"))  # fmt: skip
+        self.page.wait_for_selector("#issue .head button", timeout=60000)
+        self.spot("#issue .head button")
+        time.sleep(2.5)
+        self.click("#issue .head button", 5)
+        self.stop()
+        print("问题单：", self.page.inner_text("#issue"), self.page.inner_text("#msg"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("out")
     ap.add_argument("--lang", choices=["zh", "en"], required=True)
+    ap.add_argument("--script", default="script.yaml")
     a = ap.parse_args()
-    with open(os.path.join(HERE, "script.yaml"), encoding="utf-8") as f:
-        shots = yaml.safe_load(f)["shots"]
+    with open(os.path.join(HERE, a.script), encoding="utf-8") as f:
+        shots = [q for q in yaml.safe_load(f)["shots"] if q.get("from", "win") == "win"]
     s = Show(a.root, os.path.abspath(a.out), a.lang)
     try:
         with sync_playwright() as pw:

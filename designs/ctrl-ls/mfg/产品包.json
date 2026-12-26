@@ -4,7 +4,7 @@
  "rev": "A",
  "title": "平缝机控制器（单相 110–250 V，功率因数校正 + 智能功率模块）",
  "notice": "未经硬件验证。通用格式，不是某一家机器的程序；公差、探针规则是示例值（wqeda/mfg/rules.yaml），上线前按自己的治具和测试机改。",
- "engine": "1.0.0",
+ "engine": "1.1.0",
  "design_sha256": "70eccef93ddcaf14656714db9be925c3ac43d10e4a786ee79a4f84f3f625d358",
  "board": {
   "size_mm": [

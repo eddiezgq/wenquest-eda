@@ -1,0 +1,72 @@
+<!doctype html><html><meta charset="utf-8">
+<!-- 演示视频里讲道理的画面。?p=页名&lang=zh|en；动画由 film_pages.py 用 seek(秒) 推着走。数都取自温室控制板的真实报告。 -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#07131f;color:#eaf1fb;font-family:Inter,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+html[lang=zh] .e,html[lang=en] .z{display:none!important}
+section{position:absolute;inset:0;display:none}section.on{display:block}
+section::before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 760px at 72% 44%,#17365a 0%,transparent 70%)}
+section>*{position:absolute}
+.board{left:0;top:0;width:1920px;height:1080px}
+.say{font-size:62px;font-weight:700;line-height:1.35;color:#fff}
+.dim{color:#9db6d3}.gold{color:#f5c344}.red{color:#ff7a6b}.ok{color:#6fe0b0}
+.n{opacity:0}
+.col h2{font-size:44px;font-weight:700;margin-bottom:34px}
+.chip{display:block;width:560px;font-size:34px;padding:15px 26px;margin-bottom:15px;border-left:6px solid #f5c344;background:#0f2740}
+.row{display:grid;grid-template-columns:1fr 280px 200px;align-items:center;width:980px;font-size:34px;padding:24px 0;border-bottom:2px solid #21405f}
+.row small{display:block;font-size:25px;color:#9db6d3;margin-top:4px}.row b{font-weight:700;text-align:right}
+</style>
+<body>
+<section id="open">
+ <img class="board n" data-in="1.2" data-shift="60" style="left:560px;top:180px;width:1450px;height:auto">
+ <div class="say" style="left:110px;top:90px;width:1700px" id="ask"></div>
+ <div style="left:110px;top:440px;font-size:40px;line-height:1.9" class="dim"><p class="n" data-in="3.6"><span class="z">原理图、布线、检查</span><span class="e">Schematic, routing, checks</span></p><p class="n" data-in="4.6"><span class="z">物料、贴片、测试资料</span><span class="e">Parts list, placement, test files</span></p><p class="n" data-in="5.6"><span class="z">虚拟工厂里走一遍</span><span class="e">A run through a virtual factory</span></p></div>
+</section>
+<section id="judge">
+ <div class="col" style="left:110px;top:120px"><h2 class="n" data-in="0"><span class="z">AI 提议用哪些电路</span><span class="e">AI proposes the circuits</span></h2>
+  <span class="chip n" data-in="0.3"><span class="z">24 V 直流输入</span><span class="e">24 V DC input</span></span><span class="chip n" data-in="0.45"><span class="z">单级降压</span><span class="e">Buck converter</span></span><span class="chip n" data-in="0.6"><span class="z">线性稳压</span><span class="e">Linear regulator</span></span><span class="chip n" data-in="0.75"><span class="z">MCU 最小系统</span><span class="e">MCU core</span></span><span class="chip n" data-in="0.9"><span class="z">双向 RS-485</span><span class="e">Half-duplex RS-485</span></span><span class="chip n" data-in="1.05"><span class="z">24 V 数字输入，10 路</span><span class="e">24 V digital inputs, 10</span></span><span class="chip n" data-in="1.2"><span class="z">低边数字输出，4 路</span><span class="e">Low-side outputs, 4</span></span></div>
+ <div class="col" style="left:830px;top:120px"><h2 class="n" data-in="1.7"><span class="z">程序计算能不能用</span><span class="e">Code calculates whether they work</span></h2>
+  <div class="row n" data-in="2.2"><div><span class="z">总线空闲电压</span><span class="e">Idle bus voltage</span><small class="z">至少 0.2 V</small><small class="e">at least 0.2 V</small></div><b>0.236 V</b><b class="ok"><span class="z">通过</span><span class="e">Pass</span></b></div>
+  <div class="row n" data-in="2.9"><div><span class="z">输入保险丝</span><span class="e">Input fuse</span><small class="z">至少 0.375 A</small><small class="e">at least 0.375 A</small></div><b>1 A</b><b class="ok"><span class="z">通过</span><span class="e">Pass</span></b></div>
+  <div class="row n" data-in="3.6"><div><span class="z">最窄的铜线</span><span class="e">Narrowest copper track</span><small class="z">至少 0.127 mm</small><small class="e">at least 0.127 mm</small></div><b>0.153 mm</b><b class="ok"><span class="z">通过</span><span class="e">Pass</span></b></div>
+  <div class="row n" data-in="5.0" data-en-in="7.0"><div><span class="z">稳压芯片最高输入电压</span><span class="e">Regulator maximum input</span><small class="z">规格书这一项没录</small><small class="e">not recorded from the datasheet</small></div><b class="gold"><span class="z">没有数据</span><span class="e">No data</span></b><b class="gold"><span class="z">未知</span><span class="e">Unknown</span></b></div></div>
+</section>
+<section id="turn"><img class="board" data-from="60" style="left:-60px;top:-60px;width:2040px;height:auto"></section>
+<section id="plant">
+ <svg width="1920" height="1080" style="left:0;top:0" id="line"></svg>
+ <div class="n" data-in="4.0" data-en-in="5.2" style="left:110px;top:560px;font-size:42px;font-weight:700"><span class="z">埋一个错：RS-485 的偏置电阻</span><span class="e">Planted mistake: bias resistors</span></div>
+ <div class="n" data-in="4.4" data-en-in="5.6" style="left:110px;top:640px;font-size:112px;font-weight:700;line-height:1.1"><span id="ohm">390 Ω</span></div>
+ <div class="n" data-in="4.8" data-en-in="6.0" style="left:800px;top:560px;width:1050px"><div style="font-size:34px" class="dim"><span class="z">总线空闲电压，按电路算</span><span class="e">Idle bus voltage, calculated from the circuit</span></div>
+  <svg width="1050" height="230" id="gauge" style="margin-top:26px;overflow:visible"></svg></div>
+</section>
+<section id="limits">
+ <img class="board" data-from="299" data-step="-1" style="left:620px;top:190px;width:1400px;height:auto;opacity:.6">
+ <div class="say" style="left:110px;top:90px;width:1700px"><p class="n" data-in="0.2"><span class="z">工厂读数是仿真值</span><span class="e">Factory readings are simulated</span></p><p class="n" data-in="1.6"><span class="z">板子未经硬件验证</span><span class="e">The board is not verified on hardware</span></p></div>
+ <div style="left:110px;top:400px;font-size:42px;line-height:1.9"><p class="n dim" data-in="4.2"><span class="z">投产以前，请工程师：</span><span class="e">Before production,<br>an engineer must</span></p><p class="n" data-in="5.0" data-en-in="5.6"><span class="z">核对设计</span><span class="e">review the design</span></p><p class="n" data-in="5.7" data-en-in="6.7"><span class="z">打样</span><span class="e">build a prototype</span></p><p class="n" data-in="6.4" data-en-in="7.7"><span class="z">实测</span><span class="e">measure it</span></p></div>
+</section>
+<script>
+const Q = new URLSearchParams(location.search), en = Q.get('lang') === 'en', page = Q.get('p');
+document.documentElement.lang = en ? 'en' : 'zh'; const S = document.getElementById(page); S.classList.add('on');
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3), pad = (n) => String(n).padStart(4, '0');
+const text = en ? '“A greenhouse control board, 24 V, 10 inputs, 4 relay outputs, RS-485.”' : '“温室控制柜用的板子，24 V 供电，10 路输入，4 路继电器输出，RS-485。”';
+const steps = en ? ['Package', 'Paste', 'Place', 'Reflow', 'In-circuit test', 'Function test'] : ['产品包', '印锡膏', '贴片', '回流焊', '在线测试', '功能测试'];
+if (page === 'plant') {
+  const s = document.getElementById('line'); let h = '<line x1="190" y1="300" x2="1730" y2="300" stroke="#2f5d8a" stroke-width="6"/><circle id="dot" r="17" cy="300" fill="#f5c344"/>';
+  steps.forEach((t, i) => { const x = 190 + i * 308; h += `<g class="n" data-in="${0.2 + i * 0.35}"><rect x="${x - 22}" y="278" width="44" height="44" fill="#07131f" stroke="${i ? '#7fb6ff' : '#f5c344'}" stroke-width="6"/><text x="${x}" y="400" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">${t}</text></g>`; });
+  s.innerHTML = h;
+  const X = (v) => (v - 0.1) / 0.16 * 1000;
+  document.getElementById('gauge').innerHTML = `<rect x="0" y="70" width="1000" height="26" fill="#17365a"/><rect x="${X(0.231)}" y="70" width="${X(0.240) - X(0.231)}" height="26" fill="#6fe0b0"/><text x="${X(0.2355)}" y="46" text-anchor="middle" font-size="30" fill="#6fe0b0">0.231 ~ 0.240 V</text><path id="ptr" d="M0 104 l-17 32 h34 z"/><text id="val" y="184" text-anchor="middle" font-size="50" font-weight="700"></text>`;
+}
+window.seek = async (t) => {
+  S.querySelectorAll('.n').forEach((e) => { const a = +(en && e.dataset.enIn || e.dataset.in), k = ease((t - a) / 0.7); e.style.opacity = k; if (!e.closest('svg') || e.tagName === 'svg') e.style.transform = `translateY(${(1 - k) * (+e.dataset.shift || 18)}px)`; });
+  const b = S.querySelector('.board');
+  if (b) { const f = Math.max(0, Math.min(299, Math.round((+b.dataset.from || 0) + t * 30 * (+b.dataset.step || 1)))); const src = '/frames/' + pad(f) + '.webp'; if (!b.src.endsWith(src)) { b.src = src; await b.decode(); } }
+  if (page === 'open') document.getElementById('ask').textContent = text.slice(0, Math.max(0, Math.round((t - 0.1) / (en ? 3.0 : 2.6) * text.length)));
+  if (page === 'plant') {
+    const at = en ? 7.6 : 6.0, k = ease((t - at) / 1.1), R = t < at + 0.15 ? 390 : 680, v = 3.3 * 60 / (60 + 2 * (390 + 290 * k)), x = (v - 0.1) / 0.16 * 1000, bad = v < 0.231;
+    const o = document.getElementById('ohm'); o.textContent = R + ' Ω'; o.className = R > 390 ? 'red' : '';
+    document.getElementById('ptr').setAttribute('transform', `translate(${x})`); document.getElementById('ptr').setAttribute('fill', bad ? '#ff7a6b' : '#fff');
+    const w = document.getElementById('val'); w.setAttribute('x', x); w.setAttribute('fill', bad ? '#ff7a6b' : '#fff'); w.textContent = v.toFixed(3) + ' V';
+    const d = document.getElementById('dot'); d.setAttribute('cx', 190 + 1540 * ease((t - 0.6) / 3.2)); }
+};
+</script></body></html>

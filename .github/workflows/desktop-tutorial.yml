@@ -6,6 +6,9 @@ on:
       setup_run:
         description: desktop-installer 的运行号（用它的安装包）
         required: true
+      script:
+        description: script.yaml 是教程；film.yaml 是演示视频（只录，工厂和网页的镜头在本机拍，也在本机合成）
+        default: script.yaml
 permissions:
   contents: read
   actions: read
@@ -35,17 +38,28 @@ jobs:
           Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
           Set-DisplayResolution -Width 1920 -Height 1080 -Force
           Get-Process | Where-Object MainWindowTitle -Match "hosted-compute-agent" | ForEach-Object { (New-Object -ComObject Shell.Application).MinimizeAll() }
+      - name: 换上现在的引擎和面板
+        shell: pwsh
+        env: { PYTHONUTF8: "1", PYTHONDONTWRITEBYTECODE: "1" }
+        run: |
+          $d = "$env:ProgramFiles\WenQuestEDA"; $v = (Get-Content "$d\wenquest\desktop\RELEASE" -Raw).Trim()
+          & "$d\bin\python.exe" desktop\bundle.py "$env:TEMP\fresh" $v; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
+          foreach ($x in Get-ChildItem "$env:TEMP\fresh") {
+            if (Test-Path "$d\wenquest\$($x.Name)") { Remove-Item "$d\wenquest\$($x.Name)" -Recurse -Force }
+            Copy-Item $x.FullName "$d\wenquest" -Recurse
+          }
       - name: 录
         shell: pwsh
         env: { GALLIUM_DRIVER: llvmpipe, PYTHONUTF8: "1" }
         run: |
-          python desktop\tutorial\record.py "$env:ProgramFiles\WenQuestEDA" C:\shots --lang ${{ matrix.lang }}
+          python desktop\tutorial\record.py "$env:ProgramFiles\WenQuestEDA" C:\shots --lang ${{ matrix.lang }} --script ${{ inputs.script }}
           if ($LASTEXITCODE -ne 0) { throw "没录成" }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "shots-${{ matrix.lang }}", path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
   compose:
     needs: record
+    if: inputs.script == 'script.yaml'
     strategy:
       matrix: { lang: [zh, en] }
     runs-on: ubuntu-24.04
