@@ -28,6 +28,8 @@ def routes(core):
         "/api/update": lambda q: core.update(),
         "/api/check": lambda q: core.check(q.get("path")),
         "/api/jump": lambda q: core.jump(int(q["i"])),
+        "/api/issue": lambda q: core.issue(q["issue"], q.get("path")),
+        "/api/issue/jump": lambda q: core.issue_jump(),
         "/api/examples": lambda q: core.examples(),
         "/api/design/example": lambda q: core.play_example(q["key"]),
         "/api/ai/state": lambda q: core.ai_state(),
