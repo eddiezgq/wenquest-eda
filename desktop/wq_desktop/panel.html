@@ -109,10 +109,11 @@ function parts(){const o=$('parts');o.replaceChildren();if(!libRows)return;$('li
  for(const r of libRows.rows.filter(r=>(r.part+r.maker+r.category).toLowerCase().includes(q))){const li=el('li'),h=el('div','head');h.append(el('span','',r.part));if(r.own)h.append(el('b','pass',t('own')));
   li.append(h,el('small','',r.maker+'，'+r.category+'，'+t('checked').replace('{a}',r.checked).replace('{b}',r.params)));u.append(li)}o.append(u)}
 function words(){document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=t('name');for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-p]'))e.placeholder=t(e.dataset.p);
- $('lang').textContent=L==='zh'?'EN':'中文';$('where').textContent=state?(state.board||t('offline')):'';aiNow();notes();draw();checks();parts()}
+ $('lang').textContent=L==='zh'?'EN':'中文';$('where').textContent=state?(state.board||t('offline')):'';aiNow();notes();examples();draw();checks();parts()}
 let news=null;function notes(){const l=state&&state.licence;$('gatewhy').textContent=l&&l.reason==='expired'?t('expired'):'';
  $('newer').textContent=[l&&l.need&&l.ok&&l.days_left<30?t('left').replace('{n}',l.days_left):'',news&&news.new?t('newer').replace('{v}',news.new)+news.page:''].filter(Boolean).join(' ')}
 function locked(x){$('gate').hidden=!x;document.querySelector('nav').hidden=x;if(x)for(const s of document.querySelectorAll('main section:not(#gate)'))s.hidden=true;else show('design')}
+let shown=[];function examples(){const at=$('ex').value;$('ex').replaceChildren(...shown.map(c=>{const o=el('option','',L==='zh'?c.requirement:c.requirement_en);o.value=c.key;return o}));if(at)$('ex').value=at}
 function aiNow(){$('ask').disabled=!(ai&&ai.use);$('ainow').textContent=ai&&ai.use?t('aiUse')+ai.model:t('noAi')}
 async function wait(j){while(j.state==='running'){await new Promise(r=>setTimeout(r,1500));j=await api('job',{id:j.id})}return j}
 $('lang').onclick=()=>{L=L==='zh'?'en':'zh';try{localStorage.setItem('wq-lang',L)}catch(e){}words()};
@@ -128,6 +129,6 @@ words();
 $('open').onclick=()=>busy($('open'),async()=>{await api('licence',{code:$('code').value.trim()});$('code').value='';await start()});
 async function look(){const s=await api('state').catch(()=>null);if(s&&s.board!==(state&&state.board)){state=s;$('where').textContent=s.board||t('offline')}}
 addEventListener('focus',()=>{if(state&&state.licence.ok)look()});let tries=0;const early=setInterval(()=>{if(++tries>24||state&&state.board)clearInterval(early);else if(state&&state.licence.ok)look()},5000);
-async function start(){state=await api('state');locked(!state.licence.ok);words();api('update').then(j=>{news=j;notes()}).catch(()=>{});if(!state.licence.ok)return;ai=await api('ai/state');words();for(const c of await api('examples')){const o=el('option','',c.requirement);o.value=c.key;$('ex').append(o)}}
+async function start(){state=await api('state');locked(!state.licence.ok);words();api('update').then(j=>{news=j;notes()}).catch(()=>{});if(!state.licence.ok)return;ai=await api('ai/state');words();shown=await api('examples');examples()}
 start().catch(()=>{});
 </script></body></html>

@@ -191,7 +191,9 @@ class Core:
     # ---------------------------------------------------------------- 自主设计
     def examples(self):
         with open(CASES, encoding="utf-8") as f:
-            return [{"key": c["key"], "requirement": c["requirement"]} for c in yaml.safe_load(f)["cases"]]
+            return [
+                {k: c[k] for k in ("key", "requirement", "requirement_en")} for c in yaml.safe_load(f)["cases"]
+            ]
 
     def play_example(self, key):
         """不要密钥：放一遍录好的回答"""

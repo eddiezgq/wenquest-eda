@@ -3,6 +3,7 @@
 by: 本窗口的 Claude 代答并录下，不是接口调用
 cases:
 - key: drive-36v
+  requirement_en: Three-phase servo drive for a robot joint, 36 V bus, 6 A rated phase current. Incremental encoder, SSI absolute encoder and CAN.   # 只给英文界面显示，不交给 AI
   want: ready
   requirement: 给机器人关节做一块三相伺服驱动板，母线 36 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。
   answers:
@@ -21,6 +22,7 @@ cases:
     - {type: can, count: 1, quote: CAN}
     questions: [峰值相电流是多少？现在按额定的 3.5 倍算。, 编码器线数和最高转速是多少？现在照 2500 线、6000 r/min。]
 - key: mc-comm
+  requirement_en: Main controller and communication board for a multi-joint robot, 24 V supply. One CAN for the joint drives, two RS-485 for the host and instruments, 8 digital inputs at 24 V, 8 digital outputs at 0.5 A each. Board 100 × 80 mm.   # 只给英文界面显示，不交给 AI
   want: ready
   requirement: >-
     多关节机器人的主控通信板，24 V 供电。一路 CAN 带关节驱动板，两路 RS-485 接上位机和仪表，
@@ -43,6 +45,7 @@ cases:
        params: [{key: channels, value: ['1', '2', '3', '4', '5', '6', '7', '8'], quote: 8 路数字输出},
                 {key: i_out_a, value: 0.5, quote: 每路 0.5 A}]}
 - key: remote-io
+  requirement_en: RS-485 remote I/O station, 24 V supply, 12 digital inputs, 4 digital outputs at 0.5 A each, board 80 × 60 mm.   # 只给英文界面显示，不交给 AI
   want: ready
   requirement: RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 mm。
   answers:
@@ -61,6 +64,7 @@ cases:
     - {type: dio_out_low, count: 1, quote: 4 路数字输出,
        params: [{key: channels, value: ['1', '2', '3', '4'], quote: 4 路数字输出}, {key: i_out_a, value: 0.5, quote: 每路 0.5 A}]}
 - key: ethernet
+  requirement_en: A control board with 24 V supply, 8 digital inputs and Ethernet for the factory network.   # 只给英文界面显示，不交给 AI
   want: cannot
   requirement: 一块 24 V 供电的控制板，8 路数字输入，带以太网接口接工厂网络。
   answers:
@@ -73,6 +77,7 @@ cases:
     - {type: dio_in24, count: 1, quote: 8 路数字输入}
     unsupported: [{what: 以太网, quote: 带以太网接口}]
 - key: no-numbers
+  requirement_en: Make a motor drive.   # 只给英文界面显示，不交给 AI
   want: ask
   requirement: 做个电机驱动。
   answers:
@@ -85,6 +90,7 @@ cases:
     - {type: mcu_core, count: 1, why: 主控}
     questions: [电机是几相的？, 要不要编码器和通信口？]
 - key: drive-60v
+  requirement_en: Three-phase servo drive for a robot joint, 60 V bus, 6 A rated phase current. Incremental encoder, SSI absolute encoder and CAN.   # 只给英文界面显示，不交给 AI
   want: ready
   requirement: 给机器人关节做一块三相伺服驱动板，母线 60 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。
   answers:   # 第一轮照现有板子的取值，两条不通过；第二轮按检查结果改
