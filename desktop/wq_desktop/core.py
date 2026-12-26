@@ -207,7 +207,7 @@ class Core:
             raise ToolInputError("没有这个例子：{}".format(key))
         name = self._name(key)
         self.desk.start_design(case["requirement"], name, "例子")
-        self.desk.jobs[name].rec["by"] = "Claude（事先录好 / recorded）"
+        self.desk.jobs[name].rec["by"] = "Claude 事先作答并录下，不是接口调用"
         for a in case["answers"]:
             self.desk.submit_answer(name, a)
         return self.design(name)
