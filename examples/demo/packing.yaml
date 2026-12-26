@@ -1,0 +1,120 @@
+# 演示用的一条需求（E7）。answers 是真模型 2026-12-26 考第三份考卷时的原话（运行 51979543528，第 1 遍），一字没改。
+# wrong：故意埋的错。expect：应有结果，程序跑完逐项比。产物未经硬件验证。
+name: PACKING
+by: claude-sonnet-5-6，2026-12-26 录下
+requirement: Control board for a packing machine. It runs from 24 V DC, reads 12 digital inputs, drives 6 digital outputs of 0.3 A each and talks to the
+  line controller over CAN.
+wrong:
+  unit: can
+  param: r_term
+  value: 240
+  say: CAN 终端电阻用成 240 Ω
+answers:
+- spec:
+  - key: vin_v
+    value: 24
+    quote: runs from 24 V DC
+  blocks:
+  - type: dc_input
+    count: 1
+    quote: runs from 24 V DC
+  - type: buck
+    count: 1
+    why: 从 24 V 输入降出 5 V，供 CAN 和线性稳压
+  - type: ldo
+    count: 1
+    why: 从 5 V 出 3.3 V，供主控、数字输入和 CAN
+  - type: mcu_core
+    count: 1
+    why: 主控，处理输入输出和 CAN 通信
+  - type: dio_in24
+    count: 1
+    quote: reads 12 digital inputs
+    params:
+    - key: channels
+      value:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      quote: reads 12 digital inputs
+  - type: dio_out_low
+    count: 1
+    quote: drives 6 digital outputs of 0.3 A each
+    params:
+    - key: channels
+      value:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      quote: drives 6 digital outputs of 0.3 A each
+    - key: i_out_a
+      value: 0.3
+      quote: 6 digital outputs of 0.3 A each
+  - type: can
+    count: 1
+    quote: talks to the line controller over CAN
+  questions:
+  - 12 路数字输入是否都是 24 V 信号？目前按 24 V 输入做，动作门限 15 V / 5 V、响应 3 ms 是目录示例值。
+  - 6 路输出按低边开关（负载接在负载电源和输出之间）做，可以吗？如果现场要求高边（输出给出 24 V），目录里现在没有。
+  - 输出的负载电源从输出端子单独进，不经过板子输入口的保险丝。这样接可以吗？外部是否另有保护？
+  - 负载是什么（继电器、电磁阀等）？负载电感目前按示例值 0.1 H。
+  - 这块板是否在 CAN 总线末端？目录里的 CAN 块板上带 120 Ω 终端电阻。
+expect:
+  status: ready
+  kicad:
+    errors: 0
+    unconnected: 0
+  checks:
+    fail: 0
+    pass: 56
+    pending: 2
+    unknown: 20
+  making:
+    back: 4
+    covered: 0.933
+    fct: 15
+    fiducials: 3
+    ict: 61
+    smt: 118
+  gaps:
+  - 在线测试要在底面开窗的过孔所在网络：+24V
+  - 在线测试扎不到、没测的器件：R90、R91、R92、R102、R105、R108、R111、R114、R117、R120、R123、R126、R129、R132、R135、C90、C91、C92、C93、C96、C40、C41、C42、C43、C44、C45、C56、D90、D91、D92
+  - 功能测试第 4 步限值要人定：24 V 直流输入 反接不通电
+  - 功能测试第 8 步限值要人定：MCU 最小系统与烧录口 晶振频率
+  - 功能测试第 13 步限值要人定：低边数字输出 导通压降
+  factory:
+    wrong:
+      boards: 10
+      bad: 10
+      issues:
+      - code: ict_fail
+        hi: 0
+        lo: 0
+        name: 在线测试不合格条数（共 61 条）
+        read: 1.0
+        refs:
+        - R35
+        tests:
+        - ict_r_r35
+        unit_id: null
+    good:
+      boards: 10
+      bad: 0
+      state: 试产
+      pending:
+      - 24 V 直流输入：反接不通电
+      - MCU 最小系统与烧录口：晶振频率
+      - 低边数字输出：导通压降
+      issues: []

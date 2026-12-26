@@ -490,6 +490,9 @@ def maze(board, net, class_of, clearance, width, layers, outline, keepouts=(), s
         for o in on[1:]:
             if not o.is_empty:
                 dst |= contains_xy(o, gx, gy)
+        # 自己的铜可能是一段细线，贴着别人的焊盘：新线比它宽，叠上去就太近（E7：两块板各出一处）。
+        # 有放得下新线的地方，就只从那里出发、在那里落脚；没有才照旧
+        src, dst = (g & ~blocked if (g & ~blocked).any() else g for g in (src, dst))
         if not src.any() or not dst.any():
             continue
         free = ~blocked | src | dst

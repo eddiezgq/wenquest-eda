@@ -1,0 +1,36 @@
+# 每周把全程演示真跑一遍（E7 决定 2）：一句需求 → 板子 → 资料包 → 虚拟电路板厂 → 埋的错指到哪 → 改好再投，和应有结果逐项比。
+# 放录好的真模型回答，不调 AI、不花钱。WenQuest 只读，不改、不上线。重任务：不在 PR 和 push 上跑。
+name: demo
+on:
+  schedule:
+    - cron: "17 7 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: demo, cancel-in-progress: false }
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { case: [greenhouse, packing] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: eddiezgq/WenQuest, path: .wenquest, sparse-checkout: factory }
+      - name: 装 KiCad 9 和布线器
+        run: |
+          sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends kicad default-jre-headless xvfb xauth >/dev/null
+          python3 -m pip install --break-system-packages -q shapely==2.1.2 pyyaml numpy gerbonara==1.6.3 jsonschema
+          curl -fsSL -o /tmp/fr.jar https://github.com/freerouting/freerouting/releases/download/v1.9.0/freerouting-1.9.0.jar
+          echo "9084a4888937a7f31f857ecc12aa7a37407f51160e4d2892dff9c9bb47ae3102  /tmp/fr.jar" | sha256sum -c
+          kicad-cli version
+      - name: 走全程
+        env: { FREEROUTING_JAR: /tmp/fr.jar }
+        run: xvfb-run -a python3 -m wqeda.demo ${{ matrix.case }} --out /tmp/demo --factory .wenquest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "demo-${{ matrix.case }}", path: "/tmp/demo", retention-days: 30, if-no-files-found: ignore }
