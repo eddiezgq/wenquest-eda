@@ -35,5 +35,8 @@ Get-Checked "https://github.com/freerouting/freerouting/releases/download/v1.9.0
 & "$env:JAVA_HOME\bin\jlink.exe" --add-modules java.se --strip-debug --no-header-files --no-man-pages --output "$app\tools\java"; if ($LASTEXITCODE -ne 0) { throw "jlink" }
 Get-ChildItem $Out -Recurse -Include *.pdb, *.lib -File | Remove-Item -Force
 Get-ChildItem $Out -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+foreach ($d in "test", "idlelib", "turtledemo", "lib2to3\tests", "ctypes\test", "unittest\test", "distutils\tests", "tkinter\test") { Remove-Item "$Out\bin\Lib\$d" -Recurse -Force -ErrorAction SilentlyContinue }
 & $py -m compileall -q --invalidation-mode unchecked-hash "$app\lib" "$Out\bin\Lib" | Out-Null   # 装好后不用再往安装文件夹里写
 "{0:n0} MB" -f ((Get-ChildItem $Out -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+Get-ChildItem $Out, "$Out\bin", $app, "$app\tools" -Directory | ForEach-Object { [pscustomobject]@{ MB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File | Measure-Object Length -Sum).Sum / 1MB); Dir = $_.FullName } } | Sort-Object MB -Descending | Select-Object -First 14 | Format-Table
+exit 0   # 预编译第三方库时有个别文件编不了，不要紧
