@@ -1,6 +1,6 @@
 # 干净的 Windows 上验收安装包（E5 细则第四节）：先装官方 KiCad 当对照 → 装问渠电子 → 走一遍 → 真把界面打开截图 → 卸载，看干不干净。
 #   pwsh accept.ps1 -Setup <安装包.exe> -Shots <截图放哪>
-param([Parameter(Mandatory)][string]$Setup, [Parameter(Mandatory)][string]$Shots)
+param([Parameter(Mandatory)][string]$Setup, [Parameter(Mandatory)][string]$Shots, [switch]$NoPanel)
 $ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"; $env:PYTHONUTF8 = "1"
 $repo = (Resolve-Path "$PSScriptRoot\..\..").Path; $dir = "$env:ProgramFiles\WenQuestEDA"; $bin = "$dir\bin"
 New-Item -ItemType Directory -Force $Shots | Out-Null
@@ -49,8 +49,8 @@ function Look($exe, $arg, $name, [switch]$Page) {
   if ($Page -and (Get-Process -Id $eng -ErrorAction SilentlyContinue)) { throw "KiCad 关了，引擎还在" }
 }
 Look "kicad.exe" @() "manager"
-Look "pcbnew.exe" @("`"$pcb`"") "board" -Page
-Look "eeschema.exe" @("`"$($pcb -replace '_pcb$', '_sch')`"") "sheet" -Page
+Look "pcbnew.exe" @("`"$pcb`"") "board" -Page:(-not $NoPanel)
+Look "eeschema.exe" @("`"$($pcb -replace '_pcb$', '_sch')`"") "sheet" -Page:(-not $NoPanel)
 Get-Process msedge, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
 $added | Remove-Item -Force; Move-Item "$env:TEMP\RELEASE" "$dir\wenquest\desktop\RELEASE"
 
@@ -61,7 +61,7 @@ $left = @($dir, "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\问渠�
 if ($left) { $left | ForEach-Object { Get-ChildItem $_ -Recurse -ErrorAction SilentlyContinue | Select-Object -First 10 | ForEach-Object FullName }; throw "没卸干净：$($left -join '；')" }
 if ($official) {
   if ((Fingerprint $official) -ne $before) { throw "官方 KiCad 的文件变了" }
-  if (Test-Path "$env:APPDATA\kicad") { throw "动了官方 KiCad 的设置" }
+  if (-not $NoPanel -and (Test-Path "$env:APPDATA\kicad")) { throw "动了官方 KiCad 的设置" }
   & "$official\bin\kicad-cli.exe" version; if ($LASTEXITCODE -ne 0) { throw "官方 KiCad 跑不起来了" }
 }
 "验收走完"

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       build_run:
-        description: desktop-build 的运行号
+        description: desktop-build 的运行号；写 official 就拿官方 KiCad 顶替（没有嵌入面板），只试打包和验收程序
         required: true
       version:
         description: 安装包版本号
@@ -26,7 +26,20 @@ jobs:
       - name: 收 ngspice、CalculiX
         shell: msys2 {0}
         run: bash desktop/installer/tools.sh /c/wqtools
+      - name: 拿官方 KiCad 顶替
+        if: inputs.build_run == 'official'
+        shell: pwsh
+        run: |
+          $ProgressPreference = "SilentlyContinue"
+          iwr -useb https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.9/kicad-9.0.9-x86_64.exe -OutFile C:\kicad.exe
+          if ((Get-AuthenticodeSignature C:\kicad.exe).Status -ne "Valid") { throw "安装包签名不对" }
+          Start-Process C:\kicad.exe -ArgumentList "/S", "/allusers" -Wait
+          $k = (Get-ChildItem "C:\Program Files\KiCad" -Directory | Select-Object -First 1).FullName
+          New-Item -ItemType Directory C:\kicad | Out-Null
+          foreach ($d in "bin", "etc", "lib", "share") { if (Test-Path "$k\$d") { Copy-Item "$k\$d" C:\kicad -Recurse } }
+          foreach ($d in "symbols", "footprints", "3dmodels", "demos") { Remove-Item "C:\kicad\share\kicad\$d" -Recurse -Force -ErrorAction SilentlyContinue }
       - uses: actions/download-artifact@v4
+        if: inputs.build_run != 'official'
         with: { name: kicad-out, path: 'C:\kicad', run-id: "${{ inputs.build_run }}", github-token: "${{ github.token }}" }
       - name: 拼内容
         shell: pwsh
@@ -60,7 +73,7 @@ jobs:
       - name: 验收
         shell: pwsh
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: desktop\installer\accept.ps1 -Setup (Get-ChildItem C:\dist\*.exe).FullName -Shots C:\shots
+        run: desktop\installer\accept.ps1 -Setup (Get-ChildItem C:\dist\*.exe).FullName -Shots C:\shots -NoPanel:("${{ inputs.build_run }}" -eq "official")
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: accept, path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
