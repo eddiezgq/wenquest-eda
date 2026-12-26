@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 from mcp_server.tools import ToolInputError
+from wqeda import i18n
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_BODY = 2_000_000
@@ -44,6 +45,29 @@ def routes(core):
     }
 
 
+SHOWN = ("name", "why", "detail", "unit", "reason", "what", "by", "questions", "problems", "gaps", "error", "source")
+
+
+def english(got):
+    """{程序写的中文: 英文}：只收要显示的那几项，面板切到英文时用。原来的字不动"""
+    out = {}
+
+    def walk(v, show):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, k in SHOWN)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, show)
+        elif show and isinstance(v, str):
+            e = i18n.en(v)
+            if e != v:
+                out[v] = e
+
+    walk(got, False)
+    return out
+
+
 def make_server(core, port=0, token=None):
     token, table = token or secrets.token_urlsafe(24), routes(core)
 
@@ -54,6 +78,8 @@ def make_server(core, port=0, token=None):
             pass
 
         def _send(self, code, body, ctype="application/json; charset=utf-8"):
+            if isinstance(body, dict) and self.headers.get("X-WQ-Lang"):  # 面板要：另附英文，原样的中文照给
+                body = {**body, "_en": english(body)}
             data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode("utf-8")
             self.send_response(code)
             self.send_header("Content-Type", ctype)

@@ -55,7 +55,7 @@ zh:{name:'问渠电子',tDesign:'设计',tCheck:'检查',tLib:'器件库',tExpor
 ask:'让 AI 设计',noAi:'还没填 AI 密钥。填好就能用；不填也可以放例子、做检查。',aiUse:'会用 ',thinking:'AI 正在看需求、挑功能块，最多三轮，一两分钟。',spent:'这次花了约 {u} 美元。',keySet:'AI 密钥',keyHow:'密钥只存在这台电脑上，不上传，也不进设计记录。国内用 DeepSeek，其他地方用 Claude，自动选。',keyWho:'哪一家',keyLabel:'密钥',keySave:'存下',keyDrop:'删掉',keyOk:'存好了。',keyGone:'删掉了。',exLabel:'例子（不用密钥，放的是录好的回答）',play:'放一遍',
 fileLabel:'板子文件（留空就查 KiCad 里打开的这块）',fileHint:'C:\\工程\\板子.kicad_pcb',run:'检查',
 libHow:'自己的器件文件放进下面这个文件夹就能用；同一型号，用你自己的。数没对照规格书的，判定只到“待核对”。',libFind:'找型号、厂家、品类',
-expHow:'把光绘、物料清单、贴片坐标、报告和设计描述打成一个包。现在只能导出问渠出的板子。',expLabel:'板子文件',pack:'打包',
+expHow:'把光绘、物料清单、贴片坐标、报告、生产资料和设计描述打成一个包。生产资料有贴片程序、在线测试、功能测试，还有给工厂的产品包。现在只能导出问渠出的板子。',mkTitle:'生产资料',mkSum:'贴片 {s} 个、后焊 {b} 个；在线测试 {i} 条，扎得到 {c} % 的网络；功能测试 {f} 步；定位点 {d} 个。',mkGaps:'还缺什么',mkPack:'给工厂的产品包：',expLabel:'板子文件',pack:'打包',
 ready:'没有不通过，等你确认',again:'还没改到合格',askEnd:'停下来，等你回答',cannot:'停下来，有做不了的',stuck:'三轮没改到合格',
 pass:'通过',fail:'不通过',pending:'待核对',unknown:'未知',blocks:'用了哪些功能块',filled:'需求没说、程序补的数，请逐条看',missing:'要你回答',cant:'做不了的',questions:'AI 想问的',rounds:'每一轮哪里不行',by:'回答来自：',
 warn:'AI 起草，未经硬件验证，不能直接投产。“未知”是器件数据没录，不是通过。',make:'出板子',making:'正在摆放、布线、出图、检查，大约三分钟。可以先看别的页签。',made:'板子出好了：错误 {e}、未连接 {u}。确认后才放进你的工程文件夹。',notmade:'板子没出成：',
@@ -65,7 +65,7 @@ en:{name:'WenQuest Electronics',tDesign:'Design',tCheck:'Check',tLib:'Parts',tEx
 ask:'Design with AI',noAi:'No AI key yet. Add one to design with AI. Examples and checks work without it.',aiUse:'Will use ',thinking:'The AI is reading your request and choosing blocks. Up to three rounds, a minute or two.',spent:'This run cost about ${u}.',keySet:'AI key',keyHow:'The key stays on this computer. It is not uploaded and not written into design records. DeepSeek is used in China and Claude elsewhere, chosen automatically.',keyWho:'Service',keyLabel:'Key',keySave:'Save',keyDrop:'Remove',keyOk:'Saved.',keyGone:'Removed.',exLabel:'Examples (no key needed; the answers are recorded)',play:'Play',
 fileLabel:'Board file (leave empty to check the board open in KiCad)',fileHint:'C:\\project\\board.kicad_pcb',run:'Check',
 libHow:'Put your own part files in the folder below. If a part exists in both places, yours is used. Values not checked against the datasheet only reach “to verify”.',libFind:'Find a part, maker or category',
-expHow:'Packs Gerbers, bill of materials, placement file, report and design description into one file. Only boards made by WenQuest can be exported for now.',expLabel:'Board file',pack:'Make package',
+mkTitle:'Production files',mkSum:'{s} surface-mount parts, {b} soldered later. {i} in-circuit tests reach {c} % of nets, {f} functional tests, {d} fiducials.',mkGaps:'Still missing',mkPack:'Product package for the factory: ',expHow:'Packs Gerbers, bill of materials, placement file, report, production files and design description into one file. Production files are the placement program, in-circuit and functional tests, and the product package for the factory. Only boards made by WenQuest can be exported for now.',expLabel:'Board file',pack:'Make package',
 ready:'Nothing failed. Waiting for your confirmation',again:'Not there yet',askEnd:'Stopped. It needs your answer',cannot:'Stopped. Something cannot be done',stuck:'Three rounds and still failing',
 pass:'Pass',fail:'Fail',pending:'To verify',unknown:'Unknown',blocks:'Function blocks used',filled:'Values you did not give, filled in by the program. Please read each one',missing:'Please answer',cant:'Cannot be done',questions:'Questions from the AI',rounds:'What went wrong in each round',by:'Answers from: ',
 warn:'Drafted by AI, not verified on hardware, not ready for production. “Unknown” means part data is missing. It is not a pass.',make:'Make the board',making:'Placing, routing, exporting and checking. About three minutes. You can use the other tabs meanwhile.',made:'The board is ready: {e} errors, {u} unconnected. It goes into your project only after you confirm.',notmade:'The board was not made: ',
@@ -74,9 +74,10 @@ issueLabel:'Issue from the factory (.json)',issueRun:'{n} boards in a row failed
 let L=(navigator.language||'zh').startsWith('zh')?'zh':'en',cur=null,last=null,libRows=null,state=null,ai=null;
 try{L=localStorage.getItem('wq-lang')||L}catch(e){}
 const $=i=>document.getElementById(i),t=k=>T[L][k],token=location.hash.slice(1);
+const EN={},tr=s=>L==='en'&&EN[s]!==undefined?EN[s]:s;
 const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
-async function api(p,q){$('msg').textContent='';let r;try{r=await fetch('/api/'+p,{method:'POST',headers:{'X-WQ-Token':token},body:JSON.stringify(q||{})})}catch(e){$('msg').textContent=t('lost');throw e}
- const j=await r.json();if(!r.ok){$('msg').textContent=j.error;throw new Error(j.error)}return j}
+async function api(p,q){$('msg').textContent='';let r;try{r=await fetch('/api/'+p,{method:'POST',headers:{'X-WQ-Token':token,'X-WQ-Lang':'en'},body:JSON.stringify(q||{})})}catch(e){$('msg').textContent=t('lost');throw e}
+ const j=await r.json();Object.assign(EN,j._en);if(!r.ok){$('msg').textContent=tr(j.error);throw new Error(j.error)}return j}
 const busy=async(b,f)=>{b.disabled=true;try{await f()}catch(e){}finally{b.disabled=false}};
 function show(id){for(const s of document.querySelectorAll('main section:not(#gate)'))s.hidden=s.id!==id;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.getAttribute('aria-controls')===id);
  if(id==='lib'&&!libRows)api('library').then(j=>{libRows=j;parts()}).catch(()=>{})}
@@ -85,13 +86,13 @@ function list(title,rows,f){if(!rows.length)return[];const u=el('ul','list');for
 const num=v=>typeof v==='number'?String(+v.toPrecision(4)):typeof v==='object'&&v?JSON.stringify(v):String(v);
 function draw(){const o=$('out');o.replaceChildren();if(!cur)return;const d=cur;
  o.append(el('div','end'+(d.status==='ready'?'':' stop'),t(d.status==='ask'?'askEnd':d.status)));
- o.append(...list(t('cant'),d.cannot,(li,r)=>li.textContent=r.what),...list(t('missing'),d.missing,(li,r)=>li.textContent=r.name+'（'+r.unit+'）'));
+ o.append(...list(t('cant'),d.cannot,(li,r)=>li.textContent=tr(r.what)),...list(t('missing'),d.missing,(li,r)=>li.textContent=tr(r.name)+(L==='zh'?'（'+r.unit+'）':' ('+tr(r.unit)+')')));
  if(d.count)o.append(sum(d.count));
- o.append(...list(t('filled'),d.filled.filter(r=>typeof r.value!=='object'),(li,r)=>{li.append((L==='zh'?r.name:r.name_en)+'：'+num(r.value)+' '+r.unit);li.append(el('small','',r.why))}),
-  ...list(t('blocks'),d.blocks,(li,r)=>li.textContent=L==='zh'?r.name:r.name_en),...list(t('questions'),d.questions,(li,r)=>li.textContent=r));
- const bad=d.rounds.flatMap((r,i)=>[...r.rejected.map(x=>x.where+' '+x.key+'：'+x.reason),...r.problems,...r.fails.map(x=>x.name+'：'+t('need')+num(x.need)+'，'+t('have')+num(x.have)+' '+(x.unit||''))].map(s=>(i+1)+'. '+s));
+ o.append(...list(t('filled'),d.filled.filter(r=>typeof r.value!=='object'),(li,r)=>{li.append((L==='zh'?r.name+'：':r.name_en+': ')+num(r.value)+' '+tr(r.unit));li.append(el('small','',tr(r.why)))}),
+  ...list(t('blocks'),d.blocks,(li,r)=>li.textContent=L==='zh'?r.name:r.name_en),...list(t('questions'),d.questions,(li,r)=>li.textContent=tr(r)));
+ const bad=d.rounds.flatMap((r,i)=>[...r.rejected.map(x=>x.where+' '+x.key+': '+tr(x.reason)),...r.problems.map(tr),...r.fails.map(x=>tr(x.name)+(L==='zh'?'：':': ')+t('need')+num(x.need)+(L==='zh'?'，':', ')+t('have')+num(x.have)+' '+tr(x.unit||''))].map(s=>(i+1)+'. '+s));
  if(bad.length){const de=el('details'),u=el('ul','list');de.append(el('summary','',t('rounds')));for(const s of bad)u.append(el('li','',s));de.append(u);o.append(de)}
- o.append(el('p','',t('by')+d.by),el('p','',t('warn')));
+ o.append(el('p','',t('by')+tr(d.by)),el('p','',t('warn')));
  if(d.status!=='ready'||d.placed)return;
  if(!d.board){const b=el('button','go',t('make'));b.onclick=()=>busy(b,()=>make(d.id));const r=el('div','row');r.append(b);o.append(r);return}
  const f=el('input'),p=el('input'),b=el('button','go',t('confirm')),lf=el('label','',t('folder')),lp=el('label','',t('person'));f.id='cf';p.id='cp';lf.htmlFor='cf';lp.htmlFor='cp';f.spellcheck=false;
@@ -99,22 +100,24 @@ function draw(){const o=$('out');o.replaceChildren();if(!cur)return;const d=cur;
  b.onclick=()=>busy(b,async()=>{const j=await api('design/confirm',{id:d.id,folder:f.value.trim(),person:p.value});$('job').textContent=t('done')+j.board;$('file').value=$('efile').value=j.board;d.placed=true;draw()});
  const r=el('div','row');r.append(b);o.append(lf,f,lp,p,r)}
 async function make(id){let j=await api('design/board',{id});$('job').textContent=t('making');j=await wait(j);
- if(j.state==='done'&&j.result.ok)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+(j.error||j.result.why||'');
+ if(j.state==='done'&&j.result.ok)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+tr(j.error||j.result.why||'');
  cur=await api('design/get',{id});draw()}
 function checks(){const o=$('rows');o.replaceChildren();if(!last)return;o.append(sum(last.count));if(!last.design)o.append(el('p','',t('nodesign')));if(last.example_factory)o.append(el('p','',t('exfac')));
- const u=el('ul','list');last.rows.forEach((r,i)=>{const li=el('li'),h=el('div','head');h.append(el('span','',r.name),el('b',r.status,t(r.status)));
+ const u=el('ul','list');last.rows.forEach((r,i)=>{const li=el('li'),h=el('div','head');h.append(el('span','',tr(r.name)),el('b',r.status,t(r.status)));
   if(r.refs&&r.refs.length&&state&&state.kicad){const b=el('button','',t('jump'));b.onclick=()=>busy(b,async()=>{const j=await api('jump',{i});$('msg').textContent=j.selected.length?t('selected')+j.selected.join('、'):t('nosel')});h.append(b)}
   li.append(h);const v=[];if(r.limit!=null)v.push(t('need')+num(r.limit));if(r.value!=null)v.push(t('have')+num(r.value));
-  const s=[v.join('，')+(v.length&&r.unit?' '+r.unit:''),r.detail,r.status==='fail'?r.why:''].filter(Boolean).join('。');if(s)li.append(el('small','',s));u.append(li)});o.append(u)}
+  const s=[v.join(L==='zh'?'，':', ')+(v.length&&r.unit?' '+tr(r.unit):''),tr(r.detail),r.status==='fail'?tr(r.why):''].filter(Boolean).join(L==='zh'?'。':'. ');if(s)li.append(el('small','',s));u.append(li)});o.append(u)}
+let packed=null;function made(){const o=$('packed'),j=packed;o.replaceChildren();if(!j)return;const m=j.making,g={s:m.smt,b:m.back,i:m.ict,c:Math.round(100*m.covered),f:m.fct,d:m.fiducials};
+ o.append(sum(j.count),el('div','say',t('file')+j.file),el('h2','',t('mkTitle')),el('p','',t('mkSum').replace(/\{(\w)\}/g,(_,k)=>g[k])),el('p','',t('mkPack')+j.pack),...list(t('mkGaps'),m.gaps,(li,r)=>li.textContent=tr(r)))}
 let iss=null;function issue(){const o=$('issue');o.replaceChildren();if(!iss)return;const i=iss.issue,x=i.test,m=i.measured[i.measured.length-1],u=el('ul','list'),li=el('li'),h=el('div','head');
- h.append(el('span','',x.name),el('b','fail',t('issueRun').replace('{n}',i.consecutive)));if(state&&state.kicad&&i.refs.length){const b=el('button','',t('jump'));b.onclick=()=>busy(b,async()=>{const j=await api('issue/jump');$('msg').textContent=j.selected.length?t('selected')+j.selected.join('、'):t('nosel')});h.append(b)}
+ h.append(el('span','',tr(x.name)),el('b','fail',t('issueRun').replace('{n}',i.consecutive)));if(state&&state.kicad&&i.refs.length){const b=el('button','',t('jump'));b.onclick=()=>busy(b,async()=>{const j=await api('issue/jump');$('msg').textContent=j.selected.length?t('selected')+j.selected.join('、'):t('nosel')});h.append(b)}
  li.append(h,el('small','',t('issueLimit')+(x.lo===x.hi?num(x.lo):num(x.lo)+' ~ '+num(x.hi))+' '+(x.unit||'')+' / '+t('issueRead')+num(m.value)),el('small','',t('issueRefs')+(i.refs.join(' ')||'—')));if(i.simulated)li.append(el('small','',t('issueSim')));u.append(li);
  o.append(el('h2','',i.id),u,el('p','',iss.board?t(iss.same_design?'issueSame':'issueNew')+(iss.now?t('issueNow')+num(iss.now.value)+' '+(x.unit||'')+t(iss.now.ok?'issueOk':'issueBad'):''):t('issueNone')))}
 function parts(){const o=$('parts');o.replaceChildren();if(!libRows)return;$('libdir').textContent=libRows.folder;const q=$('find').value.toLowerCase(),u=el('ul','list');
  for(const r of libRows.rows.filter(r=>(r.part+r.maker+r.category).toLowerCase().includes(q))){const li=el('li'),h=el('div','head');h.append(el('span','',r.part));if(r.own)h.append(el('b','pass',t('own')));
   li.append(h,el('small','',r.maker+'，'+r.category+'，'+t('checked').replace('{a}',r.checked).replace('{b}',r.params)));u.append(li)}o.append(u)}
 function words(){document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=t('name');for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-p]'))e.placeholder=t(e.dataset.p);
- $('lang').textContent=L==='zh'?'EN':'中文';$('where').textContent=state?(state.board||t('offline')):'';aiNow();notes();examples();draw();checks();issue();parts()}
+ $('lang').textContent=L==='zh'?'EN':'中文';$('where').textContent=state?(state.board||t('offline')):'';aiNow();notes();examples();draw();checks();issue();made();parts()}
 let news=null;function notes(){const l=state&&state.licence;$('gatewhy').textContent=l&&l.reason==='expired'?t('expired'):'';
  $('newer').textContent=[l&&l.need&&l.ok&&l.days_left<30?t('left').replace('{n}',l.days_left):'',news&&news.new?t('newer').replace('{v}',news.new)+news.page:''].filter(Boolean).join(' ')}
 function locked(x){$('gate').hidden=!x;document.querySelector('nav').hidden=x;if(x)for(const s of document.querySelectorAll('main section:not(#gate)'))s.hidden=true;else show('design')}
@@ -123,13 +126,13 @@ function aiNow(){$('ask').disabled=!(ai&&ai.use);$('ainow').textContent=ai&&ai.u
 async function wait(j){while(j.state==='running'){await new Promise(r=>setTimeout(r,1500));j=await api('job',{id:j.id})}return j}
 $('lang').onclick=()=>{L=L==='zh'?'en':'zh';try{localStorage.setItem('wq-lang',L)}catch(e){}words()};
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.getAttribute('aria-controls'));
-$('play').onclick=()=>busy($('play'),async()=>{$('job').textContent='';cur=await api('design/example',{key:$('ex').value});$('req').value=cur.requirement;draw()});
+$('play').onclick=()=>busy($('play'),async()=>{$('job').textContent='';cur=await api('design/example',{key:$('ex').value});const c=shown.find(c=>c.key===$('ex').value);$('req').value=L==='zh'?cur.requirement:c.requirement_en;draw()});
 $('run').onclick=()=>busy($('run'),async()=>{last=await api('check',{path:$('file').value.trim()||null});checks()});
 $('ifile').onchange=async()=>{const f=$('ifile').files[0];iss=null;issue();if(!f)return;try{let j;try{j=JSON.parse(await f.text())}catch(e){j={}}iss=await api('issue',{issue:j,path:$('file').value.trim()||null})}catch(e){}issue()};
-$('pack').onclick=()=>busy($('pack'),async()=>{const j=await api('export',{board:$('efile').value.trim()});$('packed').replaceChildren(sum(j.count),el('div','say',t('file')+j.file))});
+$('pack').onclick=()=>busy($('pack'),async()=>{const j=await api('export',{board:$('efile').value.trim()});packed=j;made()});
 $('find').oninput=parts;
 $('ask').onclick=()=>busy($('ask'),async()=>{let j=await api('design/ai',{requirement:$('req').value});cur=null;draw();$('job').textContent=t('thinking');j=await wait(j);
- if(j.state!=='done'){$('job').textContent='';$('msg').textContent=j.error;return}$('job').textContent=t('spent').replace('{u}',j.result.usd);cur=await api('design/get',{id:j.result.id});draw()});
+ if(j.state!=='done'){$('job').textContent='';$('msg').textContent=tr(j.error);return}$('job').textContent=t('spent').replace('{u}',j.result.usd);cur=await api('design/get',{id:j.result.id});draw()});
 for(const[b,v]of[['savekey',1],['dropkey',0]])$(b).onclick=()=>busy($(b),async()=>{ai=await api('ai/key',{who:$('who').value,value:v?$('key').value:''});$('key').value='';aiNow();$('job').textContent=t(v?'keyOk':'keyGone')});
 words();
 $('open').onclick=()=>busy($('open'),async()=>{await api('licence',{code:$('code').value.trim()});$('code').value='';await start()});
