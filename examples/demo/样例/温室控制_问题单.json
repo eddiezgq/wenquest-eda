@@ -1,0 +1,86 @@
+{
+ "format": "wqeda.issue/1.0",
+ "board": "GREENHOUSE",
+ "rev": "A",
+ "design_sha256": "f7d96fa423206584e63fa5a809fc2c1fe12c33e41bbb3eddc023d0543f69f009",
+ "test": {
+  "code": "fct_rs485_idle_v",
+  "name": "双向 RS-485：总线空闲电压",
+  "unit": "V",
+  "lo": 0.231373938,
+  "hi": 0.240129683,
+  "source": "偏置分压公式；下限不低于设计要求 0.2 V",
+  "how": "测试台那头也接 120 Ω，没人发；量 A 对 B",
+  "tests": []
+ },
+ "unit_id": "rs485",
+ "refs": [
+  "U92",
+  "C97",
+  "R93",
+  "R94",
+  "R95",
+  "R96",
+  "D94",
+  "J91"
+ ],
+ "consecutive": 10,
+ "measured": [
+  {
+   "serial": "GREENHOUSE-1-01",
+   "value": 0.1389,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-02",
+   "value": 0.1387,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-03",
+   "value": 0.1394,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-05",
+   "value": 0.1394,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-04",
+   "value": 0.1382,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-06",
+   "value": 0.1378,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-07",
+   "value": 0.1384,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-08",
+   "value": 0.1392,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-09",
+   "value": 0.1374,
+   "work_order": "WO-1"
+  },
+  {
+   "serial": "GREENHOUSE-1-10",
+   "value": 0.1396,
+   "work_order": "WO-1"
+  }
+ ],
+ "simulated": true,
+ "why": "最近连着 10 块都不合格，不像个别板子的问题。先查设计；也可能是整批来料或治具，请人分辨。",
+ "id": "GREENHOUSE-演示",
+ "ts": "2026-12-26 13:05:30",
+ "state": "open",
+ "confirmed_by": "演示程序（没有人确认）"
+}

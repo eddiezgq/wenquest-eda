@@ -71,3 +71,20 @@ def test_differ_names_what_changed():
         "kicad.errors：应当是 0，这次是 1",
         "making.smt：应当是 102，这次是 None",
     ]
+
+
+def test_the_sample_issue_is_the_one_the_lesson_describes():
+    """教学实验发给学生的问题单：格式对、说的是埋的那个错、器件在板上"""
+    from wqeda.schema import structure
+
+    with open(os.path.join(demo.BOOK, "样例", "温室控制_问题单.json"), encoding="utf-8") as f:
+        issue = json.load(f)
+    case = demo.load("greenhouse")
+    want = case["expect"]["factory"]["wrong"]["issues"][0]
+    assert structure.check("issue", issue) == [] and issue["simulated"] and "没有人确认" in issue["confirmed_by"]
+    assert (issue["board"], issue["test"]["code"], issue["refs"]) == (case["name"], want["code"], want["refs"])
+    with open(os.path.join(ROOT, "docs", "帮助", "教学实验_从一句话到一块板.md"), encoding="utf-8") as f:
+        text = f.read()
+    assert all(
+        s in text for s in ("r_bias: 390", "r_bias: 680", "不通过 0、未知 12、待核对 3、通过 47", "0.236", "0.139")
+    )

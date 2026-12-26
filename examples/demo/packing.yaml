@@ -2,6 +2,7 @@
 # wrong：故意埋的错。expect：应有结果，程序跑完逐项比。产物未经硬件验证。
 name: PACKING
 by: claude-sonnet-5-6，2026-12-26 录下
+requirement_en: "Control board for a packing machine. It runs from 24 V DC, reads 12 digital inputs, drives 6 digital outputs of 0.3 A each and talks to the line controller over CAN."  # 只给英文界面显示，不交给 AI
 requirement: Control board for a packing machine. It runs from 24 V DC, reads 12 digital inputs, drives 6 digital outputs of 0.3 A each and talks to the
   line controller over CAN.
 wrong:

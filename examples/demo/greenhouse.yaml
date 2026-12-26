@@ -2,6 +2,7 @@
 # wrong：故意埋的错。expect：应有结果，程序跑完逐项比。产物未经硬件验证。
 name: GREENHOUSE
 by: claude-sonnet-5-6，2026-12-26 录下
+requirement_en: "Board for a greenhouse control cabinet, 24 V supply. 10 dry contacts wired from 24 V as status inputs, and 4 outputs that each drive a 24 V relay coil at 0.4 A. RS-485 to the host. Board 110 × 80 mm."  # 只给英文界面显示，不交给 AI
 requirement: 温室控制柜里用的板子，24 V 供电。10 个干接点从 24 V 接进来做状态输入，另外 4 路输出各带一个 0.4 A 的 24 V 继电器线圈。和上位机走 RS-485，板子 110 × 80 mm。
 wrong:
   unit: rs485

@@ -115,3 +115,25 @@ def test_router_gets_a_plain_path_on_windows(monkeypatch, tmp_path):
     monkeypatch.setenv("ProgramData", str(tmp_path))
     assert gb.plain_dir("C:/work") == "C:/work"
     assert gb.plain_dir("C:/张工/板子").startswith(str(tmp_path))
+
+
+def test_the_router_never_sees_the_folder_name(tmp_path, monkeypatch):
+    """文件头里的中文路径没加引号，布线器会弹对话框一直等（E7 走教学实验时卡住）"""
+    pytest.importorskip("pcbnew")
+    from wqeda.gen import board as gb
+
+    work = tmp_path / "草稿" / "greenhouse"
+    work.mkdir(parents=True)
+    head = "(pcb {}/route.dsn\n".format(work)
+
+    def export(_board, path):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(DSN.replace("(pcb x\n", head))
+
+    monkeypatch.setattr(gb, "plain_dir", lambda d: d)
+    monkeypatch.setattr(gb.pcbnew, "ExportSpecctraDSN", export)
+    monkeypatch.setattr(gb.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(KeyboardInterrupt))
+    with pytest.raises(KeyboardInterrupt):
+        gb.autoroute(None, str(work), "x.jar", {}, plane_layers=())
+    text = (work / "route.dsn").read_text(encoding="utf-8")
+    assert text.startswith("(pcb ") and text.isascii()

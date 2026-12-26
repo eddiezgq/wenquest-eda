@@ -27,6 +27,7 @@ from wqeda.schema import design as D
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FACTORY = os.path.join(ROOT, "examples", "factories", "example-smt.yaml")
 CASES = os.path.join(ROOT, "examples", "ai-design", "cases.yaml")
+DEMOS = os.path.join(ROOT, "examples", "demo")  # 全程走通过的板子（E7），教学实验用第一块
 SKIP_IN_PACKAGE = (".route", "__pycache__", "确认记录.json")
 RELEASE = os.path.join(ROOT, "desktop", "RELEASE")  # 只有安装包里有：写着安装包的版本号
 PRODUCT = "wqeda"  # 下载中心版本清单里的名字
@@ -231,14 +232,11 @@ class Core:
 
     # ---------------------------------------------------------------- 自主设计
     def examples(self):
-        with open(CASES, encoding="utf-8") as f:
-            return [{k: c[k] for k in ("key", "requirement", "requirement_en")} for c in yaml.safe_load(f)["cases"]]
+        return [{k: c[k] for k in ("key", "requirement", "requirement_en")} for c in recorded()]
 
     def play_example(self, key):
         """不要密钥：放一遍录好的回答"""
-        with open(CASES, encoding="utf-8") as f:
-            book = yaml.safe_load(f)
-        case = next((c for c in book["cases"] if c["key"] == key), None)
+        case = next((c for c in recorded() if c["key"] == key), None)
         if case is None:
             raise ToolInputError("没有这个例子：{}".format(key))
         name = self._name(key)
@@ -464,6 +462,17 @@ EN = {
     "vin_v": "Input voltage", "vin_max_v": "Highest input voltage", "i_in_a": "Board’s own current",
     "ambient_c": "Ambient temperature", "phase_current_peak_a": "Peak phase current", "motor_power_w": "Motor power",
 }  # fmt: skip
+
+
+def recorded():
+    """录好回答的例子：自主设计的几条，加上全程走通过的两块板"""
+    with open(CASES, encoding="utf-8") as f:
+        out = yaml.safe_load(f)["cases"]
+    for n in sorted(os.listdir(DEMOS)):
+        if n.endswith(".yaml"):
+            with open(os.path.join(DEMOS, n), encoding="utf-8") as f:
+                out.append({"key": n[:-5], **yaml.safe_load(f)})
+    return out
 
 
 def _named(f):

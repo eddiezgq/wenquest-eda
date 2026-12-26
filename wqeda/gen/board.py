@@ -329,6 +329,8 @@ def autoroute(board, workdir, jar, classes, passes=40, timeout=1800, plane_layer
     pcbnew.ExportSpecctraDSN(board, dsn)
     with open(dsn, encoding="utf-8") as f:
         txt = f.read()
+    # 文件头是完整路径，带中文又没加引号时布线器读不懂，弹个对话框干等（E7：板名 greenhouse 放在“草稿”里）
+    txt = re.sub(r"\A\(pcb [^\n]*", "(pcb route.dsn", txt)
     txt = dsn_rules(txt, classes, pairs)
     if keepouts:
         txt = dsn_keepouts(txt, keepouts)
