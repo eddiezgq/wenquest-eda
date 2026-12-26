@@ -34,9 +34,10 @@ shots:
   zh: 点“定位”，编辑器会选中有关的器件。“未知”是器件数据没录，不是通过，要自己查规格书。
   en: Press Show, and the editor selects the parts. Unknown means the part data is missing. It is not a pass, so look it up in the datasheet.
 - do: export
+  hold: 4
   zoom: top
-  zh: 最后到“导出”，把光绘、物料清单、坐标和报告打成一个包。
-  en: Finally, the Export tab packs the Gerbers, the bill of materials, the placement file and the report.
+  zh: 最后到“导出”，把光绘、物料清单、坐标、报告和生产资料打成一个包，并列出还缺什么。
+  en: Finally, the Export tab packs the Gerbers, the bill of materials, the placement file, the report and the production files, and lists what is still missing.
 - do: end
   zh: 设计由 AI 起草，没有经过硬件验证，不能直接投产。上线生产以前，请工程师核对。
   en: The design is drafted by AI and is not verified on hardware. Have an engineer review it before production.
