@@ -31,9 +31,13 @@ def read_nt(path):
     return last or {}
 
 
+def found():
+    return shutil.which(CCX) is not None
+
+
 def run(text, workdir=None):
     """跑 CalculiX，返回 {节点: ℃}；没装 CalculiX 抛 RuntimeError"""
-    if shutil.which(CCX) is None:
+    if not found():
         raise RuntimeError("没有找到 CalculiX（ccx）")
     tmp = workdir or tempfile.mkdtemp(prefix="wqeda-th-")
     with open(os.path.join(tmp, "job.inp"), "w") as f:

@@ -191,6 +191,8 @@ def solve(board, doc, x, devices, workdir=None, dx=DX_MM, book=None):
     q, where = heat_cells(board, g, rows)
     from . import ccx
 
+    if not ccx.found():
+        return {"status": c.UNKNOWN, "detail": "这台电脑没有热分析求解器 CalculiX（ccx），板温判不了", "rows": []}
     nt = ccx.run(
         plate.deck(g["nx"], g["ny"], g["dx"], x["stackup"]["thickness_mm"], k, q, th["h_w_m2k"], th["ambient_c"]),
         workdir,
