@@ -2,8 +2,8 @@
  "board_file": "kicad/ctrl-ls.kicad_pcb",
  "count": {
   "fail": 0,
-  "pass": 77,
-  "pending": 30,
+  "pass": 71,
+  "pending": 37,
   "unknown": 1
  },
  "electrical": {
@@ -903,6 +903,18 @@
    "at": [],
    "count": 0,
    "detail": "",
+   "key": "C2",
+   "limit": 21,
+   "name": "大电流铺铜最窄处",
+   "status": "pass",
+   "unit": "条网络",
+   "value": 21,
+   "why": "铺铜看着一大片，中间被孔、走线、开窗切细的地方才决定能过多少电流；那里会先过热、发黑、烧断"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
    "key": "F9",
    "limit": 8,
    "name": "层数",
@@ -1043,7 +1055,9 @@
    },
    {
     "model": "calc",
-    "notes": [],
+    "notes": [
+     "损耗用到没核对的数据：WSLT2512R0250FEA r"
+    ],
     "p_w": 0.4569261296800627,
     "parts": [
      [
@@ -1052,13 +1066,15 @@
      ]
     ],
     "ref": "R411",
-    "status": "pass",
+    "status": "pending",
     "t_board_c": 72.6,
     "t_limit_c": 105.0
    },
    {
     "model": "calc",
-    "notes": [],
+    "notes": [
+     "损耗用到没核对的数据：WSLT2512R0250FEA r"
+    ],
     "p_w": 0.4569261296800627,
     "parts": [
      [
@@ -1067,13 +1083,15 @@
      ]
     ],
     "ref": "R412",
-    "status": "pass",
+    "status": "pending",
     "t_board_c": 73.0,
     "t_limit_c": 105.0
    },
    {
     "model": "calc",
-    "notes": [],
+    "notes": [
+     "损耗用到没核对的数据：WSLT2512R0250FEA r"
+    ],
     "p_w": 0.4569261296800627,
     "parts": [
      [
@@ -1082,7 +1100,7 @@
      ]
     ],
     "ref": "R413",
-    "status": "pass",
+    "status": "pending",
     "t_board_c": 71.3,
     "t_limit_c": 105.0
    },
@@ -1118,7 +1136,9 @@
    },
    {
     "model": "calc",
-    "notes": [],
+    "notes": [
+     "损耗用到没核对的数据：BSC040N08NS5 rds_on_max"
+    ],
     "p_w": 0.036000000000000004,
     "parts": [
      [
@@ -1127,13 +1147,15 @@
      ]
     ],
     "ref": "Q501",
-    "status": "pass",
+    "status": "pending",
     "t_board_c": 53.0,
     "t_limit_c": 105.0
    },
    {
     "model": "calc",
-    "notes": [],
+    "notes": [
+     "损耗用到没核对的数据：BSC040N08NS5 rds_on_max"
+    ],
     "p_w": 0.036000000000000004,
     "parts": [
      [
@@ -1142,13 +1164,15 @@
      ]
     ],
     "ref": "Q502",
-    "status": "pass",
+    "status": "pending",
     "t_board_c": 53.9,
     "t_limit_c": 105.0
    },
    {
     "model": "calc",
-    "notes": [],
+    "notes": [
+     "损耗用到没核对的数据：BSC040N08NS5 rds_on_max"
+    ],
     "p_w": 0.036000000000000004,
     "parts": [
      [
@@ -1157,13 +1181,15 @@
      ]
     ],
     "ref": "Q503",
-    "status": "pass",
+    "status": "pending",
     "t_board_c": 54.5,
     "t_limit_c": 105.0
    },
    {
     "model": "calc",
-    "notes": [],
+    "notes": [
+     "损耗用到没核对的数据：BSC040N08NS5 rds_on_max"
+    ],
     "p_w": 0.036000000000000004,
     "parts": [
      [
@@ -1172,13 +1198,13 @@
      ]
     ],
     "ref": "Q504",
-    "status": "pass",
+    "status": "pending",
     "t_board_c": 53.4,
     "t_limit_c": 105.0
    }
   ],
   "source": "环境 50 ℃ 与计算书散热器一节相同（电控箱内，示例）；两面自然对流 10 W/(m²·K)（示例假设）；板子允许 105 ℃（示例：FR-4 玻璃化温度约 130 ℃，留 25 ℃）",
-  "status": "pass",
+  "status": "pending",
   "t_max_at": [
    112.5,
    -224.5

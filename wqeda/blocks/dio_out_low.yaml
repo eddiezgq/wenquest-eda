@@ -3,9 +3,9 @@ format: wqeda.block/1.0
 type: dio_out_low
 name: 低边数字输出
 name_en: Low-side digital outputs
-summary: 多路低边开关，负载接在 24 V 和输出之间，每路带续流二极管。
+summary: 多路低边开关，负载接在负载电源和输出之间，每路带续流二极管。负载电源从输出端子单独进，不经过板子输入口的保险丝。
 ports:
-  VLOAD: {kind: power, dir: in, note: 负载电源}
+  VLOAD: {kind: power, dir: in, note: 负载电源，从输出端子第 1 脚进}
   GND: {kind: ground, dir: passive}
   'DO_{}': {kind: signal, dir: in, each: channels, note: 主控来，高 = 导通}
 params:

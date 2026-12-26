@@ -66,11 +66,12 @@ def test_report_trace_width_and_board_thermal():
     c1 = next(r for r in rep["process"] if r["key"] == "C1")
     assert c1["status"] == "pass" and c1["value"] == c1["limit"] == 21
     th = rep["thermal"]
-    assert th["status"] == "pass"
+    assert th["status"] == "pending"  # E6：有 7 个件的损耗用到没核对的器件数据，不再算“通过”；温度本身都没超
+    assert {r["ref"] for r in th["rows"] if r["status"] == "pending"} == {"R411", "R412", "R413", "Q501", "Q502", "Q503", "Q504"}
     rows = {r["ref"]: r for r in th["rows"]}
     assert {"R203", "R303", "R310", "R411", "R412", "R413", "Q501"} <= set(rows)
     for r in rows.values():
-        assert r["model"] == "calc" and r["status"] == "pass" and r["t_board_c"] <= r["t_limit_c"], r["ref"]
+        assert r["model"] == "calc" and r["status"] in ("pass", "pending") and r["t_board_c"] <= r["t_limit_c"], r["ref"]
 
 
 def test_ict_test_points_on_bottom_and_t1_pass():

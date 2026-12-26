@@ -47,6 +47,51 @@ def calc_items(book):
     return out
 
 
+class _Trace:
+    """照用器件库，记下读了哪些还没核对的数；nudge：把其中一个数改大一成"""
+
+    def __init__(self, devices, nudge=None):
+        self.devices, self.nudge, self.used = devices, nudge, set()
+
+    def value(self, part, key):
+        v = self.devices.value(part, key)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and not self.devices.checked(part, key):
+            self.used.add((part, key))
+            if self.nudge == (part, key):
+                return v * 1.1 if v else 0.1
+        return v
+
+    def __getattr__(self, name):
+        return getattr(self.devices, name)
+
+
+def unchecked(doc, devices, wanted):
+    """计算书的这些损耗用没用到还没核对的器件数据 → {条目: [(型号, 参数)]}。
+    一个一个把没核对的数改大一成重算，损耗跟着变，就是用到了；功能块里别处用到、和损耗不相干的不算"""
+    from .. import blocks
+    from ..schema.design import all_parts
+
+    wanted = set(wanted)
+    if devices is None or not doc.get("circuit") or not wanted:
+        return {}
+    plist = all_parts(doc)
+
+    def run(dev):
+        return calc_items({"units": blocks.calculate(doc, dev, plist)})
+
+    first = _Trace(devices)
+    base, out = run(first), {}
+    for hit in sorted(first.used):
+        try:
+            now = run(_Trace(devices, hit))
+        except (ValueError, ZeroDivisionError, OverflowError):
+            now = {}
+        for k in wanted & set(base):
+            if k not in now or abs(now[k][0] - base[k][0]) > 1e-9 * abs(base[k][0]):
+                out.setdefault(k, []).append(hit)
+    return out
+
+
 def losses(doc, x, devices, book=None):
     """每个发热位号的损耗：[{ref, model, p_w, parts:[(名称, W)], status, notes}]。
     doc = 设计描述（读功能块参数）；book = 计算书（calc 模型要）"""
@@ -55,6 +100,7 @@ def losses(doc, x, devices, book=None):
     irat, vbus = spec.get("phase_current_a"), spec.get("bus_voltage_v")
     hb, gd, cs = _unit(doc, "half_bridge"), _unit(doc, "gate_drive"), _unit(doc, "current_sense")
     out = []
+    doubt = unchecked(doc, devices, [h.get("item") for h in th.get("heat") or [] if h["model"] == "calc"])
     for h in th.get("heat") or []:
         for ref in h["refs"]:
             row = {"ref": ref, "model": h["model"], "parts": [], "notes": [], "status": c.PASS}
@@ -103,8 +149,14 @@ def losses(doc, x, devices, book=None):
                     row["notes"].append("计算书里没有 {}".format(h.get("item")))
                 else:
                     share = h.get("share", 1)
-                    row["parts"].append(("计算书 {}{}".format(v[1], "（{} 只分摊）".format(share) if share > 1 else ""),
-                                         v[0] / share))
+                    row["parts"].append(
+                        ("计算书 {}{}".format(v[1], "（{} 只分摊）".format(share) if share > 1 else ""), v[0] / share)
+                    )
+                    if h.get("item") in doubt:
+                        row["status"] = c.PENDING
+                        row["notes"].append(
+                            "损耗用到没核对的数据：" + "、".join("{} {}".format(*d) for d in doubt[h["item"]])
+                        )
             row["p_w"] = sum(p for _, p in row["parts"])
             out.append(row)
     return out
@@ -233,7 +285,8 @@ def solve(board, doc, x, devices, workdir=None, dx=DX_MM, book=None):
             r["notes"].append("设计描述没写板子允许温度（thermal.board_max_c）")
         else:
             r["t_limit_c"] = lim
-            r["status"] = c.PASS if r["t_board_c"] <= lim else c.FAIL
+            if r["t_board_c"] > lim:
+                r["status"] = c.FAIL
     tmax = max(T.values())
     st = {r["status"] for r in rows}
     status = next((s for s in (c.FAIL, c.UNKNOWN, c.PENDING) if s in st), c.PASS)

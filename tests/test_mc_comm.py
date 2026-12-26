@@ -36,7 +36,7 @@ def _checks(d, dev=None):
 
 def test_nothing_fails_and_the_wiring_is_right(mc):
     assert design.validate_design(mc) == []
-    assert [r["status"] for r in netlist.run(mc, design.expand(mc))] == ["pass", "pass"]
+    assert [r["status"] for r in netlist.run(mc, design.expand(mc))] == ["pass", "pass", "pass"]
     assert {k for k, c in _checks(mc).items() if c["status"] == "fail"} == set()
 
 

@@ -2,7 +2,7 @@
  "board_file": "kicad/drv-joint-b.kicad_pcb",
  "count": {
   "fail": 1,
-  "pass": 67,
+  "pass": 68,
   "pending": 7,
   "unknown": 11
  },
@@ -802,6 +802,16 @@
    "name": "大电流走线宽度"
   },
   {
+   "agree": false,
+   "consistent": true,
+   "gerber": "unknown",
+   "gerber_value": null,
+   "key": "C2",
+   "kicad": "pass",
+   "kicad_value": 7,
+   "name": "大电流铺铜最窄处"
+  },
+  {
    "agree": true,
    "consistent": true,
    "gerber": "pass",
@@ -1000,6 +1010,18 @@
    "unit": "条网络",
    "value": 7,
    "why": "按 IPC-2221 由电流算线宽：线太窄会过热"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
+   "key": "C2",
+   "limit": 7,
+   "name": "大电流铺铜最窄处",
+   "status": "pass",
+   "unit": "条网络",
+   "value": 7,
+   "why": "铺铜看着一大片，中间被孔、走线、开窗切细的地方才决定能过多少电流；那里会先过热、发黑、烧断"
   },
   {
    "at": [],
