@@ -148,6 +148,10 @@ class Core:
         rows = basic.run(model, cap)["checks"] + process.run(model, cap, x) + limits.run(model, cap, x)
         if x:
             rows += layout.run(model, x) + netlist.run(doc, x)
+            where = {}  # 单元 → 它的器件：电气检查点“定位”，选中整个功能块
+            for uid, ps in loop.blocks.generate_by_unit(doc):
+                for one in uid.split("+"):
+                    where[one] = [q["ref"] for q in ps]
             for u in loop.blocks.calculate(doc, self.devices(), D.all_parts(doc)):
                 rows += [
                     {
@@ -159,6 +163,7 @@ class Core:
                         "unit": c["unit"],
                         "detail": c["note"] or c["rule"],
                         "at": [],
+                        "refs": where.get(u["id"], []),
                     }
                     for c in u["checks"]
                 ]
@@ -166,7 +171,7 @@ class Core:
 
         out = [
             {k: r.get(k) for k in ("key", "name", "status", "value", "limit", "unit", "why", "detail")}
-            | {"refs": refs_of(r), "at": (r.get("at") or [])[:20]}
+            | {"refs": r.get("refs") or refs_of(r), "at": (r.get("at") or [])[:20]}
             for r in rows
         ]
         rank = {"fail": 0, "unknown": 1, "pending": 2, "pass": 3}
@@ -191,9 +196,7 @@ class Core:
     # ---------------------------------------------------------------- 自主设计
     def examples(self):
         with open(CASES, encoding="utf-8") as f:
-            return [
-                {k: c[k] for k in ("key", "requirement", "requirement_en")} for c in yaml.safe_load(f)["cases"]
-            ]
+            return [{k: c[k] for k in ("key", "requirement", "requirement_en")} for c in yaml.safe_load(f)["cases"]]
 
     def play_example(self, key):
         """不要密钥：放一遍录好的回答"""
@@ -204,7 +207,7 @@ class Core:
             raise ToolInputError("没有这个例子：{}".format(key))
         name = self._name(key)
         self.desk.start_design(case["requirement"], name, "例子")
-        self.desk.jobs[name].rec["by"] = book["by"]
+        self.desk.jobs[name].rec["by"] = "Claude（事先录好 / recorded）"
         for a in case["answers"]:
             self.desk.submit_answer(name, a)
         return self.design(name)
