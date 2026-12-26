@@ -19,7 +19,7 @@ spec: [bus_voltage_v]
 envelope:
   near:
   - 隔离带里不走线、不铺铜
-provides: {calculator: true, generator: panel_iso, sim: null, layout_rules: []}
+provides: {calculator: true, generator: panel_iso, sim: panel_iso, layout_rules: []}
 wiring:
 - {kind: between, name: 总线终端电阻, parts: R, nets: [PNL_A, PNL_B]}
 - {kind: between, name: 总线偏置上拉, parts: R, nets: ['+3V3_ISO', PNL_A]}

@@ -163,10 +163,11 @@ def test_simulation_checks():
     b = calcbook.build(A_PATH, sim=True)
     sims = [u["sim"] for u in b["units"] if u.get("sim")]
     assert {s["example"] for s in sims} == {
-        "sense", "gate", "bus", "encoder", "降压开关级", "导通损耗", "终端匹配"
-    }  # 后三题是 E3 加的
-    assert all(r["status"] == c.PASS for s in sims for r in s["rows"])
+        "sense", "gate", "bus", "encoder", "降压开关级", "导通损耗", "终端匹配", "数据线终端匹配", "mcu_core"
+    }  # “降压”起是 E3 加的，最后两题是 E6 加的（mcu_core：晶振没定型号，没跑成）
+    assert all(r["status"] == c.PASS for s in sims for r in s["rows"] if s["example"] != "mcu_core")
     b24 = calcbook.build(V24, sim=True)
     st = {u["type"]: [r["status"] for r in u["sim"]["rows"]] for u in b24["units"] if u.get("sim")}
-    assert st["bus_input"] == [c.UNKNOWN] and st["gate_drive"] == [c.UNKNOWN]  # 例题母线写死 48 V，不拿来核对
+    assert st["bus_input"] == [c.PASS] * 3  # E6：跟着设计的母线电压走，不再一律判未知
+    assert st["gate_drive"] == [c.UNKNOWN, c.UNKNOWN, c.PASS]  # 开通那两条的公式低压时偏差大，只列仿真值
     assert all(x == c.PASS for x in st["current_sense"] + st["encoder"])

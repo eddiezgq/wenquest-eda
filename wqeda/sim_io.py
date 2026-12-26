@@ -18,13 +18,10 @@ SOFT = ".model dm d(is=1e-9 n=1 rs=10m cjo=1n)\n"  # 工频整流：太理想的
 SWITCH = ".model swm sw(vt=0.5 vh=0 ron=1m roff=100meg)\n"
 # 没有仿真题的种类和原因：测试核对“有题的 + 这里的 = 全部”
 NO_SIM = {
-    "heatsink": "只有热阻，没有电路",
-    "mcu_core": "主控内部没法用 SPICE 仿",
-    "ssi_rs485": "要收发器厂家模型",
-    "ipm_inverter": "要功率模块厂家模型",
-    "stepper": "要驱动芯片厂家模型",
-    "panel_iso": "要隔离器厂家模型",
+    "heatsink": "只有热阻，没有电路；归热分析",
+    "ipm_inverter": "整个就是一只功率模块，没有厂家模型；损耗和结温在计算书里算",
 }
+CHIP = "只仿芯片外面的电路；{}没有厂家模型，内部未仿真"
 
 
 def _case(name, nets, formulas, reading, allow=0.03, params=None, note=""):
@@ -231,7 +228,70 @@ def sensor_case(spec, p, dev):
     return _case("输入滤波", net, {"t_half": tau * math.log(2)}, {"t_half": ("升到一半的时间", "s")})
 
 
+# ------------------------------------------------------------------------------------------------- 只到芯片外围（E6）
+
+
+def mcu_case(spec, p, dev):
+    """晶振两脚之间看进去的电容：两只负载电容串联，再并上杂散电容。加 1 V 交流，由电流反推"""
+    if not p.get("xtal_part") or p.get("c_stray_pf") is None:
+        return None
+    f, cx, cs = c.parse(p["xtal"]), c.parse(p["c_load"]), float(p["c_stray_pf"]) * 1e-12
+    net = (
+        "* load capacitance seen by the crystal\nV1 a b DC 0 AC 1\nC1 a 0 {cx:g}\nC2 b 0 {cx:g}\n"
+        "Cs a b {cs:g}\nR1 b 0 1g\nH1 m 0 V1 1\n"
+        ".ac lin 3 {lo:g} {hi:g}\n.meas ac ia FIND vm(m) AT={f:g}\n"
+        ".meas ac c_eff PARAM='ia/(2*3.14159265358979*{f:g})'\n.end\n"
+    ).format(cx=cx, cs=cs, f=f, lo=0.5 * f, hi=1.5 * f)
+    return _case(
+        "晶振负载电容", net, {"c_eff": cx / 2 + cs}, {"c_eff": ("晶振看到的负载电容", "F")}, note=CHIP.format("主控")
+    )
+
+
+def ssi_case(spec, p, dev):
+    out = can_case(spec, p, dev)
+    return {**out, "example": "数据线终端匹配", "note": CHIP.format("收发器") + "。" + out["note"]}
+
+
+def panel_case(spec, p, dev):
+    """偏置、终端电阻写在生成器里，从展开的器件上取"""
+    from .blocks.ctrl import gen_panel_iso
+
+    def between(a, b):
+        for q in gen_panel_iso({"params": p, "key": "x"}, spec, {}):
+            if q["lib"] == "Device:R" and set(q["pins"].values()) == {a, b}:
+                return c.parse(q["value"])
+
+    up, down = between("+3V3_ISO", "PNL_A"), between("PNL_B", "GND_ISO")
+    rt = between("PNL_A", "PNL_B")
+    if up != down:
+        return None
+    out = rs485_case(spec, {"r_bias": up, "r_term": rt}, dev)
+    return {**out, "note": CHIP.format("隔离器、隔离电源")}
+
+
+def stepper_case(spec, p, dev):
+    if "r_sense" not in p:
+        return None
+    i, rs, top, bot = p["i_coil_rms"], p["r_sense"], p["r_vref_top"], p["r_vref_bot"]
+    net = (
+        "* reference divider and sense resistor loss\nV1 a 0 PWL(0 0 1u {v:g})\nR1 a r {top:g}\nR2 r 0 {bot:g}\n"
+        "C1 r 0 1p\nI1 0 s SIN(0 {ip:g} 100)\nR3 s 0 {rs:g}\nBp p 0 V=v(s)*v(s)/{rs:g}\nRp p 0 1k\n.tran 10u 20m\n"
+        ".meas tran v_vref FIND v(r) AT=10m\n.meas tran p_sense AVG v(p) FROM=0 TO=20m\n.end\n"
+    ).format(v=p["v_5vout"], top=top, bot=bot, ip=math.sqrt(2) * i, rs=rs)
+    return _case(
+        "电流基准和采样电阻",
+        net,
+        {"v_vref": p["v_5vout"] * bot / (top + bot), "p_sense": i * i * rs},
+        {"v_vref": ("电流基准电压", "V"), "p_sense": ("每相采样电阻损耗", "W")},
+        note=CHIP.format("驱动芯片"),
+    )
+
+
 CASES = {
+    "mcu_core": mcu_case,
+    "ssi_rs485": ssi_case,
+    "panel_iso": panel_case,
+    "stepper": stepper_case,
     "dc_input": dc_input_case,
     "buck": buck_case,
     "ldo": ldo_case,

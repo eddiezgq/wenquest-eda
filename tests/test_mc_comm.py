@@ -147,8 +147,10 @@ def test_all_problems_agree_with_the_formulas(path):
     got = sim.run(d)
     ran = {u["type"] for b in d["blocks"] for u in b["units"] if u["id"] in got}
     want = {u["type"] for b in d["blocks"] for u in b["units"]} - set(sim_io.NO_SIM)
-    assert ran == want
-    bad = [(k, r["name"], r["need"], r["have"]) for k, v in got.items() for r in v["rows"] if r["status"] != "pass"]
+    assert ran == want | {u["type"] for b in d["blocks"] for u in b["units"] if u["type"] in sim_io.NO_SIM}
+    assert all(got[k]["note"].startswith("不适用") and not got[k]["rows"] for k in got if got[k]["example"] is None)
+    rows = [(k, r) for k, v in got.items() for r in v["rows"] if v["example"] != "mcu_core"]  # 驱动板晶振没定型号
+    bad = [(k, r["name"], r["need"], r["have"]) for k, r in rows if r["status"] != "pass"]
     assert bad == []
 
 

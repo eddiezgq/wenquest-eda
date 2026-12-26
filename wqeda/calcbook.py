@@ -174,6 +174,8 @@ def spec_rows(s):
 
 def sim_line(sim):
     """仿真核对用的是哪道题：例题带参数的写参数，标准题的网表由功能块参数直接给"""
+    if sim["example"] is None:
+        return "仿真核对：" + sim["note"]
     prm = "，".join("{}={:g}".format(k, v) for k, v in sim["params"].items())
     if prm:
         return "仿真核对：数字工厂电路分析例题“{}”，参数 {}。{}".format(sim["example"], prm, sim["note"])
