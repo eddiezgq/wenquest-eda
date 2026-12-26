@@ -1,0 +1,36 @@
+# 每晚“真用一遍”（自我维护第 1 期，Eddie 12-25 11:21“按建议”）：拿最近打好的测试安装包，在干净的 Windows 上装好，
+# 换上 main 上最新的引擎和面板，走一遍用户最常做的事——放例子、出板子、检查、导出资料包，再把 KiCad 界面打开、关掉、卸载。不调 AI。
+# 抓得住：改了程序后装好的版本跑不起来、出不了板、检查出不通过、导不出包、嵌入面板起不来、卸不干净。
+# 抓不住：KiCad 补丁本身的改动（要重编才看得到）、真 AI 答得对不对（tools/ai_smoke.py 管）。
+name: nightly-smoke
+on:
+  schedule:
+    - cron: "37 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency: { group: nightly-smoke, cancel-in-progress: false }
+jobs:
+  smoke:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 找最近的测试安装包
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          $runs = gh api "repos/${{ github.repository }}/actions/workflows/desktop-installer.yml/runs?status=success&per_page=20" --jq '.workflow_runs[].id'
+          foreach ($r in $runs) {
+            gh run download $r -R "${{ github.repository }}" -n setup -D C:\dist 2>$null
+            if ($LASTEXITCODE -eq 0 -and (Get-ChildItem C:\dist\*.exe -ErrorAction SilentlyContinue)) { "用运行 $r 的安装包"; exit 0 }
+          }
+          throw "没有还留着的测试安装包（附件会过期）：先跑一次 desktop-installer"
+      - name: 真用一遍
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: desktop\installer\accept.ps1 -Setup (Get-ChildItem C:\dist\*.exe).FullName -Shots C:\shots -Fresh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: nightly, path: 'C:\shots', retention-days: 7, if-no-files-found: ignore }
