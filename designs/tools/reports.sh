@@ -20,9 +20,10 @@ $PY -m wqeda.report $C/design.yaml --factory $CAP --out $C/report --drc $C/out/d
 D=designs/mc-comm
 $PY -m wqeda.report $D/design.yaml --factory $CAP --out $D/report --calc ../calc/calc.html --drc $D/out/drc.json \
   --gerber $D/out/gerber.zip --bom $D/out/bom.csv --cpl $D/out/pos.csv
-$PY -m wqeda.calcbook examples/mc-comm-12v/variant.yaml --out examples/mc-comm-12v
 # 生产资料：贴片程序、扎针表、在线测试、功能测试（E6）
 for n in drv-joint drv-joint-b ctrl-ls mc-comm; do
   f=designs/$n/design.yaml; [ -f $f ] || f=designs/$n/variant.yaml
   $PY -m wqeda.mfg $f --board designs/$n/report/board-model.json.gz --out designs/$n/mfg
 done
+# 12 V 示例故意有不通过的项，calcbook 因此以 1 退出：放最后，不能挡住前面的
+$PY -m wqeda.calcbook examples/mc-comm-12v/variant.yaml --out examples/mc-comm-12v

@@ -22,7 +22,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}.s{font-weight:700;whi
 canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.legend{color:var(--muted);font-size:13px}</style></head><body><main>
 <h1>板子报告：CTRL-LS（A 版）</h1>
 <p class='sub'>平缝机控制器（单相 110–250 V，功率因数校正 + 智能功率模块）</p>
-<div class='note'>示例设计，未经硬件验证，不能直接投产。器件为示例选型。<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、工艺、热一份报告。判定全由确定性代码做；待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>
+<div class='note'>示例设计，未经硬件验证，不能直接投产。器件为示例选型。<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、仿真、工艺、热、生产资料一份报告。判定全由确定性代码做；待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>
 <div class='tally'><span class='pass'><b>75</b> 通过</span><span class='fail'><b>0</b> 不通过</span><span class='pending'><b>37</b> 待核对</span><span class='unknown'><b>1</b> 未知</span></div>
 <p class='sub'>板子文件 kicad/ctrl-ls.kicad_pcb；工艺能力表：示例贴片厂（Example SMT Co.，虚构）；规格里还没定的：target_factory、acceptance_class</p>
 <h2>一、电气（计算书）</h2><p class='sub'>细节见<a href='calc.html'>计算书</a>。</p><div class='wrap'><table><tr><th>功能块</th><th>通过</th><th>不通过</th><th>待核对</th><th>未知</th></tr>
@@ -91,4 +91,24 @@ return 'rgb('+[0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*f);}).j
 for(var j=0;j<d.ny;j++)for(var i=0;i<d.nx;i++){ctx.fillStyle=col(d.t[j*d.nx+i]);ctx.fillRect(i*s,(d.ny-1-j)*s,s,s);}
 document.getElementById('lo').textContent=lo.toFixed(0);document.getElementById('hi').textContent=hi.toFixed(0);})();
 </script>
+<h2>四、生产资料</h2><p>贴片程序、测试程序和产品包另存在 mfg 文件夹。这里只列还缺什么，不计入上面的通过、不通过。</p>
+<h3>贴片</h3>
+
+<p>贴片件 188 个：高速机 172、多功能机 16；后焊 30 个：BR101、C101、C102、C103、C104、C221、C222、C223、C304、C306、C307、D201、D202、F101、J101、J401、J501、J502、J601、J701、J702、K101、L101、L201、Q201、RV101、T301、TH101、U401、U602</p>
+<p>光学定位点：没有，贴片机要靠它对准，要在板子上加两到三个</p>
+<p>外形未知：U303、U301</p>
+
+<h3>在线测试</h3>
+
+<p>154 个网络，现在扎得到 62 %</p>
+<p>只有过孔、过孔又被阻焊盖着，要板厂在底面开窗（48 个）：+3V3、BOFO、BOOT0、BOP、BRO_A、ENC_A_F、ENC_B_F、ENC_B_RC、ENC_Z_RC、FB_K、HALL_U_RC、HALL_W_RC、ISNS_U、ISNS_V、ISNS_W、NRST、OSC_IN、OSC_OUT、OVP、PEDAL、PFC_OFF、PNL_RX、PNL_TX、PWM_UH、PWM_UL、PWM_VH、PWM_VL、PWM_WH、PWM_WL、SOL_FOOT、SOL_REV、SOL_TRIM、SOL_WIPE、STP_5V、STP_BRA、STP_BRB、STP_DIAG、STP_DIR、STP_EN、STP_VCP、STP_VREF、TOP_C、TOP_V1、VBTHL_EN、VBUS_SNS、VB_OK、VREF、VSENSE</p>
+<p>怎么都扎不到：ENC_A_RC、FB_LED、HALL_U_F、HALL_V_RC、ISENSE、SOL3_G、STP_CPI、STP_CPO、STP_STEP、VB_OK_SNS、XDIS</p>
+<p>测试：电阻 33 条、电容 24 条、二极管 15 条，外加短路测试</p>
+<p>因为扎不到而没测的：82 条（R101、R102、R103、R204、R206、R207、R208、R209、R210、R211、R212、R213、R216、R217、R220、R221、R301、R302、R307、R308、R309、R401、R402、R403、R404、R405、R406、R407、R408、R414、R417、R415、R418、R416、R419、R422、R423、R505、R506、R503、R507、R508、R509、R510、R511、R512、R513、R30、R701、R702、R709、R710、R711、R712、R713、R714、R801、R802、C205、C207、C208、C301 C302、C310 C506 C40 C41 C42 C43 C44 C45 C701 C601、C415、C416、C417、C418、C501、C502、C503、C46、C47、C48、C702、C703、C704、C705、C706、C707、C708、D203、D204）</p>
+
+<h3>功能测试</h3>
+
+<p>2 步，其中 1 步的限值要人定（第 2 步）</p>
+<p>没有测试办法、要人写的功能块：交流输入、电磁兼容与浪涌、整流桥、功率因数校正（连续导通升压）、反激辅助电源、智能功率模块逆变、下桥电流采样与片内运放、电磁铁驱动、针距步进驱动、编码器、霍尔与脚踏输入、面板口隔离、散热器</p>
+<p>接市电的板子：耐压、绝缘、接地测试按安规另做，这里没有。没有资质的人不要碰带电的板子</p>
 </main></body></html>
