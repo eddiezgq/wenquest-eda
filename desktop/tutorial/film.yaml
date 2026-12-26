@@ -1,12 +1,13 @@
 # 端到端演示视频（E7 决定 3）。一句配音一个镜头，画面有三种来源：
 #   from: win      问渠电子真界面，record.py 在 Windows 上录
 #   from: factory  WenQuest 虚拟电路板厂真页面，film_factory.py 在本机录
-#   from: page     讲道理的，film_pages.html 直接画，film_pages.py 逐帧拍；turn 是 KiCad 按真板子渲染的三维转台
+#   from: page     讲道理的，film_pages.html 直接画，film_pages.py 逐帧拍；里面的三维板子是 KiCad 按真设计导出的模型，数取自这块板的检查报告
 # 板子是 `python3 -m wqeda.demo greenhouse` 走全程的那一块，不是摆拍。
 title: {zh: 问渠电子：从一句话到工厂, en: "WenQuest Electronics: from one sentence to the factory"}
 shots:
 - do: open
   from: page
+  secs: {zh: 9.6, en: 8.4}
   zh: 一句话的需求，要变成工厂能用的资料，中间有多少步？这段视频，把一块真实设计的板子从头走到尾。
   en: How many steps are there between one sentence and the files a factory needs? This video takes one board all the way.
 - do: ask
@@ -16,6 +17,7 @@ shots:
   en: "The request is a greenhouse cabinet: twenty four volts, ten inputs, four outputs, and a link to the host. The AI chooses the circuits, and lists every value the request left out."
 - do: judge
   from: page
+  secs: {zh: 8.4, en: 11.0}
   zh: AI 只提议。电压、电流、铜皮宽度，都由程序计算。缺数据就写“未知”，不会当成通过。
   en: The AI only proposes. Voltage, current and copper width are calculated by code. If data is missing, the result is unknown, never a pass.
 - do: route
@@ -25,19 +27,22 @@ shots:
   en: Press Make the board. The program places the parts, routes the board and checks it. That takes a few minutes, and the wait is cut.
 - do: layout
   from: win
-  zh: 板子出来了。大约一百五十个器件，全部连通，KiCad 的设计规则检查没有错误。
-  en: Here is the board. About one hundred and fifty parts, all connected, and no errors in the KiCad design rule check.
+  zh: 板子出来了。一百零六个器件，全部连通，KiCad 的设计规则检查没有错误。
+  en: Here is the board. One hundred and six parts, all connected, and no errors in the KiCad design rule check.
 - do: turn
   from: page
-  zh: 这是同一块板子的三维图，由 KiCad 按设计文件渲染。
-  en: This is the same board in three D, drawn by KiCad from the design files.
+  secs: {zh: 5.4, en: 7.0}
+  zh: 这是同一块板子的三维模型，由 KiCad 按设计文件导出。
+  en: This is the three dimensional model of the same board, exported by KiCad from the design files.
 - do: pack
+  keep: [4, 7]
   from: win
   zoom: top
   zh: 光绘、物料清单、贴片程序、测试程序和报告，打成一个包。还缺什么，也写得清清楚楚。
   en: Gerbers, bill of materials, placement program, test programs and report go into one package. It also says what is still missing.
 - do: plant
   from: page
+  secs: {zh: 9.8, en: 12.2}
   zh: 接着，产品包进入虚拟电路板厂。我们故意埋一个错：把通信电路的偏置电阻，从三百九十欧换成六百八十欧。
   en: Next, the package goes to a virtual board factory. We plant one mistake on purpose. The bias resistors of the serial link change from three hundred ninety ohms to six hundred eighty.
 - do: failed
@@ -54,6 +59,7 @@ shots:
   en: Change the resistors back and run another batch. All ten boards pass, and the issue can be closed.
 - do: limits
   from: page
+  secs: {zh: 9.6, en: 11.2}
   hold: 2
   zh: 工厂里的读数是仿真值，这块板子也没有经过硬件验证。真正投产以前，要请工程师核对、打样、实测。
   en: The factory readings are simulated, and this board is not verified on hardware. Before real production, have an engineer review it, build a prototype and measure it.

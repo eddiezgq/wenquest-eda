@@ -335,6 +335,16 @@ class Show:
         assert good.count("r_bias: 390") == 1
         with open(text, "w", encoding="utf-8", newline="\n") as f:
             f.write(good.replace("r_bias: 390", "r_bias: 680"))
+        # 板上这两个电阻的值也跟着改，和“从原理图更新电路板”一样；不然画面上还标着 390
+        self.close()
+        with open(self.board_file, encoding="utf-8") as f:
+            pcb = f.read()
+        assert pcb.count('"Value" "390"') == 2
+        with open(self.board_file, "w", encoding="utf-8", newline="\n") as f:
+            f.write(pcb.replace('"Value" "390"', '"Value" "680"'))
+        self.open("pcbnew.exe", self.board_file)
+        self.panel(pw)
+        time.sleep(3)
         self.page.click("#t-check")
         self.page.evaluate("scrollTo(0,0)")
         self.start("issue")

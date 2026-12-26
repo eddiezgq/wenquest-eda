@@ -18,8 +18,8 @@ shots:
   en: Scroll down. Every value you did not give, and the program filled in, is listed here. Read each one, and change your request if something is wrong.
 - do: make
   zoom: bottom
-  zh: 点“出板子”。程序自动摆放、布线、检查，大约三分钟，这里剪掉了等待。
-  en: Press Make the board. The program places, routes and checks it in about three minutes. The wait is cut here.
+  zh: 点“出板子”。程序自动摆放、布线、检查，要几分钟，这里剪掉了等待。
+  en: Press Make the board. The program places, routes and checks it. That takes a few minutes. The wait is cut here.
 - do: confirm
   zoom: bottom
   zh: 板子出好了。填工程文件夹和你的名字，点“确认”，才会放进你的工程。原来的文件不动。
