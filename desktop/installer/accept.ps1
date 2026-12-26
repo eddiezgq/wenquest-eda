@@ -1,6 +1,7 @@
 # 干净的 Windows 上验收安装包（E5 细则第四节）：先装官方 KiCad 当对照 → 装问渠电子 → 走一遍 → 真把界面打开截图 → 卸载，看干不干净。
 #   pwsh accept.ps1 -Setup <安装包.exe> -Shots <截图放哪>
-param([Parameter(Mandatory)][string]$Setup, [Parameter(Mandatory)][string]$Shots, [switch]$NoPanel)
+#   -Fresh：装好以后换上本仓库现在的引擎和面板再走（每晚冒烟用）；安装包可以是前些天打的
+param([Parameter(Mandatory)][string]$Setup, [Parameter(Mandatory)][string]$Shots, [switch]$NoPanel, [switch]$Fresh)
 $ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"; $env:PYTHONUTF8 = "1"
 $repo = (Resolve-Path "$PSScriptRoot\..\..").Path; $dir = "$env:ProgramFiles\WenQuestEDA"; $bin = "$dir\bin"
 New-Item -ItemType Directory -Force $Shots | Out-Null
@@ -18,6 +19,15 @@ $t = Get-Date; $p = Start-Process $Setup -ArgumentList "/VERYSILENT", "/SUPPRESS
 if ($p.ExitCode -ne 0) { throw "安装失败 $($p.ExitCode)" }
 "用时 {0:n0} 秒，{1:n0} MB" -f ((Get-Date) - $t).TotalSeconds, ((Get-ChildItem $dir -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
 
+if ($Fresh) {
+  "—— 换上现在的引擎和面板"
+  $env:PYTHONDONTWRITEBYTECODE = "1"; $ver = (Get-Content "$dir\wenquest\desktop\RELEASE" -Raw).Trim()
+  & "$bin\python.exe" "$repo\desktop\bundle.py" "$env:TEMP\fresh" $ver; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
+  foreach ($d in Get-ChildItem "$env:TEMP\fresh") {
+    if (Test-Path "$dir\wenquest\$($d.Name)") { Remove-Item "$dir\wenquest\$($d.Name)" -Recurse -Force }
+    Copy-Item $d.FullName "$dir\wenquest" -Recurse
+  }
+}
 "—— 没填授权码：面板锁着"
 & "$bin\python.exe" "$repo\desktop\installer\locked.py" $dir; if ($LASTEXITCODE -ne 0) { throw "授权门不对" }
 
@@ -54,6 +64,7 @@ Look "eeschema.exe" @("`"$($pcb -replace '_pcb$', '_sch')`"") "sheet" -Page:(-no
 Get-Process msedge, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
 $added | Remove-Item -Force; Move-Item "$env:TEMP\RELEASE" "$dir\wenquest\desktop\RELEASE"
 
+if ($Fresh) { Remove-Item "$dir\wenquest" -Recurse -Force }   # 换上去的文件安装程序不认识，先拿掉；卸得干不干净由正式验收管
 "—— 卸载"
 Start-Process "$dir\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait; Start-Sleep 5
 $left = @($dir, "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\问渠电子", "$env:PUBLIC\Desktop\问渠电子.lnk",
