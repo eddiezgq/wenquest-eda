@@ -59,13 +59,13 @@ class Bench:
         if case.get("only"):
             self._only(case["only"])
         for k, v in (case.get("change") or {}).items():
-            if k == "param":
-                self.param(*v)
+            if k in ("param", "port"):
+                getattr(self, k)(*v)
         self.x = {"parts": design.all_parts(self.doc)} if case.get("only") else design.expand(self.doc)
         self.board = copy.copy(_board(name)) if name else None
         self.cap = capability.load(os.path.join(ROOT, "examples", "factories", FACTORY[case.get("factory", "smt")]))
         for k, v in (case.get("change") or {}).items():
-            if k != "param":
+            if k not in ("param", "port"):
                 getattr(self, k)(*v if isinstance(v, list) else [v])
 
     def _only(self, types):
@@ -81,6 +81,12 @@ class Bench:
         u = next(u for b in self.doc["blocks"] for u in b["units"] if u["id"] == unit)
         assert key in u["params"]
         u["params"][key] = value
+
+    def port(self, unit, key, net):
+        """单元的一个口改接到别的网络，电路跟着重新生成"""
+        u = next(u for b in self.doc["blocks"] for u in b["units"] if u["id"] == unit)
+        assert key in u["ports"]
+        u["ports"][key] = net
 
     def _part(self, ref):
         return next(q for q in self.x["parts"] if q["ref"] == ref)
@@ -150,6 +156,15 @@ class Bench:
         assert fs != self.board.features
         self.board.features = fs
 
+    def neck(self, net, x, width, y):
+        """铺铜在 y 这一行切开一条缝，只留从 x 起 width 宽的一段"""
+        cut = box(x - 999, y - 0.25, x, y + 0.25).union(box(x + width, y - 0.25, x + 999, y + 0.25))
+        hit = lambda f: f.net == net and f.kind == "zone" and f.geom.intersects(cut)  # noqa: E731
+        assert any(hit(f) for f in self.board.features)
+        self.board.features = [
+            dataclasses.replace(f, geom=f.geom.difference(cut)) if hit(f) else f for f in self.board.features
+        ]
+
     # ---- 跑检查
     def run(self, look):
         out = {}
@@ -200,7 +215,7 @@ def test_right_is_not_refused(case):
 
 
 def test_the_set_is_complete():
-    assert [c["id"] for c in CASES["wrong"]] == ["W{:02d}".format(i) for i in range(1, 26)]
+    assert [c["id"] for c in CASES["wrong"]] == ["W{:02d}".format(i) for i in range(1, 28)]
     assert [c["id"] for c in CASES["right"]] == ["R{:02d}".format(i) for i in range(1, 23)]
     assert sum("unknown" in c["expect"].values() for c in CASES["right"]) >= 4
     assert all(c.get("reason") for k in CASES for c in CASES[k])
