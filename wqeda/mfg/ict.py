@@ -12,8 +12,6 @@
 
 from __future__ import annotations
 
-import numpy as np
-
 from ..blocks import common as c
 from .common import csv_text, eng, placed, rules, show, sig, tol
 
@@ -86,29 +84,24 @@ class Mesh:
         a, b = self.find(a), self.find(b)
         if a == b:
             return 0.0
-        near, todo = {a}, [a]
-        links = {}
+        g = {}  # 点 → {邻点: 电导}
         for p, q, v, t in self.rs:
-            links.setdefault(p, []).append((q, 1 / (v * (1 + end * t))))
-            links.setdefault(q, []).append((p, 1 / (v * (1 + end * t))))
-        while todo:
-            for q, _ in links.get(todo.pop(), []):
-                if q not in near:
-                    near.add(q)
-                    todo.append(q)
-        if b not in near:
-            return None
-        nodes = sorted(near - {b})
-        at = {n: i for i, n in enumerate(nodes)}
-        g = np.zeros((len(nodes), len(nodes)))
-        for n in nodes:
-            for q, s in links.get(n, []):
-                g[at[n], at[n]] += s
-                if q != b:
-                    g[at[n], at[q]] -= s
-        rhs = np.zeros(len(nodes))
-        rhs[at[a]] = 1.0
-        return float(np.linalg.solve(g, rhs)[at[a]])
+            y = 1 / (v * (1 + end * t))
+            for m, n in ((p, q), (q, p)):
+                g.setdefault(m, {})
+                g[m][n] = g[m].get(n, 0.0) + y
+        # 星形变网形，逐点消去：只有加、乘、除，毫欧和兆欧混在一起也不丢精度；不用矩阵求解（末几位随 CPU 型号变）
+        while len(g) > 2 or not {a, b} >= set(g):
+            n = min((k for k in g if k not in (a, b)), key=lambda k: (len(g[k]), k))
+            star = sorted(g.pop(n).items())
+            total = sum(y for _, y in star)
+            for k, _ in star:
+                del g[k][n]
+            for x, (p, yp) in enumerate(star):
+                for q, yq in star[x + 1 :]:
+                    g[p][q] = g[q][p] = g[p].get(q, 0.0) + yp * yq / total
+        y = g.get(a, {}).get(b)
+        return 1 / y if y else None
 
 
 def _busy(parts):
