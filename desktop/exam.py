@@ -90,7 +90,10 @@ def main():
     ap.add_argument("--budget", type=float, default=10.0)
     ap.add_argument("--out", required=True)
     ap.add_argument(
-        "--paper", choices=("cases", "exam2"), default="cases", help="cases 出题时用过的六条；exam2 十二条新题"
+        "--paper",
+        choices=("cases", "exam2", "exam3"),
+        default="cases",
+        help="cases 出题时用过的六条；exam2 十二条、exam3 六条新题",
     )
     a = ap.parse_args()
     if not 0 < a.budget <= 10:

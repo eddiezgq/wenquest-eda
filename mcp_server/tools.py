@@ -30,6 +30,7 @@ FORM = {
     ],
     "skipped": [{"type": "提到但说了不要的", "quote": "原话", "why": "为什么"}],
     "unsupported": [{"what": "没有块能做的", "quote": "原话"}],
+    "conflicts": [{"what": "哪里自相矛盾", "quotes": ["一句原话", "和它对不上的另一句原话"], "ask": "要人定什么"}],
     "questions": ["要问人的"],
 }
 

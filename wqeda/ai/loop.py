@@ -97,6 +97,8 @@ class Session:
         }
         rec["rounds"].append(row)
         rec.update({k: rep[k] for k in ("sources", "filled", "missing", "cannot", "questions", "family")})
+        if rep["conflicts"]:  # 没有就不写：旧记录重放一字不差
+            rec["conflicts"] = rep["conflicts"]
         if rep["status"] in ("ask", "cannot"):
             rec["status"] = rep["status"]
             return row
@@ -106,7 +108,7 @@ class Session:
                 doc = _build(rec["name"], rec["requirement"], rep)
                 row["problems"] = design.validate_design(doc)
             except compose.ComposeError as e:
-                row["problems"] = e.problems
+                row["problems"] = [plan.who_gives(p, self.catalog, rep["family"]) for p in e.problems]
             if not row["problems"]:
                 row["count"], row["fails"] = evaluate(doc, self.devices)
                 rec["design"], rec["count"] = doc, row["count"]
@@ -151,6 +153,13 @@ def summary(rec):
         L += (
             ["## 做不了的", ""] + ["- {}（需求里写了“{}”）".format(c["what"], c["quote"]) for c in rec["cannot"]] + [""]
         )
+    if rec.get("conflicts"):
+        L += ["## 需求对不上，先定下来", ""]
+        L += [
+            "- {}（{}）：{}".format(c["what"], "；".join("“" + q + "”" for q in c["quotes"]), c["ask"])
+            for c in rec["conflicts"]
+        ]
+        L += [""]
     if rec["missing"]:
         L += ["## 要你回答", ""] + ["- {}是多少（{}）？".format(m["name"], m["unit"]) for m in rec["missing"]] + [""]
     if rec["questions"]:

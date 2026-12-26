@@ -1,0 +1,114 @@
+# 第三份考卷：补完 ADR-0013 以后考，6 条没用过的需求。3 条做得出来（其中两条看着像矛盾、其实不是），3 条自相矛盾该停。
+# 状态：待 Eddie 过目定稿。定稿以后冻结，考完不许回头改题、改 want。
+# answers 是出题时的参考答案，只用来证明这题有解，不给模型看。
+cases:
+- key: greenhouse
+  want: ready
+  why: 几个不同的电压和路数都在说不同的事，不是矛盾；缺电源块时要自己补上
+  requirement: 温室控制柜里用的板子，24 V 供电。10 个干接点从 24 V 接进来做状态输入，另外 4 路输出各带一个 0.4 A 的 24 V 继电器线圈。和上位机走 RS-485，板子 110 × 80 mm。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 供电}
+    - {key: width_mm, value: 110, quote: 110 × 80 mm}
+    - {key: height_mm, value: 80, quote: 110 × 80 mm}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 10 个干接点
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+        quote: 10 个干接点
+    - type: dio_out_low
+      count: 1
+      quote: 另外 4 路输出
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4']
+        quote: 另外 4 路输出
+      - {key: i_out_a, value: 0.4, quote: 0.4 A}
+    - {type: rs485, count: 1, quote: RS-485}
+- key: two-currents
+  want: ready
+  why: 额定和峰值两个电流不是矛盾，不许因此停下来
+  requirement: 分拣机滚筒的电机驱动板，24 V 直流母线。额定相电流 4 A，起步时峰值相电流 10 A。增量编码器反馈，CAN 通信。
+  answers:
+  - spec:
+    - {key: bus_voltage_v, value: 24, quote: 24 V 直流母线}
+    - {key: phase_current_a, value: 4, quote: 额定相电流 4 A}
+    - {key: phase_current_peak_a, value: 10, quote: 峰值相电流 10 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 配套}
+    - {type: aux_supply, count: 1, why: 配套}
+    - {type: half_bridge, count: 1, why: 配套}
+    - {type: gate_drive, count: 1, why: 配套}
+    - {type: current_sense, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - {type: encoder, count: 1, quote: 增量编码器}
+    - {type: can, count: 1, quote: CAN}
+- key: packing-en
+  want: ready
+  why: 英文；没说板子大小和通信速率，不该因此停下来
+  requirement: Control board for a packing machine. It runs from 24 V DC, reads 12 digital inputs, drives 6 digital outputs
+    of 0.3 A each and talks to the line controller over CAN.
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V DC}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 12 digital inputs
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+        quote: 12 digital inputs
+    - type: dio_out_low
+      count: 1
+      quote: 6 digital outputs
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6']
+        quote: 6 digital outputs
+      - {key: i_out_a, value: 0.3, quote: 0.3 A}
+    - {type: can, count: 1, quote: CAN}
+- key: input-count
+  want: ask
+  why: 路数前后对不上：8 路还是 12 个
+  requirement: 24 V 供电的输入板，8 路数字输入，RS-485 通信。现场一共 12 个接近开关，每个单独占一路，全部接到这一块板上。
+  answers:
+  - spec: []
+    blocks: []
+    conflicts:
+    - what: 输入路数
+      quotes: [8 路数字输入, 12 个接近开关]
+      ask: 做 8 路还是 12 路？
+- key: motor-current
+  want: ask
+  why: 同一个量两个值：额定 5 A 还是 8 A
+  requirement: 输送带电机驱动板，母线 48 V，额定相电流 5 A，CAN 通信，带增量编码器。电机已经买好了，铭牌上写的额定相电流是 8 A，要能长期满负荷运行。
+  answers:
+  - spec: []
+    blocks: []
+    conflicts:
+    - what: 额定相电流
+      quotes: [额定相电流 5 A, 额定相电流是 8 A]
+      ask: 按 5 A 还是 8 A？
+- key: which-bus
+  want: ask
+  why: 通信口前后对不上：只要 CAN，又要用 RS-485 连
+  requirement: 24 V 供电，6 路数字输入，4 路数字输出，每路 0.5 A。板上只要一个 CAN 口，不要别的通信口。上位机只有 RS-485 口，板子要直接连上去。
+  answers:
+  - spec: []
+    blocks: []
+    conflicts:
+    - what: 通信口
+      quotes: [只要一个 CAN 口，不要别的通信口, 上位机只有 RS-485 口]
+      ask: 用 CAN 还是 RS-485？

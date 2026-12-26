@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       who: { description: "哪一家", type: choice, options: [claude, deepseek], default: claude }
-      paper: { description: "哪份考卷：cases 旧题，exam2 新题", type: choice, options: [cases, exam2], default: exam2 }
+      paper: { description: "哪份考卷：cases 旧题，exam2、exam3 新题", type: choice, options: [cases, exam2, exam3], default: exam3 }
       times: { description: "每条跑几遍", default: "3" }
       budget: { description: "最多花几美元（不超过 10）", default: "10" }
 permissions:

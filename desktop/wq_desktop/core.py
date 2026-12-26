@@ -321,7 +321,7 @@ class Core:
             "blocks": blocks,
             "count": rec["count"],
             "filled": [_named(f) for f in rec.get("filled") or []],
-            **{k: rec.get(k) or [] for k in ("missing", "cannot", "questions")},
+            **{k: rec.get(k) or [] for k in ("missing", "cannot", "conflicts", "questions")},
             "sources": rec.get("sources") or {},
             "rounds": [{k: r[k] for k in ("rejected", "problems", "fails")} for r in rec["rounds"]],
             "board": self._board_files(name),

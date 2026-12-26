@@ -1,6 +1,7 @@
 # 面板、报告里程序写的中文 → 英文。只管显示，判定不看这里。
 # exact 整句；patterns 带数的句型（正则，\1 里的中文再译一遍）；terms 公式里的词（长的先换）。功能块名取各块说明书的 name_en。
 exact:
+  外部电源: external supply
   # 检查项：板子
   物料清单与坐标位号对上: Bill of materials and placement file list the same parts
   数量等于位号个数: Quantity equals number of references
@@ -243,6 +244,9 @@ exact:
   板子上没有光学定位点，贴片机对不准: No fiducials on the board, so the placement machine cannot align
   接市电的板子：耐压、绝缘、接地测试要按安规另做: "Mains board: hipot, insulation and earth tests must follow the safety standard separately"
 patterns:
+  - ['(\S+) 没有谁供：(.+?) 要用。能供它的块：(.+)', 'Nothing supplies \1, needed by \2. Blocks that can: \3', first]
+  - ['(\S+) 没有谁供：(.+?) 要用', 'Nothing supplies \1, needed by \2', first]
+  - ['(\w+)（([^（），]+)，要 ([^（）]+)）', '\1 (\2, needs \3)', first]
   - ['(\S+) 已经有了，不覆盖；换个文件夹', '\1 already exists and is not overwritten. Choose another folder.', first]
   - ['工程文件夹不存在：(.+)', 'The project folder does not exist: \1', first]
   - ['这张单子是 (\S+) 的，现在打开的是 (\S+)', 'This issue is for \1, but \2 is open', first]
