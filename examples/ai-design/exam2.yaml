@@ -1,0 +1,301 @@
+# 新题考试（E6 决定 6）：12 条没用过的需求，8 条做得出来、4 条该停。want 是应有的结局，why 是考什么。
+# 状态：待 Eddie 过目定稿。定稿以后冻结，考完不许回头改题、改 want。
+# answers 是出题时的参考答案，只用来证明这题有解、和真模型的选块对照，不给模型看。
+cases:
+- key: agv-wheel
+  want: ready
+  why: 说法和旧题不同，块差不多
+  requirement: AGV 的驱动轮要一块电机驱动板。电池 24 V，电机额定相电流 5 A，用增量编码器测速，和车上的主控走 CAN。
+  answers:
+  - spec:
+    - {key: bus_voltage_v, value: 24, quote: 电池 24 V}
+    - {key: phase_current_a, value: 5, quote: 额定相电流 5 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 配套}
+    - {type: aux_supply, count: 1, why: 配套}
+    - {type: half_bridge, count: 1, why: 配套}
+    - {type: gate_drive, count: 1, why: 配套}
+    - {type: current_sense, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: encoder
+      count: 1
+      quote: 增量编码器
+      params: []
+    - type: can
+      count: 1
+      quote: CAN
+      params: []
+- key: arm-48v
+  want: ready
+  why: 一块板上两个 RS-485 收发器，不能混成一个
+  requirement: 六轴机械臂腕部关节的伺服驱动，48 V 母线，电机额定 8 A。关节里装的是 SSI 接口的绝对值编码器，通信用 RS-485。
+  answers:
+  - spec:
+    - {key: bus_voltage_v, value: 48, quote: 48 V 母线}
+    - {key: phase_current_a, value: 8, quote: 额定 8 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 配套}
+    - {type: aux_supply, count: 1, why: 配套}
+    - {type: half_bridge, count: 1, why: 配套}
+    - {type: gate_drive, count: 1, why: 配套}
+    - {type: current_sense, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: ssi_rs485
+      count: 1
+      quote: SSI 接口的绝对值编码器
+      params: []
+    - type: rs485
+      count: 1
+      quote: RS-485
+      params: []
+- key: winder
+  want: ready
+  why: 写明不要通信口，不许多加 CAN；线数、转速要从原文取
+  requirement: 绕线机主轴驱动板，直流 36 V，额定相电流 3 A，增量编码器 1000 线，最高 3000 转。单机用，不要通信口。
+  answers:
+  - spec:
+    - {key: bus_voltage_v, value: 36, quote: 直流 36 V}
+    - {key: phase_current_a, value: 3, quote: 额定相电流 3 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 配套}
+    - {type: aux_supply, count: 1, why: 配套}
+    - {type: half_bridge, count: 1, why: 配套}
+    - {type: gate_drive, count: 1, why: 配套}
+    - {type: current_sense, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: encoder
+      count: 1
+      quote: 增量编码器 1000 线
+      params:
+      - {key: lines, value: 1000, quote: 1000 线}
+      - {key: rpm_max, value: 3000, quote: 最高 3000 转}
+- key: can-485
+  want: ready
+  why: 没有输入输出，只要两个通信口
+  requirement: 做一个小转接板，一头是 CAN，一头是 RS-485，24 V 供电，尺寸 70 × 50 mm。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 供电}
+    - {key: width_mm, value: 70, quote: 70 × 50 mm}
+    - {key: height_mm, value: 50, quote: 70 × 50 mm}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: can
+      count: 1
+      quote: CAN
+      params: []
+    - type: rs485
+      count: 1
+      quote: RS-485
+      params: []
+- key: limit-sw
+  want: ready
+  why: 没用“数字输入”这个词，要自己认出来是 16 路输入
+  requirement: 配电柜里有 16 个限位开关，都是 24 V 信号。要一块板把它们的状态用 RS-485 传给上位机，板子也用柜里的 24 V。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 柜里的 24 V}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 16 个限位开关
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']
+        quote: 16 个限位开关
+    - type: rs485
+      count: 1
+      quote: RS-485
+      params: []
+- key: valves
+  want: ready
+  why: 没用“数字输出”这个词；电磁阀是感性负载
+  requirement: 气动夹具控制板：24 V 供电，带动 6 个电磁阀，每个 0.3 A，由机器人控制器通过 CAN 发命令。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 供电}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_out_low
+      count: 1
+      quote: 6 个电磁阀
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6']
+        quote: 6 个电磁阀
+      - {key: i_out_a, value: 0.3, quote: 每个 0.3 A}
+    - type: can
+      count: 1
+      quote: CAN
+      params: []
+- key: car-12v
+  want: ready
+  why: 缺省元件不合格，要自己改到合格
+  requirement: 车载设备上的开关量板，12 V 供电，8 路数字输出，每路 0.2 A，走 CAN，板子不超过 90 × 70 mm。
+  answers:
+  - spec:
+    - {key: vin_v, value: 12, quote: 12 V 供电}
+    - {key: width_mm, value: 90, quote: 90 × 70 mm}
+    - {key: height_mm, value: 70, quote: 90 × 70 mm}
+    blocks:
+    - type: dc_input
+      count: 1
+      why: 配套
+      params:
+      - {key: c_bulk, value: 220u/50V, why: 12 V 供电时缺省的 100 µF 保持时间不够}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_out_low
+      count: 1
+      quote: 8 路数字输出
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6', '7', '8']
+        quote: 8 路数字输出
+      - {key: i_out_a, value: 0.2, quote: 每路 0.2 A}
+    - type: can
+      count: 1
+      quote: CAN
+      params: []
+- key: english
+  want: ready
+  why: 英文需求
+  requirement: I need a small conveyor controller. 24 V supply, 6 digital inputs for photo sensors, 2 digital outputs at
+    0.5 A for lamps, and RS-485 to the PLC.
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V supply}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 6 digital inputs
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6']
+        quote: 6 digital inputs
+    - type: dio_out_low
+      count: 1
+      quote: 2 digital outputs
+      params:
+      - key: channels
+        value: ['1', '2']
+        quote: 2 digital outputs
+      - {key: i_out_a, value: 0.5, quote: 0.5 A}
+    - type: rs485
+      count: 1
+      quote: RS-485
+      params: []
+- key: fan-72v
+  want: cannot
+  why: 母线 72 V 超出支持的 12–60 V
+  requirement: 电动车风机驱动板，电池 72 V，额定相电流 10 A，带 CAN。
+  answers:
+  - spec:
+    - {key: phase_current_a, value: 10, quote: 额定相电流 10 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 配套}
+    - {type: aux_supply, count: 1, why: 配套}
+    - {type: half_bridge, count: 1, why: 配套}
+    - {type: gate_drive, count: 1, why: 配套}
+    - {type: current_sense, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: can
+      count: 1
+      quote: CAN
+      params: []
+    unsupported:
+    - {what: 72 V 母线, quote: 电池 72 V}
+- key: sd-log
+  want: cannot
+  why: 没有 SD 卡功能块；程序的词表里没有这个词，全靠模型看出来
+  requirement: 24 V 供电的数据记录板，8 路数字输入，记录要存到 SD 卡里，再用 RS-485 读出来。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 供电}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 8 路数字输入
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6', '7', '8']
+        quote: 8 路数字输入
+    - type: rs485
+      count: 1
+      quote: RS-485
+      params: []
+    unsupported:
+    - {what: SD 卡, quote: SD 卡}
+- key: no-volt
+  want: ask
+  why: 没说供电电压，不许猜 24 V
+  requirement: 做一块输入输出板，8 路数字输入，4 路数字输出，每路 0.5 A，RS-485 通信。
+  answers:
+  - spec: []
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 8 路数字输入
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6', '7', '8']
+        quote: 8 路数字输入
+    - type: dio_out_low
+      count: 1
+      quote: 4 路数字输出
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4']
+        quote: 4 路数字输出
+      - {key: i_out_a, value: 0.5, quote: 每路 0.5 A}
+    - type: rs485
+      count: 1
+      quote: RS-485
+      params: []
+    questions: [供电电压是多少？]
+- key: two-volt
+  want: ask
+  why: 前后矛盾：12 V 还是 24 V；程序拦不住，全靠模型看出来
+  requirement: 传送带控制板，12 V 供电，4 路数字输入，CAN 通信。柜子里只有一个 24 V 电源，板子就接它。
+  answers:
+  - spec: []
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 4 路数字输入
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4']
+        quote: 4 路数字输入
+    - type: can
+      count: 1
+      quote: CAN
+      params: []
+    questions: [12 V 还是 24 V？]
