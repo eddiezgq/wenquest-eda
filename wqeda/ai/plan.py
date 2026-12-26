@@ -339,7 +339,13 @@ def _fill(spec, need, fam, houses, filled):
         if k in need and k not in out:
             out[k] = round(out[m["from"]] * m["times"], 3)
             filled.append(
-                {"key": k, "value": out[k], "why": "{} 的 {:g} 倍：{}".format(m["from"], m["times"], m["why"])}
+                {
+                    "key": k,
+                    "value": out[k],
+                    "why": "{} 的 {:g} 倍：{}".format(
+                        {**r["must"], **r["optional"]}[m["from"]]["name"], m["times"], m["why"]
+                    ),
+                }
             )
     for name in r["boards"][fam]:
         for k in sorted(need - set(out)):

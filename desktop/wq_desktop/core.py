@@ -18,7 +18,7 @@ import yaml
 
 from mcp_server.tools import Desk, ToolInputError
 from wqeda import parts, report
-from wqeda.ai import loop
+from wqeda.ai import loop, plan
 from wqeda.checks import basic, layout, limits, netlist, process
 from wqeda.schema import capability
 from wqeda.schema import design as D
@@ -199,7 +199,8 @@ class Core:
             "status": rec["status"] if s.over else "again",
             "blocks": blocks,
             "count": rec["count"],
-            **{k: rec.get(k) or [] for k in ("filled", "missing", "cannot", "questions")},
+            "filled": [_named(f) for f in rec.get("filled") or []],
+            **{k: rec.get(k) or [] for k in ("missing", "cannot", "questions")},
             "sources": rec.get("sources") or {},
             "rounds": [{k: r[k] for k in ("rejected", "problems", "fails")} for r in rec["rounds"]],
             "board": self._board_files(name),
@@ -310,6 +311,18 @@ class Core:
             "kicad": self.bridge is not None,
             "board": self.bridge.path() if self.bridge else None,
         }
+
+
+EN = {
+    "vin_v": "Input voltage", "vin_max_v": "Highest input voltage", "i_in_a": "Board’s own current",
+    "ambient_c": "Ambient temperature", "phase_current_peak_a": "Peak phase current", "motor_power_w": "Motor power",
+}  # fmt: skip
+
+
+def _named(f):
+    """补的数带上名字和单位，给人看"""
+    m = {k: v for how in ("optional", "derive", "must") for k, v in plan.rules()[how].items()}.get(f["key"], {})
+    return {**f, "name": m.get("name", f["key"]), "unit": m.get("unit", ""), "name_en": EN.get(f["key"], f["key"])}
 
 
 def _now():

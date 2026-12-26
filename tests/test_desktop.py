@@ -62,6 +62,7 @@ def test_an_example_without_any_key(app):
     got = app("/api/design/example", {"key": "remote-io"})[1]
     assert got["status"] == "ready" and got["count"]["fail"] == 0 and got["filled"] and got["board"] is None
     assert "不是接口调用" in got["by"]
+    assert got["filled"][0]["name"] == "最高输入电压" and got["filled"][0]["unit"] == "V"
     assert app("/api/design/example", {"key": "remote-io"})[1]["id"] == "remote-io-2"  # 再放一遍不撞名
     assert app("/api/design/example", {"key": "ethernet"})[1]["status"] == "cannot"
     assert app("/api/design/example", {"key": "no-numbers"})[1]["missing"][0]["name"] == "母线电压"
@@ -136,3 +137,16 @@ def test_own_parts_win(app):
     shutil.copy(os.path.join(ROOT, "parts", "MAX3485.yaml"), folder)
     rows = {r["part"]: r for r in app("/api/library")[1]["rows"]}
     assert rows["MAX3485"]["own"] and not rows["SMBJ24A"]["own"]
+
+
+def test_the_panel_speaks_both_languages_and_holds_no_data(app):
+    import re
+
+    with urllib.request.urlopen(app.base + "/") as f:
+        page, head = f.read().decode("utf-8"), f.headers
+    assert "frame-ancestors 'none'" in head["Content-Security-Policy"]
+    assert "http://" not in page and "https://" not in page
+    zh, en = re.search(r"zh:\{(.*?)\},\nen:\{(.*?)\}\};", page, re.S).groups()
+    keys = [set(re.findall(r"(?:^|,|\n)(\w+):'", x)) for x in (zh, en)]
+    used = set(re.findall(r'data-[tp]="(\w+)"', page)) | set(re.findall(r"\bt\('(\w+)'\)", page))
+    assert keys[0] == keys[1] and used <= keys[0] and not re.search("[\u4e00-\u9fff]", en.replace("中文", ""))

@@ -371,7 +371,7 @@
   {
    "key": "phase_current_peak_a",
    "value": 21.0,
-   "why": "phase_current_a 的 3.5 倍：照关节驱动板峰值与额定之比"
+   "why": "额定相电流 的 3.5 倍：照关节驱动板峰值与额定之比"
   }
  ],
  "format": "wqeda.plan-run/1.0",
