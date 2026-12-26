@@ -54,7 +54,7 @@ def csv_text(head, rows):
 
 
 def sig(v):
-    """统一到 9 位有效数字：解方程的末几位随 CPU 型号变，存档会对不上；远比公差细，不影响判定"""
+    """统一到 9 位有效数字：再往后是算术误差，没有意义，存档还可能对不上"""
     return v if v is None else float("{:.9g}".format(v))
 
 

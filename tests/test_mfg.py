@@ -171,3 +171,18 @@ def test_numbers_do_not_depend_on_the_cpu(made):
         for t in m["ict"]["tests"] + m["fct"]["steps"]:
             for k in ("nominal", "lo", "hi"):
                 assert t[k] is None or t[k] == float("{:.9g}".format(t[k]))
+
+
+def test_milliohm_and_megohm_in_one_mesh():
+    """毫欧和兆欧混在一起，和精确分数算的一样（矩阵求解在这里只剩 8 位准）"""
+    from fractions import Fraction
+
+    def r(ref, a, b, v):
+        return {"ref": ref, "lib": "Device:R", "fp": "x:y", "value": v, "pins": {"1": a, "2": b}}
+
+    m = ict.Mesh([r("R1", "A", "B", "10m"), r("R2", "B", "C", "1M"), r("R3", "C", "A", "2M"), r("R4", "C", "D", "0.1")])
+    a, b, c = Fraction(1, 100), Fraction(10**6), Fraction(2 * 10**6)
+    want = c * (a + b) / (a + b + c)
+    assert m.between("A", "C") == pytest.approx(float(want), rel=1e-14)
+    assert m.between("A", "D") == pytest.approx(float(want + Fraction(1, 10)), rel=1e-14)
+    assert m.between("A", "别处") is None
