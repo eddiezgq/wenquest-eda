@@ -80,7 +80,7 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-        with: { path: kit }
+        with: { path: kit, fetch-depth: 0 }
       - name: 前一段编完了？
         id: done
         uses: actions/cache/restore@v4
@@ -102,8 +102,13 @@ jobs:
             $n++
           }
           "打上 $n 个补丁"
+          Copy-Item "$env:GITHUB_WORKSPACE\kit\desktop\branding\resources" C:\k\src -Recurse -Force   # 图标
           $t = [datetime]'2020-01-01'   # 比缓存里的目标文件旧，Ninja 才不会全部重编
           Get-ChildItem -Recurse -File -Force C:\k\src | Where-Object { $_.FullName -notmatch '\\\.git\\' } | ForEach-Object { $_.LastWriteTime = $t }
+          # 我们改过的文件用补丁提交的时间：补丁换了才重编，没换不重编
+          $pt = [datetime](git -C "$env:GITHUB_WORKSPACE\kit" log -1 --format=%cI -- desktop/patches desktop/branding)
+          git add -A
+          foreach ($f in git -c core.quotepath=off diff --cached --name-only) { (Get-Item "C:\k\src\$f").LastWriteTime = $pt }
           git clone -q https://github.com/microsoft/vcpkg.git C:\k\vcpkg
           git -C C:\k\vcpkg checkout -q $env:VCPKG_COMMIT
           C:\k\vcpkg\bootstrap-vcpkg.bat -disableMetrics
@@ -111,9 +116,13 @@ jobs:
       - uses: actions/cache/restore@v4
         if: steps.done.outputs.cache-hit != 'true'
         with:
-          path: C:\k\build
+          path: |
+            C:\k\build\*
+            !C:\k\build\vcpkg_installed
           key: kc-build-${{ github.run_id }}-${{ matrix.leg }}
-          restore-keys: kc-build-${{ github.run_id }}-
+          restore-keys: |
+            kc-build-${{ github.run_id }}-
+            kc-build-
       - uses: ilammy/msvc-dev-cmd@v1
         if: steps.done.outputs.cache-hit != 'true'
         with: { arch: x64 }
@@ -126,7 +135,7 @@ jobs:
           cmake -G Ninja -S C:\k\src -B C:\k\build -Wno-dev -DCMAKE_BUILD_TYPE=Release `
             "-DCMAKE_TOOLCHAIN_FILE=C:\k\vcpkg\scripts\buildsystems\vcpkg.cmake" "-DCMAKE_INSTALL_PREFIX=C:\k\out" `
             "-DVCPKG_OVERLAY_TRIPLETS=C:\k\src\tools\custom_vcpkg_triplets" `
-            -DKICAD_BUILD_QA_TESTS=OFF -DKICAD_BUILD_I18N=ON -DKICAD_WIN32_DPI_AWARE=ON -DKICAD_SCRIPTING_WXPYTHON=ON
+            -DKICAD_BUILD_QA_TESTS=OFF -DKICAD_BUILD_I18N=ON -DKICAD_WIN32_DPI_AWARE=ON -DKICAD_SCRIPTING_WXPYTHON=ON -DKICAD_UPDATE_CHECK=OFF
           if ($LASTEXITCODE -ne 0) { Get-ChildItem C:\k\build\vcpkg-manifest-install.log -ErrorAction SilentlyContinue | Get-Content -Tail 40; throw "配置出错" }
           "配置用时 {0:n0} 分钟" -f ((Get-Date) - $t0).TotalMinutes
           $p = Start-Process cmake -ArgumentList @("--build", "C:\k\build") -NoNewWindow -PassThru -RedirectStandardOutput C:\k\build.log -RedirectStandardError C:\k\build-err.log
@@ -134,13 +143,22 @@ jobs:
           "到现在 {0:n0} 分钟" -f ((Get-Date) - $t0).TotalMinutes
           Get-Content C:\k\build.log -Tail 8
           if (-not $ok) { taskkill /T /F /PID $p.Id | Out-Null; Start-Sleep 20; "finished=false" >> $env:GITHUB_OUTPUT; exit 0 }
-          if ($p.ExitCode -ne 0) { Select-String C:\k\build.log -Pattern "error|FAILED" | Select-Object -First 40 | ForEach-Object Line; throw "编译出错" }
+          if ($p.ExitCode -ne 0) { Select-String C:\k\build.log -Pattern "error|FAILED" | Select-Object -First 40 | ForEach-Object Line; "finished=error" >> $env:GITHUB_OUTPUT; throw "编译出错" }
           cmake --install C:\k\build | Select-Object -Last 3
           if ($LASTEXITCODE -ne 0) { throw "安装出错" }
+          "到现在 {0:n0} 分钟" -f ((Get-Date) - $t0).TotalMinutes
           "finished=true" >> $env:GITHUB_OUTPUT
       - uses: actions/cache/save@v4
-        if: steps.build.outputs.finished == 'false'
-        with: { path: 'C:\k\build', key: "kc-build-${{ github.run_id }}-${{ matrix.leg }}" }
+        if: always() && steps.build.outputs.finished != ''   # 编完、编错都存：下次只编改过的
+        with:
+          path: |
+            C:\k\build\*
+            !C:\k\build\vcpkg_installed
+          key: kc-build-${{ github.run_id }}-${{ matrix.leg }}
+      - name: 摆进依赖库和 Python
+        if: steps.build.outputs.finished == 'true'
+        shell: pwsh
+        run: kit\desktop\installer\deps.ps1 -Out C:\k\out -Vcpkg C:\k\build\vcpkg_installed\x64-windows
       - name: 编出来的能跑
         if: steps.build.outputs.finished == 'true'
         shell: pwsh

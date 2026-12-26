@@ -17,7 +17,7 @@ import zipfile
 import yaml
 
 from mcp_server.tools import Desk, ToolInputError
-from wq_desktop import ai
+from wq_desktop import ai, wq_license
 from wqeda import parts, report
 from wqeda.ai import loop, plan
 from wqeda.checks import basic, layout, limits, netlist, process
@@ -28,6 +28,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FACTORY = os.path.join(ROOT, "examples", "factories", "example-smt.yaml")
 CASES = os.path.join(ROOT, "examples", "ai-design", "cases.yaml")
 SKIP_IN_PACKAGE = (".route", "__pycache__", "确认记录.json")
+RELEASE = os.path.join(ROOT, "desktop", "RELEASE")  # 只有安装包里有：写着安装包的版本号
+PRODUCT = "wqeda"  # 下载中心版本清单里的名字
 
 
 def version():
@@ -85,12 +87,44 @@ class Jobs:
 
 
 class Core:
-    def __init__(self, work, bridge=None):
-        """work：草稿、记录放哪；bridge：连着的 KiCad 编辑器（没有也能用）"""
-        self.work, self.bridge = os.path.abspath(work), bridge
+    def __init__(self, work, connect=None, release=None):
+        """work：草稿、记录放哪；connect：去连 KiCad 编辑器的函数，连不上返回 None（没有也能用）；
+        release：安装包的版本号，有它才要授权码"""
+        self.work, self.connect, self._bridge = os.path.abspath(work), connect, None
+        self.release = release
         os.makedirs(self.work, exist_ok=True)
         self.keys = ai.Keys(self.work)
         self.desk, self.jobs, self.last = Desk(os.path.join(self.work, "草稿")), Jobs(), None
+
+    @property
+    def bridge(self):
+        """面板比编辑器先起来，第一次常连不上，所以用到时再连"""
+        if self._bridge is None and self.connect:
+            self._bridge = self.connect()
+        return self._bridge
+
+    # ---------------------------------------------------------------- 授权、更新
+    def licence(self):
+        """KiCad 部分是自由软件，不锁；锁的只是问渠的面板。没装安装包（源码直接跑）不要授权码"""
+        if not self.release:
+            return {"need": False, "ok": True}
+        st = wq_license.status()
+        return {"need": True, "ok": st["ok"], "reason": st["reason"], "days_left": st.get("days_left", 0)}
+
+    def licence_put(self, code):
+        wq_license.save(str(code or ""))
+        got = self.licence()
+        if not got["ok"]:
+            raise ToolInputError("授权码不对或已到期，请重新粘贴 / The code is not valid. Paste it again.")
+        return got
+
+    def update(self):
+        """有新版就告诉版本号和下载页；没网当没有。不自动下载"""
+        if not self.release:
+            return {"new": None}
+        region = wq_license.status().get("region", "us")
+        got = wq_license.check_update(PRODUCT, self.release, region)
+        return {"new": got["version"] if got else None, "page": wq_license.DOWNLOAD[region]}
 
     # ---------------------------------------------------------------- 检查
     def check(self, path=None):
@@ -352,6 +386,8 @@ class Core:
     def state(self):
         return {
             "version": version(),
+            "release": self.release,
+            "licence": self.licence(),
             "python": sys.version.split()[0],
             "work": self.work,
             "kicad": self.bridge is not None,

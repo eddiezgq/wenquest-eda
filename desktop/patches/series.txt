@@ -1,0 +1,2 @@
+0001-panel.patch
+0002-name.patch

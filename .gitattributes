@@ -1,1 +1,3 @@
-desktop/patches/*.patch -text
+*.patch -text
+*.isl -text
+*.sh eol=lf
