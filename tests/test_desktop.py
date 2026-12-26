@@ -130,8 +130,34 @@ def test_export_one_package(app, tmp_path):
         "mc-comm/制造/bom.csv",
         "mc-comm/报告/report.html",
         "mc-comm/design.yaml",
+        "mc-comm/生产资料/产品包.json",
+        "mc-comm/生产资料/贴片程序.csv",
     } <= names
     assert got["count"]["fail"] == 0
+    assert got["making"]["fiducials"] == 3 and got["making"]["covered"] == 0.937 and len(got["making"]["gaps"]) == 5
+    with open(got["pack"], encoding="utf-8") as a, open(os.path.join(MC, "mfg", "产品包.json"), encoding="utf-8") as b:
+        assert json.load(a) == json.load(b)  # 面板导出的和仓库里存的是同一份
+
+
+def test_english_panel_has_no_chinese_left(app):
+    """面板切到英文：四块真板子的检查、录好的例子，程序写的话都译得出；原来的中文不动"""
+    pytest.importorskip("pcbnew")
+    from wq_desktop.service import english
+    from wqeda.i18n import CJK
+
+    left = set()
+    for n in ("mc-comm", "drv-joint", "drv-joint-b", "ctrl-ls"):
+        got = app("/api/check", {"path": os.path.join(ROOT, "designs", n, "kicad", n + ".kicad_pcb")})[1]
+        assert "_en" not in got  # 没要英文就不附
+        en = english(got)
+        for r in got["rows"]:
+            left |= {s for s in (r["name"], r["detail"], r["why"], r["unit"]) if s and CJK.search(en.get(s, s))}
+    for c in app("/api/examples")[1]:
+        got = app("/api/design/example", {"key": c["key"]}, headers={"X-WQ-Lang": "en"})[1]
+        words = [r["why"] for r in got["filled"]] + got["questions"] + [r["what"] for r in got["cannot"]] + [got["by"]]
+        words += [r["name"] for r in got["missing"]]
+        left |= {s for s in words if CJK.search(got["_en"].get(s, s))}
+    assert [s for s in left if not s.startswith("SK47")] == []  # 散热器热阻的出处是一条中文商品页，照抄
 
 
 def test_without_the_heat_solver_it_is_unknown_not_a_crash(app, tmp_path, monkeypatch):

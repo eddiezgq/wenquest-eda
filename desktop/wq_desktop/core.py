@@ -385,11 +385,22 @@ class Core:
         }
         got = report.build(design, factory, board, made, os.path.join(out, "drc.json"), devices=dev)
         report.write(rep, got, design, devices=dev)
+        from wqeda.mfg import __main__ as mfg
+        from wqeda.readers import kicad
+
+        make = os.path.join(folder, "mfg")
+        m = mfg.build(design, kicad.read(board), dev)
+        mfg.write(make, m, design)
+        with open(os.path.join(make, "产品包.json"), encoding="utf-8") as f:
+            pack = json.load(f)
         path = os.path.join(folder, name + "-资料包.zip")
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-            for base, files in (("制造", ("gerber.zip", "bom.csv", "pos.csv")), ("报告", None)):
-                src = out if files else rep
-                for f in files or sorted(os.listdir(src)):
+            for base, src, files in (
+                ("制造", out, ("gerber.zip", "bom.csv", "pos.csv")),
+                ("生产资料", make, sorted(os.listdir(make))),
+                ("报告", rep, sorted(os.listdir(rep))),
+            ):
+                for f in files:
                     z.write(os.path.join(src, f), "{}/{}/{}".format(name, base, f))
             z.write(design, "{}/{}".format(name, os.path.basename(design)))
             z.writestr(
@@ -397,7 +408,20 @@ class Core:
                 "未经硬件验证，不能直接投产。检查：通过 {pass}、不通过 {fail}、待核对 {pending}、未知 {unknown}。\n"
                 "“未知”是器件数据没录，判不了，不是通过。\n".format(**got["count"]),
             )
-        return {"file": path, "count": got["count"]}
+        return {
+            "file": path,
+            "count": got["count"],
+            "pack": os.path.join(make, "产品包.json"),
+            "making": {
+                "fiducials": pack["board"]["fiducials"],
+                "covered": m["ict"]["covered"],
+                "smt": pack["build"]["place_fast"] + pack["build"]["place_multi"],
+                "back": pack["build"]["back_parts"],
+                "ict": len(pack["ict"]),
+                "fct": len(pack["fct"]),
+                "gaps": pack["gaps"],
+            },
+        }
 
     # ---------------------------------------------------------------- 器件库
     def library(self):

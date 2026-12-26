@@ -1,0 +1,365 @@
+# 面板、报告里程序写的中文 → 英文。只管显示，判定不看这里。
+# exact 整句；patterns 带数的句型（正则，\1 里的中文再译一遍）；terms 公式里的词（长的先换）。功能块名取各块说明书的 name_en。
+exact:
+  # 检查项：板子
+  物料清单与坐标位号对上: Bill of materials and placement file list the same parts
+  数量等于位号个数: Quantity equals number of references
+  坐标正反面与焊盘一致: Placement side matches the pads
+  最小线宽: Minimum track width
+  最小孔径: Minimum hole size
+  最小孔环: Minimum annular ring
+  铜到板边: Copper to board edge
+  最小线距（铜到铜）: Minimum copper spacing
+  最小阻焊桥: Minimum solder mask bridge
+  器件外框不重叠: Part outlines do not overlap
+  极性元件方向统一: Polarised parts face the same way
+  器件到板边: Parts to board edge
+  ICT 测试点覆盖率: In-circuit test coverage
+  大电流走线宽度: High-current track width
+  大电流铺铜最窄处: Narrowest point of high-current copper
+  层数: Layer count
+  铜厚: Copper weight
+  板厚: Board thickness
+  接插件在板边: Connectors at the board edge
+  要贴、要采购的件都有物料编号: Every bought part has an item number
+  功能块接线: Function block wiring
+  输入口带得动输出负载: The input can carry the output load
+  远离：功率管和采样电阻远离电解电容、晶振、采样运放: Keep power transistors and sense resistors away from electrolytics, the crystal and sense amplifiers
+  光绘与设计一致: Gerbers match the design
+  # 检查项：功能块
+  浪涌管截止电压（平时不能导通）: Surge diode stand-off voltage (must not conduct in normal use)
+  浪涌管钳位电压低于后级耐压: Surge clamp voltage below the next stage rating
+  芯片来得及导通: On-time long enough for the chip
+  最高输入电压: Maximum input voltage
+  压差够不够: Enough dropout margin
+  结温: Junction temperature
+  栅极不过压: Gate voltage within its limit
+  输出管耐压: Output transistor voltage rating
+  输出管电流: Output transistor current
+  3.3 V 推得开: Turns on fully at 3.3 V
+  降压芯片最高输入电压: Buck regulator maximum input voltage
+  保险丝额定电流: Fuse current rating
+  保险丝额定电压: Fuse voltage rating
+  保险丝夹额定电流: Fuse clip current rating
+  防反接二极管反向耐压: Reverse-polarity diode voltage rating
+  防反接二极管电流: Reverse-polarity diode current
+  输入电容耐压: Input capacitor voltage rating
+  断电保持时间: Hold-up time after power loss
+  输出电压偏差: Output voltage error
+  续流二极管反向耐压: Freewheel diode voltage rating
+  续流二极管耐压: Freewheel diode voltage rating
+  续流二极管电流: Freewheel diode current
+  续流二极管浪涌电流: Freewheel diode surge current
+  负载突加跌落（≤ 3 %）: Voltage dip on a load step (≤ 3 %)
+  电流、母线、烧录信号都接到 MCU: Current, bus and programming signals all reach the MCU
+  晶振负载电容（偏差 ≤ 1 pF）: Crystal load capacitance (error ≤ 1 pF)
+  晶振负载电容: Crystal load capacitance
+  终端电阻与电缆阻抗一致: Termination matches the cable impedance
+  空闲时能认成 1: Idle bus reads as 1
+  规格电压够得到“认成有”的电压: The specified voltage reaches the “on” level
+  响应时间: Response time
+  5 V 稳压器最高输入电压: 5 V regulator maximum input voltage
+  驱动器高边浮动电压: Gate driver high-side voltage
+  驱动器供电在推荐范围内: Gate driver supply within the recommended range
+  功率管耐压: Power transistor voltage rating
+  功率管电流（25 ℃ 壳温额定）: Power transistor current (rated at 25 ℃ case)
+  采样放大器共模电压上限: Sense amplifier common-mode limit
+  放大器固定增益与设计一致: Amplifier gain matches the design
+  满量程高于母线（留余量）: Full scale above the bus voltage, with margin
+  母线电容耐压: Bus capacitor voltage rating
+  母线电容耐压（过压点）: Bus capacitor voltage rating (at the over-voltage trip)
+  母线电容纹波电流: Bus capacitor ripple current
+  母线纹波不超过要求: Bus ripple within the requirement
+  掉电保持时间: Hold-up time
+  降压输入电容耐压: Buck input capacitor voltage rating
+  吸收电容耐压: Snubber capacitor voltage rating
+  自举二极管反向耐压: Bootstrap diode voltage rating
+  自举电容耐压: Bootstrap capacitor voltage rating
+  量程覆盖峰值电流: Range covers the peak current
+  量程覆盖峰值电流（留余量）: Range covers the peak current, with margin
+  截止频率高于脉冲频率（留余量）: Filter cut-off above the pulse rate, with margin
+  升压电感：铁损: "Boost inductor: core loss"
+  升压电感：磁芯面积积够: "Boost inductor: core area product is enough"
+  升压电感：窗口放得下: "Boost inductor: winding fits the window"
+  反激变压器：磁芯面积积够: "Flyback transformer: core area product is enough"
+  反激变压器：窗口放得下: "Flyback transformer: winding fits the window"
+  芯片功率（85–265 V 开放式）: Chip power (85–265 V, open frame)
+  初级峰值电流低于限流: Primary peak current below the limit
+  占空比低于最大占空比: Duty cycle below the maximum
+  开关管耐压: Switch voltage rating
+  开关管电流: Switch current
+  过流门限高于峰值、在量程内: Over-current trip above the peak and within range
+  采样电阻额定功率: Sense resistor power rating
+  MCU 片内运放能设成这个增益: The MCU op-amp supports this gain
+  稳压管峰值功率: Clamp diode peak power
+  释放时间满足要求: Release time meets the requirement
+  设定电流与线圈电流相差 ≤ 10 %: Set current within 10 % of the coil current
+  数字隔离器隔离耐压: Digital isolator isolation voltage
+  隔离电源隔离耐压: Isolated supply isolation voltage
+  选的散热器热阻够小: Heatsink thermal resistance is low enough
+  压敏电阻最高工作电压: Varistor maximum operating voltage
+  X 电容额定电压: X capacitor voltage rating
+  热敏电阻最大电流: Thermistor maximum current
+  旁路继电器触点电流: Bypass relay contact current
+  共模电感额定电流: Common-mode choke current rating
+  继电器能吸合（线圈电压 ≥ 吸合电压）: Relay pulls in (coil voltage ≥ pull-in voltage)
+  反向耐压: Reverse voltage rating
+  浪涌电流: Surge current
+  开关频率在控制器范围内: Switching frequency within the controller range
+  采样电阻不大于上限: Sense resistor below its maximum
+  升压二极管耐压: Boost diode voltage rating
+  控制器供电绝对最大值: Controller supply absolute maximum
+  钳位电压高于反射电压: Clamp voltage above the reflected voltage
+  母线不超过推荐工作电压: Bus within the recommended operating voltage
+  过压点不超过绝对最大值: Over-voltage trip below the absolute maximum
+  开关频率不超过推荐上限: Switching frequency below the recommended maximum
+  峰值力矩时结温: Junction temperature at peak torque
+  死区不小于推荐: Dead time at least as recommended
+  过流门限不超过模块电流: Over-current trip below the module current
+  驱动器连续电流: Driver continuous current
+  24 V（含波动）在驱动器工作范围: 24 V with ripple within the driver range
+  截止频率 ≥ 余量 × 最高脉冲频率: Cut-off ≥ margin × highest pulse rate
+  脚踏信号不超过 ADC 满量程: Pedal signal within the ADC full scale
+  # 为什么查
+  物料清单和坐标文件是两份文件，位号对不上，贴片机就会漏贴、多贴或贴错料: The two files are separate. If they disagree, parts are missed, added or swapped.
+  数量和位号个数不一致，备料、报价都会错: If they differ, purchasing and quoting are both wrong.
+  坐标写在顶面，焊盘却在底面（或反过来），贴片编程会放错面: The part would be placed on the wrong side.
+  板厂蚀刻能做到的最细线宽；再细就会断线: Thinner than the factory can etch, and tracks break.
+  钻头越细越容易断、孔壁镀铜越难；孔环太窄，钻偏一点就破环: Thin drills break and small holes plate badly. A narrow ring breaks out when the drill wanders.
+  板边要铣外形、过轨道夹持；铜离边太近会被铣到、露铜: The edge is milled and held by rails. Copper too close gets cut and exposed.
+  板厂蚀刻能做到的最小线距；两块不相连的铜靠得比这还近，蚀刻不开就短路: Closer than the factory can etch, and separate copper shorts.
+  相邻焊盘之间要留一条阻焊（阻焊桥），否则回流焊时锡会连成桥: Without a strip of mask between pads, solder bridges during reflow.
+  贴片机吸嘴、AOI 视角、返修烙铁都要空间；器件外框（courtyard）不能重叠: Nozzles, inspection cameras and rework irons all need room.
+  极性元件（二极管、电解电容）方向统一，贴片编程和 AOI 判反向都简单，人工目检也不容易看错: One direction makes programming, inspection and checking by eye easier.
+  板边要铣外形、过轨道夹持；元件离边太近会被铣到或卡轨道: Parts too close to the edge get milled or jam the rails.
+  在线测试（ICT）用针床扎测试点；网络上没有能扎的点，这个网络就测不到: The test fixture needs a point to touch on each net. A net without one is not tested.
+  按 IPC-2221 由电流算线宽：线太窄会过热: Width comes from the current by IPC-2221. Too narrow overheats.
+  铺铜看着一大片，中间被孔、走线、开窗切细的地方才决定能过多少电流；那里会先过热、发黑、烧断: The narrowest neck sets the current a copper area can carry. It overheats and burns first.
+  层数超过板厂能做的，板厂会退单，或者转给别家做、交期和价钱都变: More layers than the factory makes means a rejected order or another supplier.
+  铜越厚蚀刻越难，超过板厂能力就做不了；擅自做薄，大电流的线会过热: Thick copper is hard to etch. If it is made thinner, high-current tracks overheat.
+  板厚超出范围做不了；厚度不对，接插件、外壳也装不上: Outside the range it cannot be made, and connectors or the case will not fit.
+  去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上: The further the capacitor, the more inductance, and the chip is starved of fast current.
+  开关电流走的回路面积越大，寄生电感越大，开关时的电压尖峰和电磁干扰越大: A larger switching loop has more inductance, higher voltage spikes and more interference.
+  接插件要从板边插拔线缆；放在板子中间，线缆会压到别的器件: Cables plug in from the edge. In the middle they press on other parts.
+  没有物料编号，这个件进不了物料清单：买不到、也贴不上，板子就少一个件: Without an item number the part is never bought or placed.
+  功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子: A wrong or missing connection stops the board and can burn transistors.
+  输入口只按板子自己的用电选保险丝；负载电流也从这里走，一开输出就烧保险丝: The fuse is sized for the board alone. If load current also passes here, it blows.
+  采样电阻只有毫欧级，功率电流在共用的那段铜上的压降会混进采样信号；采样线要从电阻焊盘上单独引出: The resistor is milliohms. Shared copper adds its own drop, so sense lines must start at the pads.
+  电解电容、晶振、采样运放怕热；靠近发热件，寿命变短、参数漂移: Heat shortens their life and shifts their values.
+  # 细节
+  待核对: To verify
+  I_额定 ≥ 1.25 × I_输入: I_rated ≥ 1.25 × I_in
+  ≥ 要求（示例值）: ≥ requirement (example value)
+  ≤ 要求（示例值）: ≤ requirement (example value)
+  全部接上: All connected
+  相邻开窗之间的阻焊宽度；开窗连在一起的地方不算桥: Mask width between neighbouring openings. Joined openings do not count.
+  器件外框到板边，最远的一个: Part outline to board edge, the farthest one
+  负载电源从输出端子单独进，不经过输入口的保险丝: The load supply enters at the output connector, not through the input fuse
+  改了规格电压，分压电阻和认有电压要一起改: If you change the specified voltage, change the divider and the “on” level too
+  晶振型号与数据未录，判未知: Crystal data is not recorded, so the result is unknown
+  铁损要磁芯材料的损耗曲线（N87 的 Steinmetz 系数），本版没录: Core loss needs the N87 loss curve, which is not recorded yet
+  式子待核对规格书，所以只判到“待核对”: The formula is not checked against the datasheet, so the result stays “to verify”
+  线数是示例值（电机未选型）: Line count is an example value (motor not chosen)
+  脚踏输出 4.5 V 是示例值: The 4.5 V pedal output is an example value
+  导通电阻给出时的栅压 ≤ 3.3 V: Gate voltage at which on-resistance is given ≤ 3.3 V
+  额定（温升约 35 ℃）≥ I_输入: Rating (about 35 ℃ rise) ≥ I_in
+  未知，要人定: Unknown, a person must decide
+  # 面板的报错
+  还没填 AI 密钥: No AI key yet
+  这不像一个密钥: This does not look like a key
+  上一件事还没做完，等它做完再来: The previous job is still running. Wait for it to finish.
+  先写要什么板子: Describe the board first
+  先打开一张问题单: Open an issue first
+  先查一遍: Run the check first
+  板子还没出，先出板子再确认: Make the board before confirming
+  没有打开的板子：在 KiCad 里打开一块，或者选一个板子文件: No board is open. Open one in KiCad or give a board file.
+  没连着 KiCad，跳不过去: KiCad is not connected
+  确认要写名字: Enter your name to confirm
+  要一个 .kicad_pcb 文件: A .kicad_pcb file is needed
+  这块板旁边没有设计描述和制造资料（out 文件夹）；现在只能导出问渠出的板子: No design description and manufacturing files (out folder) next to this board. Only boards made by WenQuest can be exported for now.
+  需求应是 1–5000 字的一段话: The request must be 1 to 5000 characters
+  # 单位
+  个位号: references
+  行: rows
+  个: ''
+  处: places
+  条网络: nets
+  层: layers
+  路: channels
+  次: times
+  条: ''
+  帧错: frame errors
+  字节错: byte errors
+  # 规格名
+  输入电压: Input voltage
+  母线电压: Bus voltage
+  额定相电流: Rated phase current
+  电机功率: Motor power
+  峰值相电流: Peak phase current
+  板子自己用电: Board supply current
+  环境温度: Ambient temperature
+  板宽: Board width
+  板高: Board height
+  照关节驱动板峰值与额定之比: the ratio used on the joint drive board
+  电源偏高加浪涌，示例值: supply tolerance plus surge, example value
+  # AI 问的、做不了的（录好的例子和程序自己写的）
+  峰值相电流是多少？现在按额定的 3.5 倍算。: What is the peak phase current? 3.5 times the rated current is assumed.
+  编码器线数和最高转速是多少？现在照 2500 线、6000 r/min。: How many encoder lines and what top speed? 2500 lines and 6000 r/min are assumed.
+  电机是几相的？: How many phases does the motor have?
+  要不要编码器和通信口？: Do you need an encoder and a communication port?
+  Claude 事先作答并录下，不是接口调用: Claude answered beforehand and it was recorded, not a live call
+  以太网: Ethernet
+  无线: Wireless
+  显示屏: Display
+  模拟量输入输出: Analogue inputs or outputs
+  # 功能测试
+  限流上电: Power up with current limit
+  板子自己的用电: Board supply current
+  防反接后的电压: Voltage after reverse protection
+  反接不通电: No power when reversed
+  母线电压读数: Bus voltage reading
+  降压输出: Buck output
+  稳压输出: Regulator output
+  烧测试固件: Program the test firmware
+  晶振频率: Crystal frequency
+  CAN 收发: CAN link
+  总线空闲电压: Idle bus voltage
+  RS-485 收发: RS-485 link
+  SSI 读数: SSI reading
+  编码器计数: Encoder count
+  零位脉冲: Index pulse
+  该认“有”: Reads “on” when it should
+  该认“无”: Reads “off” when it should
+  串路: No crosstalk between channels
+  导通压降: On-state voltage drop
+  上电不误动: Outputs stay off at power-up
+  全开: All outputs on
+  零点: Zero offset
+  电流读数: Current reading
+  栅极波形: Gate waveform
+  死区: Dead time
+  三相出力: Three phases drive the load
+  # 还缺什么
+  板子上没有光学定位点，贴片机对不准: No fiducials on the board, so the placement machine cannot align
+  接市电的板子：耐压、绝缘、接地测试要按安规另做: "Mains board: hipot, insulation and earth tests must follow the safety standard separately"
+patterns:
+  - ['(\S+) 已经有了，不覆盖；换个文件夹', '\1 already exists and is not overwritten. Choose another folder.', first]
+  - ['工程文件夹不存在：(.+)', 'The project folder does not exist: \1', first]
+  - ['这张单子是 (\S+) 的，现在打开的是 (\S+)', 'This issue is for \1, but \2 is open', first]
+  - ['这不是问题单，或格式不对：.+', 'This is not an issue file, or its format is wrong', first]
+  - ['(.+) 在工作范围内', '\1 within the operating range']
+  - ['(.+) 在推荐范围内', '\1 within the recommended range']
+  - ['数字隔离器两侧供电 (.+) 在范围内', 'Digital isolator supplies (\1) within range']
+  - ['CAN 收发器 (\w+) (.+?) 在工作范围内', 'CAN transceiver \1 \2 within the operating range', first]
+  - ['收发器供电 (.+?) 在工作范围内', 'Transceiver supply \1 within the operating range', first]
+  - ['MCU 供电 (.+?) 在工作范围内', 'MCU supply \1 within the operating range', first]
+  - ['(\S+ V) 供电在推荐范围内', '\1 supply within the recommended range', first]
+  - ['输入 (.+?) 时一定认成有', 'An input of \1 always reads “on”']
+  - ['输入 (.+?) 时一定认成无', 'An input of \1 always reads “off”']
+  - ['(\S+ V) 整流管耐压', '\1 rectifier voltage rating']
+  - ['(\S+ V) 整流管电流', '\1 rectifier current']
+  - ['热敏电阻允许的负载电容（(.+)）', 'Thermistor allowed load capacitance (\1)']
+  - ['继电器线圈电压（(.+?) 时最高允许）', 'Relay coil voltage (maximum allowed at \1)']
+  - ['平均整流电流（壳温 (.+?) 额定）', 'Average rectified current (rated at \1 case)']
+  - ['开关管电流（壳温 (.+?)）', 'Switch current (\1 case)']
+  - ['升压二极管电流（壳温 (.+?)）', 'Boost diode current (\1 case)']
+  - ['IGBT 电流（壳温 (.+?)）', 'IGBT current (\1 case)']
+  - ['靠近：(\S+) 输入电容靠近 (\S+) 第 (\S+) 脚', 'Placement: input capacitor \1 close to \2 pin \3']
+  - ['靠近：(\S+) 去耦 (\S+) 第 (\S+) 脚', 'Placement: \1 decouples \2 pin \3']
+  - ['功率回路面积：降压开关回路', 'Power loop area: buck switching loop']
+  - ['功率回路面积：(\w) 相半桥换流回路', 'Power loop area: phase \1 half bridge']
+  - ['接插件在板边：接插件在板边', 'Connectors at the board edge']
+  - ['开尔文采样：(\w) 相采样电阻 (\S+)', 'Kelvin sensing: phase \1 resistor \2']
+  - ['(\S+) 的这项参数没录', 'This value is not recorded for \1']
+  - ['(\d+) 个器件', '\1 parts']
+  - ['二极管、电解电容 (\d+) 个(?:；坐标里没有 (.+))?', '\1 diodes and electrolytics']
+  - ['扎不到的网络：(.+)', 'Nets that cannot be probed: \1']
+  - ['每个网络都扎得到（.+）', 'Every net can be probed']
+  - ['(\S+) 的 (\S+) 焊盘到 (\S+) 第 (\S+) 脚（焊盘边到边）', '\1 pad \2 to \3 pin \4 (edge to edge)']
+  - ['(.+?) 的 (.+?) 焊盘中心围成的凸包', 'Hull of the \2 pad centres of \1']
+  - ['(\S+) 在 (\S+) 第 (\S+) 脚上；(\S+) 在 (\S+) 第 (\S+) 脚上', '\1 sits on \2 pin \3; \4 sits on \5 pin \6']
+  - ['最近的一对：(\S+) 和 (\S+)（器件外框边到边）', 'Closest pair: \1 and \2 (outline to outline)']
+  - ['(\S+) (\S+ A)(?:（跟着规格 (\w+)）)?：外层 ≥ (\S+) mm、内层 ≥ (\S+) mm，功率路径连通', '\1 \2: outer ≥ \4 mm, inner ≥ \5 mm, path connected']
+  - ['IPC-2221，外层 (.+?)、内层 (.+?)，温升 (.+)', 'IPC-2221, outer \1, inner \2, rise \3']
+  - ['需要 (.+?)，有 (.+)', 'needs \1, has \2']
+  - ['(.+?) 的 (\S+) 倍：(.+)', '\2 times \1: \3']
+  - ['照 (\S+) 的示例值', 'example value from \1']
+  - ['可选：(.+)', 'Options: \1']
+  - ['范围包含 (.+)', 'Range includes \1']
+  - ['(.+?)，不合格次数', '\1, failures']
+  - ['在线测试不合格条数（共 (\d+) 条）', 'In-circuit tests failed (of \1)']
+  - ['在线测试要在底面开窗的过孔所在网络：(.+)', 'Vias to open in the bottom mask for in-circuit test, on nets: \1']
+  - ['在线测试扎不到、没测的器件：(.+)', 'Parts the in-circuit test cannot reach: \1']
+  - ['功能测试第 (\d+) 步限值要人定：(\S.*) (\S+)', 'Functional test step \1 needs a limit from a person: \2, \3']
+  - ['没有功能测试办法：(.+)', 'No functional test method for: \1']
+  - ['外形尺寸未知：(.+)', 'Outline unknown: \1']
+  - ['没有坐标：(.+)', 'No position: \1']
+  - ['没有物料编号：(.+)', 'No item number: \1']
+terms:
+  热敏电阻冷态: thermistor cold
+  继电器旁路前: before the relay bypasses it
+  上电浪涌: inrush
+  后级最高输入: next stage maximum input
+  芯片最短导通时间: chip minimum on-time
+  需要的导通时间: required on-time
+  最大压差: maximum dropout
+  环境 + 损耗 × 热阻: ambient + loss × thermal resistance
+  最高结温: maximum junction temperature
+  分压后最高: highest divided voltage
+  分压后: divided voltage
+  栅源极限: gate-source limit
+  门限（最大）: threshold (max)
+  门限（最小）: threshold (min)
+  接收门限（取值见参数）: receiver threshold (see parameters)
+  最高输入电压: maximum input voltage
+  波动: tolerance
+  触点额定: contact rating
+  夹子额定: clip rating
+  额定电压: rated voltage
+  每路电流: current per channel
+  峰值相电流: peak phase current
+  电感峰值电流: inductor peak current
+  输入峰值: input peak
+  过压点: over-voltage trip
+  线圈电流: coil current
+  吸合电压（额定的 75 %）: pull-in voltage (75 % of rated)
+  最高允许电压（额定的 %，85 ℃）: maximum allowed voltage (% of rated, 85 ℃)
+  母线电容: bus capacitance
+  推荐值: recommended value
+  推荐上限: rec. max
+  辅助: auxiliary
+  实际: actual
+  偏差: error
+  耐压: voltage rating
+  量程: range
+  要求（直流 1 分钟，示例值）: requirement (DC, 1 minute, example value)
+  直流 1 分钟: DC, 1 minute
+  要的: required
+  占用: fill
+  上限: maximum
+  偏保守: conservative
+  只 × 额定: pcs × rating
+  要求: requirement
+  示例值: example value
+  V_满量程: V_fullscale
+  V_母线: V_bus
+  V_驱动: V_drive
+  V_最高: V_max
+  V_线圈: V_coil
+  V_钳位: V_clamp
+  I_峰值: I_peak
+  I_额定: I_rated
+  I_输入: I_in
+  I_平均: I_avg
+  I_跳: I_trip
+  I_满: I_full
+  f_脉冲: f_pulse
+  R_终端: R_term
+  Z_电缆: Z_cable
+  t_死区: t_dead
+  推荐: rec.
+  连续: cont.
+  额定: rating
+  峰值: peak
+  母线: bus
+  可选: options
