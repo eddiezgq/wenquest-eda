@@ -99,7 +99,7 @@ def main():
         talk = len(wav) / g.sample_rate
         raw = seconds(src)
         fast = max(1.0, raw / (talk + 0.4 + TAIL))
-        long = max(raw / fast, talk + 0.9)
+        long = max(raw / fast, talk + 0.9) + q.get("hold", 0)  # hold：末帧多停几秒，看清结果
         pad = np.zeros(int(long * g.sample_rate), np.float32)
         at = int(0.4 * g.sample_rate)
         pad[at : at + len(wav)] = wav[: len(pad) - at]
