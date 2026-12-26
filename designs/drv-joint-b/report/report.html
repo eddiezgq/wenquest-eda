@@ -22,7 +22,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}.s{font-weight:700;whi
 canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.legend{color:var(--muted);font-size:13px}</style></head><body><main>
 <h1>板子报告：DRV-JOINT（B 版）</h1>
 <p class='sub'>关节伺服驱动板 DRV-JOINT B 版（放上编码器接口芯片 WQ-ENCIF、加抱闸驱动；设计对照，不投产）</p>
-<div class='note'>示例设计，未经硬件验证，不能直接投产。器件为示例选型（KiCad 官方库里有的器件，引脚取自库）。<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、工艺、热一份报告。判定全由确定性代码做；待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>
+<div class='note'>示例设计，未经硬件验证，不能直接投产。器件为示例选型（KiCad 官方库里有的器件，引脚取自库）。<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、仿真、工艺、热、生产资料一份报告。判定全由确定性代码做；待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>
 <div class='tally'><span class='pass'><b>69</b> 通过</span><span class='fail'><b>1</b> 不通过</span><span class='pending'><b>7</b> 待核对</span><span class='unknown'><b>12</b> 未知</span></div>
 <p class='sub'>板子文件 kicad/drv-joint-b.kicad_pcb；工艺能力表：示例贴片厂（Example SMT Co.，虚构）；规格里还没定的：target_factory、acceptance_class</p>
 <h2>一、电气（计算书）</h2><p class='sub'>细节见<a href='calc.html'>计算书</a>。</p><div class='wrap'><table><tr><th>功能块</th><th>通过</th><th>不通过</th><th>待核对</th><th>未知</th></tr>
@@ -126,4 +126,21 @@ return 'rgb('+[0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*f);}).j
 for(var j=0;j<d.ny;j++)for(var i=0;i<d.nx;i++){ctx.fillStyle=col(d.t[j*d.nx+i]);ctx.fillRect(i*s,(d.ny-1-j)*s,s,s);}
 document.getElementById('lo').textContent=lo.toFixed(0);document.getElementById('hi').textContent=hi.toFixed(0);})();
 </script>
+<h2>四、生产资料</h2><p>贴片程序、测试程序和产品包另存在 mfg 文件夹。这里只列还缺什么，不计入上面的通过、不通过。</p>
+<h3>贴片</h3>
+
+<p>贴片件 102 个：高速机 78、多功能机 24；后焊 6 个：J1、J2、J3、J4、J5、J6</p>
+<p>光学定位点：没有，贴片机要靠它对准，要在板子上加两到三个</p>
+<p>外形未知：无</p>
+
+<h3>在线测试</h3>
+
+<p>86 个网络，现在扎得到 96 %</p>
+<p>怎么都扎不到：SW_A、SW_B、SW_C</p>
+<p>测试：电阻 23 条、电容 21 条、二极管 5 条，外加短路测试</p>
+<p>因为扎不到而没测的：3 条（R21、R22、R23）</p>
+
+<h3>功能测试</h3>
+
+<p>16 步，其中 5 步的限值要人定（第 1、7、14、15、16 步）</p>
 </main></body></html>

@@ -156,7 +156,7 @@ def test_blocks_are_either_tested_or_listed(made):
 @pytest.mark.parametrize("name", BOARDS)
 def test_kept_files_are_current(made, name, tmp_path):
     kept = os.path.join(ROOT, "designs", name, "mfg")
-    for f in M.write(tmp_path, made[name]):
+    for f in M.write(tmp_path, made[name], os.path.join(ROOT, "designs", name, BOARDS[name])):
         with open(tmp_path / f, "rb") as a, open(os.path.join(kept, f), "rb") as b:
             assert a.read() == b.read(), "{} 过期：重新跑 designs/tools/reports.sh".format(f)
     with open(os.path.join(kept, "mfg.json"), encoding="utf-8") as f:
@@ -186,3 +186,69 @@ def test_milliohm_and_megohm_in_one_mesh():
     assert m.between("A", "C") == pytest.approx(float(want), rel=1e-14)
     assert m.between("A", "D") == pytest.approx(float(want + Fraction(1, 10)), rel=1e-14)
     assert m.between("A", "别处") is None
+
+
+# ------------------------------------------------------------------ 产品包
+
+
+@pytest.fixture(scope="module")
+def packs():
+    out = {}
+    for n in BOARDS:
+        with open(os.path.join(ROOT, "designs", n, "mfg", "产品包.json"), encoding="utf-8") as f:
+            out[n] = json.load(f)
+    return out
+
+
+@pytest.mark.parametrize("name", BOARDS)
+def test_package_follows_the_schema_and_the_bom(packs, name):
+    from wqeda.schema import structure
+
+    p = packs[name]
+    assert structure.check("product", p) == []
+    with open(os.path.join(ROOT, "designs", name, "out", "bom.csv"), encoding="utf-8-sig") as f:
+        want = {}
+        for r in csv.DictReader(f):
+            want[r["物料编号"]] = want.get(r["物料编号"], 0) + int(r["数量"])
+    have = {}
+    for i in p["items"]:
+        have[i["code"]] = have.get(i["code"], 0) + i["qty"]
+    assert have == want  # 和发给板厂的物料清单一只不差
+    assert {f["name"] for f in p["files"]} >= {"gerber.zip", "bom.csv", "pos.csv", "贴片程序.csv"}
+
+
+@pytest.mark.parametrize("name", BOARDS)
+def test_every_unknown_limit_is_said_in_gaps(packs, name):
+    p = packs[name]
+    open_ = [t for t in p["fct"] if t["source"] == fct.UNKNOWN]
+    assert all(any(t["name"].split("：")[1] in g for g in p["gaps"]) for t in open_)
+    assert any("光学定位点" in g for g in p["gaps"])
+
+
+def test_test_codes_survive_a_change_of_values():
+    """改一个数，代号不变，前后数据能比"""
+    import copy
+
+    from wqeda.mfg import product
+
+    path = os.path.join(ROOT, "designs", "mc-comm", "design.yaml")
+    doc, x = M.load(path)
+    b = model_io.load(os.path.join(ROOT, "designs", "mc-comm", "report", "board-model.json.gz"))
+    new = copy.deepcopy(doc)
+    next(u for k in new["blocks"] for u in k["units"] if u["id"] == "rs485_2")["params"]["r_bias"] = 560
+    a = product.build(M.make(doc, x, b), doc, x)
+    z = product.build(M.make(new, x, b), new, x)
+    assert [t["code"] for t in a["fct"]] == [t["code"] for t in z["fct"]] and a["design_sha256"] != z["design_sha256"]
+    one = {t["code"]: t for t in z["fct"]}["fct_rs485_2_idle_v"]
+    assert one["unit_id"] == "rs485_2" and "U192" in one["refs"] and one["nominal"] < 0.2
+
+
+def test_a_broken_package_is_refused(monkeypatch):
+    from wqeda.mfg import product
+
+    path = os.path.join(ROOT, "designs", "mc-comm", "design.yaml")
+    doc, x = M.load(path)
+    b = model_io.load(os.path.join(ROOT, "designs", "mc-comm", "report", "board-model.json.gz"))
+    monkeypatch.setattr(product, "FORMAT", "乱写")
+    with pytest.raises(ValueError, match="格式不对"):
+        product.build(M.make(doc, x, b), doc, x)

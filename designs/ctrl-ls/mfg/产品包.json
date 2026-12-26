@@ -1,0 +1,2418 @@
+{
+ "format": "wqeda.product/1.0",
+ "name": "CTRL-LS",
+ "rev": "A",
+ "title": "平缝机控制器（单相 110–250 V，功率因数校正 + 智能功率模块）",
+ "notice": "未经硬件验证。通用格式，不是某一家机器的程序；公差、探针规则是示例值（wqeda/mfg/rules.yaml），上线前按自己的治具和测试机改。",
+ "engine": "1.0.0",
+ "design_sha256": "70eccef93ddcaf14656714db9be925c3ac43d10e4a786ee79a4f84f3f625d358",
+ "board": {
+  "size_mm": [
+   250.0,
+   150.0
+  ],
+  "layers": 4,
+  "thickness_mm": 1.6,
+  "outer_oz": 3.0,
+  "inner_oz": 1.0,
+  "fiducials": 0
+ },
+ "items": [
+  {
+   "code": "BRG-GBU1006",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "GBU1006",
+     "package": "Diode_Bridge_GBU_D1.8mm",
+     "refs": [
+      "BR101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-0402",
+   "qty": 9,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "100n",
+     "package": "C_0402_1005Metric",
+     "refs": [
+      "C40",
+      "C41",
+      "C42",
+      "C43",
+      "C46"
+     ]
+    },
+    {
+     "value": "15p",
+     "package": "C_0402_1005Metric",
+     "refs": [
+      "C47",
+      "C48"
+     ]
+    },
+    {
+     "value": "1u",
+     "package": "C_0402_1005Metric",
+     "refs": [
+      "C45"
+     ]
+    },
+    {
+     "value": "4.7u",
+     "package": "C_0402_1005Metric",
+     "refs": [
+      "C44"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-0603",
+   "qty": 34,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "100n",
+     "package": "C_0603_1608Metric",
+     "refs": [
+      "C202",
+      "C207",
+      "C302",
+      "C308",
+      "C405",
+      "C506",
+      "C601",
+      "C602",
+      "C606",
+      "C701",
+      "C702"
+     ]
+    },
+    {
+     "value": "100n/50V",
+     "package": "C_0603_1608Metric",
+     "refs": [
+      "C502",
+      "C504"
+     ]
+    },
+    {
+     "value": "10n",
+     "package": "C_0603_1608Metric",
+     "refs": [
+      "C408",
+      "C418"
+     ]
+    },
+    {
+     "value": "1n",
+     "package": "C_0603_1608Metric",
+     "refs": [
+      "C205",
+      "C407",
+      "C409",
+      "C410",
+      "C411",
+      "C412",
+      "C413",
+      "C414",
+      "C415",
+      "C416",
+      "C417"
+     ]
+    },
+    {
+     "value": "220p",
+     "package": "C_0603_1608Metric",
+     "refs": [
+      "C703",
+      "C704",
+      "C705",
+      "C706",
+      "C707",
+      "C708"
+     ]
+    },
+    {
+     "value": "22n/50V",
+     "package": "C_0603_1608Metric",
+     "refs": [
+      "C501"
+     ]
+    },
+    {
+     "value": "4.7n",
+     "package": "C_0603_1608Metric",
+     "refs": [
+      "C206"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-0805",
+   "qty": 3,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "1u/25V",
+     "package": "C_0805_2012Metric",
+     "refs": [
+      "C201"
+     ]
+    },
+    {
+     "value": "2.2u",
+     "package": "C_0805_2012Metric",
+     "refs": [
+      "C503"
+     ]
+    },
+    {
+     "value": "3.3u/25V",
+     "package": "C_0805_2012Metric",
+     "refs": [
+      "C208"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-1206",
+   "qty": 10,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "10u/25V",
+     "package": "C_1206_3216Metric",
+     "refs": [
+      "C309",
+      "C310",
+      "C404",
+      "C604",
+      "C605"
+     ]
+    },
+    {
+     "value": "1u/50V",
+     "package": "C_1206_3216Metric",
+     "refs": [
+      "C305"
+     ]
+    },
+    {
+     "value": "4.7u/25V",
+     "package": "C_1206_3216Metric",
+     "refs": [
+      "C401",
+      "C402",
+      "C403",
+      "C603"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-1210",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "10u/50V",
+     "package": "C_1210_3225Metric",
+     "refs": [
+      "C505"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-1812-1KV",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "15n/1kV",
+     "package": "C_1812_4532Metric",
+     "refs": [
+      "C303"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-1812-630V",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "100n/630V",
+     "package": "C_1812_4532Metric",
+     "refs": [
+      "C406"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-BULK-330U-500V",
+   "qty": 3,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "330u/500V",
+     "package": "CP_Radial_D30.0mm_P10.00mm_SnapIn",
+     "refs": [
+      "C221",
+      "C222",
+      "C223"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-EL-1000U-10V",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "1000u/10V",
+     "package": "CP_Radial_D8.0mm_P3.50mm",
+     "refs": [
+      "C307"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-EL-220U-25V",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "220u/25V",
+     "package": "CP_Radial_D8.0mm_P3.50mm",
+     "refs": [
+      "C306"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-EL-470U-35V",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "470u/35V",
+     "package": "CP_Radial_D10.0mm_P5.00mm",
+     "refs": [
+      "C304"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-EL-47U-16V",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "47u/16V",
+     "package": "CP_Elec_6.3x5.4",
+     "refs": [
+      "C301"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-FILM-1U-450V",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "1u/450V",
+     "package": "C_Rect_L18.0mm_W8.0mm_P15.00mm_FKS3_FKP3",
+     "refs": [
+      "C104"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-X2-470N",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "470n X2",
+     "package": "C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3",
+     "refs": [
+      "C101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CAP-Y-2N2",
+   "qty": 2,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "2n2 Y1",
+     "package": "C_Disc_D9.0mm_W5.0mm_P10.00mm",
+     "refs": [
+      "C102",
+      "C103"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CMC-8118RC",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "7.3mH 9.3A",
+     "package": "L_CommonMode_Toroid_Vertical_L41.9mm_W20.3mm_Px15.24mm_Py22.86mm_Bourns_8100",
+     "refs": [
+      "L101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CONN-AC",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "AC IN L/N",
+     "package": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+     "refs": [
+      "J101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CONN-MOT",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "MOTOR U/V/W",
+     "package": "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+     "refs": [
+      "J401"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CONN-VH8",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "SOLENOIDS",
+     "package": "JST_VH_B8P-VH_1x08_P3.96mm_Vertical",
+     "refs": [
+      "J501"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CONN-XH3",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "PEDAL",
+     "package": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+     "refs": [
+      "J702"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CONN-XH4",
+   "qty": 2,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "PANEL",
+     "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+     "refs": [
+      "J601"
+     ]
+    },
+    {
+     "value": "STEPPER",
+     "package": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+     "refs": [
+      "J502"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CONN-XH8",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "ENCODER",
+     "package": "JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
+     "refs": [
+      "J701"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DCDC-B0505S",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "B0505S-1WR2",
+     "package": "Converter_SIP4_B0505S",
+     "refs": [
+      "U602"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DIO-1N4007",
+   "qty": 2,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "1N4007",
+     "package": "D_SMA",
+     "refs": [
+      "D203",
+      "D204"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DIO-1N4148W",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "1N4148W",
+     "package": "D_SOD-123",
+     "refs": [
+      "D101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DIO-1N5408",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "1N5408",
+     "package": "D_DO-201AD_P15.24mm_Horizontal",
+     "refs": [
+      "D202"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DIO-C3D06060A",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "C3D06060A",
+     "package": "TO-220-2_Vertical",
+     "refs": [
+      "D201"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DIO-ES3D",
+   "qty": 7,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "ES3D",
+     "package": "D_SMC",
+     "refs": [
+      "D302",
+      "D303",
+      "D304",
+      "D501",
+      "D502",
+      "D503",
+      "D504"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DIO-US1M",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "US1M",
+     "package": "D_SMA",
+     "refs": [
+      "D301"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "FUSE-T10A",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "10A T",
+     "package": "Fuseholder_Clip-5x20_XC-C3130_Pair",
+     "refs": [
+      "F101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-74LVC14",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "SN74LVC14APWR",
+     "package": "TSSOP-14_4.4x5mm_P0.65mm",
+     "refs": [
+      "U701"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-ADUM1201",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "ADUM1201ARZ-RL7",
+     "package": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "refs": [
+      "U601"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-LDO-3V3",
+   "qty": 2,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "AMS1117-3.3",
+     "package": "SOT-223-3_TabPin2",
+     "refs": [
+      "U304",
+      "U603"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-MCU-MC",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "STM32G431CBT6",
+     "package": "LQFP-48_7x7mm_P0.5mm",
+     "refs": [
+      "U10"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-PFC-ICE3PCS01G",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "ICE3PCS01G",
+     "package": "SOIC-14_3.9x8.7mm_P1.27mm",
+     "refs": [
+      "U201"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-RS485",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "MAX3485ESA+T",
+     "package": "SOIC-8_3.9x4.9mm_P1.27mm",
+     "refs": [
+      "U604"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-TL431",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "TL431AIDBZR",
+     "package": "SOT-23",
+     "refs": [
+      "U302"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-TMC2226",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "TMC2226-SA",
+     "package": "HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.75x6.2mm_ThermalVias",
+     "refs": [
+      "U501"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IC-TOP266KG",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "TOP266KG",
+     "package": "PowerIntegrations_eSOP-12B",
+     "refs": [
+      "U301"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IND-PFC-CUSTOM",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "451uH",
+     "package": "L_ETD59_Horizontal",
+     "refs": [
+      "L201"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IPM-STGIPS14K60T",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "STGIPS14K60T",
+     "package": "ST_SDIP-25L",
+     "refs": [
+      "U401"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "MOS-2N7002",
+   "qty": 6,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "2N7002",
+     "package": "SOT-23",
+     "refs": [
+      "Q101",
+      "Q202",
+      "Q505",
+      "Q506",
+      "Q507",
+      "Q508"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "MOS-80V",
+   "qty": 4,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "BSC040N08NS5",
+     "package": "TDSON-8-1",
+     "refs": [
+      "Q501",
+      "Q502",
+      "Q503",
+      "Q504"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "MOS-IPW60R060P7",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "IPW60R060P7",
+     "package": "TO-247-3_Vertical",
+     "refs": [
+      "Q201"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "MOV-275",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "S14K275",
+     "package": "RV_Disc_D15.5mm_W5.0mm_P7.5mm_TDK_S14",
+     "refs": [
+      "RV101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "NTC-2R5",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "2.5R",
+     "package": "NTC_Disc_D21.0mm_W7.0mm_P7.5mm_TDK_S364",
+     "refs": [
+      "TH101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "OPTO-PC817",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "PC817X2NSZ9F",
+     "package": "SMDIP-4_W9.53mm",
+     "refs": [
+      "U303"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RES-0402",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "10k",
+     "package": "R_0402_1005Metric",
+     "refs": [
+      "R30"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RES-0603",
+   "qty": 66,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "100",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R403",
+      "R404",
+      "R405",
+      "R406",
+      "R407",
+      "R408"
+     ]
+    },
+    {
+     "value": "100k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R104",
+      "R210"
+     ]
+    },
+    {
+     "value": "10k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R202",
+      "R306",
+      "R307",
+      "R401",
+      "R505",
+      "R506",
+      "R507",
+      "R508",
+      "R512",
+      "R513",
+      "R601",
+      "R701",
+      "R801"
+     ]
+    },
+    {
+     "value": "120",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R604"
+     ]
+    },
+    {
+     "value": "130k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R213"
+     ]
+    },
+    {
+     "value": "15k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R417",
+      "R418",
+      "R419"
+     ]
+    },
+    {
+     "value": "1k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R103",
+      "R308",
+      "R309",
+      "R402",
+      "R414",
+      "R415",
+      "R416",
+      "R709",
+      "R710",
+      "R711",
+      "R712",
+      "R713",
+      "R714"
+     ]
+    },
+    {
+     "value": "2.2k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R703",
+      "R704",
+      "R705",
+      "R706",
+      "R707",
+      "R708"
+     ]
+    },
+    {
+     "value": "200k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R206",
+      "R207",
+      "R209"
+     ]
+    },
+    {
+     "value": "20k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R217",
+      "R221",
+      "R702",
+      "R802"
+     ]
+    },
+    {
+     "value": "22k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R423",
+      "R511"
+     ]
+    },
+    {
+     "value": "3.3",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R201"
+     ]
+    },
+    {
+     "value": "330k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R208"
+     ]
+    },
+    {
+     "value": "4.7k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R501",
+      "R502",
+      "R503",
+      "R504"
+     ]
+    },
+    {
+     "value": "47k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R305"
+     ]
+    },
+    {
+     "value": "51",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R204"
+     ]
+    },
+    {
+     "value": "66.5k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R205"
+     ]
+    },
+    {
+     "value": "680",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R602",
+      "R603"
+     ]
+    },
+    {
+     "value": "82k",
+     "package": "R_0603_1608Metric",
+     "refs": [
+      "R304"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RES-1206",
+   "qty": 16,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "1.02M",
+     "package": "R_1206_3216Metric",
+     "refs": [
+      "R214",
+      "R215",
+      "R216"
+     ]
+    },
+    {
+     "value": "1.13M",
+     "package": "R_1206_3216Metric",
+     "refs": [
+      "R218",
+      "R219",
+      "R220"
+     ]
+    },
+    {
+     "value": "1M",
+     "package": "R_1206_3216Metric",
+     "refs": [
+      "R101",
+      "R102",
+      "R420",
+      "R421",
+      "R422"
+     ]
+    },
+    {
+     "value": "2M",
+     "package": "R_1206_3216Metric",
+     "refs": [
+      "R301",
+      "R302"
+     ]
+    },
+    {
+     "value": "3.9M",
+     "package": "R_1206_3216Metric",
+     "refs": [
+      "R211",
+      "R212"
+     ]
+    },
+    {
+     "value": "82",
+     "package": "R_1206_3216Metric",
+     "refs": [
+      "R105"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RES-2010-0R12",
+   "qty": 2,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "120m",
+     "package": "R_2010_5025Metric",
+     "refs": [
+      "R509",
+      "R510"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RES-2512",
+   "qty": 2,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "6.2k",
+     "package": "R_2512_6332Metric",
+     "refs": [
+      "R303",
+      "R310"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RES-SHUNT-10M",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "10m",
+     "package": "R_2512_6332Metric",
+     "refs": [
+      "R203"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RES-SHUNT-25M",
+   "qty": 3,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "25m",
+     "package": "R_2512_6332Metric",
+     "refs": [
+      "R411",
+      "R412",
+      "R413"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "RLY-G5LE",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "G5LE-1 DC12",
+     "package": "Relay_SPDT_Omron-G5LE-1",
+     "refs": [
+      "K101"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "TVS-SMBJ24A",
+   "qty": 4,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "SMBJ24A",
+     "package": "D_SMB",
+     "refs": [
+      "D505",
+      "D506",
+      "D507",
+      "D508"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "XFMR-FLY-CUSTOM",
+   "qty": 1,
+   "stage": "back",
+   "lines": [
+    {
+     "value": "FLY-24/15/5",
+     "package": "Transformer_EPCOS_B66359A1013T_Horizontal",
+     "refs": [
+      "T301"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "XTAL",
+   "qty": 1,
+   "stage": "smt",
+   "lines": [
+    {
+     "value": "8MHz",
+     "package": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+     "refs": [
+      "Y1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "HS-SK47-150",
+   "qty": 1,
+   "stage": "hand",
+   "lines": [
+    {
+     "value": "SK 47 150 SA",
+     "package": "",
+     "refs": [
+      "BR101",
+      "Q201",
+      "D201",
+      "U401"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "FUSE-CLIP-5X20",
+   "qty": 2,
+   "stage": "hand",
+   "lines": [
+    {
+     "value": "5X20（9A.520SWG1）",
+     "package": "",
+     "refs": [
+      "F101"
+     ]
+    }
+   ]
+  }
+ ],
+ "build": {
+  "steps": [
+   "print",
+   "spi",
+   "place_fast",
+   "place_multi",
+   "reflow",
+   "aoi",
+   "solder",
+   "ict",
+   "program",
+   "fct",
+   "pack"
+  ],
+  "place_fast": 172,
+  "place_multi": 16,
+  "sides": [
+   "F"
+  ],
+  "back_parts": 30
+ },
+ "ict": [
+  {
+   "code": "ict_r_r105",
+   "name": "电阻 R105",
+   "how": "+15V — RLY_A；两头挂着芯片，要拿好板学一遍",
+   "nominal": 82.0,
+   "lo": 79.5564,
+   "hi": 84.4764,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R105"
+   ],
+   "unit_id": "ac_input"
+  },
+  {
+   "code": "ict_r_r104",
+   "name": "电阻 R104",
+   "how": "GND — RLY_G；两头挂着芯片，要拿好板学一遍",
+   "nominal": 23664.1221,
+   "lo": 22958.9313,
+   "hi": 24378.7786,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R104"
+   ],
+   "unit_id": "ac_input"
+  },
+  {
+   "code": "ict_r_r201",
+   "name": "电阻 R201",
+   "how": "GATE_IC — GATE_PFC；两头挂着芯片，要拿好板学一遍",
+   "nominal": 3.3,
+   "lo": 3.20166,
+   "hi": 3.39966,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R201"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r202",
+   "name": "电阻 R202",
+   "how": "GATE_PFC — GND；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R202"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r203",
+   "name": "电阻 R203",
+   "how": "GND — RECT_N；两头挂着芯片，要拿好板学一遍",
+   "nominal": 0.01,
+   "lo": 0.009702,
+   "hi": 0.010302,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R203"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r205",
+   "name": "电阻 R205",
+   "how": "FREQ — GND；两头挂着芯片，要拿好板学一遍",
+   "nominal": 66500.0,
+   "lo": 64518.3,
+   "hi": 68508.3,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R205"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r214",
+   "name": "电阻 R214",
+   "how": "VBUS — VSENSE_1；两头挂着芯片，要拿好板学一遍",
+   "nominal": 797794.324,
+   "lo": 774020.054,
+   "hi": 821887.713,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R214"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r215",
+   "name": "电阻 R215",
+   "how": "VSENSE_1 — VSENSE_2",
+   "nominal": 797794.324,
+   "lo": 774020.054,
+   "hi": 821887.713,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R215"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r218",
+   "name": "电阻 R218",
+   "how": "OVP_1 — VBUS；两头挂着芯片，要拿好板学一遍",
+   "nominal": 871275.32,
+   "lo": 845311.315,
+   "hi": 897587.835,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R218"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r219",
+   "name": "电阻 R219",
+   "how": "OVP_1 — OVP_2",
+   "nominal": 871275.32,
+   "lo": 845311.315,
+   "hi": 897587.835,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R219"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_r_r303",
+   "name": "电阻 R303",
+   "how": "CLAMP_M — VBUS；两头挂着芯片，要拿好板学一遍",
+   "nominal": 6200.0,
+   "lo": 6015.24,
+   "hi": 6387.24,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R303"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_r_r310",
+   "name": "电阻 R310",
+   "how": "CLAMP — CLAMP_M；两头挂着芯片，要拿好板学一遍",
+   "nominal": 6200.0,
+   "lo": 6015.24,
+   "hi": 6387.24,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R310"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_r_r304",
+   "name": "电阻 R304",
+   "how": "+24V — FB_REF；两头挂着芯片，要拿好板学一遍",
+   "nominal": 82000.0,
+   "lo": 79556.4,
+   "hi": 84476.4,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R304"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_r_r305",
+   "name": "电阻 R305",
+   "how": "+15V — FB_REF；两头挂着芯片，要拿好板学一遍",
+   "nominal": 47000.0,
+   "lo": 45599.4,
+   "hi": 48419.4,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R305"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_r_r306",
+   "name": "电阻 R306",
+   "how": "FB_REF — GND；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R306"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_r_r411",
+   "name": "电阻 R411",
+   "how": "GND — N_U；两头挂着芯片，要拿好板学一遍",
+   "nominal": 0.024999974,
+   "lo": 0.0242549747,
+   "hi": 0.0257549732,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R411"
+   ],
+   "unit_id": "low_side_sense"
+  },
+  {
+   "code": "ict_r_r412",
+   "name": "电阻 R412",
+   "how": "GND — N_V；两头挂着芯片，要拿好板学一遍",
+   "nominal": 0.024999974,
+   "lo": 0.0242549747,
+   "hi": 0.0257549732,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R412"
+   ],
+   "unit_id": "low_side_sense"
+  },
+  {
+   "code": "ict_r_r413",
+   "name": "电阻 R413",
+   "how": "GND — N_W；两头挂着芯片，要拿好板学一遍",
+   "nominal": 0.024999974,
+   "lo": 0.0242549747,
+   "hi": 0.0257549732,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R413"
+   ],
+   "unit_id": "low_side_sense"
+  },
+  {
+   "code": "ict_r_r420",
+   "name": "电阻 R420",
+   "how": "VBUS — VBUS_SNS_1；两头挂着芯片，要拿好板学一遍",
+   "nominal": 784496.928,
+   "lo": 761118.92,
+   "hi": 808188.735,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R420"
+   ],
+   "unit_id": "low_side_sense"
+  },
+  {
+   "code": "ict_r_r421",
+   "name": "电阻 R421",
+   "how": "VBUS_SNS_1 — VBUS_SNS_2",
+   "nominal": 784496.928,
+   "lo": 761118.92,
+   "hi": 808188.735,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R421"
+   ],
+   "unit_id": "low_side_sense"
+  },
+  {
+   "code": "ict_r_r501",
+   "name": "电阻 R501",
+   "how": "+15V — SOL1_G；两头挂着芯片，要拿好板学一遍",
+   "nominal": 4700.0,
+   "lo": 4559.94,
+   "hi": 4841.94,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R501"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_r_r502",
+   "name": "电阻 R502",
+   "how": "+15V — SOL2_G；两头挂着芯片，要拿好板学一遍",
+   "nominal": 4700.0,
+   "lo": 4559.94,
+   "hi": 4841.94,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R502"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_r_r504",
+   "name": "电阻 R504",
+   "how": "+15V — SOL4_G；两头挂着芯片，要拿好板学一遍",
+   "nominal": 4700.0,
+   "lo": 4559.94,
+   "hi": 4841.94,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R504"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_r_r703",
+   "name": "电阻 R703",
+   "how": "+5V — ENC_A；两头挂着芯片，要拿好板学一遍",
+   "nominal": 2200.0,
+   "lo": 2134.44,
+   "hi": 2266.44,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R703"
+   ],
+   "unit_id": "sensor_inputs"
+  },
+  {
+   "code": "ict_r_r704",
+   "name": "电阻 R704",
+   "how": "+5V — ENC_B；两头挂着芯片，要拿好板学一遍",
+   "nominal": 2200.0,
+   "lo": 2134.44,
+   "hi": 2266.44,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R704"
+   ],
+   "unit_id": "sensor_inputs"
+  },
+  {
+   "code": "ict_r_r705",
+   "name": "电阻 R705",
+   "how": "+5V — ENC_Z；两头挂着芯片，要拿好板学一遍",
+   "nominal": 2200.0,
+   "lo": 2134.44,
+   "hi": 2266.44,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R705"
+   ],
+   "unit_id": "sensor_inputs"
+  },
+  {
+   "code": "ict_r_r706",
+   "name": "电阻 R706",
+   "how": "+5V — HALL_U；两头挂着芯片，要拿好板学一遍",
+   "nominal": 2200.0,
+   "lo": 2134.44,
+   "hi": 2266.44,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R706"
+   ],
+   "unit_id": "sensor_inputs"
+  },
+  {
+   "code": "ict_r_r707",
+   "name": "电阻 R707",
+   "how": "+5V — HALL_V；两头挂着芯片，要拿好板学一遍",
+   "nominal": 2200.0,
+   "lo": 2134.44,
+   "hi": 2266.44,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R707"
+   ],
+   "unit_id": "sensor_inputs"
+  },
+  {
+   "code": "ict_r_r708",
+   "name": "电阻 R708",
+   "how": "+5V — HALL_W；两头挂着芯片，要拿好板学一遍",
+   "nominal": 2200.0,
+   "lo": 2134.44,
+   "hi": 2266.44,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R708"
+   ],
+   "unit_id": "sensor_inputs"
+  },
+  {
+   "code": "ict_r_r601",
+   "name": "电阻 R601",
+   "how": "+3V3_ISO — RO_ISO；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R601"
+   ],
+   "unit_id": "panel_iso"
+  },
+  {
+   "code": "ict_r_r602",
+   "name": "电阻 R602",
+   "how": "+3V3_ISO — PNL_A；两头挂着芯片，要拿好板学一遍",
+   "nominal": 680.0,
+   "lo": 659.736,
+   "hi": 700.536,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R602"
+   ],
+   "unit_id": "panel_iso"
+  },
+  {
+   "code": "ict_r_r603",
+   "name": "电阻 R603",
+   "how": "GND_ISO — PNL_B；两头挂着芯片，要拿好板学一遍",
+   "nominal": 680.0,
+   "lo": 659.736,
+   "hi": 700.536,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R603"
+   ],
+   "unit_id": "panel_iso"
+  },
+  {
+   "code": "ict_r_r604",
+   "name": "电阻 R604",
+   "how": "PNL_A — PNL_B；两头挂着芯片，要拿好板学一遍",
+   "nominal": 120.0,
+   "lo": 116.424,
+   "hi": 123.624,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R604"
+   ],
+   "unit_id": "panel_iso"
+  },
+  {
+   "code": "ict_c_c101",
+   "name": "电容 C101",
+   "how": "L_F — N_IN",
+   "nominal": 4.7e-07,
+   "lo": 3.6848e-07,
+   "hi": 5.7528e-07,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C101"
+   ],
+   "unit_id": "ac_input"
+  },
+  {
+   "code": "ict_c_c102",
+   "name": "电容 C102",
+   "how": "L_C — PE",
+   "nominal": 2e-09,
+   "lo": 1.568e-09,
+   "hi": 2.448e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C102"
+   ],
+   "unit_id": "ac_input"
+  },
+  {
+   "code": "ict_c_c103",
+   "name": "电容 C103",
+   "how": "N_C — PE",
+   "nominal": 2e-09,
+   "lo": 1.568e-09,
+   "hi": 2.448e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C103"
+   ],
+   "unit_id": "ac_input"
+  },
+  {
+   "code": "ict_c_c104",
+   "name": "电容 C104",
+   "how": "VRECT — RECT_N",
+   "nominal": 1e-06,
+   "lo": 7.84e-07,
+   "hi": 1.224e-06,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C104"
+   ],
+   "unit_id": "bridge"
+  },
+  {
+   "code": "ict_c_c201",
+   "name": "电容 C201、C202、C306、C404、C405",
+   "how": "+15V — GND；5 只并在一起，少一只小的量不出来",
+   "nominal": 0.0002312,
+   "lo": 0.0001812608,
+   "hi": 0.0002829888,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C201",
+    "C202",
+    "C306",
+    "C404",
+    "C405"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_c_c221",
+   "name": "电容 C221、C222、C223、C406",
+   "how": "VBUS — GND；4 只并在一起，少一只小的量不出来",
+   "nominal": 0.0009901,
+   "lo": 0.0007762384,
+   "hi": 0.0012118824,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C221",
+    "C222",
+    "C223",
+    "C406"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_c_c206",
+   "name": "电容 C206",
+   "how": "ICOMP — GND",
+   "nominal": 4.7e-09,
+   "lo": 3.6848e-09,
+   "hi": 5.7528e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C206"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_c_c303",
+   "name": "电容 C303",
+   "how": "VBUS — CLAMP",
+   "nominal": 1.5e-08,
+   "lo": 1.176e-08,
+   "hi": 1.836e-08,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C303"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_c_c304",
+   "name": "电容 C304、C305、C504、C505",
+   "how": "+24V — GND；4 只并在一起，少一只小的量不出来",
+   "nominal": 0.0004811,
+   "lo": 0.0003771824,
+   "hi": 0.0005888664,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C304",
+    "C305",
+    "C504",
+    "C505"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_c_c307",
+   "name": "电容 C307、C309、C603",
+   "how": "+5V — GND；3 只并在一起，少一只小的量不出来",
+   "nominal": 0.0010147,
+   "lo": 0.0007955248,
+   "hi": 0.0012419928,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C307",
+    "C309",
+    "C603"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_c_c308",
+   "name": "电容 C308",
+   "how": "FB_RC — FB_REF",
+   "nominal": 1e-07,
+   "lo": 7.84e-08,
+   "hi": 1.224e-07,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C308"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_c_c401",
+   "name": "电容 C401",
+   "how": "VB_U — OUT_U",
+   "nominal": 4.7e-06,
+   "lo": 3.6848e-06,
+   "hi": 5.7528e-06,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C401"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c402",
+   "name": "电容 C402",
+   "how": "VB_V — OUT_V",
+   "nominal": 4.7e-06,
+   "lo": 3.6848e-06,
+   "hi": 5.7528e-06,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C402"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c403",
+   "name": "电容 C403",
+   "how": "VB_W — OUT_W",
+   "nominal": 4.7e-06,
+   "lo": 3.6848e-06,
+   "hi": 5.7528e-06,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C403"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c407",
+   "name": "电容 C407",
+   "how": "IPM_SD — GND",
+   "nominal": 1e-09,
+   "lo": 7.84e-10,
+   "hi": 1.224e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C407"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c408",
+   "name": "电容 C408",
+   "how": "IPM_T — GND",
+   "nominal": 1e-08,
+   "lo": 7.84e-09,
+   "hi": 1.224e-08,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C408"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c409",
+   "name": "电容 C409",
+   "how": "IN_UH — GND",
+   "nominal": 1e-09,
+   "lo": 7.84e-10,
+   "hi": 1.224e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C409"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c410",
+   "name": "电容 C410",
+   "how": "IN_UL — GND",
+   "nominal": 1e-09,
+   "lo": 7.84e-10,
+   "hi": 1.224e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C410"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c411",
+   "name": "电容 C411",
+   "how": "IN_VH — GND",
+   "nominal": 1e-09,
+   "lo": 7.84e-10,
+   "hi": 1.224e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C411"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c412",
+   "name": "电容 C412",
+   "how": "IN_VL — GND",
+   "nominal": 1e-09,
+   "lo": 7.84e-10,
+   "hi": 1.224e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C412"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c413",
+   "name": "电容 C413",
+   "how": "IN_WH — GND",
+   "nominal": 1e-09,
+   "lo": 7.84e-10,
+   "hi": 1.224e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C413"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c414",
+   "name": "电容 C414",
+   "how": "IN_WL — GND",
+   "nominal": 1e-09,
+   "lo": 7.84e-10,
+   "hi": 1.224e-09,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C414"
+   ],
+   "unit_id": "ipm_inverter"
+  },
+  {
+   "code": "ict_c_c602",
+   "name": "电容 C602、C605、C606",
+   "how": "+3V3_ISO — GND_ISO；3 只并在一起，少一只小的量不出来",
+   "nominal": 1.02e-05,
+   "lo": 7.9968e-06,
+   "hi": 1.24848e-05,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C602",
+    "C605",
+    "C606"
+   ],
+   "unit_id": "panel_iso"
+  },
+  {
+   "code": "ict_c_c604",
+   "name": "电容 C604",
+   "how": "+5V_ISO — GND_ISO",
+   "nominal": 1e-05,
+   "lo": 7.84e-06,
+   "hi": 1.224e-05,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C604"
+   ],
+   "unit_id": "panel_iso"
+  },
+  {
+   "code": "ict_d_d101",
+   "name": "二极管 D101",
+   "how": "RLY_K — RLY_A；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D101"
+   ],
+   "unit_id": "ac_input"
+  },
+  {
+   "code": "ict_d_d201",
+   "name": "二极管 D201",
+   "how": "SW_PFC — VBUS；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D201"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_d_d202",
+   "name": "二极管 D202",
+   "how": "VRECT — VBUS；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D202"
+   ],
+   "unit_id": "pfc_boost"
+  },
+  {
+   "code": "ict_d_d301",
+   "name": "二极管 D301",
+   "how": "FLY_D — CLAMP；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D301"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_d_d302",
+   "name": "二极管 D302",
+   "how": "FLY_24 — +24V；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D302"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_d_d303",
+   "name": "二极管 D303",
+   "how": "FLY_15 — +15V；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D303"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_d_d304",
+   "name": "二极管 D304",
+   "how": "FLY_5 — +5V；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D304"
+   ],
+   "unit_id": "flyback_aux"
+  },
+  {
+   "code": "ict_d_d501",
+   "name": "二极管 D501",
+   "how": "SOL1_D — SOL1_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D501"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_d_d505",
+   "name": "二极管 D505",
+   "how": "+24V — SOL1_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D505"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_d_d502",
+   "name": "二极管 D502",
+   "how": "SOL2_D — SOL2_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D502"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_d_d506",
+   "name": "二极管 D506",
+   "how": "+24V — SOL2_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D506"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_d_d503",
+   "name": "二极管 D503",
+   "how": "SOL3_D — SOL3_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D503"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_d_d507",
+   "name": "二极管 D507",
+   "how": "+24V — SOL3_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D507"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_d_d504",
+   "name": "二极管 D504",
+   "how": "SOL4_D — SOL4_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D504"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_d_d508",
+   "name": "二极管 D508",
+   "how": "+24V — SOL4_K；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D508"
+   ],
+   "unit_id": "solenoid_drive"
+  },
+  {
+   "code": "ict_short",
+   "name": "短路",
+   "how": "扎得到的 95 个网络两两之间",
+   "nominal": null,
+   "lo": 10.0,
+   "hi": null,
+   "unit": "Ω",
+   "source": "rules.yaml 的 isolation_ohm（示例值）",
+   "refs": [],
+   "unit_id": null
+  }
+ ],
+ "fct": [
+  {
+   "code": "fct_mcu_core_program",
+   "name": "MCU 最小系统与烧录口：烧测试固件",
+   "how": "从烧录口连上，读芯片编号，写入、校验；量 SWDIO、SWCLK",
+   "nominal": null,
+   "lo": null,
+   "hi": null,
+   "unit": "",
+   "source": "型号 STM32G431CBT6，读不到就停",
+   "refs": [
+    "U10",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "R30",
+    "Y1",
+    "C47",
+    "C48"
+   ],
+   "unit_id": "mcu_core"
+  },
+  {
+   "code": "fct_mcu_core_xtal",
+   "name": "MCU 最小系统与烧录口：晶振频率",
+   "how": "固件把时钟分频后送到一个空脚；量 主控空脚",
+   "nominal": 8000000.0,
+   "lo": null,
+   "hi": null,
+   "unit": "Hz",
+   "source": "未知，要人定",
+   "refs": [
+    "U10",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "R30",
+    "Y1",
+    "C47",
+    "C48"
+   ],
+   "unit_id": "mcu_core"
+  }
+ ],
+ "gaps": [
+  "板子上没有光学定位点，贴片机对不准",
+  "外形尺寸未知：U303、U301",
+  "在线测试要在底面开窗的过孔所在网络：+3V3、BOFO、BOOT0、BOP、BRO_A、ENC_A_F、ENC_B_F、ENC_B_RC、ENC_Z_RC、FB_K、HALL_U_RC、HALL_W_RC、ISNS_U、ISNS_V、ISNS_W、NRST、OSC_IN、OSC_OUT、OVP、PEDAL、PFC_OFF、PNL_RX、PNL_TX、PWM_UH、PWM_UL、PWM_VH、PWM_VL、PWM_WH、PWM_WL、SOL_FOOT、SOL_REV、SOL_TRIM、SOL_WIPE、STP_5V、STP_BRA、STP_BRB、STP_DIAG、STP_DIR、STP_EN、STP_VCP、STP_VREF、TOP_C、TOP_V1、VBTHL_EN、VBUS_SNS、VB_OK、VREF、VSENSE",
+  "在线测试扎不到、没测的器件：R101、R102、R103、R204、R206、R207、R208、R209、R210、R211、R212、R213、R216、R217、R220、R221、R301、R302、R307、R308、R309、R401、R402、R403、R404、R405、R406、R407、R408、R414、R417、R415、R418、R416、R419、R422、R423、R505、R506、R503、R507、R508、R509、R510、R511、R512、R513、R30、R701、R702、R709、R710、R711、R712、R713、R714、R801、R802、C205、C207、C208、C301、C302、C310、C506、C40、C41、C42、C43、C44、C45、C701、C601、C415、C416、C417、C418、C501、C502、C503、C46、C47、C48、C702、C703、C704、C705、C706、C707、C708、D203、D204",
+  "功能测试第 2 步限值要人定：MCU 最小系统与烧录口 晶振频率",
+  "没有功能测试办法：交流输入、电磁兼容与浪涌",
+  "没有功能测试办法：整流桥",
+  "没有功能测试办法：功率因数校正（连续导通升压）",
+  "没有功能测试办法：反激辅助电源",
+  "没有功能测试办法：智能功率模块逆变",
+  "没有功能测试办法：下桥电流采样与片内运放",
+  "没有功能测试办法：电磁铁驱动",
+  "没有功能测试办法：针距步进驱动",
+  "没有功能测试办法：编码器、霍尔与脚踏输入",
+  "没有功能测试办法：面板口隔离",
+  "没有功能测试办法：散热器",
+  "接市电的板子：耐压、绝缘、接地测试要按安规另做"
+ ],
+ "files": [
+  {
+   "name": "bom.csv",
+   "sha256": "dcaf5a6e62ddb78c7308c6f8ff76a1df2adb9bea6f365fa1c259fa6471171b3d"
+  },
+  {
+   "name": "gerber.zip",
+   "sha256": "5b00f25e1e3446425270dc6cfd8f3df221aa2a981693d3f95ec9318b440b7e05"
+  },
+  {
+   "name": "pos.csv",
+   "sha256": "c762c174efbb53fa4f1b20f8b858a046dcdd933c8c48977a6ec43586f1dda360"
+  },
+  {
+   "name": "功能测试.csv",
+   "sha256": "7178f7a5cf56900343a8ce0b4e835456c6c5388ea95d934834b187dde2520095"
+  },
+  {
+   "name": "在线测试.csv",
+   "sha256": "f0124f5a9f203e0b7a3bc2f54a92985454c73ffc13b0e3459d261b6f6543c28a"
+  },
+  {
+   "name": "扎针表.csv",
+   "sha256": "9bca85ded30ed15492b89de461f349facf07e3149d496f550f5ba38b512a7327"
+  },
+  {
+   "name": "贴片程序.csv",
+   "sha256": "d2fc901680058aced16ab0a8ac1a7e0924e4172fe926e086e87bc664a50cddc5"
+  }
+ ]
+}

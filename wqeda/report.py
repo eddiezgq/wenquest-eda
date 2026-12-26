@@ -110,6 +110,11 @@ def build(path, cap_path, board_path=None, gerbers=None, drc=None, sim=True, the
                     "consistent": same,
                 }
             )
+    made = None
+    if board is not None and board.has_nets:
+        from .mfg import __main__ as mfg
+
+        made = mfg.summary(mfg.make(doc, x, board, devices), "###")
     count = {k: 0 for k in STATUS}
     for u in book["units"]:
         for ch in u["checks"]:
@@ -157,6 +162,7 @@ def build(path, cap_path, board_path=None, gerbers=None, drc=None, sim=True, the
         "layout": lay,
         "paths": paths,
         "thermal": th,
+        "production": made,
         "spec": doc["spec"],
         "undecided": x["undecided"],
     }
@@ -184,6 +190,9 @@ def board_checks(doc, x, board, cap, devices, thermal=True, dx=None, book=None):
 
 
 # ------------------------------------------------------------------------------------------------- 输出
+
+
+PRODUCTION = "贴片程序、测试程序和产品包另存在 mfg 文件夹。这里只列还缺什么，不计入上面的通过、不通过。"
 
 
 def _factory(rep):
@@ -217,7 +226,7 @@ def to_markdown(rep):
         L += [rep["title"], ""]
     L += [
         "> {}".format(rep["notice"]),
-        "> 由问渠电子统一检查引擎生成（第 111 轮）：电气、工艺、热一份报告。判定全由确定性代码做。",
+        "> 由问渠电子统一检查引擎生成（第 111 轮）：电气、仿真、工艺、热、生产资料一份报告。判定全由确定性代码做。",
         "",
     ]
     n = rep["count"]
@@ -296,6 +305,8 @@ def to_markdown(rep):
                     r["ref"], r["p_w"], parts_, r.get("t_board_c"), tj, st, calcbook._md_cell("；".join(r["notes"]))
                 )
             )
+    if rep.get("production"):
+        L += ["", "## 四、生产资料", "", PRODUCTION, "", *rep["production"]]
     return "\n".join(L)
 
 
@@ -330,7 +341,7 @@ def to_html(rep):
     if rep["title"]:
         h.append("<p class='sub'>{}</p>".format(e(rep["title"])))
     h.append(
-        "<div class='note'>{}<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、工艺、热一份报告。"
+        "<div class='note'>{}<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、仿真、工艺、热、生产资料一份报告。"
         "判定全由确定性代码做；"
         "待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>".format(e(rep["notice"]))
     )
@@ -465,6 +476,11 @@ def to_html(rep):
                 json.dumps(th["temps"], separators=(",", ":")), HEAT_JS
             )
         )
+    if rep.get("production"):
+        h.append("<h2>四、生产资料</h2><p>{}</p>".format(e(PRODUCTION)))
+        for ln in rep["production"]:
+            t = e(ln.lstrip("#- ").replace("**", ""))
+            h.append("<h3>{}</h3>".format(t) if ln.startswith("#") else "<p>{}</p>".format(t) if ln else "")
     h.append("</main></body></html>")
     return "\n".join(h)
 
