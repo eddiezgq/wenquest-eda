@@ -112,7 +112,9 @@ jobs:
           git clone -q https://github.com/microsoft/vcpkg.git C:\k\vcpkg
           git -C C:\k\vcpkg checkout -q $env:VCPKG_COMMIT
           C:\k\vcpkg\bootstrap-vcpkg.bat -disableMetrics
-          choco install swig --version=4.3.1 -y --no-progress | Select-Object -Last 3
+          choco install swig --version=4.3.1 -y --no-progress --allow-downgrade | Select-Object -Last 3
+          if ($LASTEXITCODE -ne 0) { throw "装 swig" }
+          swig -version | Select-String Version
       - uses: actions/cache/restore@v4
         if: steps.done.outputs.cache-hit != 'true'
         with:
