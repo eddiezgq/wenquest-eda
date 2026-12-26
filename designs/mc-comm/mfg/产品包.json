@@ -4,7 +4,7 @@
  "rev": "A",
  "title": null,
  "notice": "未经硬件验证。通用格式，不是某一家机器的程序；公差、探针规则是示例值（wqeda/mfg/rules.yaml），上线前按自己的治具和测试机改。",
- "engine": "1.0.0",
+ "engine": "1.1.0",
  "design_sha256": "8a24916b845011229d8380024097b5ecb31d35cb4f07250450923fdb68c789e9",
  "board": {
   "size_mm": [

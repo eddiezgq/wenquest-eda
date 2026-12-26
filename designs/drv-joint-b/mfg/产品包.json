@@ -4,7 +4,7 @@
  "rev": "B",
  "title": "关节伺服驱动板 DRV-JOINT B 版（放上编码器接口芯片 WQ-ENCIF、加抱闸驱动；设计对照，不投产）",
  "notice": "未经硬件验证。通用格式，不是某一家机器的程序；公差、探针规则是示例值（wqeda/mfg/rules.yaml），上线前按自己的治具和测试机改。",
- "engine": "1.0.0",
+ "engine": "1.1.0",
  "design_sha256": "847dfd154583eee584c18264d625b0d7c9dad993358af69015998dbe66406623",
  "board": {
   "size_mm": [
