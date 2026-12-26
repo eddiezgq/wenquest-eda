@@ -17,6 +17,7 @@ import zipfile
 import yaml
 
 from mcp_server.tools import Desk, ToolInputError
+from wq_desktop import ai
 from wqeda import parts, report
 from wqeda.ai import loop, plan
 from wqeda.checks import basic, layout, limits, netlist, process
@@ -87,6 +88,8 @@ class Core:
     def __init__(self, work, bridge=None):
         """work：草稿、记录放哪；bridge：连着的 KiCad 编辑器（没有也能用）"""
         self.work, self.bridge = os.path.abspath(work), bridge
+        os.makedirs(self.work, exist_ok=True)
+        self.keys = ai.Keys(self.work)
         self.desk, self.jobs, self.last = Desk(os.path.join(self.work, "草稿")), Jobs(), None
 
     # ---------------------------------------------------------------- 检查
@@ -169,6 +172,49 @@ class Core:
         for a in case["answers"]:
             self.desk.submit_answer(name, a)
         return self.design(name)
+
+    def ai_state(self):
+        """只说有没有密钥、会用哪家，不给密钥本身"""
+        who = self.keys.order()
+        return {
+            "region": ai.region(),
+            "have": {w: bool(self.keys.get(w)) for w in ai.MODELS},
+            "use": who[0] if who else None,
+            "model": ai.MODELS[who[0]]["model"] if who else None,
+        }
+
+    def ai_key(self, who, value):
+        if who not in ai.MODELS:
+            raise ToolInputError("不认识的 AI：{}".format(who))
+        try:
+            self.keys.put(who, value)
+        except ai.AiError as e:
+            raise ToolInputError(str(e)) from None
+        return self.ai_state()
+
+    def ai_design(self, requirement, model=None):
+        """让 AI 设计：后台跑，最多三轮。model 只有测试才给"""
+        requirement = str(requirement or "").strip()
+        if not requirement:
+            raise ToolInputError("先写要什么板子")
+        model = model or ai.Model(self.keys)
+        if isinstance(model, ai.Model) and not self.keys.order():
+            raise ToolInputError("还没填 AI 密钥")
+        name = self._name("board-" + datetime.datetime.now().strftime("%m%d-%H%M"))
+
+        def go():
+            self.desk.start_design(requirement, name, "面板")
+            s = self.desk.jobs[name]
+            try:
+                while not s.over:
+                    s.submit(model(requirement, s.catalog, s.feedback))
+            except Exception:
+                del self.desk.jobs[name]
+                raise
+            s.rec["by"] = model.by()
+            return {"id": name, "usd": round(model.spent, 4)}
+
+        return self.jobs.start("ai", go)
 
     def _name(self, base):
         n, k = base, 1

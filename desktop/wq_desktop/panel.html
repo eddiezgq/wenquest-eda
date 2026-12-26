@@ -32,7 +32,11 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mask)}
 <main><div id="msg" class="say bad" role="alert"></div>
 <section id="design" role="tabpanel" aria-labelledby="t-design">
 <label for="req" data-t="reqLabel"></label><textarea id="req" data-p="reqHint"></textarea>
-<div class="row"><button class="go" id="ask" data-t="ask"></button></div><p id="noai" data-t="noAi"></p>
+<div class="row"><button class="go" id="ask" data-t="ask"></button></div><p id="ainow"></p>
+<details id="keys"><summary data-t="keySet"></summary><p data-t="keyHow"></p>
+<label for="who" data-t="keyWho"></label><select id="who"><option value="claude">Claude</option><option value="deepseek">DeepSeek</option></select>
+<label for="key" data-t="keyLabel"></label><input id="key" type="password" autocomplete="off" spellcheck="false">
+<div class="row"><button id="savekey" data-t="keySave"></button><button id="dropkey" data-t="keyDrop"></button></div></details>
 <label for="ex" data-t="exLabel"></label><div class="row" style="flex-wrap:nowrap"><select id="ex"></select><button id="play" data-t="play" style="white-space:nowrap"></button></div>
 <div id="job" class="say" role="status"></div><div id="out"></div></section>
 <section id="check" role="tabpanel" aria-labelledby="t-check" hidden>
@@ -45,7 +49,7 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mask)}
 <script>
 const T={
 zh:{name:'问渠电子',tDesign:'设计',tCheck:'检查',tLib:'器件库',tExport:'导出',reqLabel:'要什么板子？把数写清楚',reqHint:'例如：RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 mm。',
-ask:'让 AI 设计',noAi:'还没接 AI 接口，先放例子看整条路怎么走。',exLabel:'例子（不用密钥，放的是录好的回答）',play:'放一遍',
+ask:'让 AI 设计',noAi:'还没填 AI 密钥。填好就能用；不填也可以放例子、做检查。',aiUse:'会用 ',thinking:'AI 正在看需求、挑功能块，最多三轮，一两分钟。',spent:'这次花了约 {u} 美元。',keySet:'AI 密钥',keyHow:'密钥只存在这台电脑上，不上传，也不进设计记录。国内用 DeepSeek，其他地方用 Claude，自动选。',keyWho:'哪一家',keyLabel:'密钥',keySave:'存下',keyDrop:'删掉',keyOk:'存好了。',keyGone:'删掉了。',exLabel:'例子（不用密钥，放的是录好的回答）',play:'放一遍',
 fileLabel:'板子文件（留空就查 KiCad 里打开的这块）',fileHint:'C:\\工程\\板子.kicad_pcb',run:'检查',
 libHow:'自己的器件文件放进下面这个文件夹就能用；同一型号，用你自己的。数没对照规格书的，判定只到“待核对”。',libFind:'找型号、厂家、品类',
 expHow:'把光绘、物料清单、贴片坐标、报告和设计描述打成一个包。现在只能导出问渠出的板子。',expLabel:'板子文件',pack:'打包',
@@ -55,7 +59,7 @@ warn:'AI 起草，未经硬件验证，不能直接投产。“未知”是器�
 folder:'放进哪个工程文件夹',person:'确认人',confirm:'我看过了，确认',done:'放好了，用 KiCad 打开这个文件：',jump:'定位',selected:'KiCad 里选中了 ',nosel:'KiCad 里没找到这几个件',
 nodesign:'旁边没有设计描述，只做了不依赖它的检查。',exfac:'用的是示例工厂的能力（虚构）。把你的工厂能力表存成 wqeda-factory.yaml 放在板子旁边，就按你的查。',own:'自己的',checked:'核对过 {a} / {b} 个数',need:'要 ',have:'有 ',file:'文件：',lost:'引擎没回应，请关掉面板重开。',offline:'没连 KiCad'},
 en:{name:'WenQuest Electronics',tDesign:'Design',tCheck:'Check',tLib:'Parts',tExport:'Export',reqLabel:'What board do you need? Give the numbers',reqHint:'For example: RS-485 remote I/O station, 24 V supply, 12 digital inputs, 4 digital outputs at 0.5 A each, board 80 × 60 mm.',
-ask:'Design with AI',noAi:'No AI service is connected yet. Play an example to see the whole path.',exLabel:'Examples (no key needed; the answers are recorded)',play:'Play',
+ask:'Design with AI',noAi:'No AI key yet. Add one to design with AI. Examples and checks work without it.',aiUse:'Will use ',thinking:'The AI is reading your request and choosing blocks. Up to three rounds, a minute or two.',spent:'This run cost about ${u}.',keySet:'AI key',keyHow:'The key stays on this computer. It is not uploaded and not written into design records. DeepSeek is used in China and Claude elsewhere, chosen automatically.',keyWho:'Service',keyLabel:'Key',keySave:'Save',keyDrop:'Remove',keyOk:'Saved.',keyGone:'Removed.',exLabel:'Examples (no key needed; the answers are recorded)',play:'Play',
 fileLabel:'Board file (leave empty to check the board open in KiCad)',fileHint:'C:\\project\\board.kicad_pcb',run:'Check',
 libHow:'Put your own part files in the folder below. If a part exists in both places, yours is used. Values not checked against the datasheet only reach “to verify”.',libFind:'Find a part, maker or category',
 expHow:'Packs Gerbers, bill of materials, placement file, report and design description into one file. Only boards made by WenQuest can be exported for now.',expLabel:'Board file',pack:'Make package',
@@ -64,7 +68,7 @@ pass:'Pass',fail:'Fail',pending:'To verify',unknown:'Unknown',blocks:'Function b
 warn:'Drafted by AI, not verified on hardware, not ready for production. “Unknown” means part data is missing. It is not a pass.',make:'Make the board',making:'Placing, routing, exporting and checking. About three minutes. You can use the other tabs meanwhile.',made:'The board is ready: {e} errors, {u} unconnected. It goes into your project only after you confirm.',notmade:'The board was not made: ',
 folder:'Project folder',person:'Confirmed by',confirm:'I have reviewed it. Confirm',done:'Done. Open this file in KiCad: ',jump:'Show',selected:'Selected in KiCad: ',nosel:'KiCad does not have these parts',
 nodesign:'No design description next to the board, so only checks that do not need one were run.',exfac:'Using the example factory (fictional). Save your factory’s limits as wqeda-factory.yaml next to the board to check against them.',own:'Yours',checked:'{a} of {b} values verified',need:'need ',have:'have ',file:'File: ',lost:'The engine is not answering. Close and reopen this panel.',offline:'KiCad not connected'}};
-let L=(navigator.language||'zh').startsWith('zh')?'zh':'en',cur=null,last=null,libRows=null,state=null;
+let L=(navigator.language||'zh').startsWith('zh')?'zh':'en',cur=null,last=null,libRows=null,state=null,ai=null;
 try{L=localStorage.getItem('wq-lang')||L}catch(e){}
 const $=i=>document.getElementById(i),t=k=>T[L][k],token=location.hash.slice(1);
 const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
@@ -91,7 +95,7 @@ function draw(){const o=$('out');o.replaceChildren();if(!cur)return;const d=cur;
  if(state&&state.board)f.value=state.board.replace(/[\\/][^\\/]*$/,'');
  b.onclick=()=>busy(b,async()=>{const j=await api('design/confirm',{id:d.id,folder:f.value.trim(),person:p.value});$('job').textContent=t('done')+j.board;$('file').value=$('efile').value=j.board;d.placed=true;draw()});
  const r=el('div','row');r.append(b);o.append(lf,f,lp,p,r)}
-async function make(id){let j=await api('design/board',{id});$('job').textContent=t('making');while(j.state==='running'){await new Promise(r=>setTimeout(r,2000));j=await api('job',{id:j.id})}
+async function make(id){let j=await api('design/board',{id});$('job').textContent=t('making');j=await wait(j);
  if(j.state==='done'&&j.result.ok)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+(j.error||j.result.why||'');
  cur=await api('design/get',{id});draw()}
 function checks(){const o=$('rows');o.replaceChildren();if(!last)return;o.append(sum(last.count));if(!last.design)o.append(el('p','',t('nodesign')));if(last.example_factory)o.append(el('p','',t('exfac')));
@@ -103,12 +107,18 @@ function parts(){const o=$('parts');o.replaceChildren();if(!libRows)return;$('li
  for(const r of libRows.rows.filter(r=>(r.part+r.maker+r.category).toLowerCase().includes(q))){const li=el('li'),h=el('div','head');h.append(el('span','',r.part));if(r.own)h.append(el('b','pass',t('own')));
   li.append(h,el('small','',r.maker+'，'+r.category+'，'+t('checked').replace('{a}',r.checked).replace('{b}',r.params)));u.append(li)}o.append(u)}
 function words(){document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=t('name');for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-p]'))e.placeholder=t(e.dataset.p);
- $('lang').textContent=L==='zh'?'EN':'中文';$('where').textContent=state?(state.board||t('offline')):'';draw();checks();parts()}
+ $('lang').textContent=L==='zh'?'EN':'中文';$('where').textContent=state?(state.board||t('offline')):'';aiNow();draw();checks();parts()}
+function aiNow(){$('ask').disabled=!(ai&&ai.use);$('ainow').textContent=ai&&ai.use?t('aiUse')+ai.model:t('noAi')}
+async function wait(j){while(j.state==='running'){await new Promise(r=>setTimeout(r,1500));j=await api('job',{id:j.id})}return j}
 $('lang').onclick=()=>{L=L==='zh'?'en':'zh';try{localStorage.setItem('wq-lang',L)}catch(e){}words()};
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.getAttribute('aria-controls'));
 $('play').onclick=()=>busy($('play'),async()=>{$('job').textContent='';cur=await api('design/example',{key:$('ex').value});$('req').value=cur.requirement;draw()});
 $('run').onclick=()=>busy($('run'),async()=>{last=await api('check',{path:$('file').value.trim()||null});checks()});
 $('pack').onclick=()=>busy($('pack'),async()=>{const j=await api('export',{board:$('efile').value.trim()});$('packed').replaceChildren(sum(j.count),el('div','say',t('file')+j.file))});
-$('find').oninput=parts;$('ask').disabled=true;words();
-(async()=>{state=await api('state');words();for(const c of await api('examples')){const o=el('option','',c.requirement);o.value=c.key;$('ex').append(o)}})().catch(()=>{});
+$('find').oninput=parts;
+$('ask').onclick=()=>busy($('ask'),async()=>{let j=await api('design/ai',{requirement:$('req').value});cur=null;draw();$('job').textContent=t('thinking');j=await wait(j);
+ if(j.state!=='done'){$('job').textContent='';$('msg').textContent=j.error;return}$('job').textContent=t('spent').replace('{u}',j.result.usd);cur=await api('design/get',{id:j.result.id});draw()});
+for(const[b,v]of[['savekey',1],['dropkey',0]])$(b).onclick=()=>busy($(b),async()=>{ai=await api('ai/key',{who:$('who').value,value:v?$('key').value:''});$('key').value='';aiNow();$('job').textContent=t(v?'keyOk':'keyGone')});
+words();
+(async()=>{state=await api('state');ai=await api('ai/state');words();for(const c of await api('examples')){const o=el('option','',c.requirement);o.value=c.key;$('ex').append(o)}})().catch(()=>{});
 </script></body></html>
