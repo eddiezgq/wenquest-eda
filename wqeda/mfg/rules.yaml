@@ -1,0 +1,28 @@
+# 生产资料的规矩（E6）：公差、探针、放行范围都是示例值，企业按自己的来料、治具、测试机改。
+format: wqeda.mfg-rules/1.0
+tolerance:            # 标注里没写公差的，按种类取（示例值）；标注里写了（例如 2m 1%）用标注的
+  R: 0.01
+  C_ceramic: 0.2
+  C_electrolytic: 0.2
+  v_ref: 0.02         # 稳压芯片的基准
+  gain: 0.01          # 采样放大器
+  supply: 0.05        # 稳压器输出，规格书没录时按这个
+  analog_offset_v: 0.05   # 零点
+measure_margin: 0.02  # 测试机自己的误差，加在元件公差外面
+probe: {pitch_min_mm: 1.27, pad_min_mm: 0.8}   # 针床探针最小间距；底面测试点最小直径
+diode_vf: [0.15, 1.0]   # 在线测二极管正向压降的放行范围
+isolation_ohm: 10     # 两个网络之间量出来小于这个数，算短路
+fiducials_min: 2
+place:
+  multi: ['^(LQFP|QFN|TSSOP|HTSSOP|SOIC|TDSON|SOT-223|CP_Elec|L_|Crystal|Oscillator|PowerIntegrations|SMDIP)']  # 上多功能贴片机，其余上高速机
+  # 封装名里没写外形尺寸的，按封装标准的名义外形（mm，长 × 宽）
+  body:
+    '^SOT-23$': [2.9, 1.3]
+    '^SOT-23-[56]$': [2.9, 1.6]
+    '^SOT-223': [6.5, 3.5]
+    '^D_SOD-123$': [2.7, 1.6]
+    '^D_SMA$': [4.3, 2.6]
+    '^D_SMB$': [4.3, 3.6]
+    '^D_SMC$': [6.9, 5.9]
+    '^TDSON-8': [5.0, 6.0]
+    '^L_Bourns_SRN6045': [6.0, 6.0]

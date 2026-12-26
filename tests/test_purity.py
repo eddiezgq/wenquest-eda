@@ -11,7 +11,7 @@ PURE = ["wqeda/checks", "wqeda/schema", "wqeda/model.py", "wqeda/blocks", "wqeda
         "wqeda/ai/catalog.py", "wqeda/ai/plan.py", "wqeda/ai/loop.py",
         "wqeda/geom.py", "wqeda/thermal/plate.py", "wqeda/thermal/board.py",  # 第 111 轮加
         "wqeda/factory.py", "wqeda/quantity.py", "wqeda/issues.py", "wqeda/ai/issues.py",  # 第 112 轮
-        "wqeda/package.py", "wqeda/compose"]
+        "wqeda/package.py", "wqeda/compose", "wqeda/mfg"]
 FORBIDDEN = {
     "socket",
     "http",

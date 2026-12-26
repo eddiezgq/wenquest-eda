@@ -1,0 +1,3884 @@
+{
+ "format": "wqeda.mfg/1.0",
+ "name": "MC-COMM",
+ "rev": "A",
+ "notice": "未经硬件验证。通用格式，不是某一家机器的程序；公差、探针规则是示例值（wqeda/mfg/rules.yaml），上线前按自己的治具和测试机改。",
+ "place": {
+  "board_mm": [
+   100.0,
+   80.0
+  ],
+  "rows": [
+   {
+    "ref": "C43",
+    "item": "CAP-0402",
+    "value": "100n",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 54.6,
+    "y": 34.4,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 1
+   },
+   {
+    "ref": "C42",
+    "item": "CAP-0402",
+    "value": "100n",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 42.6,
+    "y": 37.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 2
+   },
+   {
+    "ref": "C45",
+    "item": "CAP-0402",
+    "value": "1u",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 41,
+    "y": 40.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 3
+   },
+   {
+    "ref": "C41",
+    "item": "CAP-0402",
+    "value": "100n",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 42.6,
+    "y": 40.8,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 4
+   },
+   {
+    "ref": "C46",
+    "item": "CAP-0402",
+    "value": "100n",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 45.8,
+    "y": 48.0,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 5
+   },
+   {
+    "ref": "C40",
+    "item": "CAP-0402",
+    "value": "100n",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 54,
+    "y": 47.2,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 6
+   },
+   {
+    "ref": "C44",
+    "item": "CAP-0402",
+    "value": "4.7u",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 57.4,
+    "y": 44.8,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 7
+   },
+   {
+    "ref": "R30",
+    "item": "RES-0402",
+    "value": "10k",
+    "fp": "R_0402_1005Metric",
+    "side": "F",
+    "x": 57.4,
+    "y": 42.6,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 8
+   },
+   {
+    "ref": "C56",
+    "item": "CAP-0402",
+    "value": "100n",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 73.4,
+    "y": 59.4,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 9
+   },
+   {
+    "ref": "C47",
+    "item": "CAP-0402",
+    "value": "15p",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 54.6,
+    "y": 50.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 10
+   },
+   {
+    "ref": "C48",
+    "item": "CAP-0402",
+    "value": "15p",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 47.6,
+    "y": 50.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 11
+   },
+   {
+    "ref": "C55",
+    "item": "CAP-0402",
+    "value": "100n",
+    "fp": "C_0402_1005Metric",
+    "side": "F",
+    "x": 73.4,
+    "y": 66.6,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 12
+   },
+   {
+    "ref": "R35",
+    "item": "RES-0402",
+    "value": "120",
+    "fp": "R_0402_1005Metric",
+    "side": "F",
+    "x": 82.6,
+    "y": 63.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.0,
+     0.5
+    ],
+    "nozzle": 0.5,
+    "polar": false,
+    "n": 13
+   },
+   {
+    "ref": "R130",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 34.45,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 14
+   },
+   {
+    "ref": "R131",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 36.15,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 15
+   },
+   {
+    "ref": "R132",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 38.65,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 16
+   },
+   {
+    "ref": "R133",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 40.35,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 17
+   },
+   {
+    "ref": "R134",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 42.85,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 18
+   },
+   {
+    "ref": "R135",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 44.55,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 19
+   },
+   {
+    "ref": "R136",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 47.05,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 20
+   },
+   {
+    "ref": "R137",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 48.75,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 21
+   },
+   {
+    "ref": "R138",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 51.25,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 22
+   },
+   {
+    "ref": "R139",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 52.95,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 23
+   },
+   {
+    "ref": "R140",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 55.45,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 24
+   },
+   {
+    "ref": "R141",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 57.15,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 25
+   },
+   {
+    "ref": "R142",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 59.65,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 26
+   },
+   {
+    "ref": "R143",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 61.35,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 27
+   },
+   {
+    "ref": "R144",
+    "item": "RES-0603",
+    "value": "100",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 63.85,
+    "y": 25.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 28
+   },
+   {
+    "ref": "R145",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 65.55,
+    "y": 25.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 29
+   },
+   {
+    "ref": "R193",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 73.6,
+    "y": 23.2,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 30
+   },
+   {
+    "ref": "R194",
+    "item": "RES-0603",
+    "value": "120",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 82.6,
+    "y": 27.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 31
+   },
+   {
+    "ref": "R196",
+    "item": "RES-0603",
+    "value": "390",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 82.6,
+    "y": 23.2,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 32
+   },
+   {
+    "ref": "R195",
+    "item": "RES-0603",
+    "value": "390",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 82.6,
+    "y": 30.8,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 33
+   },
+   {
+    "ref": "C197",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 77.6,
+    "y": 30.8,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 34
+   },
+   {
+    "ref": "R91",
+    "item": "RES-0603",
+    "value": "54.9k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 6.6,
+    "y": 43.1,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 35
+   },
+   {
+    "ref": "R92",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 6.6,
+    "y": 40.8,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 36
+   },
+   {
+    "ref": "C93",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 12,
+    "y": 47.4,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 37
+   },
+   {
+    "ref": "R90",
+    "item": "RES-0603",
+    "value": "100k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 12,
+    "y": 40.2,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 38
+   },
+   {
+    "ref": "R93",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 73.6,
+    "y": 41.7,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 39
+   },
+   {
+    "ref": "C97",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 77.6,
+    "y": 49.3,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 40
+   },
+   {
+    "ref": "R94",
+    "item": "RES-0603",
+    "value": "120",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 82.6,
+    "y": 45.5,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 41
+   },
+   {
+    "ref": "R95",
+    "item": "RES-0603",
+    "value": "390",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 82.6,
+    "y": 49.3,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 42
+   },
+   {
+    "ref": "R96",
+    "item": "RES-0603",
+    "value": "390",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 82.6,
+    "y": 41.7,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 43
+   },
+   {
+    "ref": "C107",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 34.45,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 44
+   },
+   {
+    "ref": "R123",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 34.45,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 45
+   },
+   {
+    "ref": "R121",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 36.15,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 46
+   },
+   {
+    "ref": "R122",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 36.15,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 47
+   },
+   {
+    "ref": "C106",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 38.65,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 48
+   },
+   {
+    "ref": "R120",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 38.65,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 49
+   },
+   {
+    "ref": "R118",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 40.35,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 50
+   },
+   {
+    "ref": "R119",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 40.35,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 51
+   },
+   {
+    "ref": "C105",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 42.85,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 52
+   },
+   {
+    "ref": "R117",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 42.85,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 53
+   },
+   {
+    "ref": "R115",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 44.55,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 54
+   },
+   {
+    "ref": "R116",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 44.55,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 55
+   },
+   {
+    "ref": "C104",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 47.05,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 56
+   },
+   {
+    "ref": "R114",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 47.05,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 57
+   },
+   {
+    "ref": "R112",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 48.75,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 58
+   },
+   {
+    "ref": "R113",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 48.75,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 59
+   },
+   {
+    "ref": "C103",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 51.25,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 60
+   },
+   {
+    "ref": "R111",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 51.25,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 61
+   },
+   {
+    "ref": "R109",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 52.95,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 62
+   },
+   {
+    "ref": "R110",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 52.95,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 63
+   },
+   {
+    "ref": "C102",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 55.45,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 64
+   },
+   {
+    "ref": "R108",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 55.45,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 65
+   },
+   {
+    "ref": "R106",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 57.15,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 66
+   },
+   {
+    "ref": "R107",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 57.15,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 67
+   },
+   {
+    "ref": "C101",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 59.65,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 68
+   },
+   {
+    "ref": "R105",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 59.65,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 69
+   },
+   {
+    "ref": "R103",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 61.35,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 70
+   },
+   {
+    "ref": "R104",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 61.35,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 71
+   },
+   {
+    "ref": "C100",
+    "item": "CAP-0603",
+    "value": "100n",
+    "fp": "C_0603_1608Metric",
+    "side": "F",
+    "x": 63.85,
+    "y": 66.6,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 72
+   },
+   {
+    "ref": "R102",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 63.85,
+    "y": 63.2,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 73
+   },
+   {
+    "ref": "R100",
+    "item": "RES-0603",
+    "value": "47k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 65.55,
+    "y": 66.6,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 74
+   },
+   {
+    "ref": "R101",
+    "item": "RES-0603",
+    "value": "10k",
+    "fp": "R_0603_1608Metric",
+    "side": "F",
+    "x": 65.55,
+    "y": 63.2,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     1.6,
+     0.8
+    ],
+    "nozzle": 0.8,
+    "polar": false,
+    "n": 75
+   },
+   {
+    "ref": "C95",
+    "item": "CAP-1206",
+    "value": "10u/25V",
+    "fp": "C_1206_3216Metric",
+    "side": "F",
+    "x": 9,
+    "y": 26.5,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     3.2,
+     1.6
+    ],
+    "nozzle": 1.6,
+    "polar": false,
+    "n": 76
+   },
+   {
+    "ref": "C96",
+    "item": "CAP-1206",
+    "value": "22u/25V",
+    "fp": "C_1206_3216Metric",
+    "side": "F",
+    "x": 24.6,
+    "y": 28.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     3.2,
+     1.6
+    ],
+    "nozzle": 1.6,
+    "polar": false,
+    "n": 77
+   },
+   {
+    "ref": "Q120",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 35.3,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 78
+   },
+   {
+    "ref": "Q121",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 39.5,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 79
+   },
+   {
+    "ref": "Q122",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 43.7,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 80
+   },
+   {
+    "ref": "Q123",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 47.9,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 81
+   },
+   {
+    "ref": "Q124",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 52.1,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 82
+   },
+   {
+    "ref": "Q125",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 56.3,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 83
+   },
+   {
+    "ref": "Q126",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 60.5,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 84
+   },
+   {
+    "ref": "Q127",
+    "item": "MOS-LOGIC-60V",
+    "value": "DMN6075S",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 64.7,
+    "y": 21.0,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 85
+   },
+   {
+    "ref": "D194",
+    "item": "ESD-485",
+    "value": "SM712",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 86.6,
+    "y": 27.0,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 86
+   },
+   {
+    "ref": "C94",
+    "item": "CAP-1206",
+    "value": "22u/25V",
+    "fp": "C_1206_3216Metric",
+    "side": "F",
+    "x": 28,
+    "y": 38.0,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     3.2,
+     1.6
+    ],
+    "nozzle": 1.6,
+    "polar": false,
+    "n": 87
+   },
+   {
+    "ref": "U90",
+    "item": "IC-BUCK",
+    "value": "LMR16006YQ",
+    "fp": "SOT-23-6",
+    "side": "F",
+    "x": 12,
+    "y": 44.0,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.6
+    ],
+    "nozzle": 1.6,
+    "polar": true,
+    "n": 88
+   },
+   {
+    "ref": "C92",
+    "item": "CAP-1206",
+    "value": "2.2u/100V",
+    "fp": "C_1206_3216Metric",
+    "side": "F",
+    "x": 17.6,
+    "y": 41.8,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     3.2,
+     1.6
+    ],
+    "nozzle": 1.6,
+    "polar": false,
+    "n": 89
+   },
+   {
+    "ref": "D94",
+    "item": "ESD-485",
+    "value": "SM712",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 86.6,
+    "y": 45.5,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 90
+   },
+   {
+    "ref": "Q100",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 64.7,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 91
+   },
+   {
+    "ref": "Q101",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 60.5,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 92
+   },
+   {
+    "ref": "Q102",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 56.3,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 93
+   },
+   {
+    "ref": "Q103",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 52.1,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 94
+   },
+   {
+    "ref": "Q104",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 47.9,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 95
+   },
+   {
+    "ref": "Q105",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 43.7,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 96
+   },
+   {
+    "ref": "Q106",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 39.5,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 97
+   },
+   {
+    "ref": "Q107",
+    "item": "MOS-SMALL",
+    "value": "2N7002",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 35.3,
+    "y": 59.4,
+    "rot": 270,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 98
+   },
+   {
+    "ref": "C91",
+    "item": "CAP-1206",
+    "value": "2.2u/100V",
+    "fp": "C_1206_3216Metric",
+    "side": "F",
+    "x": 14.5,
+    "y": 58.5,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     3.2,
+     1.6
+    ],
+    "nozzle": 1.6,
+    "polar": false,
+    "n": 99
+   },
+   {
+    "ref": "F90",
+    "item": "FUSE-1206",
+    "value": "1A",
+    "fp": "Fuse_1206_3216Metric",
+    "side": "F",
+    "x": 12,
+    "y": 67.0,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     3.2,
+     1.6
+    ],
+    "nozzle": 1.6,
+    "polar": false,
+    "n": 100
+   },
+   {
+    "ref": "D93",
+    "item": "ESD-CAN",
+    "value": "NUP2105L",
+    "fp": "SOT-23",
+    "side": "F",
+    "x": 86.6,
+    "y": 63.0,
+    "rot": 180,
+    "machine": "高速",
+    "body": [
+     2.9,
+     1.3
+    ],
+    "nozzle": 1.3,
+    "polar": true,
+    "n": 101
+   },
+   {
+    "ref": "D107",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 64.7,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 102
+   },
+   {
+    "ref": "D106",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 60.5,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 103
+   },
+   {
+    "ref": "D105",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 56.3,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 104
+   },
+   {
+    "ref": "D104",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 52.1,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 105
+   },
+   {
+    "ref": "D103",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 47.9,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 106
+   },
+   {
+    "ref": "D102",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 43.7,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 107
+   },
+   {
+    "ref": "D101",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 39.5,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 108
+   },
+   {
+    "ref": "D100",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 35.3,
+    "y": 14.8,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 109
+   },
+   {
+    "ref": "D92",
+    "item": "DIO-SMA",
+    "value": "60V 1A",
+    "fp": "D_SMA",
+    "side": "F",
+    "x": 19.5,
+    "y": 47.2,
+    "rot": 0,
+    "machine": "高速",
+    "body": [
+     4.3,
+     2.6
+    ],
+    "nozzle": 2.6,
+    "polar": true,
+    "n": 110
+   },
+   {
+    "ref": "D90",
+    "item": "DIO-SMB",
+    "value": "60V 2A",
+    "fp": "D_SMB",
+    "side": "F",
+    "x": 17.4,
+    "y": 67.0,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     3.6
+    ],
+    "nozzle": 3.6,
+    "polar": true,
+    "n": 111
+   },
+   {
+    "ref": "D91",
+    "item": "TVS-SMB",
+    "value": "SMBJ30A",
+    "fp": "D_SMB",
+    "side": "F",
+    "x": 23.6,
+    "y": 67.0,
+    "rot": 90,
+    "machine": "高速",
+    "body": [
+     4.3,
+     3.6
+    ],
+    "nozzle": 3.6,
+    "polar": true,
+    "n": 112
+   },
+   {
+    "ref": "U91",
+    "item": "IC-LDO",
+    "value": "AMS1117-3.3",
+    "fp": "SOT-223-3_TabPin2",
+    "side": "F",
+    "x": 17,
+    "y": 28.0,
+    "rot": 0,
+    "machine": "多功能",
+    "body": [
+     6.5,
+     3.5
+    ],
+    "nozzle": 3.5,
+    "polar": true,
+    "n": 113
+   },
+   {
+    "ref": "U192",
+    "item": "IC-RS485",
+    "value": "MAX3485",
+    "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+    "side": "F",
+    "x": 76,
+    "y": 27.0,
+    "rot": 0,
+    "machine": "多功能",
+    "body": [
+     3.9,
+     4.9
+    ],
+    "nozzle": 3.9,
+    "polar": true,
+    "n": 114
+   },
+   {
+    "ref": "U92",
+    "item": "IC-RS485",
+    "value": "MAX3485",
+    "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+    "side": "F",
+    "x": 76,
+    "y": 45.5,
+    "rot": 0,
+    "machine": "多功能",
+    "body": [
+     3.9,
+     4.9
+    ],
+    "nozzle": 3.9,
+    "polar": true,
+    "n": 115
+   },
+   {
+    "ref": "Y1",
+    "item": "XTAL",
+    "value": "8MHz",
+    "fp": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+    "side": "F",
+    "x": 51,
+    "y": 50.6,
+    "rot": 0,
+    "machine": "多功能",
+    "body": [
+     3.2,
+     2.5
+    ],
+    "nozzle": 2.5,
+    "polar": true,
+    "n": 116
+   },
+   {
+    "ref": "U13",
+    "item": "IC-CAN",
+    "value": "MCP2562-E/SN",
+    "fp": "SOIC-8_3.9x4.9mm_P1.27mm",
+    "side": "F",
+    "x": 76,
+    "y": 63.0,
+    "rot": 0,
+    "machine": "多功能",
+    "body": [
+     3.9,
+     4.9
+    ],
+    "nozzle": 3.9,
+    "polar": true,
+    "n": 117
+   },
+   {
+    "ref": "L90",
+    "item": "IND-PWR",
+    "value": "15u",
+    "fp": "L_Bourns_SRN6045TA",
+    "side": "F",
+    "x": 28,
+    "y": 44.5,
+    "rot": 0,
+    "machine": "多功能",
+    "body": [
+     6.0,
+     6.0
+    ],
+    "nozzle": 6.0,
+    "polar": false,
+    "n": 118
+   },
+   {
+    "ref": "U10",
+    "item": "IC-MCU-MC",
+    "value": "STM32G431CBT6",
+    "fp": "LQFP-48_7x7mm_P0.5mm",
+    "side": "F",
+    "x": 50,
+    "y": 41.0,
+    "rot": 270,
+    "machine": "多功能",
+    "body": [
+     7.0,
+     7.0
+    ],
+    "nozzle": 7.0,
+    "polar": true,
+    "n": 119
+   },
+   {
+    "ref": "C90",
+    "item": "CAP-ELEC-8X10",
+    "value": "100u/50V",
+    "fp": "CP_Elec_8x10",
+    "side": "F",
+    "x": 25.4,
+    "y": 56.0,
+    "rot": 0,
+    "machine": "多功能",
+    "body": [
+     8.0,
+     8.0
+    ],
+    "nozzle": 8.0,
+    "polar": true,
+    "n": 120
+   }
+  ],
+  "later": [
+   "J191",
+   "J5",
+   "J90",
+   "J91",
+   "J92",
+   "J93"
+  ],
+  "missing": [],
+  "fiducials": [],
+  "unknown_body": []
+ },
+ "ict": {
+  "nets": {
+   "+24V": {
+    "how": "过孔（盖着阻焊）",
+    "name": "过孔",
+    "x": 15.799,
+    "y": 56.0
+   },
+   "+3V3": {
+    "how": "过孔（盖着阻焊）",
+    "name": "过孔",
+    "x": 39.273,
+    "y": 61.547
+   },
+   "+5V": {
+    "how": "通孔焊盘",
+    "name": "J5.4",
+    "x": 95.1,
+    "y": 66.75
+   },
+   "A_1": {
+    "how": "通孔焊盘",
+    "name": "J91.1",
+    "x": 94.3,
+    "y": 40.25
+   },
+   "A_2": {
+    "how": "通孔焊盘",
+    "name": "J191.1",
+    "x": 94.3,
+    "y": 21.75
+   },
+   "BOOT0": {
+    "how": "测试点",
+    "name": "TP10.1",
+    "x": 57.0,
+    "y": 42.5
+   },
+   "B_1": {
+    "how": "通孔焊盘",
+    "name": "J91.2",
+    "x": 94.3,
+    "y": 43.75
+   },
+   "B_2": {
+    "how": "通孔焊盘",
+    "name": "J191.2",
+    "x": 94.3,
+    "y": 25.25
+   },
+   "CANH": {
+    "how": "通孔焊盘",
+    "name": "J5.1",
+    "x": 95.1,
+    "y": 59.25
+   },
+   "CANL": {
+    "how": "通孔焊盘",
+    "name": "J5.2",
+    "x": 95.1,
+    "y": 61.75
+   },
+   "CAN_RXD": {
+    "how": "过孔（盖着阻焊）",
+    "name": "过孔",
+    "x": 51.078,
+    "y": 38.04
+   },
+   "CAN_TXD": {
+    "how": "过孔（盖着阻焊）",
+    "name": "过孔",
+    "x": 51.676,
+    "y": 38.56
+   },
+   "DE1": {
+    "how": "测试点",
+    "name": "TP11.1",
+    "x": 64.0,
+    "y": 41.5
+   },
+   "DE2": {
+    "how": "测试点",
+    "name": "TP12.1",
+    "x": 49.0,
+    "y": 31.5
+   },
+   "DG_1": {
+    "how": "测试点",
+    "name": "TP13.1",
+    "x": 64.0,
+    "y": 65.5
+   },
+   "DG_2": {
+    "how": "测试点",
+    "name": "TP14.1",
+    "x": 61.0,
+    "y": 66.0
+   },
+   "DG_3": {
+    "how": "测试点",
+    "name": "TP15.1",
+    "x": 55.0,
+    "y": 66.0
+   },
+   "DG_4": {
+    "how": "测试点",
+    "name": "TP16.1",
+    "x": 51.0,
+    "y": 66.0
+   },
+   "DG_5": {
+    "how": "测试点",
+    "name": "TP17.1",
+    "x": 47.0,
+    "y": 66.0
+   },
+   "DG_6": {
+    "how": "测试点",
+    "name": "TP18.1",
+    "x": 42.5,
+    "y": 66.0
+   },
+   "DG_7": {
+    "how": "测试点",
+    "name": "TP19.1",
+    "x": 38.5,
+    "y": 66.0
+   },
+   "DG_8": {
+    "how": "测试点",
+    "name": "TP20.1",
+    "x": 34.0,
+    "y": 66.0
+   },
+   "DI_1": {
+    "how": "测试点",
+    "name": "TP21.1",
+    "x": 49.5,
+    "y": 44.0
+   },
+   "DI_2": {
+    "how": "测试点",
+    "name": "TP22.1",
+    "x": 44.5,
+    "y": 49.5
+   },
+   "DI_3": {
+    "how": "测试点",
+    "name": "TP23.1",
+    "x": 55.5,
+    "y": 59.0
+   },
+   "DI_4": {
+    "how": "测试点",
+    "name": "TP24.1",
+    "x": 45.5,
+    "y": 52.0
+   },
+   "DI_5": {
+    "how": "测试点",
+    "name": "TP25.1",
+    "x": 43.5,
+    "y": 54.0
+   },
+   "DI_6": {
+    "how": "测试点",
+    "name": "TP26.1",
+    "x": 43.5,
+    "y": 63.5
+   },
+   "DI_7": {
+    "how": "测试点",
+    "name": "TP27.1",
+    "x": 39.5,
+    "y": 59.0
+   },
+   "DI_8": {
+    "how": "测试点",
+    "name": "TP28.1",
+    "x": 34.0,
+    "y": 61.5
+   },
+   "DO_1": {
+    "how": "测试点",
+    "name": "TP29.1",
+    "x": 34.0,
+    "y": 26.0
+   },
+   "DO_2": {
+    "how": "测试点",
+    "name": "TP30.1",
+    "x": 38.5,
+    "y": 27.0
+   },
+   "DO_3": {
+    "how": "测试点",
+    "name": "TP31.1",
+    "x": 42.5,
+    "y": 26.0
+   },
+   "DO_4": {
+    "how": "测试点",
+    "name": "TP32.1",
+    "x": 47.0,
+    "y": 26.0
+   },
+   "DO_5": {
+    "how": "测试点",
+    "name": "TP33.1",
+    "x": 51.0,
+    "y": 26.0
+   },
+   "DO_6": {
+    "how": "测试点",
+    "name": "TP34.1",
+    "x": 51.5,
+    "y": 30.0
+   },
+   "DO_7": {
+    "how": "测试点",
+    "name": "TP35.1",
+    "x": 59.5,
+    "y": 26.0
+   },
+   "DO_8": {
+    "how": "测试点",
+    "name": "TP36.1",
+    "x": 62.0,
+    "y": 27.5
+   },
+   "EN": {
+    "how": "测试点",
+    "name": "TP37.1",
+    "x": 12.5,
+    "y": 43.0
+   },
+   "FB": null,
+   "GND": {
+    "how": "通孔焊盘",
+    "name": "H1.1",
+    "x": 4.5,
+    "y": 75.5
+   },
+   "GO_1": {
+    "how": "测试点",
+    "name": "TP38.1",
+    "x": 36.0,
+    "y": 24.0
+   },
+   "GO_2": {
+    "how": "测试点",
+    "name": "TP39.1",
+    "x": 39.0,
+    "y": 24.0
+   },
+   "GO_3": {
+    "how": "测试点",
+    "name": "TP40.1",
+    "x": 44.5,
+    "y": 24.0
+   },
+   "GO_4": {
+    "how": "测试点",
+    "name": "TP41.1",
+    "x": 49.0,
+    "y": 24.0
+   },
+   "GO_5": {
+    "how": "测试点",
+    "name": "TP42.1",
+    "x": 53.0,
+    "y": 24.0
+   },
+   "GO_6": {
+    "how": "测试点",
+    "name": "TP43.1",
+    "x": 55.5,
+    "y": 24.5
+   },
+   "GO_7": {
+    "how": "测试点",
+    "name": "TP44.1",
+    "x": 61.5,
+    "y": 24.0
+   },
+   "GO_8": {
+    "how": "测试点",
+    "name": "TP45.1",
+    "x": 64.0,
+    "y": 24.5
+   },
+   "IN_1": {
+    "how": "通孔焊盘",
+    "name": "J92.1",
+    "x": 65.75,
+    "y": 74.4
+   },
+   "IN_2": {
+    "how": "通孔焊盘",
+    "name": "J92.2",
+    "x": 62.25,
+    "y": 74.4
+   },
+   "IN_3": {
+    "how": "通孔焊盘",
+    "name": "J92.3",
+    "x": 58.75,
+    "y": 74.4
+   },
+   "IN_4": {
+    "how": "通孔焊盘",
+    "name": "J92.4",
+    "x": 55.25,
+    "y": 74.4
+   },
+   "IN_5": {
+    "how": "通孔焊盘",
+    "name": "J92.5",
+    "x": 51.75,
+    "y": 74.4
+   },
+   "IN_6": {
+    "how": "通孔焊盘",
+    "name": "J92.6",
+    "x": 48.25,
+    "y": 74.4
+   },
+   "IN_7": {
+    "how": "通孔焊盘",
+    "name": "J92.7",
+    "x": 44.75,
+    "y": 74.4
+   },
+   "IN_8": {
+    "how": "通孔焊盘",
+    "name": "J92.8",
+    "x": 41.25,
+    "y": 74.4
+   },
+   "NRST": {
+    "how": "测试点",
+    "name": "TP46.1",
+    "x": 56.5,
+    "y": 53.0
+   },
+   "OSC_IN": {
+    "how": "过孔（盖着阻焊）",
+    "name": "过孔",
+    "x": 49.238,
+    "y": 48.681
+   },
+   "OSC_OUT": null,
+   "OUT_1": {
+    "how": "通孔焊盘",
+    "name": "J93.2",
+    "x": 37.75,
+    "y": 5.6
+   },
+   "OUT_2": {
+    "how": "通孔焊盘",
+    "name": "J93.3",
+    "x": 41.25,
+    "y": 5.6
+   },
+   "OUT_3": {
+    "how": "通孔焊盘",
+    "name": "J93.4",
+    "x": 44.75,
+    "y": 5.6
+   },
+   "OUT_4": {
+    "how": "通孔焊盘",
+    "name": "J93.5",
+    "x": 48.25,
+    "y": 5.6
+   },
+   "OUT_5": {
+    "how": "通孔焊盘",
+    "name": "J93.6",
+    "x": 51.75,
+    "y": 5.6
+   },
+   "OUT_6": {
+    "how": "通孔焊盘",
+    "name": "J93.7",
+    "x": 55.25,
+    "y": 5.6
+   },
+   "OUT_7": {
+    "how": "通孔焊盘",
+    "name": "J93.8",
+    "x": 58.75,
+    "y": 5.6
+   },
+   "OUT_8": {
+    "how": "通孔焊盘",
+    "name": "J93.9",
+    "x": 62.25,
+    "y": 5.6
+   },
+   "RX1": {
+    "how": "测试点",
+    "name": "TP47.1",
+    "x": 56.0,
+    "y": 33.0
+   },
+   "RX2": {
+    "how": "测试点",
+    "name": "TP48.1",
+    "x": 47.0,
+    "y": 37.0
+   },
+   "SW": null,
+   "SWCLK": {
+    "how": "过孔（盖着阻焊）",
+    "name": "过孔",
+    "x": 59.52,
+    "y": 38.75
+   },
+   "SWDIO": {
+    "how": "过孔（盖着阻焊）",
+    "name": "过孔",
+    "x": 62.962,
+    "y": 37.331
+   },
+   "SW_CB": null,
+   "TX1": {
+    "how": "测试点",
+    "name": "TP49.1",
+    "x": 73.0,
+    "y": 43.5
+   },
+   "TX2": {
+    "how": "测试点",
+    "name": "TP50.1",
+    "x": 64.5,
+    "y": 28.5
+   },
+   "VIN_F": {
+    "how": "测试点",
+    "name": "TP51.1",
+    "x": 11.5,
+    "y": 69.0
+   },
+   "VIN_RAW": {
+    "how": "通孔焊盘",
+    "name": "J90.1",
+    "x": 5.7,
+    "y": 67.0
+   },
+   "VLOAD": {
+    "how": "通孔焊盘",
+    "name": "J93.1",
+    "x": 34.25,
+    "y": 5.6
+   }
+  },
+  "covered": 0.861,
+  "need_window": [
+   "+24V",
+   "+3V3",
+   "CAN_RXD",
+   "CAN_TXD",
+   "OSC_IN",
+   "SWCLK",
+   "SWDIO"
+  ],
+  "no_access": [
+   "FB",
+   "OSC_OUT",
+   "SW",
+   "SW_CB"
+  ],
+  "tests": [
+   {
+    "kind": "电阻",
+    "refs": [
+     "R30"
+    ],
+    "a": "BOOT0",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.0,
+    "hi": 10302.0,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R35"
+    ],
+    "a": "CANH",
+    "b": "CANL",
+    "nominal": 120.0,
+    "lo": 116.42399999999999,
+    "hi": 123.62400000000002,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R93"
+    ],
+    "a": "DE1",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.0,
+    "hi": 10302.0,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R94"
+    ],
+    "a": "A_1",
+    "b": "B_1",
+    "nominal": 111.99999999999999,
+    "lo": 108.66239999999998,
+    "hi": 115.38239999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R96"
+    ],
+    "a": "B_1",
+    "b": "GND",
+    "nominal": 305.49999999999994,
+    "lo": 296.3961,
+    "hi": 314.72609999999963,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R193"
+    ],
+    "a": "DE2",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.0,
+    "hi": 10302.0,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R194"
+    ],
+    "a": "A_2",
+    "b": "B_2",
+    "nominal": 111.99999999999994,
+    "lo": 108.66239999999995,
+    "hi": 115.38239999999992,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R196"
+    ],
+    "a": "B_2",
+    "b": "GND",
+    "nominal": 305.4999999999997,
+    "lo": 296.3961000000005,
+    "hi": 314.72609999999946,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R100"
+    ],
+    "a": "DG_1",
+    "b": "IN_1",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R101"
+    ],
+    "a": "DG_1",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R103"
+    ],
+    "a": "DG_2",
+    "b": "IN_2",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R104"
+    ],
+    "a": "DG_2",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R106"
+    ],
+    "a": "DG_3",
+    "b": "IN_3",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R107"
+    ],
+    "a": "DG_3",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R109"
+    ],
+    "a": "DG_4",
+    "b": "IN_4",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R110"
+    ],
+    "a": "DG_4",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R112"
+    ],
+    "a": "DG_5",
+    "b": "IN_5",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R113"
+    ],
+    "a": "DG_5",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R115"
+    ],
+    "a": "DG_6",
+    "b": "IN_6",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R116"
+    ],
+    "a": "DG_6",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R118"
+    ],
+    "a": "DG_7",
+    "b": "IN_7",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R119"
+    ],
+    "a": "DG_7",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R121"
+    ],
+    "a": "DG_8",
+    "b": "IN_8",
+    "nominal": 47000.00000000268,
+    "lo": 45599.39999998205,
+    "hi": 48419.399999978516,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R122"
+    ],
+    "a": "DG_8",
+    "b": "GND",
+    "nominal": 10000.0,
+    "lo": 9702.000000000002,
+    "hi": 10301.999999999998,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R130"
+    ],
+    "a": "DO_1",
+    "b": "GO_1",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R131"
+    ],
+    "a": "GND",
+    "b": "GO_1",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R132"
+    ],
+    "a": "DO_2",
+    "b": "GO_2",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R133"
+    ],
+    "a": "GND",
+    "b": "GO_2",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R134"
+    ],
+    "a": "DO_3",
+    "b": "GO_3",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R135"
+    ],
+    "a": "GND",
+    "b": "GO_3",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R136"
+    ],
+    "a": "DO_4",
+    "b": "GO_4",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R137"
+    ],
+    "a": "GND",
+    "b": "GO_4",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R138"
+    ],
+    "a": "DO_5",
+    "b": "GO_5",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R139"
+    ],
+    "a": "GND",
+    "b": "GO_5",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R140"
+    ],
+    "a": "DO_6",
+    "b": "GO_6",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R141"
+    ],
+    "a": "GND",
+    "b": "GO_6",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R142"
+    ],
+    "a": "DO_7",
+    "b": "GO_7",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R143"
+    ],
+    "a": "GND",
+    "b": "GO_7",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R144"
+    ],
+    "a": "DO_8",
+    "b": "GO_8",
+    "nominal": 100.0,
+    "lo": 97.01999999999998,
+    "hi": 103.02,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电阻",
+    "refs": [
+     "R145"
+    ],
+    "a": "GND",
+    "b": "GO_8",
+    "nominal": 100000.00000001678,
+    "lo": 97019.99999992843,
+    "hi": 103019.99999991305,
+    "unit": "Ω",
+    "note": "两头挂着芯片，要拿好板学一遍"
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C94",
+     "C95",
+     "C55"
+    ],
+    "a": "+5V",
+    "b": "GND",
+    "nominal": 3.21e-05,
+    "lo": 2.5166399999999997e-05,
+    "hi": 3.92904e-05,
+    "unit": "F",
+    "note": "3 只并在一起，少一只小的量不出来"
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C46"
+    ],
+    "a": "NRST",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C100"
+    ],
+    "a": "DG_1",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C101"
+    ],
+    "a": "DG_2",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C102"
+    ],
+    "a": "DG_3",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C103"
+    ],
+    "a": "DG_4",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C104"
+    ],
+    "a": "DG_5",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C105"
+    ],
+    "a": "DG_6",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C106"
+    ],
+    "a": "DG_7",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "电容",
+    "refs": [
+     "C107"
+    ],
+    "a": "DG_8",
+    "b": "GND",
+    "nominal": 1.0000000000000001e-07,
+    "lo": 7.840000000000001e-08,
+    "hi": 1.224e-07,
+    "unit": "F",
+    "note": ""
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D100"
+    ],
+    "a": "OUT_1",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D101"
+    ],
+    "a": "OUT_2",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D102"
+    ],
+    "a": "OUT_3",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D103"
+    ],
+    "a": "OUT_4",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D104"
+    ],
+    "a": "OUT_5",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D105"
+    ],
+    "a": "OUT_6",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D106"
+    ],
+    "a": "OUT_7",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   },
+   {
+    "kind": "二极管",
+    "refs": [
+     "D107"
+    ],
+    "a": "OUT_8",
+    "b": "VLOAD",
+    "nominal": null,
+    "lo": 0.15,
+    "hi": 1.0,
+    "unit": "V",
+    "note": "甲接正；反过来不许通"
+   }
+  ],
+  "untested": [
+   {
+    "refs": [
+     "R90"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+24V"
+    ]
+   },
+   {
+    "refs": [
+     "R91"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "FB"
+    ]
+   },
+   {
+    "refs": [
+     "R92"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "FB"
+    ]
+   },
+   {
+    "refs": [
+     "R95"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R195"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R102"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R105"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R108"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R111"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R114"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R117"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R120"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "R123"
+    ],
+    "kind": "电阻",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "C90",
+     "C91",
+     "C92"
+    ],
+    "kind": "电容",
+    "nets": [
+     "+24V"
+    ]
+   },
+   {
+    "refs": [
+     "C93"
+    ],
+    "kind": "电容",
+    "nets": [
+     "SW_CB",
+     "SW"
+    ]
+   },
+   {
+    "refs": [
+     "C96",
+     "C40",
+     "C41",
+     "C42",
+     "C43",
+     "C44",
+     "C45",
+     "C56",
+     "C97",
+     "C197"
+    ],
+    "kind": "电容",
+    "nets": [
+     "+3V3"
+    ]
+   },
+   {
+    "refs": [
+     "C47"
+    ],
+    "kind": "电容",
+    "nets": [
+     "OSC_IN"
+    ]
+   },
+   {
+    "refs": [
+     "C48"
+    ],
+    "kind": "电容",
+    "nets": [
+     "OSC_OUT"
+    ]
+   },
+   {
+    "refs": [
+     "D90"
+    ],
+    "kind": "二极管",
+    "nets": [
+     "+24V"
+    ]
+   },
+   {
+    "refs": [
+     "D91"
+    ],
+    "kind": "二极管",
+    "nets": [
+     "+24V"
+    ]
+   },
+   {
+    "refs": [
+     "D92"
+    ],
+    "kind": "二极管",
+    "nets": [
+     "SW"
+    ]
+   }
+  ],
+  "close": [],
+  "short": {
+   "ohm": 10,
+   "nets": 68,
+   "skip": []
+  }
+ },
+ "fct": {
+  "steps": [
+   {
+    "id": "dc_input",
+    "name": "24 V 直流输入",
+    "what": "限流上电",
+    "how": "电源调到 24 V、限流 1 A，慢慢升；一上电就到限流，立刻关掉查短路",
+    "at": "输入端子",
+    "nominal": null,
+    "lo": null,
+    "hi": 1.0,
+    "unit": "A",
+    "source": "保险丝额定电流",
+    "n": 1
+   },
+   {
+    "id": "dc_input",
+    "name": "24 V 直流输入",
+    "what": "板子自己的用电",
+    "how": "不接负载，输出全关",
+    "at": "输入端子",
+    "nominal": 0.3,
+    "lo": null,
+    "hi": 0.3,
+    "unit": "A",
+    "source": "规格 i_in_a",
+    "n": 2
+   },
+   {
+    "id": "dc_input",
+    "name": "24 V 直流输入",
+    "what": "防反接后的电压",
+    "how": "同上",
+    "at": "+24V",
+    "nominal": 23.5,
+    "lo": 23.0,
+    "hi": 24.0,
+    "unit": "V",
+    "source": "V_in − V_F，压降按设计取值的 0–2 倍放行",
+    "n": 3
+   },
+   {
+    "id": "dc_input",
+    "name": "24 V 直流输入",
+    "what": "反接不通电",
+    "how": "电源正负对调，限流 0.1 A",
+    "at": "输入端子",
+    "nominal": 0.0,
+    "lo": null,
+    "hi": null,
+    "unit": "A",
+    "source": "未知，要人定",
+    "n": 4
+   },
+   {
+    "id": "buck_5v",
+    "name": "单级降压",
+    "what": "降压输出",
+    "how": "空载",
+    "at": "+5V",
+    "nominal": 4.96485,
+    "lo": 4.78405096039604,
+    "hi": 5.1506893636363635,
+    "unit": "V",
+    "source": "V_ref·(1 + R_上/R_下)，基准和电阻取示例公差",
+    "n": 5
+   },
+   {
+    "id": "ldo_3v3",
+    "name": "线性稳压",
+    "what": "稳压输出",
+    "how": "空载",
+    "at": "+3V3",
+    "nominal": 3.3,
+    "lo": 3.135,
+    "hi": 3.465,
+    "unit": "V",
+    "source": "示例公差 ±5 %（规格书的精度没录）",
+    "n": 6
+   },
+   {
+    "id": "mcu_core",
+    "name": "MCU 最小系统与烧录口",
+    "what": "烧测试固件",
+    "how": "从烧录口连上，读芯片编号，写入、校验",
+    "at": "SWDIO、SWCLK",
+    "nominal": null,
+    "lo": null,
+    "hi": null,
+    "unit": "",
+    "source": "型号 STM32G431CBT6，读不到就停",
+    "n": 7
+   },
+   {
+    "id": "mcu_core",
+    "name": "MCU 最小系统与烧录口",
+    "what": "晶振频率",
+    "how": "固件把时钟分频后送到一个空脚",
+    "at": "主控空脚",
+    "nominal": 8000000.0,
+    "lo": null,
+    "hi": null,
+    "unit": "Hz",
+    "source": "未知，要人定",
+    "n": 8
+   },
+   {
+    "id": "can",
+    "name": "CAN 总线",
+    "what": "CAN 收发",
+    "how": "测试台接在总线上，互发 1000 帧",
+    "at": "CANH、CANL",
+    "nominal": 0.0,
+    "lo": null,
+    "hi": 0.0,
+    "unit": "帧错",
+    "source": "一帧都不许错",
+    "n": 9
+   },
+   {
+    "id": "rs485_1",
+    "name": "双向 RS-485",
+    "what": "总线空闲电压",
+    "how": "测试台那头也接 120 Ω，没人发",
+    "at": "A_1 对 B_1",
+    "nominal": 0.2357142857142857,
+    "lo": 0.23137393767705383,
+    "hi": 0.24012968299711812,
+    "unit": "V",
+    "source": "偏置分压公式；下限不低于设计要求 0.2 V",
+    "n": 10
+   },
+   {
+    "id": "rs485_1",
+    "name": "双向 RS-485",
+    "what": "RS-485 收发",
+    "how": "测试台对发 1000 字节",
+    "at": "A_1、B_1",
+    "nominal": 0.0,
+    "lo": null,
+    "hi": 0.0,
+    "unit": "字节错",
+    "source": "一个都不许错",
+    "n": 11
+   },
+   {
+    "id": "rs485_2",
+    "name": "双向 RS-485",
+    "what": "总线空闲电压",
+    "how": "测试台那头也接 120 Ω，没人发",
+    "at": "A_2 对 B_2",
+    "nominal": 0.2357142857142857,
+    "lo": 0.23137393767705383,
+    "hi": 0.24012968299711812,
+    "unit": "V",
+    "source": "偏置分压公式；下限不低于设计要求 0.2 V",
+    "n": 12
+   },
+   {
+    "id": "rs485_2",
+    "name": "双向 RS-485",
+    "what": "RS-485 收发",
+    "how": "测试台对发 1000 字节",
+    "at": "A_2、B_2",
+    "nominal": 0.0,
+    "lo": null,
+    "hi": 0.0,
+    "unit": "字节错",
+    "source": "一个都不许错",
+    "n": 13
+   },
+   {
+    "id": "dio_in24",
+    "name": "24 V 数字输入",
+    "what": "该认“有”",
+    "how": "每路加 15 V，等 3 ms",
+    "at": "IN_1–IN_8",
+    "nominal": 8,
+    "lo": 8,
+    "hi": 8,
+    "unit": "路",
+    "source": "参数 v_on_min、t_on_max_s",
+    "n": 14
+   },
+   {
+    "id": "dio_in24",
+    "name": "24 V 数字输入",
+    "what": "该认“无”",
+    "how": "每路加 5 V",
+    "at": "IN_1–IN_8",
+    "nominal": 0,
+    "lo": null,
+    "hi": 0,
+    "unit": "路",
+    "source": "参数 v_off_max",
+    "n": 15
+   },
+   {
+    "id": "dio_in24",
+    "name": "24 V 数字输入",
+    "what": "串路",
+    "how": "一次只给一路 24 V",
+    "at": "IN_1–IN_8",
+    "nominal": 1,
+    "lo": 1,
+    "hi": 1,
+    "unit": "路",
+    "source": "只许那一路亮",
+    "n": 16
+   },
+   {
+    "id": "dio_out_low",
+    "name": "低边数字输出",
+    "what": "导通压降",
+    "how": "每路带 0.5 A 电阻负载，一路一路开",
+    "at": "OUT_1–OUT_8",
+    "nominal": null,
+    "lo": null,
+    "hi": null,
+    "unit": "V",
+    "source": "未知，要人定",
+    "n": 17
+   },
+   {
+    "id": "dio_out_low",
+    "name": "低边数字输出",
+    "what": "上电不误动",
+    "how": "主控没烧程序，加负载电源",
+    "at": "OUT_1–OUT_8",
+    "nominal": 0,
+    "lo": null,
+    "hi": 0,
+    "unit": "路",
+    "source": "栅极有下拉，一路都不许开",
+    "n": 18
+   },
+   {
+    "id": "dio_out_low",
+    "name": "低边数字输出",
+    "what": "全开",
+    "how": "全部输出同时开 1 分钟，共 4 A",
+    "at": "OUT_1–OUT_8",
+    "nominal": 8,
+    "lo": 8,
+    "hi": 8,
+    "unit": "路",
+    "source": "参数 channels、i_out_a",
+    "n": 19
+   }
+  ],
+  "no_method": [],
+  "open": [
+   4,
+   8,
+   17
+  ],
+  "mains": false
+ }
+}

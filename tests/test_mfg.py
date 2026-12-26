@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""E6 第 3 步：贴片程序、在线测试、功能测试。"""
+
+import csv
+import io
+import json
+import os
+
+import pytest
+
+from wqeda import mfg, model_io, parts  # noqa: F401
+from wqeda.mfg import __main__ as M
+from wqeda.mfg import common, fct, ict, place
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BOARDS = {"mc-comm": "design.yaml", "drv-joint": "design.yaml", "drv-joint-b": "variant.yaml", "ctrl-ls": "design.yaml"}
+
+
+@pytest.fixture(scope="module")
+def made():
+    out = {}
+    for n, f in BOARDS.items():
+        d = os.path.join(ROOT, "designs", n)
+        out[n] = M.build(os.path.join(d, f), model_io.load(os.path.join(d, "report", "board-model.json.gz")))
+    return out
+
+
+# ------------------------------------------------------------------ 贴片
+
+
+@pytest.mark.parametrize("name", BOARDS)
+def test_coordinates_match_the_board(made, name):
+    """程序里的坐标和板子上焊盘的位置对得上：每个件的焊盘中心离它不超过外形的一半多一点"""
+    d = os.path.join(ROOT, "designs", name)
+    b = model_io.load(os.path.join(d, "report", "board-model.json.gz"))
+    x0, y0 = b.outline_geom.bounds[:2]
+    pads = {}
+    for f in b.features:
+        if f.kind == "pad" and f.ref:
+            pads.setdefault(f.ref, []).append(f.geom.centroid)
+    for r in made[name]["place"]["rows"]:
+        ps = pads[r["ref"]]
+        cx, cy = sum(p.x for p in ps) / len(ps) - x0, sum(p.y for p in ps) / len(ps) - y0
+        assert abs(cx - r["x"]) < 2.5 and abs(cy - r["y"]) < 2.5, r["ref"]
+
+
+@pytest.mark.parametrize("name", BOARDS)
+def test_every_part_goes_somewhere(made, name):
+    m = made[name]["place"]
+    doc, x = M.load(os.path.join(ROOT, "designs", name, BOARDS[name]))
+    refs = [r["ref"] for r in m["rows"]] + m["later"]
+    assert len(refs) == len(set(refs)) and set(refs) == {p["ref"] for p in x["parts"] if common.placed(p)}
+    assert m["missing"] == [] and [r["n"] for r in m["rows"]] == list(range(1, len(m["rows"]) + 1))
+
+
+def test_body_size_comes_from_the_name_or_is_unknown():
+    assert place.body("R_0402_1005Metric") == (1.0, 0.5)
+    assert place.body("SOIC-8_3.9x4.9mm_P1.27mm") == (3.9, 4.9)
+    assert place.body("CP_Elec_16x17.5") == (16.0, 16.0)
+    assert place.body("SOT-23") == (2.9, 1.3)
+    assert place.body("PowerIntegrations_eSOP-12B") is None
+
+
+def test_small_parts_first_big_chips_last(made):
+    rows = made["mc-comm"]["place"]["rows"]
+    assert rows[0]["body"] == (1.0, 0.5) and rows[-1]["fp"].startswith(("LQFP", "CP_Elec"))
+
+
+def test_boards_without_fiducials_say_so(made):
+    assert made["mc-comm"]["place"]["fiducials"] == []
+    assert "光学定位点：**没有**" in M.page(made["mc-comm"])
+
+
+# ------------------------------------------------------------------ 在线测试
+
+
+def r(ref, v, a, b):
+    return {"ref": ref, "lib": "Device:R", "value": v, "pins": {"1": a, "2": b}}
+
+
+def test_equivalent_resistance_by_hand():
+    m = ict.Mesh([r("R1", "1k", "A", "B"), r("R2", "1k", "B", "C"), r("R3", "2k", "A", "C"),
+                  {"ref": "L1", "lib": "Device:L", "value": "10u", "pins": {"1": "C", "2": "D"}}])  # fmt: skip
+    assert m.between("A", "C") == pytest.approx(1000)  # 2k ∥ (1k + 1k)
+    assert m.between("A", "D") == pytest.approx(1000)  # 电感当短路
+    assert m.between("A", "B") == pytest.approx(750)  # 1k ∥ (1k + 2k)
+    assert m.between("C", "D") == 0 and m.between("A", "X") is None
+    assert m.between("A", "C", 1) == pytest.approx(1010) and m.between("A", "C", -1) == pytest.approx(990)
+
+
+def test_tolerance_written_on_the_part_wins():
+    assert common.tol("2m 1%", "R") == (0.01, "标注")
+    assert common.tol("10k 0.1%", "R")[0] == pytest.approx(0.001)
+    assert common.tol("100n", "C_ceramic") == (0.2, "示例公差")
+
+
+def test_vias_under_solder_mask_do_not_count(made):
+    m = made["mc-comm"]["ict"]
+    assert m["covered"] == 0.861 and "+3V3" in m["need_window"] and "FB" in m["no_access"]
+    names = {n for t in m["tests"] for n in (t["a"], t["b"])}
+    assert not names & set(m["need_window"] + m["no_access"])  # 扎不到的不许出现在测试里
+
+
+@pytest.mark.parametrize("name", BOARDS)
+def test_limits_enclose_the_nominal_and_nothing_is_dropped(made, name):
+    m = made[name]["ict"]
+    for t in m["tests"]:
+        assert t["lo"] < t["hi"] and (t["nominal"] is None or t["lo"] < t["nominal"] < t["hi"]), t
+    _, x = M.load(os.path.join(ROOT, "designs", name, BOARDS[name]))
+    want = {p["ref"] for p in x["parts"] if p["lib"] in ("Device:R", "Device:C") and len(p["pins"]) == 2}
+    have = {q for t in m["tests"] + m["untested"] for q in t["refs"]}
+    assert want <= have
+
+
+# ------------------------------------------------------------------ 功能测试
+
+
+def test_every_limit_says_where_it_comes_from(made):
+    for m in made.values():
+        for s in m["fct"]["steps"]:
+            assert s["source"]
+            if s["lo"] is None and s["hi"] is None and s["n"] not in m["fct"]["open"]:
+                assert "读不到就停" in s["source"]
+
+
+def test_mc_comm_limits_by_hand(made):
+    by = {(s["id"], s["what"]): s for s in made["mc-comm"]["fct"]["steps"]}
+    v = by["rs485_1", "总线空闲电压"]
+    assert v["nominal"] == pytest.approx(3.3 * 60 / 840) and v["lo"] == pytest.approx(3.3 * 59.4 / (787.8 + 59.4))
+    assert by["dc_input", "板子自己的用电"]["hi"] == 0.3
+    v5 = by["buck_5v", "降压输出"]
+    assert v5["lo"] < 5 < v5["hi"]
+    assert by["dio_out_low", "导通压降"]["hi"] is None  # 规格书的导通电阻没录，不编
+
+
+def test_current_reading_by_hand(made):
+    s = next(s for s in made["drv-joint"]["fct"]["steps"] if s["what"] == "电流读数")
+    assert s["nominal"] == pytest.approx(1.65 + 20 * 0.002 * 8.5)
+
+
+def test_mains_board_is_not_pretended_to_be_covered(made):
+    m = made["ctrl-ls"]["fct"]
+    assert m["mains"] and {"pfc_boost", "ipm_inverter"} <= {u["id"] for u in m["no_method"]}
+    assert "没有资质的人不要碰带电的板子" in M.page(made["ctrl-ls"])
+
+
+def test_blocks_are_either_tested_or_listed(made):
+    from wqeda.blocks import docs
+
+    assert set(fct.METHODS) <= set(docs.load())
+
+
+# ------------------------------------------------------------------ 仓库里存的
+
+
+@pytest.mark.parametrize("name", BOARDS)
+def test_kept_files_are_current(made, name, tmp_path):
+    kept = os.path.join(ROOT, "designs", name, "mfg")
+    for f in M.write(tmp_path, made[name]):
+        with open(tmp_path / f, "rb") as a, open(os.path.join(kept, f), "rb") as b:
+            assert a.read() == b.read(), "{} 过期：重新跑 designs/tools/reports.sh".format(f)
+    with open(os.path.join(kept, "mfg.json"), encoding="utf-8") as f:
+        assert json.load(f)["format"] == "wqeda.mfg/1.0"
+    with open(os.path.join(kept, "贴片程序.csv"), encoding="utf-8-sig") as f:
+        assert len(list(csv.reader(io.StringIO(f.read())))) == len(made[name]["place"]["rows"]) + 1
