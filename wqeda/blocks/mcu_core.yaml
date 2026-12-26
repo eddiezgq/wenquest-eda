@@ -22,7 +22,7 @@ envelope:
   near:
   - 每只去耦电容紧靠它的电源脚
   - 晶振和负载电容紧靠晶振脚
-provides: {calculator: true, generator: mcu_core, sim: null, layout_rules: [near]}
+provides: {calculator: true, generator: mcu_core, sim: mcu_core, layout_rules: [near]}
 wiring:
 - {kind: between, name: 复位脚滤波电容, parts: C, nets: [NRST, GND]}
 - {kind: between, name: 启动脚下拉, parts: R, nets: [BOOT0, GND]}

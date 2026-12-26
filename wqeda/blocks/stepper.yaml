@@ -24,7 +24,7 @@ spec: [v24]
 envelope:
   near:
   - 采样电阻、VS 去耦紧靠芯片
-provides: {calculator: true, generator: stepper, sim: null, layout_rules: []}
+provides: {calculator: true, generator: stepper, sim: stepper, layout_rules: []}
 wiring:
 - {kind: between, name: A 相采样电阻, parts: R, nets: [STP_BRA, GND]}
 - {kind: between, name: B 相采样电阻, parts: R, nets: [STP_BRB, GND]}

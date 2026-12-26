@@ -108,16 +108,21 @@ def ex_gate(p):
     rg = _p(p.get("rg_ohm"), 10.0)
     vdrv = _p(p.get("vdrv"), 12.0)
     il = _p(p.get("i_load"), i_rated())
-    vbus = BOARD["vbus"]
+    vbus = p.get("vbus") or BOARD["vbus"]
+    # 网页例题：1 μs 开通、开 3 μs。设计检查要准：步子细，时间照栅极电阻缩短，免得跑太久
+    t0, ton = (0.05e-6, 60e-9 * (rg + 1)) if p.get("vbus") else (1e-6, 3e-6)
     head = "* (2) gate drive of the low-side MOSFET, DRV-JOINT\n{}\n".format(NMOS)
     body = ("Vbus bus 0 {vbus:g}\nIl bus d {il:g}\nDfw d bus dfw\n.model dfw d(is=1e-9 rs=5m cjo=200p tt=10n)\n"
-            "Vdrv dr 0 PULSE(0 {vd:g} 1u 5n 5n 3u 10u)\nRg dr g {rg:g}\nM1 d g 0 wqfet\n").format(vbus=vbus, il=il, vd=vdrv, rg=rg)
-    tran = head + body + (".tran 1n 6u 0 2n\n"
-                          ".meas tran t_on TRIG v(d) VAL={a:g} FALL=1 TARG v(d) VAL={b:g} FALL=1\n"
-                          ".meas tran t_off TRIG v(d) VAL={b:g} RISE=1 TARG v(d) VAL={a:g} RISE=1\n"
-                          ".meas tran td_off TRIG v(dr) VAL={h:g} FALL=1 TARG v(d) VAL={b:g} RISE=1\n"
-                          ".meas tran vplat FIND v(g) WHEN v(d)={m:g} FALL=1\n.end\n").format(
-        a=0.9 * vbus, b=0.1 * vbus, h=vdrv / 2, m=vbus / 2)
+            "Vdrv dr 0 PULSE(0 {vd:g} {t0:g} 5n 5n {ton:g} {per:g})\nRg dr g {rg:g}\nM1 d g 0 wqfet\n").format(vbus=vbus, il=il, vd=vdrv, rg=rg, t0=t0, ton=ton, per=ton * 10 / 3)
+    tran = head + body + (".tran {pr:g} {end:g} 0 {step:g}\n"
+                          ".meas tran t_on TRIG v(d) VAL={a:g} TD={d1:g} FALL=1 TARG v(d) VAL={b:g} TD={d1:g} FALL=1\n"
+                          ".meas tran t_off TRIG v(d) VAL={b:g} TD={d2:g} RISE=1 TARG v(d) VAL={a:g} TD={d2:g} RISE=1\n"
+                          ".meas tran td_off TRIG v(dr) VAL={h:g} FALL=1 TARG v(d) VAL={b:g} TD={d2:g} RISE=1\n"
+                          ".meas tran vplat FIND v(g) WHEN v(d)={m:g} TD={d1:g} FALL=1\n.end\n").format(
+        a=0.9 * vbus, b=0.1 * vbus, h=vdrv / 2, m=vbus / 2,
+        d1=0.95 * t0, d2=t0 + 0.98 * ton, end=t0 + 5 / 3 * ton if t0 == 1e-6 else t0 + 1.6 * ton,
+        pr=1e-9 if t0 == 1e-6 else ton / 3000, step=2e-9 if t0 == 1e-6 else p.get("step", 5e-10))
+    # TD：只从开通、关断那一刻以后找。有的电压、电流组合下，求解器一开头会抖一下，不挡就抓错沿
     # 公式（栅电荷法，和器件手册的 Qg 曲线同一个道理）：
     #   平台电压（芯片内部）由平方律 I = kp/2·(Vgs − Vth)² 求；页面量的是外部栅极 g，要加上内部栅电阻 1 Ω 上的压降。
     #   漏压摆动期间栅电流几乎全部给 Cgd 充放电：t ≈ Q_gd·(Rg + rg_内)/(Vdrv − Vplat)（开通）、Q_gd·(Rg + rg_内)/Vplat（关断）。
@@ -149,7 +154,7 @@ def ex_bus(p):
     il = _p(p.get("i_load"), i_rated())
     d = 0.5
     f = BOARD["f_pwm"]
-    vbus = BOARD["vbus"]
+    vbus = p.get("vbus") or BOARD["vbus"]
     head = "* (3) DC-link capacitor and input LC, DRV-JOINT\n"
     body = ("Vs src 0 DC {v:g} AC 1\nRc src a {r:g}\nLc a bus {l:g}\nCb bus e {c:g}\nResr e 0 {esr:g}\n").format(
         v=vbus, r=rdamp, l=lc, c=c, esr=esr)
@@ -378,6 +383,10 @@ def build(key, params=None):
         v = (params or {}).get(k)
         if v not in (None, ""):
             p[k] = min(max(float(v), lo), hi)
+    if key in ("gate", "bus") and (params or {}).get("vbus"):  # 设计检查用：跟着设计的母线电压；网页例题不列这一项
+        p["vbus"] = float(params["vbus"])
+        if params.get("step"):
+            p["step"] = float(params["step"])
     out = ex["fn"](p)
     out["netlists"] = {k: _save_all(v) for k, v in out["netlists"].items()}
     out.update(key=key, no=ex["no"], title=ex["title"], params=p,
@@ -568,12 +577,12 @@ def compare(key, params, meas):
     return rows
 
 
-def simulate(key, params=None):
+def simulate(key, params=None, timeout=20):
     """服务器把一道例题的每张网表跑一遍 → {meas（全部合在一起）, by_analysis, compare}"""
     b = build(key, params)
     allm, by = {}, {}
     for an, net in b["netlists"].items():
-        r = run(net)
+        r = run(net, timeout=timeout)
         by[an] = r
         allm.update(r["meas"])
     return {"meas": allm, "by_analysis": by, "compare": compare(key, b["params"], allm), "derived": b["derived"]}

@@ -166,8 +166,9 @@ def test_spice_matches_formulas():
     b = calcbook.build(DESIGN, sim=True)
     sims = {u["type"]: u["sim"] for u in b["units"] if u.get("sim")}
     assert set(sims) == {"pfc_boost", "solenoid_drive"} | {
-        "ac_input", "bridge", "flyback_aux", "low_side_sense", "sensor_inputs"
-    }  # 后五题是 E3 加的
+        "ac_input", "bridge", "flyback_aux", "low_side_sense", "sensor_inputs",
+        "mcu_core", "stepper", "panel_iso", "ipm_inverter", "heatsink",
+    }  # 第二行是 E3 加的，第三行是 E6 加的（后两种只写“不适用”，不跑）
     rows = [r for t in ("pfc_boost", "solenoid_drive") for r in sims[t]["rows"]]
     assert len(rows) == 5
     rows = [r for s in sims.values() for r in s["rows"]]

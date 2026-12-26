@@ -2,14 +2,14 @@
  "board_file": "kicad/ctrl-ls.kicad_pcb",
  "count": {
   "fail": 0,
-  "pass": 71,
+  "pass": 75,
   "pending": 37,
   "unknown": 1
  },
  "electrical": {
   "count": {
    "fail": 0,
-   "pass": 47,
+   "pass": 51,
    "pending": 30,
    "unknown": 1
   },
@@ -609,6 +609,22 @@
       "rule": "|I_设 − I_线圈| ≤ 10 %",
       "status": "pending",
       "unit": "A"
+     },
+     {
+      "have": 1.562534,
+      "name": "仿真：电流基准电压",
+      "need": 1.5625,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "V"
+     },
+     {
+      "have": 0.1199958,
+      "name": "仿真：每相采样电阻损耗",
+      "need": 0.12,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "W"
      }
     ],
     "name": "针距步进驱动",
@@ -640,6 +656,14 @@
       "rule": "|C_L' − C_L| ≤ 1 pF（C_L 12 pF，实际 12.5 pF）",
       "status": "pass",
       "unit": "pF"
+     },
+     {
+      "have": 1.25e-11,
+      "name": "仿真：晶振看到的负载电容",
+      "need": 1.2499999999999999e-11,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
+      "unit": "F"
      }
     ],
     "name": "MCU 最小系统与烧录口",
@@ -701,6 +725,14 @@
       "need": 3.3,
       "rule": "范围包含 3.3 V",
       "status": "pending",
+      "unit": "V"
+     },
+     {
+      "have": 0.139437,
+      "name": "仿真：空闲时 A−B 电压",
+      "need": 0.13943661971830987,
+      "rule": "要求列是公式值、实有列是仿真值，相差 ≤ 3%",
+      "status": "pass",
       "unit": "V"
      }
     ],

@@ -18,6 +18,6 @@ spec: []
 envelope:
   near:
   - 终端电阻靠近接插件
-provides: {calculator: true, generator: ssi_rs485, sim: null, layout_rules: []}
+provides: {calculator: true, generator: ssi_rs485, sim: ssi_rs485, layout_rules: []}
 wiring:
 - {kind: between, name: 数据线终端电阻, parts: R, nets: [SSID_P, SSID_N]}

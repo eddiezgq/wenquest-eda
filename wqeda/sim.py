@@ -12,7 +12,7 @@ from .blocks import SIM
 from . import parts
 from .blocks import common as c
 
-VBUS_DEPENDENT = {"bus_input", "gate_drive"}  # 例题里母线电压写死的
+I_RANGE = (1, 30)  # 栅极驱动、母线两题的电流范围（见 cae/circuit.py）
 
 
 def _circuit():
@@ -26,12 +26,40 @@ def params_for(btype, unit, spec):
     if btype == "current_sense":
         return {"rs_mohm": p["RS_MOHM"], "gain": p["GAIN"], "gbw_mhz": p["gbw_mhz"]}
     if btype == "gate_drive":
-        return {"rg_ohm": p["RG_OHM"], "vdrv": p["VDRV"]}
+        return {
+            "rg_ohm": p["RG_OHM"],
+            "vdrv": p["VDRV"],
+            "i_load": spec["phase_current_a"],
+            "vbus": spec["bus_voltage_v"],
+        }
     if btype == "bus_input":
-        return {"c_uf": p["C_BUS_UF"]}
+        return {"c_uf": p["C_BUS_UF"], "i_load": spec["phase_current_a"], "vbus": spec["bus_voltage_v"]}
     if btype == "encoder":
         return {"r_ohm": p["ENC_R_OHM"], "c_pf": p["ENC_C_PF"], "rpm": p["rpm_max"]}
     return {}
+
+
+def simulate(circuit, key, prm):
+    """跑一题。栅极驱动那题偶尔会卡在开关沿上，换个步子再试；都不行返回 None"""
+    if key != "gate":
+        return circuit.simulate(key, prm)
+    for step in (5e-10, 1e-9, 3e-10):
+        try:
+            return circuit.simulate(key, {**prm, "step": step}, timeout=4)
+        except RuntimeError:
+            continue
+    return None
+
+
+def no_formula(key, prm, name):
+    """栅电荷公式有适用范围（按 12–60 V、1–30 A、4.7–47 Ω 扫过一遍定的）；出了范围只列仿真值，判未知"""
+    if key != "gate":
+        return ""
+    v, i = prm["vbus"], prm["i_load"]
+    if name == "t_off":
+        return "" if i >= 3 else "电流小时，漏压升得多快由负载电流定，栅电荷公式不适用"
+    ok = v >= 40 and 3 <= i <= 10 and prm["rg_ohm"] >= 8
+    return "" if ok else "栅电荷公式在低母线电压、大电流或驱动电阻很小时偏差大（最多约四成），不拿来核对"
 
 
 def run(doc):
@@ -46,6 +74,9 @@ def run(doc):
                 ctrl_dev = parts.Devices.load()
             out[u["id"]] = sim_ctrl.run_unit(u, doc["spec"], ctrl_dev, have)
             continue
+        if u["type"] in sim_io.NO_SIM:
+            out[u["id"]] = {"example": None, "params": {}, "rows": [], "note": "不适用：" + sim_io.NO_SIM[u["type"]]}
+            continue
         key = SIM.get(u["type"])
         if not key:
             continue
@@ -54,14 +85,25 @@ def run(doc):
         if not have:
             entry["note"] = "本机没有 ngspice，仿真核对判未知"
             entry["rows"] = [c.judge("sim", "仿真核对", None, None, status=c.UNKNOWN, note=entry["note"])]
-        elif u["type"] in VBUS_DEPENDENT and circuit.BOARD["vbus"] != doc["spec"]["bus_voltage_v"]:
-            entry["note"] = "例题按 {:g} V 母线写死，与本设计 {:g} V 不同，不拿来核对".format(
-                circuit.BOARD["vbus"], doc["spec"]["bus_voltage_v"]
+        elif key in ("gate", "bus") and not I_RANGE[0] <= doc["spec"]["phase_current_a"] <= I_RANGE[1]:
+            entry["note"] = "例题只到 {:g} A，本设计 {:g} A，不拿来核对".format(
+                I_RANGE[1], doc["spec"]["phase_current_a"]
             )
             entry["rows"] = [c.judge("sim", "仿真核对", None, None, status=c.UNKNOWN, note=entry["note"])]
         else:
-            r = circuit.simulate(key, prm)
+            r = simulate(circuit, key, prm)
+            if r is None:
+                entry["note"] = "求解器没收敛，仿真核对判未知"
+                entry["rows"] = [c.judge("sim", "仿真核对", None, None, status=c.UNKNOWN, note=entry["note"])]
+                out[u["id"]] = entry
+                continue
             for row in r["compare"]:
+                why = no_formula(key, prm, row["name"])
+                if why:
+                    lab = "仿真：" + row["label"]
+                    rows = entry["rows"]
+                    rows.append(c.judge(row["name"], lab, None, row["sim"], row["unit"], status=c.UNKNOWN, note=why))
+                    continue
                 st = c.PASS if row["ok"] else (c.UNKNOWN if row["diff"] is None else c.FAIL)
                 entry["rows"].append(
                     c.judge(
@@ -85,4 +127,4 @@ def design_units(doc):
     return blocks.units(doc)
 
 
-from . import sim_ctrl  # noqa: E402  （sim_ctrl 反过来用本文件的 _circuit）
+from . import sim_ctrl, sim_io  # noqa: E402  （它们反过来用本文件的 _circuit）

@@ -19,7 +19,7 @@
 
 ## 结论
 
-通过 47 项，不通过 0 项，待核对 30 项，未知 1 项。
+通过 51 项，不通过 0 项，待核对 30 项，未知 1 项。
 
 ## 交流输入、电磁兼容与浪涌（AC input, EMI and inrush）
 
@@ -189,6 +189,8 @@
 | 峰值力矩时结温 | 116.3 ℃ | 125 ℃ | T_j ≤ T_j,max − 25 | **通过** | STGIPS14K60T SLLIMM small low-loss intelligent molded module IPM, 3-phase inverter, 14 A, 600 V, Datasheet - production data DocID018534 Rev 5, April 2015，p.6 Table 6；STGIPS14K60T SLLIMM small low-loss intelligent molded module IPM, 3-phase inverter, 14 A, 600 V, Datasheet - production data DocID018534 Rev 5, April 2015，p.5 Table 5 |
 | 死区不小于推荐 | 1 µs | 1 µs | t_死区 ≥ 推荐值 | **通过** | STGIPS14K60T SLLIMM small low-loss intelligent molded module IPM, 3-phase inverter, 14 A, 600 V, Datasheet - production data DocID018534 Rev 5, April 2015，p.14 Table 14 |
 
+仿真核对：不适用：整个就是一只功率模块，没有厂家模型；损耗和结温在计算书里算
+
 ## 下桥电流采样与片内运放（Low-side current sensing）
 
 原理图页：servo
@@ -252,6 +254,10 @@
 | 24 V（含波动）在驱动器工作范围 | 26.4 V | 5.5–29 V | 范围包含 26.4 V | **通过** | TMC2226 Datasheet, Power driver for stepper motors Rev. 1.06 / 2020-MAY-18，p.72 Operational Range |
 | 驱动器连续电流 | 1 A | 1.6 A | I_RMS,连续 ≥ 线圈电流 | **通过** | TMC2226 Datasheet, Power driver for stepper motors Rev. 1.06 / 2020-MAY-18，p.72 Operational Range |
 | 设定电流与线圈电流相差 ≤ 10 % | 1 A | 1.026 A | \|I_设 − I_线圈\| ≤ 10 % | **待核对** | 式子待核对规格书，所以只判到“待核对” |
+| 仿真：电流基准电压 | 1.562 V | 1.563 V | 要求列是公式值、实有列是仿真值，相差 ≤ 3% | **通过** | 相差 0.00% |
+| 仿真：每相采样电阻损耗 | 120 mW | 120 mW | 要求列是公式值、实有列是仿真值，相差 ≤ 3% | **通过** | 相差 0.00% |
+
+仿真核对：标准题“电流基准和采样电阻”，数值取自本块参数。只仿芯片外面的电路；驱动芯片没有厂家模型，内部未仿真
 
 ## MCU 最小系统与烧录口（MCU core and programming port）
 
@@ -268,6 +274,9 @@
 | 电流、母线、烧录信号都接到 MCU | 15 个 | 15 个 | 全部接上 | **通过** |  |
 | MCU 供电 3.3 V 在工作范围内 | 3.3 V | 1.71–3.6 V | 范围包含 3.3 V | **待核对** | 待核对；STM32G431x6/x8/xB (DS12589) Rev 6, 2021-10，p.71 Table 17 |
 | 晶振负载电容（偏差 ≤ 1 pF） | 1 pF | 0.5 pF | \|C_L' − C_L\| ≤ 1 pF（C_L 12 pF，实际 12.5 pF） | **通过** | 3225-4P 8.000MHz 12PF ±10PPM CF4008M00012001 石英晶体规格书 首次制定 2020.04.22，p.4 item 3 |
+| 仿真：晶振看到的负载电容 | 12.5 pF | 12.5 pF | 要求列是公式值、实有列是仿真值，相差 ≤ 3% | **通过** | 相差 0.00% |
+
+仿真核对：标准题“晶振负载电容”，数值取自本块参数。只仿芯片外面的电路；主控没有厂家模型，内部未仿真
 
 ## 编码器、霍尔与脚踏输入（Encoder, Hall and pedal inputs）
 
@@ -301,6 +310,9 @@
 | 数字隔离器隔离耐压 | 1.5 kV | 3.536 kV | √2 × V_iso,rms ≥ 要求（直流 1 分钟，示例值） | **待核对** | ADuM1200/ADuM1201 Dual-Channel Digital Isolators Rev. L, 3/2025，p.21 Table 9, Table 10 |
 | 隔离电源隔离耐压 | 1.5 kV | 1.5 kV | V_iso（直流 1 分钟）≥ 要求 | **通过** | YLPTEC DC/DC 电源模块 B_S-1WR2 系列（定电压输入、隔离非稳压输出，1 W） (no revision printed)，p.1 特点（隔离电压 1500VDC） |
 | 数字隔离器两侧供电 3.3 V 在范围内 | 3.3 V | 2.7–5.5 V | 范围包含 3.3 V | **待核对** | 待核对；ADuM1200/ADuM1201 Dual-Channel Digital Isolators Rev. L, 3/2025，p.23 Table 12 |
+| 仿真：空闲时 A−B 电压 | 139.4 mV | 139.4 mV | 要求列是公式值、实有列是仿真值，相差 ≤ 3% | **通过** | 相差 0.00% |
+
+仿真核对：标准题“总线空闲偏置”，数值取自本块参数。只仿芯片外面的电路；隔离器、隔离电源没有厂家模型，内部未仿真
 
 ## 散热器（Heatsink）
 
@@ -319,6 +331,8 @@
 | 判定 | 要求 | 实有 | 规则 | 结论 | 说明 |
 |---|---|---|---|---|---|
 | 选的散热器热阻够小 | 0.53 K/W | 1.055 K/W | R_sa,要求 ≥ R_sa,选用 | **待核对** | SK47-150-SA：0.53 K/W（SK 47 150 SA standard extruded heatsink（Conrad 商品页 188824 转引厂家数据） (product page, checked 2026-11-16)，Technical data） |
+
+仿真核对：不适用：只有热阻，没有电路；归热分析
 
 ## 用到的器件数据
 
