@@ -1,0 +1,6 @@
+pyyaml==6.0.3
+numpy>=1.26,<3
+shapely==2.1.2
+gerbonara==1.6.3
+pypdf
+kicad-python>=0.3.0,<0.9

@@ -1,0 +1,152 @@
+# -*- coding: utf-8 -*-
+"""E5 第 2 步：桌面版的本机引擎——接口只有本机带口令能调；检查、例子、确认、导出走得通。"""
+
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import zipfile
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "desktop"))
+
+from mcp_server.tools import ToolInputError  # noqa: E402
+from wq_desktop import core, service  # noqa: E402
+
+MC = os.path.join(ROOT, "designs", "mc-comm")
+
+
+@pytest.fixture
+def app(tmp_path):
+    c = core.Core(tmp_path / "work")
+    srv, token, url = service.make_server(c)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = url.split("/#")[0]
+
+    def call(path, body=None, token=token, headers=None, raw=None):
+        data = raw if raw is not None else json.dumps(body or {}).encode()
+        r = urllib.request.Request(base + path, data=data, headers={"X-WQ-Token": token, **(headers or {})})
+        try:
+            with urllib.request.urlopen(r, timeout=60) as f:
+                return f.status, json.load(f)
+        except urllib.error.HTTPError as e:
+            return e.code, json.load(e)
+
+    call.core, call.base = c, base
+    yield call
+    srv.shutdown()
+
+
+def test_only_this_machine_with_the_token(app):
+    assert app.base.startswith("http://127.0.0.1:")
+    assert app("/api/state")[0] == 200
+    assert app("/api/state", token="猜的".encode().hex())[0] == 403 and app("/api/state", token="")[0] == 403
+    assert app("/api/state", headers={"Host": "evil.example:80"})[0] == 403
+    assert app("/api/nothing")[0] == 404
+    assert app("/api/state", raw=b"[1]")[0] == 400 and app("/api/state", raw=b"{")[0] == 400
+    assert app("/api/design/get")[1]["error"] == "缺这一项：id"
+    with pytest.raises(urllib.error.HTTPError) as e:  # 页面以外的文件拿不到
+        urllib.request.urlopen(app.base + "/../core.py")
+    assert e.value.code == 404
+
+
+def test_an_example_without_any_key(app):
+    keys = [c["key"] for c in app("/api/examples")[1]]
+    assert "remote-io" in keys
+    got = app("/api/design/example", {"key": "remote-io"})[1]
+    assert got["status"] == "ready" and got["count"]["fail"] == 0 and got["filled"] and got["board"] is None
+    assert "不是接口调用" in got["by"]
+    assert got["filled"][0]["name"] == "最高输入电压" and got["filled"][0]["unit"] == "V"
+    assert app("/api/design/example", {"key": "remote-io"})[1]["id"] == "remote-io-2"  # 再放一遍不撞名
+    assert app("/api/design/example", {"key": "ethernet"})[1]["status"] == "cannot"
+    assert app("/api/design/example", {"key": "no-numbers"})[1]["missing"][0]["name"] == "母线电压"
+
+
+def test_only_a_person_can_put_it_into_the_project(app, tmp_path):
+    app("/api/design/example", {"key": "remote-io"})
+    proj = tmp_path / "proj"
+    proj.mkdir()
+    q = {"id": "remote-io", "folder": str(proj), "person": "张工"}
+    assert "先出板子" in app("/api/design/confirm", q)[1]["error"]
+    made = os.path.join(app.core.desk.work, "remote-io", "kicad")  # 假装板子已经出好
+    os.makedirs(made)
+    with open(os.path.join(made, "remote-io.kicad_pcb"), "w") as f:
+        f.write("(kicad_pcb)")
+    assert "写名字" in app("/api/design/confirm", {**q, "person": " "})[1]["error"]
+    assert "不存在" in app("/api/design/confirm", {**q, "folder": str(proj / "x")})[1]["error"]
+    assert os.listdir(proj) == []
+    got = app("/api/design/confirm", q)[1]
+    assert os.path.isfile(got["board"])
+    with open(os.path.join(got["folder"], "确认记录.json"), encoding="utf-8") as f:
+        assert json.load(f)["confirmed_by"] == "张工"
+    assert "不覆盖" in app("/api/design/confirm", q)[1]["error"]
+
+
+def test_slow_work_runs_one_at_a_time(app):
+    jobs, gate = app.core.jobs, threading.Event()
+    j = jobs.start("x", lambda: gate.wait(5) and "好了")
+    with pytest.raises(ToolInputError, match="还没做完"):
+        jobs.start("y", lambda: 1)
+    gate.set()
+    for _ in range(100):
+        if app("/api/job", {"id": j["id"]})[1]["state"] != "running":
+            break
+        time.sleep(0.05)
+    assert app("/api/job", {"id": j["id"]})[1]["result"] == "好了"
+    k = jobs.start("z", lambda: 1 / 0)
+    time.sleep(0.2)
+    assert k["state"] == "failed" and k["error"]
+
+
+def test_check_a_board_file(app):
+    pytest.importorskip("pcbnew")
+    got = app("/api/check", {"path": os.path.join(MC, "kicad", "mc-comm.kicad_pcb")})[1]
+    assert got["count"]["fail"] == 0 and got["count"]["pass"] > 40 and got["design"].endswith("design.yaml")
+    ranks = [r["status"] for r in got["rows"]]
+    assert ranks == sorted(ranks, key=["fail", "unknown", "pending", "pass"].index)
+    assert "没连着 KiCad" in app("/api/jump", {"i": 0})[1]["error"]
+    assert "没有打开的板子" in app("/api/check")[1]["error"]
+    assert ".kicad_pcb" in app("/api/check", {"path": os.path.join(MC, "design.yaml")})[1]["error"]
+
+
+def test_export_one_package(app, tmp_path):
+    pytest.importorskip("pcbnew")
+    mine = tmp_path / "mc-comm"
+    shutil.copytree(MC, mine, ignore=shutil.ignore_patterns(".route", "calc"))
+    got = app("/api/export", {"board": str(mine / "kicad" / "mc-comm.kicad_pcb")})[1]
+    with zipfile.ZipFile(got["file"]) as z:
+        names = set(z.namelist())
+        assert "未经硬件验证" in z.read("mc-comm/先读我.txt").decode("utf-8")
+    assert {
+        "mc-comm/制造/gerber.zip",
+        "mc-comm/制造/bom.csv",
+        "mc-comm/报告/report.html",
+        "mc-comm/design.yaml",
+    } <= names
+    assert got["count"]["fail"] == 0
+
+
+def test_own_parts_win(app):
+    folder = app("/api/library")[1]["folder"]
+    shutil.copy(os.path.join(ROOT, "parts", "MAX3485.yaml"), folder)
+    rows = {r["part"]: r for r in app("/api/library")[1]["rows"]}
+    assert rows["MAX3485"]["own"] and not rows["SMBJ24A"]["own"]
+
+
+def test_the_panel_speaks_both_languages_and_holds_no_data(app):
+    import re
+
+    with urllib.request.urlopen(app.base + "/") as f:
+        page, head = f.read().decode("utf-8"), f.headers
+    assert "frame-ancestors 'none'" in head["Content-Security-Policy"]
+    assert "http://" not in page and "https://" not in page
+    zh, en = re.search(r"zh:\{(.*?)\},\nen:\{(.*?)\}\};", page, re.S).groups()
+    keys = [set(re.findall(r"(?:^|,|\n)(\w+):'", x)) for x in (zh, en)]
+    used = set(re.findall(r'data-[tp]="(\w+)"', page)) | set(re.findall(r"\bt\('(\w+)'\)", page))
+    assert keys[0] == keys[1] and used <= keys[0] and not re.search("[\u4e00-\u9fff]", en.replace("中文", ""))
