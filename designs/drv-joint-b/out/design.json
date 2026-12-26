@@ -167,7 +167,7 @@
   "dfm.json": "22321f4880fcd489",
   "drc.json": "99e2f65d94de5f3d",
   "gerber.zip": "65f37c6b92bc8ae9",
-  "kicad-project.zip": "f6372aa603fa7bf9",
+  "kicad-project.zip": "55c5219ffef17141",
   "pcb/B_Cu.svg": "5f88dc15fe64ffbd",
   "pcb/B_Silk.svg": "28a6cd55c98f6d3b",
   "pcb/F_Cu.svg": "de2fa0e41976b6a4",
@@ -176,13 +176,13 @@
   "pcb/In2_Cu.svg": "18a643b154faa89e",
   "pos.csv": "bd9d673e84d15466",
   "schematic/drv-joint-b-1 48 V 输入与母线.svg": "aa02b5cd62cbcf79",
-  "schematic/drv-joint-b-2 辅助电源 12 _ 5 _ 3.3 V.svg": "23edc71bbcba1e5b",
+  "schematic/drv-joint-b-2 辅助电源 12 _ 5 _ 3.3 V.svg": "8895890a73db7396",
   "schematic/drv-joint-b-3 三相桥.svg": "d62ebc5489429a60",
   "schematic/drv-joint-b-4 栅极驱动.svg": "30b989e436fb6807",
   "schematic/drv-joint-b-5 相电流采样与电机输出.svg": "1a136a3623dad009",
   "schematic/drv-joint-b-6 MCU 与烧录口.svg": "801ac2400946d1e4",
   "schematic/drv-joint-b-7 编码器接口与 CAN.svg": "9100d1de939a90a5",
-  "schematic/drv-joint-b.svg": "4d49b08c8afd788a"
+  "schematic/drv-joint-b.svg": "9b66e14b23456f0e"
  },
  "firmware": [
   "SPI1：PA4 NSS / PA5 SCK / PA6 MISO / PA7 MOSI（AF5），模式 0，≤ 5 MHz（芯片要求 SCLK ≤ 时钟 / 10）",

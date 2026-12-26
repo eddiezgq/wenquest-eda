@@ -1,0 +1,316 @@
+# -*- coding: utf-8 -*-
+"""面板能做的事（不管网页和接口）：检查板子、自主设计、出板子、器件库、导出。
+
+判定全在 wqeda 里；这里只管文件放哪、哪些要人点头。AI 出的东西先放草稿文件夹，人确认以后才拷进工程文件夹，
+而且另开一个文件夹，不碰原有文件。"""
+
+from __future__ import annotations
+
+import datetime
+import json
+import os
+import shutil
+import sys
+import threading
+import zipfile
+
+import yaml
+
+from mcp_server.tools import Desk, ToolInputError
+from wqeda import parts, report
+from wqeda.ai import loop
+from wqeda.checks import basic, layout, limits, netlist, process
+from wqeda.schema import capability
+from wqeda.schema import design as D
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FACTORY = os.path.join(ROOT, "examples", "factories", "example-smt.yaml")
+CASES = os.path.join(ROOT, "examples", "ai-design", "cases.yaml")
+SKIP_IN_PACKAGE = (".route", "__pycache__", "确认记录.json")
+
+
+def version():
+    with open(os.path.join(ROOT, "wqeda", "VERSION"), encoding="utf-8") as f:
+        return f.read().strip()
+
+
+def near(folder, names):
+    """板子所在文件夹和上一层里找"""
+    for d in (folder, os.path.dirname(folder)):
+        for n in names:
+            if os.path.isfile(os.path.join(d, n)):
+                return os.path.join(d, n)
+    return None
+
+
+def load_design(path):
+    if path is None:
+        return None, None
+    raw = D.read_yaml(path)
+    if raw.get("format") == D.VARIANT_FORMAT:
+        base, var = D.load_variant(path)
+        return D.apply_variant(base, var)[0], D.expand(base, var)
+    doc = D.load_design(path)
+    return doc, D.expand(doc)
+
+
+class Jobs:
+    """慢活（布线、出图）放后台做，面板隔一会儿来问"""
+
+    def __init__(self):
+        self.all, self.lock = {}, threading.Lock()
+
+    def start(self, kind, fn):
+        with self.lock:
+            if any(j["state"] == "running" for j in self.all.values()):
+                raise ToolInputError("上一件事还没做完，等它做完再来")
+            n = "job{}".format(len(self.all) + 1)
+            job = self.all[n] = {"id": n, "kind": kind, "state": "running", "result": None, "error": None}
+
+        def go():
+            try:
+                job["result"] = fn()
+                job["state"] = "done"
+            except Exception as e:  # noqa: BLE001 —— 后台出错要让面板看见
+                job["error"], job["state"] = str(e)[:1500], "failed"
+
+        threading.Thread(target=go, daemon=True).start()
+        return job
+
+    def get(self, n):
+        if n not in self.all:
+            raise ToolInputError("没有这件事：{}".format(n))
+        return self.all[n]
+
+
+class Core:
+    def __init__(self, work, bridge=None):
+        """work：草稿、记录放哪；bridge：连着的 KiCad 编辑器（没有也能用）"""
+        self.work, self.bridge = os.path.abspath(work), bridge
+        self.desk, self.jobs, self.last = Desk(os.path.join(self.work, "草稿")), Jobs(), None
+
+    # ---------------------------------------------------------------- 检查
+    def check(self, path=None):
+        """查一块板子：给路径就读文件；不给就查编辑器里打开的那块（没存盘的改动也算）"""
+        if path:
+            path = os.path.abspath(path)
+            if not path.endswith(".kicad_pcb") or not os.path.isfile(path):
+                raise ToolInputError("要一个 .kicad_pcb 文件")
+            from wqeda.readers import kicad
+
+            model, folder = kicad.read(path), os.path.dirname(path)
+        elif self.bridge:
+            model, path = self.bridge.model(), self.bridge.path()
+            folder = os.path.dirname(path)
+        else:
+            raise ToolInputError("没有打开的板子：在 KiCad 里打开一块，或者选一个板子文件")
+        design = near(folder, ("design.yaml", "variant.yaml"))
+        factory = near(folder, ("wqeda-factory.yaml",)) or FACTORY
+        cap = capability.load(factory)
+        doc, x = load_design(design)
+        rows = basic.run(model, cap)["checks"] + process.run(model, cap, x) + limits.run(model, cap, x)
+        if x:
+            rows += layout.run(model, x) + netlist.run(doc, x)
+            for u in loop.blocks.calculate(doc, self.devices(), D.all_parts(doc)):
+                rows += [
+                    {
+                        "key": "{}.{}".format(u["id"], c["key"]),
+                        "name": "{}：{}".format(u["name"], c["name"]),
+                        "status": c["status"],
+                        "value": c["have"],
+                        "limit": c["need"],
+                        "unit": c["unit"],
+                        "detail": c["note"] or c["rule"],
+                        "at": [],
+                    }
+                    for c in u["checks"]
+                ]
+        from wqeda.factory import refs_of
+
+        out = [
+            {k: r.get(k) for k in ("key", "name", "status", "value", "limit", "unit", "why", "detail")}
+            | {"refs": refs_of(r), "at": (r.get("at") or [])[:20]}
+            for r in rows
+        ]
+        rank = {"fail": 0, "unknown": 1, "pending": 2, "pass": 3}
+        out.sort(key=lambda r: rank[r["status"]])
+        self.last = out
+        return {
+            "board": path,
+            "design": design,
+            "factory": cap.get("factory"),
+            "rows": out,
+            "example_factory": factory == FACTORY,
+            "count": {s: sum(r["status"] == s for r in out) for s in rank},
+        }
+
+    def jump(self, i):
+        if not self.bridge:
+            raise ToolInputError("没连着 KiCad，跳不过去")
+        if self.last is None or not 0 <= i < len(self.last):
+            raise ToolInputError("先查一遍")
+        return self.bridge.select(self.last[i]["refs"])
+
+    # ---------------------------------------------------------------- 自主设计
+    def examples(self):
+        with open(CASES, encoding="utf-8") as f:
+            return [{"key": c["key"], "requirement": c["requirement"]} for c in yaml.safe_load(f)["cases"]]
+
+    def play_example(self, key):
+        """不要密钥：放一遍录好的回答"""
+        with open(CASES, encoding="utf-8") as f:
+            book = yaml.safe_load(f)
+        case = next((c for c in book["cases"] if c["key"] == key), None)
+        if case is None:
+            raise ToolInputError("没有这个例子：{}".format(key))
+        name = self._name(key)
+        self.desk.start_design(case["requirement"], name, "例子")
+        self.desk.jobs[name].rec["by"] = book["by"]
+        for a in case["answers"]:
+            self.desk.submit_answer(name, a)
+        return self.design(name)
+
+    def _name(self, base):
+        n, k = base, 1
+        while n in self.desk.jobs or os.path.exists(os.path.join(self.desk.work, n)):
+            k += 1
+            n = "{}-{}".format(base, k)
+        return n
+
+    def design(self, name):
+        """给面板看的一次设计"""
+        s = self.desk._job(name)
+        rec = s.rec
+        doc = rec["design"]
+        blocks = (
+            []
+            if doc is None
+            else [
+                {"id": u["id"], "name": loop.blocks.NAMES[u["type"]][0], "name_en": loop.blocks.NAMES[u["type"]][1]}
+                for b in doc["blocks"]
+                for u in b["units"]
+            ]
+        )
+        return {
+            "id": name,
+            "requirement": rec["requirement"],
+            "by": rec["by"],
+            "over": s.over,
+            "status": rec["status"] if s.over else "again",
+            "blocks": blocks,
+            "count": rec["count"],
+            **{k: rec.get(k) or [] for k in ("filled", "missing", "cannot", "questions")},
+            "sources": rec.get("sources") or {},
+            "rounds": [{k: r[k] for k in ("rejected", "problems", "fails")} for r in rec["rounds"]],
+            "board": self._board_files(name),
+        }
+
+    def _board_files(self, name):
+        out = os.path.join(self.desk.work, name)
+        pcb = os.path.join(out, "kicad", name + ".kicad_pcb")
+        return pcb if os.path.isfile(pcb) else None
+
+    def make_board(self, name):
+        self.desk._ready(name)
+        return self.jobs.start("board", lambda: self.desk.make_board(name))
+
+    def confirm(self, name, folder, person):
+        """人点头：草稿拷进工程文件夹，另开一个子文件夹；同名的已经有就不盖"""
+        rec = self.desk._ready(name)
+        src = os.path.join(self.desk.work, name)
+        if not self._board_files(name):
+            raise ToolInputError("板子还没出，先出板子再确认")
+        if not str(person or "").strip():
+            raise ToolInputError("确认要写名字")
+        if not folder or not os.path.isdir(folder):
+            raise ToolInputError("工程文件夹不存在：{}".format(folder))
+        dst = os.path.join(os.path.abspath(folder), name)
+        if os.path.exists(dst):
+            raise ToolInputError("{} 已经有了，不覆盖；换个文件夹".format(dst))
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".route"))
+        with open(os.path.join(dst, "确认记录.json"), "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "design": rec["name"],
+                    "confirmed_by": str(person).strip()[:60],
+                    "at": _now(),
+                    "note": "AI 起草，未经硬件验证。确认的是设计意图，不代表板子验证过",
+                },
+                f,
+                ensure_ascii=False,
+                indent=1,
+            )
+        return {"folder": dst, "board": os.path.join(dst, "kicad", name + ".kicad_pcb")}
+
+    # ---------------------------------------------------------------- 导出
+    def export(self, board):
+        """板子文件夹里已有的制造资料，加上现出的报告，打一个包"""
+        board = os.path.abspath(board or "")
+        if not board.endswith(".kicad_pcb") or not os.path.isfile(board):
+            raise ToolInputError("要一个 .kicad_pcb 文件")
+        folder = os.path.dirname(os.path.dirname(board))
+        out, design = os.path.join(folder, "out"), near(os.path.dirname(board), ("design.yaml", "variant.yaml"))
+        if not design or not os.path.isfile(os.path.join(out, "gerber.zip")):
+            raise ToolInputError("这块板旁边没有设计描述和制造资料（out 文件夹）；现在只能导出问渠出的板子")
+        name = os.path.splitext(os.path.basename(board))[0]
+        rep = os.path.join(folder, "report")
+        dev = self.devices()
+        factory = near(os.path.dirname(board), ("wqeda-factory.yaml",)) or FACTORY
+        made = {
+            "zip": os.path.join(out, "gerber.zip"),
+            "bom": os.path.join(out, "bom.csv"),
+            "cpl": os.path.join(out, "pos.csv"),
+        }
+        got = report.build(design, factory, board, made, os.path.join(out, "drc.json"), devices=dev)
+        report.write(rep, got, design, devices=dev)
+        path = os.path.join(folder, name + "-资料包.zip")
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            for base, files in (("制造", ("gerber.zip", "bom.csv", "pos.csv")), ("报告", None)):
+                src = out if files else rep
+                for f in files or sorted(os.listdir(src)):
+                    z.write(os.path.join(src, f), "{}/{}/{}".format(name, base, f))
+            z.write(design, "{}/{}".format(name, os.path.basename(design)))
+            z.writestr(
+                "{}/先读我.txt".format(name),
+                "未经硬件验证，不能直接投产。检查：通过 {pass}、不通过 {fail}、待核对 {pending}、未知 {unknown}。\n"
+                "“未知”是器件数据没录，判不了，不是通过。\n".format(**got["count"]),
+            )
+        return {"file": path, "count": got["count"]}
+
+    # ---------------------------------------------------------------- 器件库
+    def library(self):
+        dev, own = self.devices(), set(parts.Devices.load(self.lib_folder()).entries)
+        rows = [
+            {
+                "part": n,
+                "maker": p.get("maker", ""),
+                "category": p["category"],
+                "own": n in own,
+                "params": len(p.get("params") or {}),
+                "checked": sum(bool(v.get("checked")) for v in (p.get("params") or {}).values()),
+            }
+            for n, p in sorted(dev.entries.items())
+        ]
+        return {"folder": self.lib_folder(), "rows": rows}
+
+    def devices(self):
+        """公共库加上自己的库，同一型号用自己的"""
+        return parts.Devices.load_all(self.lib_folder())
+
+    def lib_folder(self):
+        d = os.path.join(self.work, "我的器件库")
+        os.makedirs(d, exist_ok=True)
+        return d
+
+    def state(self):
+        return {
+            "version": version(),
+            "python": sys.version.split()[0],
+            "work": self.work,
+            "kicad": self.bridge is not None,
+            "board": self.bridge.path() if self.bridge else None,
+        }
+
+
+def _now():
+    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")

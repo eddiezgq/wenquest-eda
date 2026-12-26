@@ -14,6 +14,15 @@ G = 2.54
 FONT = [Sym("effects"), [Sym("font"), [Sym("size"), 1.27, 1.27]]]
 
 
+# Windows 不许文件叫这些名字（带后缀也不行）：仓库取不下来、工程包解不开（E5 第 1 步在 Windows 服务器上查出）
+RESERVED = {"aux", "con", "nul", "prn"} | {p + str(n) for p in ("com", "lpt") for n in range(1, 10)}
+
+
+def sheet_name(key):
+    """这一页的文件名"""
+    return key + ("_page" if key.lower() in RESERVED else "") + ".kicad_sch"
+
+
 def uid(*parts):
     return str(uuid.uuid5(NS, "/".join(str(p) for p in parts)))
 
@@ -169,7 +178,7 @@ def root_file(design, project, root_uuid, title):
                      [Sym("uuid"), uid(project, "sheet", key)],
                      [Sym("property"), "Sheetname", "{} {}".format(i + 1, name), [Sym("at"), x, round(y - 0.7, 2), 0],
                       [Sym("effects"), [Sym("font"), [Sym("size"), 1.27, 1.27]], [Sym("justify"), Sym("left"), Sym("bottom")]]],
-                     [Sym("property"), "Sheetfile", key + ".kicad_sch", [Sym("at"), x, round(y + 30.6, 2), 0],
+                     [Sym("property"), "Sheetfile", sheet_name(key), [Sym("at"), x, round(y + 30.6, 2), 0],
                       [Sym("effects"), [Sym("font"), [Sym("size"), 1.27, 1.27]], [Sym("justify"), Sym("left"), Sym("top")]]],
                      [Sym("instances"), [Sym("project"), project, [Sym("path"), "/" + root_uuid, [Sym("page"), str(i + 2)]]]]])
     body.append([Sym("text"), getattr(design, "ROOT_TEXT", "关节伺服驱动板 DRV-JOINT：48 V、三相、相电流采样 + 编码器接口 + CAN。示例设计，未经硬件验证。"),
@@ -185,7 +194,7 @@ def write(design, outdir, project="drv-joint"):
     notes = getattr(design, "SHEET_NOTES", {})
     files = {project + ".kicad_sch": root_file(design, project, root_uuid, getattr(design, "TITLE", "关节伺服驱动板 DRV-JOINT Joint servo drive board"))}
     for i, (key, name, name_en) in enumerate(design.SHEETS):
-        files[key + ".kicad_sch"] = sheet_file(design, project, key, name, name_en, i + 2, root_uuid, design.NC_NETS, notes.get(key, name))
+        files[sheet_name(key)] = sheet_file(design, project, key, name, name_en, i + 2, root_uuid, design.NC_NETS, notes.get(key, name))
     for fn, txt in files.items():
         with open(os.path.join(outdir, fn), "w", encoding="utf-8") as f:
             f.write(txt)

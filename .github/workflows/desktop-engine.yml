@@ -1,0 +1,38 @@
+# 问渠电子桌面版的本机引擎（E5 第 2 步）：干净的 Windows 上装官方 KiCad 9，用它自带的 Python 跑引擎，把整条路走一遍。只手动启动。
+name: desktop-engine
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 装官方 KiCad
+        shell: pwsh
+        run: |
+          choco install kicad --version=9.0.9.1 -y --no-progress | Select-Object -Last 4
+          $b = (Get-ChildItem "C:\Program Files\KiCad" -Directory | Select-Object -First 1).FullName + "\bin"
+          & "$b\kicad-cli.exe" version
+          "KBIN=$b" >> $env:GITHUB_ENV
+          $b >> $env:GITHUB_PATH
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: 收引擎、装第三方库
+        shell: pwsh
+        run: |
+          & "$env:KBIN\python.exe" desktop\bundle.py C:\wqeda
+          & "$env:KBIN\python.exe" -m pip install -q --no-warn-script-location --target C:\wqeda\lib -r desktop\requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw "装第三方库" }
+          iwr -useb https://github.com/freerouting/freerouting/releases/download/v1.9.0/freerouting-1.9.0.jar -OutFile C:\wqeda\freerouting.jar
+      - name: 走一遍
+        shell: pwsh
+        env: { FREEROUTING_JAR: 'C:\wqeda\freerouting.jar', PYTHONUTF8: "1" }
+        run: |
+          & "$env:KBIN\python.exe" desktop\smoke.py C:\wqeda "$env:KBIN\python.exe" C:\smoke
+          if ($LASTEXITCODE -ne 0) { throw "没走通" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: smoke, path: 'C:\smoke', retention-days: 7, if-no-files-found: ignore }
