@@ -111,7 +111,7 @@ def test_board_fields_are_validated():
 def test_process_checks_on_drive_board(board, cap, xa):
     rows = process.run(board, cap, xa)
     st = {r["key"]: r["status"] for r in rows}
-    assert st == {"F2": "pass", "F4": "pass", "F6": "pass", "F7": "pass", "F8": "pass", "T1": "pass", "C1": "pass"}
+    assert st == dict.fromkeys(("F2", "F4", "F6", "F7", "F8", "T1", "C1", "C2"), "pass")
     assert _status(rows, "T1")["value"] == pytest.approx(0.959, abs=0.001)
     assert _status(rows, "F2")["value"] >= 0.127
 

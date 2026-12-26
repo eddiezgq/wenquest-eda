@@ -23,7 +23,7 @@ canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.le
 <h1>板子报告：DRV-JOINT（B 版）</h1>
 <p class='sub'>关节伺服驱动板 DRV-JOINT B 版（放上编码器接口芯片 WQ-ENCIF、加抱闸驱动；设计对照，不投产）</p>
 <div class='note'>示例设计，未经硬件验证，不能直接投产。器件为示例选型（KiCad 官方库里有的器件，引脚取自库）。<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、工艺、热一份报告。判定全由确定性代码做；待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>
-<div class='tally'><span class='pass'><b>67</b> 通过</span><span class='fail'><b>1</b> 不通过</span><span class='pending'><b>7</b> 待核对</span><span class='unknown'><b>11</b> 未知</span></div>
+<div class='tally'><span class='pass'><b>68</b> 通过</span><span class='fail'><b>1</b> 不通过</span><span class='pending'><b>7</b> 待核对</span><span class='unknown'><b>11</b> 未知</span></div>
 <p class='sub'>板子文件 kicad/drv-joint-b.kicad_pcb；工艺能力表：示例贴片厂（Example SMT Co.，虚构）；规格里还没定的：target_factory、acceptance_class</p>
 <h2>一、电气（计算书）</h2><p class='sub'>细节见<a href='calc.html'>计算书</a>。</p><div class='wrap'><table><tr><th>功能块</th><th>通过</th><th>不通过</th><th>待核对</th><th>未知</th></tr>
 <tr><td>母线输入与电压检测</td><td class='n pass'>5</td><td class='n fail'>0</td><td class='n pending'>0</td><td class='n unknown'>0</td></tr>
@@ -52,6 +52,7 @@ canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.le
 <tr><td>F8 器件到板边<br><small class='sub'>板边要铣外形、过轨道夹持；元件离边太近会被铣到或卡轨道</small></td><td class='s pass'>通过</td><td class='n'>0.79 / 限 0.5 mm</td><td></td></tr>
 <tr><td>T1 ICT 测试点覆盖率<br><small class='sub'>在线测试（ICT）用针床扎测试点；网络上没有能扎的点，这个网络就测不到</small></td><td class='s pass'>通过</td><td class='n'>0.965 / 限 0.9</td><td>扎不到的网络：SW_A、SW_B、SW_C</td></tr>
 <tr><td>C1 大电流走线宽度<br><small class='sub'>按 IPC-2221 由电流算线宽：线太窄会过热</small></td><td class='s pass'>通过</td><td class='n'>7 / 限 7 条网络</td><td>VBUS 9 A：外层 ≥ 2.04 mm、内层 ≥ 10.63 mm，功率路径连通；SW_A 8.5 A（跟着规格 phase_current_a）：外层 ≥ 1.89 mm、内层 ≥ 9.82 mm，功率路径连通；SW_B 8.5 A（跟着规格 phase_current_a）：外层 ≥ 1.89 mm、内层 ≥ 9.82 mm，功率路径连通；SW_C 8.5 A（跟着规格 phase_current_a）：外层 ≥ 1.89 mm、内层 ≥ 9.82 mm，功率路径连通；MOT_A 8.5 A（跟着规格 phase_current_a）：外层 ≥ 1.89 mm、内层 ≥ 9.82 mm，功率路径连通；MOT_B 8.5 A（跟着规格 phase_current_a）：外层 ≥ 1.89 mm、内层 ≥ 9.82 mm，功率路径连通；MOT_C 8.5 A（跟着规格 phase_current_a）：外层 ≥ 1.89 mm、内层 ≥ 9.82 mm，功率路径连通。IPC-2221，外层 2 oz、内层 1 oz，温升 20 ℃</td></tr>
+<tr><td>C2 大电流铺铜最窄处<br><small class='sub'>铺铜看着一大片，中间被孔、走线、开窗切细的地方才决定能过多少电流；那里会先过热、发黑、烧断</small></td><td class='s pass'>通过</td><td class='n'>7 / 限 7 条网络</td><td></td></tr>
 <tr><td>F9 层数<br><small class='sub'>层数超过板厂能做的，板厂会退单，或者转给别家做、交期和价钱都变</small></td><td class='s pass'>通过</td><td class='n'>4 / 限 8 层</td><td></td></tr>
 <tr><td>F10 铜厚<br><small class='sub'>铜越厚蚀刻越难，超过板厂能力就做不了；擅自做薄，大电流的线会过热</small></td><td class='s pass'>通过</td><td class='n'>2 / 限 3 oz</td><td></td></tr>
 <tr><td>F11 板厚<br><small class='sub'>板厚超出范围做不了；厚度不对，接插件、外壳也装不上</small></td><td class='s pass'>通过</td><td class='n'>1.6 / 限 0.8–2.4 mm</td><td></td></tr>
@@ -74,6 +75,7 @@ canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.le
 <tr><td>F8 器件到板边</td><td class='pass'>通过</td><td class='unknown'>未知</td><td>光绘判不了</td></tr>
 <tr><td>T1 ICT 测试点覆盖率</td><td class='pass'>通过</td><td class='unknown'>未知</td><td>光绘判不了</td></tr>
 <tr><td>C1 大电流走线宽度</td><td class='pass'>通过</td><td class='unknown'>未知</td><td>光绘判不了</td></tr>
+<tr><td>C2 大电流铺铜最窄处</td><td class='pass'>通过</td><td class='unknown'>未知</td><td>光绘判不了</td></tr>
 <tr><td>F9 层数</td><td class='pass'>通过</td><td class='pass'>通过</td><td>一致</td></tr>
 <tr><td>F10 铜厚</td><td class='pass'>通过</td><td class='pass'>通过</td><td>一致</td></tr>
 <tr><td>F11 板厚</td><td class='pass'>通过</td><td class='pass'>通过</td><td>一致</td></tr>

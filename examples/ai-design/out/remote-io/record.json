@@ -3,7 +3,7 @@
  "cannot": [],
  "count": {
   "fail": 0,
-  "pass": 19,
+  "pass": 20,
   "pending": 3,
   "unknown": 12
  },
@@ -461,7 +461,7 @@
    },
    "count": {
     "fail": 0,
-    "pass": 19,
+    "pass": 20,
     "pending": 3,
     "unknown": 12
    },

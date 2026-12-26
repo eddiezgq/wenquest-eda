@@ -2,6 +2,7 @@
 """资料和接线两项（E1，ADR-0007）：只看展开后的电路和功能块说明，不用板子。
 
     N1 要贴、要采购的件都有物料编号        N2 每个功能块的端口和必接关系都接对了
+    N3 数字输出的负载要是从板子的输入口取电，保险丝、防反接二极管带得动（E6；没有这两种块就不列这一项）
 
 N2 查的是“这个功能块该怎么接”：栅极电阻、自举电容、采样线、终端电阻……规则写在 wqeda/blocks/<种类>.yaml。"""
 
@@ -9,6 +10,7 @@ from __future__ import annotations
 
 import re
 
+from ..blocks import common as c
 from ..blocks import docs
 from .basic import FAIL, MAX_AT, PASS, UNKNOWN
 
@@ -16,8 +18,9 @@ NOT_BOUGHT = re.compile(r"^(TP|NT|H|FID)\d")  # 测试点、网络连接点、�
 WHY = {
     "N1": "没有物料编号，这个件进不了物料清单：买不到、也贴不上，板子就少一个件",
     "N2": "功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子",
+    "N3": "输入口只按板子自己的用电选保险丝；负载电流也从这里走，一开输出就烧保险丝",
 }
-NAME = {"N1": "要贴、要采购的件都有物料编号", "N2": "功能块接线"}
+NAME = {"N1": "要贴、要采购的件都有物料编号", "N2": "功能块接线", "N3": "输入口带得动输出负载"}
 
 
 def _r(key, status, value, limit, unit, at=(), detail=""):
@@ -109,5 +112,42 @@ def n2_wiring(doc, x):
     return _r("N2", FAIL if bad else UNKNOWN if blind else PASS, n - len(bad), n, "处", bad, text)
 
 
+def n3_load(doc, x):
+    """负载电源和输入口后面的电源是不是同一条线：是，就按板子用电 + 全部输出同时开来查"""
+    units = [u for b in doc["blocks"] for u in b.get("units") or []]
+    ins = [u for u in units if u["type"] == "dc_input"]
+    outs = [u for u in units if u["type"] == "dio_out_low"]
+    if not ins or not outs:
+        return None
+    spec, m = doc["spec"], doc["spec"]["derating"]
+    worst, words, bad = PASS, [], []
+    have = need = None
+    for u in ins:
+        vin = u["ports"]["VIN"]
+        mine = [q for q in outs if q["ports"]["VLOAD"] == vin]
+        if not mine:
+            continue
+        load = sum(len(q["params"]["channels"]) * q["params"]["i_out_a"] for q in mine)
+        if spec.get("i_in_a") is None:
+            worst = UNKNOWN
+            words.append("规格没写板子自己用多少电（i_in_a）")
+            continue
+        amps = spec["i_in_a"] + load
+        for key, k, what in (("fuse", m["fuse"], "保险丝"), ("d_reverse", m["diode"], "防反接二极管")):
+            got = c.rating(u["params"][key], "A")
+            if got is None or got < k * amps:
+                worst = FAIL if got is not None else UNKNOWN if worst != FAIL else worst
+                bad.append([u["id"], what])
+                have, need = got, round(k * amps, 3)
+                words.append(
+                    "{} {}：板子 {:g} A 加负载 {:g} A，留 {:g} 倍要 {:g} A".format(
+                        what, u["params"][key], spec["i_in_a"], load, k, k * amps
+                    )
+                )
+    if not bad and worst == PASS and all(q["ports"]["VLOAD"] not in {u["ports"]["VIN"] for u in ins} for q in outs):
+        words.append("负载电源从输出端子单独进，不经过输入口的保险丝")
+    return _r("N3", worst, have, need, "A", bad, "；".join(words))
+
+
 def run(doc, x):
-    return [n1_items(x), n2_wiring(doc, x)]
+    return [r for r in (n1_items(x), n2_wiring(doc, x), n3_load(doc, x)) if r]

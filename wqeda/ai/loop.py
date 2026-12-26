@@ -153,6 +153,8 @@ def summary(rec):
         )
     if rec["missing"]:
         L += ["## 要你回答", ""] + ["- {}是多少（{}）？".format(m["name"], m["unit"]) for m in rec["missing"]] + [""]
+    if rec["questions"]:
+        L += ["## AI 想问的", ""] + ["- " + q for q in rec["questions"]] + [""]
     if rec["design"]:
         L += ["## 用了哪些功能块", ""]
         L += [

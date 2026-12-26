@@ -316,6 +316,9 @@ def check(ans, requirement, houses, devices, before=None):
         return rep
     if chk.bad or not picks:
         if not picks and not chk.bad:
+            if rep["questions"] and before is None:  # 一上来就只有问题：直接转给人，不白花一轮
+                rep["status"] = "ask"
+                return rep
             chk.no("功能块", "", None, "一种功能块都没选")
         return rep
     rep["spec"] = _fill(spec, need, fam, houses, rep["filled"])

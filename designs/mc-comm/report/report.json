@@ -3,7 +3,7 @@
  "calc_link": "../calc/calc.html",
  "count": {
   "fail": 0,
-  "pass": 61,
+  "pass": 63,
   "pending": 4,
   "unknown": 22
  },
@@ -752,6 +752,16 @@
    "name": "大电流走线宽度"
   },
   {
+   "agree": false,
+   "consistent": true,
+   "gerber": "unknown",
+   "gerber_value": null,
+   "key": "C2",
+   "kicad": "pass",
+   "kicad_value": 1,
+   "name": "大电流铺铜最窄处"
+  },
+  {
    "agree": true,
    "consistent": true,
    "gerber": "pass",
@@ -955,6 +965,18 @@
    "at": [],
    "count": 0,
    "detail": "",
+   "key": "C2",
+   "limit": 1,
+   "name": "大电流铺铜最窄处",
+   "status": "pass",
+   "unit": "条网络",
+   "value": 1,
+   "why": "铺铜看着一大片，中间被孔、走线、开窗切细的地方才决定能过多少电流；那里会先过热、发黑、烧断"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "",
    "key": "F9",
    "limit": 8,
    "name": "层数",
@@ -1010,6 +1032,18 @@
    "unit": "处",
    "value": 231,
    "why": "功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "负载电源从输出端子单独进，不经过输入口的保险丝",
+   "key": "N3",
+   "limit": null,
+   "name": "输入口带得动输出负载",
+   "status": "pass",
+   "unit": "A",
+   "value": null,
+   "why": "输入口只按板子自己的用电选保险丝；负载电流也从这里走，一开输出就烧保险丝"
   },
   {
    "at": [],

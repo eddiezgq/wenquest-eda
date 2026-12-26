@@ -3,14 +3,19 @@
 
     F2 最小线距（铜到铜）      F4 最小阻焊桥          F6 器件外框不重叠      F7 极性元件方向统一
     F8 器件到板边              T1 ICT 测试点覆盖率    C1 大电流走线宽度（IPC-2221）
+    C2 大电流铺铜最窄处（见 current.py）
 
-门槛分两种来源：工厂做得到什么（工艺能力表：F2、F4、F8），设计自己要什么（设计描述板子层的 rules、stackup：T1、C1）。
+门槛分两种来源：工厂做得到什么（工艺能力表：F2、F4、F8），
+设计自己要什么（设计描述板子层的 rules、stackup：T1、C1、C2）。
 板子模型里没有的信息（光绘里没有器件外框、没有网络），这一项判“未知”，不判通过。"""
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from .. import geom as G
 from ..schema.capability import value as cap_value
+from . import current
 from .basic import EPS, FAIL, PASS, UNKNOWN, _r, _unknown_cap
 from .basic import WHY as _WHY
 
@@ -23,6 +28,7 @@ _WHY.update(
         "edge_part": "板边要铣外形、过轨道夹持；元件离边太近会被铣到或卡轨道",
         "ict": "在线测试（ICT）用针床扎测试点；网络上没有能扎的点，这个网络就测不到",
         "current": "按 IPC-2221 由电流算线宽：线太窄会过热",
+        "neck": "铺铜看着一大片，中间被孔、走线、开窗切细的地方才决定能过多少电流；那里会先过热、发黑、烧断",
     }
 )
 SEARCH_MM = 1.0  # 量间距时看多远以内的邻居（只影响“最小值”报到多少，不影响判定）
@@ -206,6 +212,11 @@ def _wide_path(board, net, pads, need):
         if f.kind == "track" and f.width + EPS < need.get(f.layer, 0):
             continue
         items.append(((f.layer, i), f))
+    return _joined(items, net, pads)
+
+
+def _joined(items, net, pads):
+    """这些铜（[((层, 编号), 铜)]）把功率焊盘连成一片没有"""
     group = G.connected([(k, f.geom) for k, f in items])
     parent = {}
 
@@ -292,8 +303,50 @@ def c1_current(board, design):
     )
 
 
+def c2_neck(board, design):
+    """铺铜的细脖子。条件不全时和 C1 说同样的话"""
+    name = "大电流铺铜最窄处"
+    c1 = c1_current(board, design)
+    if c1["status"] == UNKNOWN:
+        return _r("C2", name, UNKNOWN, "neck", detail=c1["detail"])
+    st, dt = design["stackup"], design["rules"]["trace_dt_c"]
+    n = design.get("layers") or board.copper_layers
+    layers = ["F"] + ["In{}".format(k) for k in range(1, n - 1)] + (["B"] if n > 1 else [])
+    oz = [st["outer_oz"] if lay in ("F", "B") else st["inner_oz"] for lay in layers]
+    good, bad, blind, words = 0, [], [], []
+    for net, amps in design["high_current"].items():
+        pads = design.get("power_pads", {}).get(net)
+        if not pads:
+            continue
+        need = [ipc2221_width_mm(amps, dt, z, lay in ("F", "B")) for z, lay in zip(oz, layers, strict=True)]
+        left = current.wide(board, net, dict(zip(layers, need, strict=True)))
+        items = [((lay, i), SimpleNamespace(geom=g, kind=k, ref=q, pad=a)) for i, (lay, g, k, q, a) in enumerate(left)]
+        if _joined(items, net, pads)[0]:
+            good += 1
+            continue
+        got = current.neck(board, net, pads, layers, need, [z * current.OZ_MM for z in oz])
+        if got is None:
+            blind.append(net)
+            continue
+        worst = max((q for q in got if q["use"]), key=lambda q: q["use"], default=None)
+        if worst is None or worst["use"] <= current.MARGIN:
+            good += 1
+            continue
+        bad.append([*worst["at"], "{}（{} 层）".format(net, worst["layer"])])
+        words.append(
+            "{} {:g} A：最窄处合起来约 {:.2f} mm，外层要 {:.2f} mm，在 {} 层 ({:g}, {:g})，{}.{} 到 {}.{} 之间".format(
+                net, amps, worst["width_mm"], need[0], worst["layer"], *worst["at"], *pads[0], *worst["to"]
+            )
+        )
+    if blind:
+        words.append("算不出来：" + "、".join(blind))
+    total = good + len(bad) + len(blind)
+    status = FAIL if bad else UNKNOWN if blind else PASS
+    return _r("C2", name, status, "neck", good, total, "条网络", bad, "；".join(words))
+
+
 def run(board, cap, design=None):
-    """七项工艺检查。design = expand() 的结果（极性、测试点、大电流要用；没有就判未知）"""
+    """八项工艺检查。design = expand() 的结果（极性、测试点、大电流要用；没有就判未知）"""
     return [
         f2_space(board, cap),
         f4_mask(board, cap),
@@ -302,4 +355,5 @@ def run(board, cap, design=None):
         f8_part_edge(board, cap),
         t1_ict(board, design),
         c1_current(board, design),
+        c2_neck(board, design),
     ]
