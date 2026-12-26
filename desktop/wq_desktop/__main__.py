@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
+    os.environ.setdefault("WQEDA_NO_GLB", "1")  # 网页看三维用的文件，桌面版不出（KiCad 自己能看三维）
     srv, _, url = service.make_server(core.Core(a.work, bridge.connect()))
     print(json.dumps({"url": url}), flush=True)
     if not a.no_browser:
