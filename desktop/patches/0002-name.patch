@@ -95,3 +95,19 @@ index 0b16988..f00b5e4 100644
  #define RC_VER_INTERNALNAME "kicad"
  #define RC_VER_ORIGINALFILENAME "kicad.exe"
  #include "kiwin32.rc"
+diff --git a/libs/kiplatform/os/windows/environment.cpp b/libs/kiplatform/os/windows/environment.cpp
+index e0d5f068..1efb6142 100644
+--- a/libs/kiplatform/os/windows/environment.cpp
++++ b/libs/kiplatform/os/windows/environment.cpp
+@@ -407,8 +407,9 @@ wxString KIPLATFORM::ENV::GetAppUserModelId()
+     // Because longer scope Windows features, such as "Pin to Taskbar"
+     // on a running application, depend on this being consistent.
+     std::vector<wxString> modelIdComponents;
+-    modelIdComponents.push_back( wxS( "Kicad" ) );
+-    modelIdComponents.push_back( wxS( "Kicad" ) );
++    // WenQuest: own id, or Windows groups us with an installed official KiCad and shows its icon
++    modelIdComponents.push_back( wxS( "WenQuest" ) );
++    modelIdComponents.push_back( wxS( "WenQuestEDA" ) );
+     modelIdComponents.push_back( wxTheApp->GetAppName() );
+     modelIdComponents.push_back( KICAD_MAJOR_MINOR_VERSION );
+ 
