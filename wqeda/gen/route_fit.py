@@ -496,6 +496,19 @@ def maze(board, net, class_of, clearance, width, layers, outline, keepouts=(), s
         if not src.any() or not dst.any():
             continue
         free = ~blocked | src | dst
+        on_thin = bool((blocked & (src | dst)).any())  # 只好从贴着别人的细线出发
+        # 两格都空，连过去也可能蹭到外扩的圆角（E7：Windows 上布的温室控制差 0.001 mm）：
+        # 挨着障碍的格，每一步按真实形状核
+        near = blocked.copy()
+        for di, dj in itertools.product((-1, 0, 1), repeat=2):
+            near |= np.roll(blocked, (di, dj), (0, 1))
+        shapely.prepare(obst)
+
+        def clips(p, q, near=near, blocked=blocked, obst=obst):
+            if not (near[p] or near[q]) or blocked[p] or blocked[q]:
+                return False
+            return obst.intersects(LineString([(xs[p[1]], ys[p[0]]), (xs[q[1]], ys[q[0]])]))
+
         ny, nx = free.shape
         tgt = np.argwhere(dst)
         ty, tx = tgt[:, 0].mean(), tgt[:, 1].mean()
@@ -518,7 +531,7 @@ def maze(board, net, class_of, clearance, width, layers, outline, keepouts=(), s
                 a, b = i + di, j + dj
                 if 0 <= a < ny and 0 <= b < nx and free[a, b]:
                     nd = d + c
-                    if nd < dist.get((a, b), 1e18):
+                    if nd < dist.get((a, b), 1e18) and not clips((i, j), (a, b)):
                         dist[(a, b)] = nd
                         prev[(a, b)] = (i, j)
                         heapq.heappush(heap, (nd + 0.5 * np.hypot(a - ty, b - tx), nd, (a, b)))
@@ -538,7 +551,9 @@ def maze(board, net, class_of, clearance, width, layers, outline, keepouts=(), s
         pts.append(path[-1])
         xy = [(float(xs[j]), float(ys[i])) for i, j in pts]
         # 拉直：从当前点往后找最远、直线过去不碰障碍的点（网格路径是锯齿，段数多）
-        ok_area = inner.difference(obst).union(unary_union([o for o in on if not o.is_empty]))
+        ok_area = inner.difference(obst)
+        if on_thin:
+            ok_area = ok_area.union(unary_union([o for o in on if not o.is_empty]))
         shapely.prepare(ok_area)
         out = [xy[0]]
         k = 0
