@@ -22,6 +22,7 @@ FPDIR = os.environ.get("WQEDA_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 MM = pcbnew.FromMM
 ORIGIN = (100.0, 100.0)  # 板子左上角在 KiCad 坐标里的位置 mm
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3_Pad"
+FID_FP = "Fiducial:Fiducial_1mm_Mask2mm"  # 光学定位点（ADR-0012）
 
 
 def P(x, y):
@@ -137,7 +138,20 @@ def build(x, path, title=None, hole_net="GND"):
             if hole_net in nets:
                 pad.SetNet(nets[hole_net])
         fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+    add_fiducials(board, x["fiducials"])
     return board, nets
+
+
+def add_fiducials(board, spots):
+    """顶层光学定位点 FID1、FID2……：不接网络，不进物料清单和坐标文件"""
+    for i, (fx, fy) in enumerate(spots):
+        fp = load_fp(FID_FP)
+        fp.SetReference("FID{}".format(i + 1))
+        fp.SetValue("定位点")
+        fp.Reference().SetLayer(pcbnew.F_Fab)
+        board.Add(fp)
+        fp.SetPosition(P(fx, fy))
+        fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
 
 
 def add_zone(board, net, layer, w, h, inset=0.5, prio=0, clearance=0.3, min_w=0.25):

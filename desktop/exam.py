@@ -89,10 +89,13 @@ def main():
     ap.add_argument("--times", type=int, default=3)
     ap.add_argument("--budget", type=float, default=10.0)
     ap.add_argument("--out", required=True)
+    ap.add_argument(
+        "--paper", choices=("cases", "exam2"), default="cases", help="cases 出题时用过的六条；exam2 十二条新题"
+    )
     a = ap.parse_args()
     if not 0 < a.budget <= 10:
         raise SystemExit("上限最多 10 美元（Eddie 2026-12-25 定）")
-    with open(os.path.join(ROOT, "examples", "ai-design", "cases.yaml"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "examples", "ai-design", a.paper + ".yaml"), encoding="utf-8") as f:
         cases = yaml.safe_load(f)["cases"]
     model = ai.Model(ai.Keys(os.path.join(a.out, "没有")), only=a.who, budget_usd=a.budget)
     rows, recs = exam(model, a.times, loop.load_houses(ROOT), parts.Devices.load(), cases)

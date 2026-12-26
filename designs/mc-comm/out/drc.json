@@ -4,67 +4,19 @@
   {
    "at": [
     [
+     11.0,
+     38.05,
+     "Reference field of TP10"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
      36.0,
-     54.55,
-     "Reference field of TP38"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     44.5,
-     29.05,
-     "Reference field of TP22"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     44.5,
-     54.55,
-     "Reference field of TP40"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     45.5,
-     26.55,
-     "Reference field of TP24"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     49.0,
-     54.55,
-     "Reference field of TP41"
-    ]
-   ],
-   "code": "silk_over_copper",
-   "severity": "warning",
-   "text": "Silkscreen clipped by solder mask"
-  },
-  {
-   "at": [
-    [
-     53.0,
      54.55,
      "Reference field of TP42"
     ]
@@ -76,9 +28,69 @@
   {
    "at": [
     [
-     61.5,
+     44.5,
+     29.05,
+     "Reference field of TP26"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     44.5,
      54.55,
      "Reference field of TP44"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     45.5,
+     26.55,
+     "Reference field of TP28"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     49.0,
+     54.55,
+     "Reference field of TP45"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     53.0,
+     54.55,
+     "Reference field of TP46"
+    ]
+   ],
+   "code": "silk_over_copper",
+   "severity": "warning",
+   "text": "Silkscreen clipped by solder mask"
+  },
+  {
+   "at": [
+    [
+     61.5,
+     54.55,
+     "Reference field of TP48"
     ]
    ],
    "code": "silk_over_copper",
@@ -129,6 +141,23 @@
   {
    "at": [
     [
+     11.0,
+     38.05,
+     "Reference field of TP10"
+    ],
+    [
+     12.5,
+     37.0,
+     "Circle of TP41 on B.Silkscreen"
+    ]
+   ],
+   "code": "silk_overlap",
+   "severity": "warning",
+   "text": "Silkscreen overlap"
+  },
+  {
+   "at": [
+    [
      12.0,
      33.6,
      "Reference field of U90"
@@ -148,12 +177,12 @@
     [
      34.0,
      54.0,
-     "Circle of TP29 on B.Silkscreen"
+     "Circle of TP33 on B.Silkscreen"
     ],
     [
      36.0,
      54.55,
-     "Reference field of TP38"
+     "Reference field of TP42"
     ]
    ],
    "code": "silk_overlap",
@@ -165,12 +194,12 @@
     [
      36.0,
      54.55,
-     "Reference field of TP38"
+     "Reference field of TP42"
     ],
     [
      39.0,
      54.55,
-     "Reference field of TP39"
+     "Reference field of TP43"
     ]
    ],
    "code": "silk_overlap",
@@ -216,12 +245,12 @@
     [
      42.5,
      14.0,
-     "Circle of TP18 on B.Silkscreen"
+     "Circle of TP22 on B.Silkscreen"
     ],
     [
      43.5,
      15.05,
-     "Reference field of TP26"
+     "Reference field of TP30"
     ]
    ],
    "code": "silk_overlap",
@@ -233,12 +262,12 @@
     [
      42.5,
      54.0,
-     "Circle of TP31 on B.Silkscreen"
+     "Circle of TP35 on B.Silkscreen"
     ],
     [
      44.5,
      54.55,
-     "Reference field of TP40"
+     "Reference field of TP44"
     ]
    ],
    "code": "silk_overlap",
@@ -250,12 +279,12 @@
     [
      43.5,
      26.0,
-     "Circle of TP25 on B.Silkscreen"
+     "Circle of TP29 on B.Silkscreen"
     ],
     [
      45.5,
      26.55,
-     "Reference field of TP24"
+     "Reference field of TP28"
     ]
    ],
    "code": "silk_overlap",
@@ -267,12 +296,12 @@
     [
      44.5,
      29.05,
-     "Reference field of TP22"
+     "Reference field of TP26"
     ],
     [
      45.5,
      28.0,
-     "Circle of TP24 on B.Silkscreen"
+     "Circle of TP28 on B.Silkscreen"
     ]
    ],
    "code": "silk_overlap",
@@ -284,12 +313,12 @@
     [
      44.5,
      54.55,
-     "Reference field of TP40"
+     "Reference field of TP44"
     ],
     [
      47.0,
      54.0,
-     "Circle of TP32 on B.Silkscreen"
+     "Circle of TP36 on B.Silkscreen"
     ]
    ],
    "code": "silk_overlap",
@@ -318,12 +347,12 @@
     [
      47.0,
      54.0,
-     "Circle of TP32 on B.Silkscreen"
+     "Circle of TP36 on B.Silkscreen"
     ],
     [
      49.0,
      54.55,
-     "Reference field of TP41"
+     "Reference field of TP45"
     ]
    ],
    "code": "silk_overlap",
@@ -335,12 +364,12 @@
     [
      49.0,
      54.55,
-     "Reference field of TP41"
+     "Reference field of TP45"
     ],
     [
      51.0,
      54.0,
-     "Circle of TP33 on B.Silkscreen"
+     "Circle of TP37 on B.Silkscreen"
     ]
    ],
    "code": "silk_overlap",
@@ -369,12 +398,12 @@
     [
      51.0,
      54.0,
-     "Circle of TP33 on B.Silkscreen"
+     "Circle of TP37 on B.Silkscreen"
     ],
     [
      53.0,
      54.55,
-     "Reference field of TP42"
+     "Reference field of TP46"
     ]
    ],
    "code": "silk_overlap",
@@ -386,12 +415,12 @@
     [
      53.0,
      54.55,
-     "Reference field of TP42"
+     "Reference field of TP46"
     ],
     [
      55.5,
      54.05,
-     "Reference field of TP43"
+     "Reference field of TP47"
     ]
    ],
    "code": "silk_overlap",
@@ -437,12 +466,12 @@
     [
      59.5,
      54.0,
-     "Circle of TP35 on B.Silkscreen"
+     "Circle of TP39 on B.Silkscreen"
     ],
     [
      61.5,
      54.55,
-     "Reference field of TP44"
+     "Reference field of TP48"
     ]
    ],
    "code": "silk_overlap",
@@ -454,12 +483,12 @@
     [
      61.0,
      12.55,
-     "Reference field of TP14"
+     "Reference field of TP18"
     ],
     [
      64.0,
      13.05,
-     "Reference field of TP13"
+     "Reference field of TP17"
     ]
    ],
    "code": "silk_overlap",
@@ -471,12 +500,12 @@
     [
      61.5,
      54.55,
-     "Reference field of TP44"
+     "Reference field of TP48"
     ],
     [
      64.0,
      54.05,
-     "Reference field of TP45"
+     "Reference field of TP49"
     ]
    ],
    "code": "silk_overlap",
@@ -488,12 +517,12 @@
     [
      62.0,
      51.05,
-     "Reference field of TP36"
+     "Reference field of TP40"
     ],
     [
      64.5,
      50.05,
-     "Reference field of TP50"
+     "Reference field of TP56"
     ]
    ],
    "code": "silk_overlap",
@@ -519,5 +548,5 @@
   }
  ],
  "unconnected": 0,
- "warnings": 33
+ "warnings": 35
 }

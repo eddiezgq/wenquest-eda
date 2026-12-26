@@ -86,11 +86,7 @@ def run(x, board):
     rows.sort(key=order)
     for i, r in enumerate(rows, 1):
         r["n"] = i
-    fid = [
-        {"ref": p["ref"], "x": x["placement"][p["ref"]][0], "y": h - x["placement"][p["ref"]][1]}
-        for p in x["parts"]
-        if p["fp"].startswith("Fiducial:") and p["ref"] in x["placement"]
-    ]
+    fid = [{"ref": "FID{}".format(i + 1), "x": a, "y": round(h - b, 4)} for i, (a, b) in enumerate(x["fiducials"])]
     return {
         "board_mm": [w, h],
         "rows": rows,

@@ -189,6 +189,9 @@ def _cross_design(doc):
     for h in bd.get("holes") or []:
         if not _check_xy(h):
             p.append("安装孔应是 [x, y]")
+    for h in bd.get("fiducials") or []:
+        if not _check_xy(h):
+            p.append("定位点应是 [x, y]")
     for pour in bd.get("pours") or []:
         if not (
             isinstance(pour.get("net"), str)
@@ -446,6 +449,7 @@ def expand(doc, var=None):
         "layers": bd["layers"],
         "placement": placement,
         "holes": [tuple(h) for h in bd.get("holes") or []],
+        "fiducials": [tuple(h) for h in bd.get("fiducials") or []],
         "power_pads": {net: [tuple(x) for x in pads] for net, pads in (bd.get("power_pads") or {}).items()},
         "pours": [(q["net"], q["layer"], [tuple(xy) for xy in q["points"]]) for q in bd.get("pours") or []],
         "net_classes": _net_classes(bd, parts),

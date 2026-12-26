@@ -32,12 +32,15 @@ def read_kicad(path):
 
     b = pcbnew.LoadBoard(path)
     mm = pcbnew.ToMM
-    place, holes, pins = {}, [], {}
+    place, holes, fids, pins = {}, [], [], {}
     for fp in b.GetFootprints():
         ref = fp.GetReference()
         x, y = mm(fp.GetPosition().x) - ORIGIN[0], mm(fp.GetPosition().y) - ORIGIN[1]
         if re.fullmatch(r"H\d+", ref) and str(fp.GetFPID().GetLibItemName()).startswith("MountingHole"):
             holes.append((int(ref[1:]), (_num(x), _num(y))))
+            continue
+        if re.fullmatch(r"FID\d+", ref):
+            fids.append((int(ref[3:]), (_num(x), _num(y))))
             continue
         side = "B" if fp.GetLayer() == pcbnew.B_Cu else "F"
         rot = fp.GetOrientationDegrees()
@@ -72,6 +75,7 @@ def read_kicad(path):
     return {
         "placement": place,
         "holes": [xy for _, xy in sorted(holes)],
+        "fiducials": [xy for _, xy in sorted(fids)],
         "pours": pours,
         "pins": pins,
         "routing": h.hexdigest()[:16],
@@ -84,12 +88,15 @@ def read_ipc(board):
     from kipy.proto.board.board_types_pb2 import BoardLayer as BL
 
     nm = 1e-6
-    place, holes, pins = {}, [], {}
+    place, holes, fids, pins = {}, [], [], {}
     for fp in board.get_footprints():
         ref = fp.reference_field.text.value
         x, y = fp.position.x * nm - ORIGIN[0], fp.position.y * nm - ORIGIN[1]
         if re.fullmatch(r"H\d+", ref) and fp.definition.id.name.startswith("MountingHole"):
             holes.append((int(ref[1:]), (_num(x), _num(y))))
+            continue
+        if re.fullmatch(r"FID\d+", ref):
+            fids.append((int(ref[3:]), (_num(x), _num(y))))
             continue
         side = "B" if fp.layer == BL.BL_B_Cu else "F"
         rot = fp.orientation.degrees
@@ -132,6 +139,7 @@ def read_ipc(board):
     return {
         "placement": place,
         "holes": [xy for _, xy in sorted(holes)],
+        "fiducials": [xy for _, xy in sorted(fids)],
         "pours": pours,
         "pins": pins,
         "routing": h.hexdigest()[:16],
@@ -160,6 +168,7 @@ def compare(kb, doc, var=None):
     for ref in sorted(set(kb["placement"]) - set(x["placement"])):
         extra.append(ref)
     holes_changed = [list(h) for h in kb["holes"]] != [list(h) for h in x["holes"]]
+    fids_changed = [list(h) for h in kb["fiducials"]] != [list(h) for h in x["fiducials"]]
     want_pours = [
         {"net": n, "layer": lay, "points": [tuple(_num(v) for v in p) for p in pts]} for n, lay, pts in x["pours"]
     ]
@@ -180,12 +189,13 @@ def compare(kb, doc, var=None):
         "missing": missing,
         "extra": extra,
         "holes": {"changed": holes_changed, "board": [list(h) for h in kb["holes"]]},
+        "fiducials": {"changed": fids_changed, "board": [list(h) for h in kb["fiducials"]]},
         "pours": {"changed": pours_changed, "board": kb["pours"]},
         "nets": nets,
         "routing": kb["routing"],
         "tracks": kb["tracks"],
         "writable": var is None and base_place is not None,
-        "none": not (moved or grid_moved or missing or extra or holes_changed or pours_changed or nets),
+        "none": not (moved or grid_moved or missing or extra or holes_changed or fids_changed or pours_changed or nets),
     }
 
 
@@ -214,12 +224,27 @@ def patch(text, ch):
     if ch["holes"]["changed"]:
         body = "".join("  - [{}, {}]\n".format(_fmt(a), _fmt(b)) for a, b in ch["holes"]["board"])
         text = _replace_block(text, "  holes:\n", body)
+    if ch["fiducials"]["changed"]:
+        text = set_fiducials(text, ch["fiducials"]["board"])
     if ch["pours"]["changed"]:
         body = ""
         for p in ch["pours"]["board"]:
             body += "  - net: {}\n    layer: {}\n    points:\n".format(p["net"], p["layer"])
             body += "".join("    - [{}, {}]\n".format(_fmt(a), _fmt(b)) for a, b in p["points"])
         text = _replace_block(text, "  pours:\n", body)
+    return text
+
+
+def set_fiducials(text, spots):
+    """写 board.fiducials；没有这一项就接在安装孔后面"""
+    line = "  fiducials: [{}]\n".format(", ".join("[{}, {}]".format(_fmt(a), _fmt(b)) for a, b in spots))
+    item = r"(?m)^  {}:.*\n(?:  - .*\n|    .*\n)*"
+    text = re.sub(item.format("fiducials"), "", text)
+    if not spots:
+        return text
+    text, n = re.subn(item.format("holes"), lambda m: m.group(0) + line, text, count=1)
+    if n != 1:
+        raise ValueError("设计描述的 board 里没有 holes，不知道定位点写在哪")
     return text
 
 
@@ -250,6 +275,8 @@ def describe(ch):
     out += ["{} 在板子上有、设计描述里没有（请先加进电路）".format(r) for r in ch["extra"]]
     if ch["holes"]["changed"]:
         out.append("安装孔改了")
+    if ch["fiducials"]["changed"]:
+        out.append("定位点改了")
     if ch["pours"]["changed"]:
         out.append("功率铺铜改了")
     out += [

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -76,6 +77,7 @@ def route(jar, passes):
     print("同网络细缝补上：", RF.close_slivers(board))
     testpoints(board, box, gb, RF, clearance)
     print("测试点的线留下的细缝补上：", RF.close_slivers(board))
+    fiducials(board, box, gb, RF)
     board.BuildConnectivity()
     gb.fill_zones(board)
     C.pcbnew().SaveBoard(PCB, board)
@@ -99,7 +101,7 @@ def copy_board(src):
             want = p["pins"].get(pad.GetNumber())
             if want and want not in D.NC_NETS and pad.GetNetname() != want:
                 bad.append("{}.{}".format(p["ref"], pad.GetNumber()))
-    extra = [r for r in fps if r[0] != "H" and r not in {p["ref"] for p in D.PARTS}]
+    extra = [r for r in fps if not re.fullmatch(r"(H|FID)\d+", r) and r not in {p["ref"] for p in D.PARTS}]
     if bad or extra:
         raise SystemExit("和现有板子对不上，不能照抄布线：{}".format(bad + extra))
     tb = board.GetTitleBlock()
@@ -128,10 +130,52 @@ def silk(board):
         t.SetTextThickness(m.FromMM(0.12))
 
 
-def testpoints(board, box, gb, RF, clearance):
-    """设计描述里要的 ICT 测试点放到底面，位置写回设计描述"""
+def fiducials(board, box, gb, RF):
+    """设计描述没写光学定位点的：布完线找三处空地放上，位置写回设计描述"""
+    from wqeda import readback
+    if D.X["fiducials"]:  # 摆器件时已经放好了
+        return
+    w, h = D.X["board_mm"]
+    ox, oy = gb.ORIGIN
+    spots = [(round(x - ox, 2), round(y - oy, 2)) for x, y in RF.fiducial_spots(board, box(ox, oy, ox + w, oy + h))]
+    gb.add_fiducials(board, spots)
+    with open(D.DESIGN_PATH, encoding="utf-8") as f:
+        text = f.read()
+    with open(D.DESIGN_PATH, "w", encoding="utf-8") as f:
+        f.write(readback.set_fiducials(text, spots))
+    print("光学定位点：", spots or "没有空地")
+
+
+def patch():
+    """板子已经布好线：只补设计描述里新加的底面测试点和光学定位点，原来的线不动"""
+    from shapely.geometry import box
+
+    from wqeda.gen import board as gb
+    from wqeda.gen import route_fit as RF
+    m = C.pcbnew()
+    gb.FPDIR = C.FPDIR
+    board = m.LoadBoard(PCB)
+    ref_of = {p["pins"]["1"]: p["ref"] for p in ict_parts()}
+    have = [fp for fp in board.GetFootprints() if fp.GetReference()[:2] == "TP" and fp.GetLayer() == m.B_Cu]
+    for fp in have:  # 位号按网络名排，加了新的会往后挪
+        fp.SetReference(ref_of[fp.GetValue()])
+    done = {fp.GetReference() for fp in have}
+    todo = [(p["ref"], p["pins"]["1"], p["fp"]) for p in ict_parts() if p["ref"] not in done]
+    _, clearance = C._rules()
+    testpoints(board, box, gb, RF, clearance, todo)
+    print("细缝补上：", RF.close_slivers(board))
+    fiducials(board, box, gb, RF)
+    board.BuildConnectivity()
+    gb.fill_zones(board)
+    m.SaveBoard(PCB, board)
+    print("编号按内容重发：", stable.renumber(PCB))
+
+
+def testpoints(board, box, gb, RF, clearance, todo=None):
+    """设计描述里要的 ICT 测试点放到底面，位置写回设计描述。todo：只补这几个"""
     from wqeda.gen import placement as PM
-    todo = [(p["ref"], p["pins"]["1"], p["fp"]) for p in ict_parts()]
+    every = [(p["ref"], p["pins"]["1"], p["fp"]) for p in ict_parts()]
+    todo = every if todo is None else todo
     ox, oy = gb.ORIGIN
     w, h = D.X["board_mm"]
     area = box(ox, oy, ox + w, oy + h)
@@ -144,8 +188,12 @@ def testpoints(board, box, gb, RF, clearance):
     print("测试点：放好 {} 个；放不下：{}".format(len(placed), failed or "无"))
     if failed and os.environ.get("WQ_MC_DESIGN"):  # 自主设计的板子：放不下的从单子里去掉，剩下的重新编号，覆盖率由检查判
         placed = _drop(board, todo, placed, set(failed))
-    place = {r: v for r, v in D.X["placement"].items() if r not in {t[0] for t in todo}}
-    place.update({r: (round(x - ox, 2), round(y - oy, 2), 0, "B") for r, (x, y) in placed.items()})
+        every = [(r,) for r in placed]
+    place = {r: v for r, v in D.X["placement"].items() if not (v[3] == "B" and r.startswith("TP"))}
+    mm = C.pcbnew().ToMM
+    where = {fp.GetReference(): (fp.GetPosition(), -fp.GetOrientationDegrees() % 360) for fp in board.GetFootprints()}
+    place.update({r: (round(mm(where[r][0].x) - ox, 2), round(mm(where[r][0].y) - oy, 2), where[r][1], "B")
+                  for r in (t[0] for t in every) if r in where})
     PM.write(D.DESIGN_PATH, place)
 
 
@@ -197,14 +245,17 @@ def main():
     ap.add_argument("--route", action="store_true")
     ap.add_argument("--refill", action="store_true", help="铺铜重新填（刚布完线时自动带上）")
     ap.add_argument("--passes", type=int, default=40)
+    ap.add_argument("--patch", action="store_true", help="不重新布线，只补新加的底面测试点和光学定位点")
     ap.add_argument("--copy", help="照抄这块布好线的板子，只换标注")
     a = ap.parse_args()
     if a.copy:
         copy_board(a.copy)
+    elif a.patch:
+        patch()
     elif not a.route:
         return export(a.refill)
     jar = os.environ.get("FREEROUTING_JAR") or os.path.join(HERE, "freerouting-1.9.0.jar")
-    if not a.copy:
+    if a.route:
         route(jar, a.passes)
     # 导出和检查换一个新进程：KiCad 的工程设置在同一进程里会沿用布线前读到的旧值
     # 第二遍不重填：KiCad 存过板子以后工程文件要再写一次才稳定

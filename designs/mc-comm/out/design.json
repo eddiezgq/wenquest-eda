@@ -36,23 +36,23 @@
  "drc": {
   "errors": 0,
   "unconnected": 0,
-  "warnings": 33
+  "warnings": 35
  },
  "files": {
   "bom.csv": "d34c3bd662224195",
-  "drc.json": "b5169996930f4c00",
-  "gerber.zip": "1bd3a69eb5a94d13",
-  "kicad-project.zip": "fe768103183b02b5",
-  "netcheck.json": "fd20919ebf6d009c",
-  "pcb/B_Cu.svg": "1566b07f08df8712",
-  "pcb/B_Silk.svg": "3ea38d4559a6b1c9",
-  "pcb/F_Cu.svg": "130a0866fea1c690",
-  "pcb/F_Silk.svg": "dd9e3d3b3ce20a6d",
-  "pcb/In1_Cu.svg": "be2ebe5d89fdc694",
-  "pcb/In2_Cu.svg": "9e0c2a39a186d21d",
+  "drc.json": "bc6ba346529d2c8a",
+  "gerber.zip": "a1175008483aa79d",
+  "kicad-project.zip": "cc4ee193b4d17c6d",
+  "netcheck.json": "74da8d8ff0c5654f",
+  "pcb/B_Cu.svg": "aedb9d1498df72fe",
+  "pcb/B_Silk.svg": "fd72dd05121ee824",
+  "pcb/F_Cu.svg": "ae4839ff4c37157c",
+  "pcb/F_Silk.svg": "b8d1bbe4b60b5f61",
+  "pcb/In1_Cu.svg": "a7d36f0c39de10dd",
+  "pcb/In2_Cu.svg": "a80c31544b03d8f1",
   "pos.csv": "2b202874d02bd76d",
   "schematic/mc-comm-1 24 V 输入与电源.svg": "8f07ee9553fac57d",
-  "schematic/mc-comm-2 主控与烧录口.svg": "60cc3db574ebed8b",
+  "schematic/mc-comm-2 主控与烧录口.svg": "9e24a76c86d3301f",
   "schematic/mc-comm-3 CAN 与 RS-485.svg": "277fc020c3e9f034",
   "schematic/mc-comm-4 数字输入.svg": "3a8f4461d13bc36e",
   "schematic/mc-comm-5 数字输出.svg": "78c527625293ddf1",
@@ -64,8 +64,8 @@
  "netcheck": {
   "nets_design": 79,
   "nets_schematic": 79,
-  "parts_design": 173,
-  "parts_schematic": 173,
+  "parts_design": 179,
+  "parts_schematic": 179,
   "pass": true
  },
  "nets": 79,
@@ -1260,7 +1260,7 @@
    "note": "ICT 测试点",
    "ref": "TP10",
    "sheet": "mcu",
-   "value": "BOOT0"
+   "value": "+24V"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1269,7 +1269,7 @@
    "note": "ICT 测试点",
    "ref": "TP11",
    "sheet": "mcu",
-   "value": "DE1"
+   "value": "+3V3"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1278,7 +1278,7 @@
    "note": "ICT 测试点",
    "ref": "TP12",
    "sheet": "mcu",
-   "value": "DE2"
+   "value": "BOOT0"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1287,7 +1287,7 @@
    "note": "ICT 测试点",
    "ref": "TP13",
    "sheet": "mcu",
-   "value": "DG_1"
+   "value": "CAN_RXD"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1296,7 +1296,7 @@
    "note": "ICT 测试点",
    "ref": "TP14",
    "sheet": "mcu",
-   "value": "DG_2"
+   "value": "CAN_TXD"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1305,7 +1305,7 @@
    "note": "ICT 测试点",
    "ref": "TP15",
    "sheet": "mcu",
-   "value": "DG_3"
+   "value": "DE1"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1314,7 +1314,7 @@
    "note": "ICT 测试点",
    "ref": "TP16",
    "sheet": "mcu",
-   "value": "DG_4"
+   "value": "DE2"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1323,7 +1323,7 @@
    "note": "ICT 测试点",
    "ref": "TP17",
    "sheet": "mcu",
-   "value": "DG_5"
+   "value": "DG_1"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1332,7 +1332,7 @@
    "note": "ICT 测试点",
    "ref": "TP18",
    "sheet": "mcu",
-   "value": "DG_6"
+   "value": "DG_2"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1341,7 +1341,7 @@
    "note": "ICT 测试点",
    "ref": "TP19",
    "sheet": "mcu",
-   "value": "DG_7"
+   "value": "DG_3"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1350,7 +1350,7 @@
    "note": "ICT 测试点",
    "ref": "TP20",
    "sheet": "mcu",
-   "value": "DG_8"
+   "value": "DG_4"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1359,7 +1359,7 @@
    "note": "ICT 测试点",
    "ref": "TP21",
    "sheet": "mcu",
-   "value": "DI_1"
+   "value": "DG_5"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1368,7 +1368,7 @@
    "note": "ICT 测试点",
    "ref": "TP22",
    "sheet": "mcu",
-   "value": "DI_2"
+   "value": "DG_6"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1377,7 +1377,7 @@
    "note": "ICT 测试点",
    "ref": "TP23",
    "sheet": "mcu",
-   "value": "DI_3"
+   "value": "DG_7"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1386,7 +1386,7 @@
    "note": "ICT 测试点",
    "ref": "TP24",
    "sheet": "mcu",
-   "value": "DI_4"
+   "value": "DG_8"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1395,7 +1395,7 @@
    "note": "ICT 测试点",
    "ref": "TP25",
    "sheet": "mcu",
-   "value": "DI_5"
+   "value": "DI_1"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1404,7 +1404,7 @@
    "note": "ICT 测试点",
    "ref": "TP26",
    "sheet": "mcu",
-   "value": "DI_6"
+   "value": "DI_2"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1413,7 +1413,7 @@
    "note": "ICT 测试点",
    "ref": "TP27",
    "sheet": "mcu",
-   "value": "DI_7"
+   "value": "DI_3"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1422,7 +1422,7 @@
    "note": "ICT 测试点",
    "ref": "TP28",
    "sheet": "mcu",
-   "value": "DI_8"
+   "value": "DI_4"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1431,7 +1431,7 @@
    "note": "ICT 测试点",
    "ref": "TP29",
    "sheet": "mcu",
-   "value": "DO_1"
+   "value": "DI_5"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1440,7 +1440,7 @@
    "note": "ICT 测试点",
    "ref": "TP30",
    "sheet": "mcu",
-   "value": "DO_2"
+   "value": "DI_6"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1449,7 +1449,7 @@
    "note": "ICT 测试点",
    "ref": "TP31",
    "sheet": "mcu",
-   "value": "DO_3"
+   "value": "DI_7"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1458,7 +1458,7 @@
    "note": "ICT 测试点",
    "ref": "TP32",
    "sheet": "mcu",
-   "value": "DO_4"
+   "value": "DI_8"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1467,7 +1467,7 @@
    "note": "ICT 测试点",
    "ref": "TP33",
    "sheet": "mcu",
-   "value": "DO_5"
+   "value": "DO_1"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1476,7 +1476,7 @@
    "note": "ICT 测试点",
    "ref": "TP34",
    "sheet": "mcu",
-   "value": "DO_6"
+   "value": "DO_2"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1485,7 +1485,7 @@
    "note": "ICT 测试点",
    "ref": "TP35",
    "sheet": "mcu",
-   "value": "DO_7"
+   "value": "DO_3"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1494,7 +1494,7 @@
    "note": "ICT 测试点",
    "ref": "TP36",
    "sheet": "mcu",
-   "value": "DO_8"
+   "value": "DO_4"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1503,7 +1503,7 @@
    "note": "ICT 测试点",
    "ref": "TP37",
    "sheet": "mcu",
-   "value": "EN"
+   "value": "DO_5"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1512,7 +1512,7 @@
    "note": "ICT 测试点",
    "ref": "TP38",
    "sheet": "mcu",
-   "value": "GO_1"
+   "value": "DO_6"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1521,7 +1521,7 @@
    "note": "ICT 测试点",
    "ref": "TP39",
    "sheet": "mcu",
-   "value": "GO_2"
+   "value": "DO_7"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1530,7 +1530,7 @@
    "note": "ICT 测试点",
    "ref": "TP40",
    "sheet": "mcu",
-   "value": "GO_3"
+   "value": "DO_8"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1539,7 +1539,7 @@
    "note": "ICT 测试点",
    "ref": "TP41",
    "sheet": "mcu",
-   "value": "GO_4"
+   "value": "EN"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1548,7 +1548,7 @@
    "note": "ICT 测试点",
    "ref": "TP42",
    "sheet": "mcu",
-   "value": "GO_5"
+   "value": "GO_1"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1557,7 +1557,7 @@
    "note": "ICT 测试点",
    "ref": "TP43",
    "sheet": "mcu",
-   "value": "GO_6"
+   "value": "GO_2"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1566,7 +1566,7 @@
    "note": "ICT 测试点",
    "ref": "TP44",
    "sheet": "mcu",
-   "value": "GO_7"
+   "value": "GO_3"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1575,7 +1575,7 @@
    "note": "ICT 测试点",
    "ref": "TP45",
    "sheet": "mcu",
-   "value": "GO_8"
+   "value": "GO_4"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1584,7 +1584,7 @@
    "note": "ICT 测试点",
    "ref": "TP46",
    "sheet": "mcu",
-   "value": "NRST"
+   "value": "GO_5"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1593,7 +1593,7 @@
    "note": "ICT 测试点",
    "ref": "TP47",
    "sheet": "mcu",
-   "value": "RX1"
+   "value": "GO_6"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1602,7 +1602,7 @@
    "note": "ICT 测试点",
    "ref": "TP48",
    "sheet": "mcu",
-   "value": "RX2"
+   "value": "GO_7"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1611,7 +1611,7 @@
    "note": "ICT 测试点",
    "ref": "TP49",
    "sheet": "mcu",
-   "value": "TX1"
+   "value": "GO_8"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1620,7 +1620,7 @@
    "note": "ICT 测试点",
    "ref": "TP50",
    "sheet": "mcu",
-   "value": "TX2"
+   "value": "NRST"
   },
   {
    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
@@ -1628,6 +1628,60 @@
    "lib": "Connector:TestPoint",
    "note": "ICT 测试点",
    "ref": "TP51",
+   "sheet": "mcu",
+   "value": "RX1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP52",
+   "sheet": "mcu",
+   "value": "RX2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP53",
+   "sheet": "mcu",
+   "value": "SWCLK"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP54",
+   "sheet": "mcu",
+   "value": "SWDIO"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP55",
+   "sheet": "mcu",
+   "value": "TX1"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP56",
+   "sheet": "mcu",
+   "value": "TX2"
+  },
+  {
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+   "item": null,
+   "lib": "Connector:TestPoint",
+   "note": "ICT 测试点",
+   "ref": "TP57",
    "sheet": "mcu",
    "value": "VIN_F"
   }
@@ -1706,10 +1760,10 @@
  ],
  "stage": "E3 主控通信板",
  "stats": {
-  "parts": 173,
-  "track_mm": 1920.2,
-  "tracks": 1082,
-  "vias": 179
+  "parts": 179,
+  "track_mm": 2035.6,
+  "tracks": 1375,
+  "vias": 185
  },
  "tool": "KiCad 9.0.9"
 }

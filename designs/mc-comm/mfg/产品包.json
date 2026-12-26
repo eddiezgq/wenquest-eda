@@ -5,7 +5,7 @@
  "title": null,
  "notice": "未经硬件验证。通用格式，不是某一家机器的程序；公差、探针规则是示例值（wqeda/mfg/rules.yaml），上线前按自己的治具和测试机改。",
  "engine": "1.0.0",
- "design_sha256": "ff4d4871e5ef6005976cd4a625f232ea429d6fabf9f95507f6ee24831747f853",
+ "design_sha256": "8a24916b845011229d8380024097b5ecb31d35cb4f07250450923fdb68c789e9",
  "board": {
   "size_mm": [
    100.0,
@@ -15,7 +15,7 @@
   "thickness_mm": 1.6,
   "outer_oz": 1.0,
   "inner_oz": 1.0,
-  "fiducials": 0
+  "fiducials": 3
  },
  "items": [
   {
@@ -571,6 +571,20 @@
  },
  "ict": [
   {
+   "code": "ict_r_r90",
+   "name": "电阻 R90",
+   "how": "+24V — EN；两头挂着芯片，要拿好板学一遍",
+   "nominal": 100000.0,
+   "lo": 97020.0,
+   "hi": 103020.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R90"
+   ],
+   "unit_id": "buck_5v"
+  },
+  {
    "code": "ict_r_r30",
    "name": "电阻 R30",
    "how": "BOOT0 — GND；两头挂着芯片，要拿好板学一遍",
@@ -627,6 +641,20 @@
    "unit_id": "rs485_1"
   },
   {
+   "code": "ict_r_r95",
+   "name": "电阻 R95",
+   "how": "+3V3 — A_1；两头挂着芯片，要拿好板学一遍",
+   "nominal": 305.5,
+   "lo": 296.3961,
+   "hi": 314.7261,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R95"
+   ],
+   "unit_id": "rs485_1"
+  },
+  {
    "code": "ict_r_r96",
    "name": "电阻 R96",
    "how": "B_1 — GND；两头挂着芯片，要拿好板学一遍",
@@ -665,6 +693,20 @@
    "source": "标注值加公差（wqeda/mfg/rules.yaml）",
    "refs": [
     "R194"
+   ],
+   "unit_id": "rs485_2"
+  },
+  {
+   "code": "ict_r_r195",
+   "name": "电阻 R195",
+   "how": "+3V3 — A_2；两头挂着芯片，要拿好板学一遍",
+   "nominal": 305.5,
+   "lo": 296.3961,
+   "hi": 314.7261,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R195"
    ],
    "unit_id": "rs485_2"
   },
@@ -711,6 +753,20 @@
    "unit_id": "dio_in24"
   },
   {
+   "code": "ict_r_r102",
+   "name": "电阻 R102",
+   "how": "+3V3 — DI_1；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R102"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
    "code": "ict_r_r103",
    "name": "电阻 R103",
    "how": "DG_2 — IN_2；两头挂着芯片，要拿好板学一遍",
@@ -735,6 +791,20 @@
    "source": "标注值加公差（wqeda/mfg/rules.yaml）",
    "refs": [
     "R104"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
+   "code": "ict_r_r105",
+   "name": "电阻 R105",
+   "how": "+3V3 — DI_2；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R105"
    ],
    "unit_id": "dio_in24"
   },
@@ -767,6 +837,20 @@
    "unit_id": "dio_in24"
   },
   {
+   "code": "ict_r_r108",
+   "name": "电阻 R108",
+   "how": "+3V3 — DI_3；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R108"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
    "code": "ict_r_r109",
    "name": "电阻 R109",
    "how": "DG_4 — IN_4；两头挂着芯片，要拿好板学一遍",
@@ -791,6 +875,20 @@
    "source": "标注值加公差（wqeda/mfg/rules.yaml）",
    "refs": [
     "R110"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
+   "code": "ict_r_r111",
+   "name": "电阻 R111",
+   "how": "+3V3 — DI_4；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R111"
    ],
    "unit_id": "dio_in24"
   },
@@ -823,6 +921,20 @@
    "unit_id": "dio_in24"
   },
   {
+   "code": "ict_r_r114",
+   "name": "电阻 R114",
+   "how": "+3V3 — DI_5；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R114"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
    "code": "ict_r_r115",
    "name": "电阻 R115",
    "how": "DG_6 — IN_6；两头挂着芯片，要拿好板学一遍",
@@ -847,6 +959,20 @@
    "source": "标注值加公差（wqeda/mfg/rules.yaml）",
    "refs": [
     "R116"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
+   "code": "ict_r_r117",
+   "name": "电阻 R117",
+   "how": "+3V3 — DI_6；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R117"
    ],
    "unit_id": "dio_in24"
   },
@@ -879,6 +1005,20 @@
    "unit_id": "dio_in24"
   },
   {
+   "code": "ict_r_r120",
+   "name": "电阻 R120",
+   "how": "+3V3 — DI_7；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R120"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
    "code": "ict_r_r121",
    "name": "电阻 R121",
    "how": "DG_8 — IN_8；两头挂着芯片，要拿好板学一遍",
@@ -903,6 +1043,20 @@
    "source": "标注值加公差（wqeda/mfg/rules.yaml）",
    "refs": [
     "R122"
+   ],
+   "unit_id": "dio_in24"
+  },
+  {
+   "code": "ict_r_r123",
+   "name": "电阻 R123",
+   "how": "+3V3 — DI_8；两头挂着芯片，要拿好板学一遍",
+   "nominal": 10000.0,
+   "lo": 9702.0,
+   "hi": 10302.0,
+   "unit": "Ω",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "R123"
    ],
    "unit_id": "dio_in24"
   },
@@ -1131,6 +1285,22 @@
    "unit_id": "dio_out_low"
   },
   {
+   "code": "ict_c_c90",
+   "name": "电容 C90、C91、C92",
+   "how": "+24V — GND；3 只并在一起，少一只小的量不出来",
+   "nominal": 0.0001044,
+   "lo": 8.18496e-05,
+   "hi": 0.0001277856,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C90",
+    "C91",
+    "C92"
+   ],
+   "unit_id": "dc_input"
+  },
+  {
    "code": "ict_c_c94",
    "name": "电容 C94、C95、C55",
    "how": "+5V — GND；3 只并在一起，少一只小的量不出来",
@@ -1145,6 +1315,29 @@
     "C55"
    ],
    "unit_id": "buck_5v"
+  },
+  {
+   "code": "ict_c_c96",
+   "name": "电容 C96、C40、C41、C42、C43、C44、C45、C56、C97、C197",
+   "how": "+3V3 — GND；10 只并在一起，少一只小的量不出来",
+   "nominal": 2.84e-05,
+   "lo": 2.22656e-05,
+   "hi": 3.47616e-05,
+   "unit": "F",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "C96",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C56",
+    "C97",
+    "C197"
+   ],
+   "unit_id": "ldo_3v3"
   },
   {
    "code": "ict_c_c46",
@@ -1273,6 +1466,34 @@
    "unit_id": "dio_in24"
   },
   {
+   "code": "ict_d_d90",
+   "name": "二极管 D90",
+   "how": "VIN_F — +24V；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D90"
+   ],
+   "unit_id": "dc_input"
+  },
+  {
+   "code": "ict_d_d91",
+   "name": "二极管 D91",
+   "how": "GND — +24V；甲接正；反过来不许通",
+   "nominal": null,
+   "lo": 0.15,
+   "hi": 1.0,
+   "unit": "V",
+   "source": "标注值加公差（wqeda/mfg/rules.yaml）",
+   "refs": [
+    "D91"
+   ],
+   "unit_id": "dc_input"
+  },
+  {
    "code": "ict_d_d100",
    "name": "二极管 D100",
    "how": "OUT_1 — VLOAD；甲接正；反过来不许通",
@@ -1387,7 +1608,7 @@
   {
    "code": "ict_short",
    "name": "短路",
-   "how": "扎得到的 68 个网络两两之间",
+   "how": "扎得到的 74 个网络两两之间",
    "nominal": null,
    "lo": 10.0,
    "hi": null,
@@ -1967,9 +2188,8 @@
   }
  ],
  "gaps": [
-  "板子上没有光学定位点，贴片机对不准",
-  "在线测试要在底面开窗的过孔所在网络：+24V、+3V3、CAN_RXD、CAN_TXD、OSC_IN、SWCLK、SWDIO",
-  "在线测试扎不到、没测的器件：R90、R91、R92、R95、R195、R102、R105、R108、R111、R114、R117、R120、R123、C90、C91、C92、C93、C96、C40、C41、C42、C43、C44、C45、C56、C97、C197、C47、C48、D90、D91、D92",
+  "在线测试要在底面开窗的过孔所在网络：OSC_IN",
+  "在线测试扎不到、没测的器件：R91、R92、C93、C47、C48、D92",
   "功能测试第 4 步限值要人定：24 V 直流输入 反接不通电",
   "功能测试第 8 步限值要人定：MCU 最小系统与烧录口 晶振频率",
   "功能测试第 17 步限值要人定：低边数字输出 导通压降"
@@ -1981,7 +2201,7 @@
   },
   {
    "name": "gerber.zip",
-   "sha256": "1bd3a69eb5a94d13fb11f5a17426abe077d02ac05a3c009f72605e941dd95d85"
+   "sha256": "a1175008483aa79dfdaf61e6f8dbaa5399ce4a24c8ab79e3c605e7227aa1e37e"
   },
   {
    "name": "pos.csv",
@@ -1993,11 +2213,11 @@
   },
   {
    "name": "在线测试.csv",
-   "sha256": "831147631bd737c5e6eed67dd783a17eec1b42f6f23fd71307802e31db120763"
+   "sha256": "cd14bf015c8be7fbd983561fb2726dbc893aa5f5acf579128fec3b5241cc5b65"
   },
   {
    "name": "扎针表.csv",
-   "sha256": "63ef7314611de61e4fd0d5672fe868b9f0e6465bf54507bc8bd2683a6b09679b"
+   "sha256": "f81a828415c41f95b6a085f62119eaed3c1d9ba5a8c751ee06835468fb57de86"
   },
   {
    "name": "贴片程序.csv",
