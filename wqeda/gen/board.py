@@ -13,6 +13,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 
 import pcbnew
 
@@ -290,12 +291,27 @@ def dsn_keepouts(txt, keepouts, inset=0.45):
     return txt[:i] + add + txt[i:]
 
 
+def plain_dir(workdir):
+    """布线器是 Java 程序，在 Windows 上读不了带中文的路径（E5 实测；用户名是中文也一样）：
+    文件夹名全是英文就用它，不是就另找一处纯英文的临时文件夹"""
+    if os.name != "nt" or workdir.isascii():
+        return workdir
+    for base in (tempfile.gettempdir(), os.environ.get("ProgramData"), os.environ.get("PUBLIC")):
+        if base and base.isascii() and os.path.isdir(base):
+            try:
+                return tempfile.mkdtemp(prefix="wqeda-", dir=base)
+            except OSError:
+                continue
+    raise RuntimeError("找不到纯英文的临时文件夹给布线器用；把 TEMP 改到一个英文路径再试")
+
+
 def autoroute(board, workdir, jar, classes, passes=40, timeout=1800, plane_layers=("In1.Cu",), keepouts=(), pairs=(),
               replace=False):
     """导出 DSN（去掉电源平面网络）→ Freerouting → 读回 SES；返回 (走线段数, 过孔数)。
     replace=True：第二遍（板上已有上一遍的线，布线器接着补没连上的），读回前把没锁定的线删掉"""
-    dsn = os.path.join(workdir, "route.dsn")
-    ses = os.path.join(workdir, "route.ses")
+    java_dir = plain_dir(workdir)
+    dsn = os.path.join(java_dir, "route.dsn")
+    ses = os.path.join(java_dir, "route.ses")
     pcbnew.ExportSpecctraDSN(board, dsn)
     with open(dsn, encoding="utf-8") as f:
         txt = f.read()
@@ -315,7 +331,7 @@ def autoroute(board, workdir, jar, classes, passes=40, timeout=1800, plane_layer
     cmd = ["java", "-jar", jar, "-de", dsn, "-do", ses, "-mp", str(passes), "-mt", "0", "-dct", "0"]
     if os.environ.get("DISPLAY") is None and shutil.which("xvfb-run"):
         cmd = ["xvfb-run", "-a"] + cmd
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=workdir)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=java_dir)
     if not os.path.exists(ses):
         raise RuntimeError("Freerouting 没有产出：" + (r.stdout[-2000:] + r.stderr[-2000:]))
     if replace:  # 板上已有的线（上一遍的结果）导出时一起给了布线器，它可能改过：没锁定的先删掉，按它的结果整个换

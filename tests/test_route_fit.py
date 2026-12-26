@@ -102,3 +102,16 @@ def test_ctrl_ls_pin_conflicts_and_finished_board():
     # 布好的板子：补线这一步没有要补的
     assert RF.finish(brd, class_of, clearance, lambda n: 0.3, lambda n: ["F.Cu", "In2.Cu", "B.Cu"],
                      skip=("GND", "GND_ISO", "VBUS")) == []
+
+
+def test_router_gets_a_plain_path_on_windows(monkeypatch, tmp_path):
+    """布线器读不了带中文的路径：Windows 上换一处纯英文的临时文件夹"""
+    pytest.importorskip("pcbnew")
+    from wqeda.gen import board as gb
+
+    assert gb.plain_dir("/工程/板子") == "/工程/板子"  # 别的系统不用换
+    monkeypatch.setattr(gb.os, "name", "nt")
+    monkeypatch.setattr(gb.tempfile, "gettempdir", lambda: "/用户/临时")
+    monkeypatch.setenv("ProgramData", str(tmp_path))
+    assert gb.plain_dir("C:/work") == "C:/work"
+    assert gb.plain_dir("C:/张工/板子").startswith(str(tmp_path))
