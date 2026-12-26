@@ -59,7 +59,11 @@ wrong:
    expect: {N2: fail, N1: pass}, says: rs485_2, reason: "两根线对调，收到的全是反的；要指到第 2 路"}
 - {id: W25, name: 收发器去耦电容太远, board: MC, look: [layout], change: {move: [C197, -8, 0]},
    expect: {L-near-C197: fail, L-near-C97: pass}, reason: "离电源脚超过 3 mm"}
-
+# ---- E6 两例（Eddie 2026-12-26 12:10 定稿）
+- {id: W26, name: 铺铜细脖子, board: MC, look: [process], factory: smt, change: {neck: [VLOAD, 130, 0.8, -171]},
+   expect: {C2: fail, C1: pass}, says: VLOAD 4 A, reason: "要过 4 A 的铺铜切到只剩 0.8 mm，外层要 1.33 mm；只看走线宽度看不出来"}
+- {id: W27, name: 负载接到输入口后面、保险丝太小, board: MC, look: [netlist], change: {port: [dio_out_low, VLOAD, +24V]},
+   expect: {N3: fail, N1: pass, N2: pass}, says: 保险丝 1A, reason: "板子 0.3 A 加负载 4 A，留 1.25 倍要 5.375 A，保险丝只有 1 A，一开输出就烧"}
 right:
 # ---- 四份设计的电气
 - {id: R01, name: 驱动板 A 版的电气, board: A, look: [electrical], no_fail: true,
