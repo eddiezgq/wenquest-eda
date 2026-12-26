@@ -1,0 +1,162 @@
+# 问渠电子桌面版（E5）：在 GitHub 的 Windows 机器上编 KiCad 9.0.9.1 + desktop/patches 的补丁。只手动启动，不发布任何东西。
+# 分两段：deps 编依赖库（vcpkg），build 编 KiCad。单个任务最多 6 小时，没编完就存进缓存，下一段接着编（同问渠 CAD 的做法）。
+name: desktop-build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-build
+  cancel-in-progress: false
+env:
+  KICAD_TAG: 9.0.9.1
+  VCPKG_COMMIT: 0e5eb43501dab17aa055dd54bd7a8c018f330fe2   # kicad-win-builder 锁的那个
+  VCPKG_BINARY_SOURCES: clear;files,C:\vcache,readwrite
+  BUDGET_MIN: "290"
+jobs:
+  deps:
+    strategy:
+      max-parallel: 1
+      matrix:
+        leg: [1, 2]
+    runs-on: windows-2022
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kit }
+      - name: 依赖库编过了？
+        id: vc
+        uses: actions/cache/restore@v4
+        with:
+          path: C:\vcache
+          key: kc-deps-${{ env.KICAD_TAG }}-done
+          restore-keys: kc-deps-${{ env.KICAD_TAG }}-part-
+      - name: 取 KiCad 源码和 vcpkg
+        if: steps.vc.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          git -c core.autocrlf=false clone -q --depth 1 -b $env:KICAD_TAG https://github.com/KiCad/kicad-source-mirror.git C:\k\src
+          git clone -q https://github.com/microsoft/vcpkg.git C:\k\vcpkg
+          git -C C:\k\vcpkg checkout -q $env:VCPKG_COMMIT
+          C:\k\vcpkg\bootstrap-vcpkg.bat -disableMetrics
+          New-Item -ItemType Directory -Force C:\vcache | Out-Null
+          Get-PSDrive C, D | Format-Table Name, Used, Free
+      - name: 编依赖库（最多 ${{ env.BUDGET_MIN }} 分钟）
+        if: steps.vc.outputs.cache-hit != 'true'
+        id: deps
+        shell: pwsh
+        run: |
+          Set-Location C:\k\src
+          $t0 = Get-Date
+          $a = @("install", "--triplet", "x64-windows", "--x-install-root=C:\k\installed", "--overlay-triplets=C:\k\src\tools\custom_vcpkg_triplets", "--clean-after-build", "--no-print-usage")
+          $p = Start-Process C:\k\vcpkg\vcpkg.exe -ArgumentList $a -NoNewWindow -PassThru -RedirectStandardOutput C:\k\deps.log -RedirectStandardError C:\k\deps-err.log
+          $ok = $p.WaitForExit([int]$env:BUDGET_MIN * 60 * 1000)
+          "用时 {0:n0} 分钟" -f ((Get-Date) - $t0).TotalMinutes
+          Select-String -Path C:\k\deps.log -Pattern "^Installing|^Elapsed|^Restored" | Select-Object -Last 40 | ForEach-Object Line
+          if (-not $ok) { taskkill /T /F /PID $p.Id | Out-Null; "finished=false" >> $env:GITHUB_OUTPUT; exit 0 }
+          if ($p.ExitCode -ne 0) { Get-Content C:\k\deps.log -Tail 60; Get-Content C:\k\deps-err.log -Tail 20; "finished=error" >> $env:GITHUB_OUTPUT; exit 0 }
+          "finished=true" >> $env:GITHUB_OUTPUT
+      - name: 编完，存
+        if: steps.deps.outputs.finished == 'true'
+        uses: actions/cache/save@v4
+        with: { path: 'C:\vcache', key: "kc-deps-${{ env.KICAD_TAG }}-done" }
+      - name: 没编完，先存已经好的
+        if: steps.deps.outputs.finished == 'false' || steps.deps.outputs.finished == 'error'
+        uses: actions/cache/save@v4
+        with: { path: 'C:\vcache', key: "kc-deps-${{ env.KICAD_TAG }}-part-${{ github.run_id }}-${{ matrix.leg }}" }
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.vc.outputs.cache-hit != 'true'
+        with: { name: "deps-log-${{ matrix.leg }}", path: 'C:\k\deps*.log', retention-days: 7, if-no-files-found: ignore }
+      - if: steps.deps.outputs.finished == 'error'
+        run: exit 1
+  build:
+    needs: deps
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        leg: [1, 2]
+    runs-on: windows-2022
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kit }
+      - name: 前一段编完了？
+        id: done
+        uses: actions/cache/restore@v4
+        with: { path: C:\k\out, key: "kc-out-${{ github.run_id }}", lookup-only: true }
+      - uses: actions/cache/restore@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with: { path: 'C:\vcache', key: "kc-deps-${{ env.KICAD_TAG }}-done", fail-on-cache-miss: true }
+      - name: 取源码、打补丁、源码时间统一
+        if: steps.done.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          git -c core.autocrlf=false clone -q --depth 1 -b $env:KICAD_TAG https://github.com/KiCad/kicad-source-mirror.git C:\k\src
+          Set-Location C:\k\src
+          $n = 0
+          foreach ($f in Get-Content "$env:GITHUB_WORKSPACE\kit\desktop\patches\series.txt" -Encoding UTF8) {
+            if (-not $f) { continue }
+            git apply --index --whitespace=nowarn "$env:GITHUB_WORKSPACE\kit\desktop\patches\$f"
+            if ($LASTEXITCODE -ne 0) { throw "补丁打不上：$f" }
+            $n++
+          }
+          "打上 $n 个补丁"
+          $t = [datetime]'2020-01-01'   # 比缓存里的目标文件旧，Ninja 才不会全部重编
+          Get-ChildItem -Recurse -File -Force C:\k\src | Where-Object { $_.FullName -notmatch '\\\.git\\' } | ForEach-Object { $_.LastWriteTime = $t }
+          git clone -q https://github.com/microsoft/vcpkg.git C:\k\vcpkg
+          git -C C:\k\vcpkg checkout -q $env:VCPKG_COMMIT
+          C:\k\vcpkg\bootstrap-vcpkg.bat -disableMetrics
+          choco install swig --version=4.3.1 -y --no-progress | Select-Object -Last 3
+      - uses: actions/cache/restore@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          path: C:\k\build
+          key: kc-build-${{ github.run_id }}-${{ matrix.leg }}
+          restore-keys: kc-build-${{ github.run_id }}-
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: steps.done.outputs.cache-hit != 'true'
+        with: { arch: x64 }
+      - name: 配置和编译（最多 ${{ env.BUDGET_MIN }} 分钟）
+        if: steps.done.outputs.cache-hit != 'true'
+        id: build
+        shell: pwsh
+        run: |
+          $t0 = Get-Date
+          cmake -G Ninja -S C:\k\src -B C:\k\build -Wno-dev -DCMAKE_BUILD_TYPE=Release `
+            "-DCMAKE_TOOLCHAIN_FILE=C:\k\vcpkg\scripts\buildsystems\vcpkg.cmake" "-DCMAKE_INSTALL_PREFIX=C:\k\out" `
+            "-DVCPKG_OVERLAY_TRIPLETS=C:\k\src\tools\custom_vcpkg_triplets" `
+            -DKICAD_BUILD_QA_TESTS=OFF -DKICAD_BUILD_I18N=ON -DKICAD_WIN32_DPI_AWARE=ON -DKICAD_SCRIPTING_WXPYTHON=ON
+          if ($LASTEXITCODE -ne 0) { Get-ChildItem C:\k\build\vcpkg-manifest-install.log -ErrorAction SilentlyContinue | Get-Content -Tail 40; throw "配置出错" }
+          "配置用时 {0:n0} 分钟" -f ((Get-Date) - $t0).TotalMinutes
+          $p = Start-Process cmake -ArgumentList @("--build", "C:\k\build") -NoNewWindow -PassThru -RedirectStandardOutput C:\k\build.log -RedirectStandardError C:\k\build-err.log
+          $ok = $p.WaitForExit([int]$env:BUDGET_MIN * 60 * 1000)
+          "到现在 {0:n0} 分钟" -f ((Get-Date) - $t0).TotalMinutes
+          Get-Content C:\k\build.log -Tail 8
+          if (-not $ok) { taskkill /T /F /PID $p.Id | Out-Null; Start-Sleep 20; "finished=false" >> $env:GITHUB_OUTPUT; exit 0 }
+          if ($p.ExitCode -ne 0) { Select-String C:\k\build.log -Pattern "error|FAILED" | Select-Object -First 40 | ForEach-Object Line; throw "编译出错" }
+          cmake --install C:\k\build | Select-Object -Last 3
+          if ($LASTEXITCODE -ne 0) { throw "安装出错" }
+          "finished=true" >> $env:GITHUB_OUTPUT
+      - uses: actions/cache/save@v4
+        if: steps.build.outputs.finished == 'false'
+        with: { path: 'C:\k\build', key: "kc-build-${{ github.run_id }}-${{ matrix.leg }}" }
+      - name: 编出来的能跑
+        if: steps.build.outputs.finished == 'true'
+        shell: pwsh
+        run: |
+          Get-ChildItem C:\k\out\bin -Filter *.exe | Format-Table Name, Length
+          "{0:n0} MB" -f ((Get-ChildItem C:\k\out -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+          C:\k\out\bin\kicad-cli.exe version
+          if ($LASTEXITCODE -ne 0) { throw "kicad-cli 跑不起来" }
+          C:\k\out\bin\kicad-cli.exe pcb drc -o C:\k\drc.json --format json "$env:GITHUB_WORKSPACE\kit\designs\mc-comm\kicad\mc-comm.kicad_pcb"
+          if ($LASTEXITCODE -ne 0) { throw "检查板子跑不起来" }
+      - uses: actions/cache/save@v4
+        if: steps.build.outputs.finished == 'true'
+        with: { path: 'C:\k\out', key: "kc-out-${{ github.run_id }}" }
+      - uses: actions/upload-artifact@v4
+        if: steps.build.outputs.finished == 'true'
+        with: { name: kicad-out, path: 'C:\k\out', retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "build-log-${{ matrix.leg }}", path: 'C:\k\build*.log', retention-days: 7, if-no-files-found: ignore }
