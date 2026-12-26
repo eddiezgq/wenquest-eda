@@ -1,0 +1,64 @@
+# 问渠电子桌面版教程录屏（E5 第 7 步）：Windows 上装测试包、录真界面；Linux 上配音、配字幕。只手动启动，成片存成附件，不发布。
+name: desktop-tutorial
+on:
+  workflow_dispatch:
+    inputs:
+      setup_run:
+        description: desktop-installer 的运行号（用它的安装包）
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  record:
+    strategy:
+      fail-fast: false
+      matrix: { lang: [zh, en] }
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: setup, path: 'C:\dist', run-id: "${{ inputs.setup_run }}", github-token: "${{ github.token }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 装好
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          pip install -q pyautogui pillow pyyaml playwright
+          choco install ffmpeg -y --no-progress | Select-Object -Last 2
+          Start-Process (Get-ChildItem C:\dist\*.exe).FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/ALLUSERS" -Wait
+          $h = @{ Authorization = "Bearer $env:GH_TOKEN" }   # 没有显卡，临时放 Mesa 软件渲染
+          $a = (Invoke-RestMethod -Headers $h https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest).assets | Where-Object name -Match '^mesa3d-.*-release-msvc\.7z$' | Select-Object -First 1
+          Invoke-WebRequest -UseBasicParsing $a.browser_download_url -OutFile C:\mesa.7z; 7z x C:\mesa.7z -oC:\mesa -y | Out-Null
+          Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Get-Process | Where-Object MainWindowTitle -Match "hosted-compute-agent" | ForEach-Object { (New-Object -ComObject Shell.Application).MinimizeAll() }
+      - name: 录
+        shell: pwsh
+        env: { GALLIUM_DRIVER: llvmpipe, PYTHONUTF8: "1" }
+        run: |
+          python desktop\tutorial\record.py "$env:ProgramFiles\WenQuestEDA" C:\shots --lang ${{ matrix.lang }}
+          if ($LASTEXITCODE -ne 0) { throw "没录成" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ matrix.lang }}", path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
+  compose:
+    needs: record
+    strategy:
+      matrix: { lang: [zh, en] }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "shots-${{ matrix.lang }}", path: shots }
+      - name: 配音、字幕、合成
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk > /dev/null
+          pip install -q sherpa-onnx numpy pyyaml
+          curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2 | tar xj
+          python desktop/tutorial/compose.py shots kokoro-int8-multi-lang-v1_0 wenquest-electronics-${{ matrix.lang }}.mp4 --lang ${{ matrix.lang }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "video-${{ matrix.lang }}", path: "*.mp4", retention-days: 30 }
