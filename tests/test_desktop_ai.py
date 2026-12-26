@@ -138,7 +138,7 @@ def test_money_stops_at_the_limit(keys):
     with pytest.raises(ai.OverBudget, match="上限"):
         for _ in range(10):
             m("x" * 100_000, {}, None)
-    assert m.spent <= 1.0 and len(n) == 3 and m.spent == pytest.approx(3 * 0.36)
+    assert m.spent <= 1.0 and len(n) == 2 and m.spent == pytest.approx(2 * 0.36)  # 第三次按最多估会超，不调
 
 
 def _replay(cases):
