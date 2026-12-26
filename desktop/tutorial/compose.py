@@ -78,8 +78,9 @@ def main():
     ap.add_argument("model")
     ap.add_argument("out")
     ap.add_argument("--lang", choices=["zh", "en"], required=True)
+    ap.add_argument("--script", default="script.yaml")
     a = ap.parse_args()
-    with open(os.path.join(HERE, "script.yaml"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, a.script), encoding="utf-8") as f:
         doc = yaml.safe_load(f)
     tmp = a.out + ".parts"
     os.makedirs(tmp, exist_ok=True)

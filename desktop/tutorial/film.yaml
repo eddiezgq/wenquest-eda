@@ -1,0 +1,59 @@
+# 端到端演示视频（E7 决定 3）。一句配音一个镜头，画面有三种来源：
+#   from: win      问渠电子真界面，record.py 在 Windows 上录
+#   from: factory  WenQuest 虚拟电路板厂真页面，film_factory.py 在本机录
+#   from: page     讲道理的，film_pages.html 直接画，film_pages.py 逐帧拍；turn 是 KiCad 按真板子渲染的三维转台
+# 板子是 `python3 -m wqeda.demo greenhouse` 走全程的那一块，不是摆拍。
+title: {zh: 问渠电子：从一句话到工厂, en: "WenQuest Electronics: from one sentence to the factory"}
+shots:
+- do: open
+  from: page
+  zh: 一句话的需求，要变成工厂能用的资料，中间有多少步？这段视频，把一块真实设计的板子从头走到尾。
+  en: How many steps are there between one sentence and the files a factory needs? This video takes one board all the way.
+- do: ask
+  from: win
+  zoom: top
+  zh: 需求是一个温室控制柜：二十四伏供电，十路输入，四路输出，还要和上位机通信。AI 选好电路，并且列出需求里没说的数。
+  en: "The request is a greenhouse cabinet: twenty four volts, ten inputs, four outputs, and a link to the host. The AI chooses the circuits, and lists every value the request left out."
+- do: judge
+  from: page
+  zh: AI 只提议。电压、电流、铜皮宽度，都由程序计算。缺数据就写“未知”，不会当成通过。
+  en: The AI only proposes. Voltage, current and copper width are calculated by code. If data is missing, the result is unknown, never a pass.
+- do: route
+  from: win
+  zoom: bottom
+  zh: 点“出板子”。程序自己摆放器件、布线、检查，要几分钟，等待已经剪掉。
+  en: Press Make the board. The program places the parts, routes the board and checks it. That takes a few minutes, and the wait is cut.
+- do: layout
+  from: win
+  zh: 板子出来了。大约一百五十个器件，全部连通，KiCad 的设计规则检查没有错误。
+  en: Here is the board. About one hundred and fifty parts, all connected, and no errors in the KiCad design rule check.
+- do: turn
+  from: page
+  zh: 这是同一块板子的三维图，由 KiCad 按设计文件渲染。
+  en: This is the same board in three D, drawn by KiCad from the design files.
+- do: pack
+  from: win
+  zoom: top
+  zh: 光绘、物料清单、贴片程序、测试程序和报告，打成一个包。还缺什么，也写得清清楚楚。
+  en: Gerbers, bill of materials, placement program, test programs and report go into one package. It also says what is still missing.
+- do: plant
+  from: page
+  zh: 接着，产品包进入虚拟电路板厂。我们故意埋一个错：把通信电路的偏置电阻，从三百九十欧换成六百八十欧。
+  en: Next, the package goes to a virtual board factory. We plant one mistake on purpose. The bias resistors of the serial link change from three hundred ninety ohms to six hundred eighty.
+- do: failed
+  from: factory
+  zh: 十块板子全部不合格。工厂起草问题单，写明量到多少、限值多少、先看哪些器件。人确认以后，才送回设计。
+  en: All ten boards fail. The factory drafts an issue with the reading, the limit and the parts to check first. It goes back to design only after a person confirms it.
+- do: issue
+  from: win
+  zh: 在问渠电子里打开这张问题单，点“定位”，编辑器就选中了有关的器件。
+  en: Open the issue in WenQuest Electronics and press Show. The editor selects the parts.
+- do: passed
+  from: factory
+  zh: 把电阻改回来，重新投一批，十块全部合格。问题单可以关了。
+  en: Change the resistors back and run another batch. All ten boards pass, and the issue can be closed.
+- do: limits
+  from: page
+  hold: 2
+  zh: 工厂里的读数是仿真值，这块板子也没有经过硬件验证。真正投产以前，要请工程师核对、打样、实测。
+  en: The factory readings are simulated, and this board is not verified on hardware. Before real production, have an engineer review it, build a prototype and measure it.
