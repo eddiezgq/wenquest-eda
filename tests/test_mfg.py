@@ -67,8 +67,11 @@ def test_small_parts_first_big_chips_last(made):
 
 
 def test_boards_without_fiducials_say_so(made):
-    assert made["mc-comm"]["place"]["fiducials"] == []
-    assert "光学定位点：**没有**" in M.page(made["mc-comm"])
+    assert made["ctrl-ls"]["place"]["fiducials"] == []
+    assert "光学定位点：**没有**" in M.page(made["ctrl-ls"])
+    got = made["mc-comm"]["place"]["fiducials"]  # 12-26 补上的；坐标和贴片程序一样从左下角量起
+    assert [(f["ref"], f["x"], f["y"]) for f in got] == [("FID1", 9, 6), ("FID2", 91, 74), ("FID3", 9, 74)]
+    assert "光学定位点：有 3 个" in M.page(made["mc-comm"])
 
 
 # ------------------------------------------------------------------ 在线测试
@@ -95,10 +98,16 @@ def test_tolerance_written_on_the_part_wins():
 
 
 def test_vias_under_solder_mask_do_not_count(made):
-    m = made["mc-comm"]["ict"]
-    assert m["covered"] == 0.861 and "+3V3" in m["need_window"] and "FB" in m["no_access"]
+    m = made["ctrl-ls"]["ict"]
+    assert m["covered"] == 0.617 and "+3V3" in m["need_window"] and m["no_access"]
     names = {n for t in m["tests"] for n in (t["a"], t["b"])}
     assert not names & set(m["need_window"] + m["no_access"])  # 扎不到的不许出现在测试里
+
+
+def test_mc_comm_reaches_its_own_target_with_real_pads(made):
+    """12-26 补了 6 个底面测试点：不靠盖着阻焊的过孔也过得了设计要的 90 %；晶振脚不加，免得测试点拖累起振"""
+    m = made["mc-comm"]["ict"]
+    assert m["covered"] == 0.937 and m["need_window"] == ["OSC_IN"]
 
 
 @pytest.mark.parametrize("name", BOARDS)
@@ -222,7 +231,7 @@ def test_every_unknown_limit_is_said_in_gaps(packs, name):
     p = packs[name]
     open_ = [t for t in p["fct"] if t["source"] == fct.UNKNOWN]
     assert all(any(t["name"].split("：")[1] in g for g in p["gaps"]) for t in open_)
-    assert any("光学定位点" in g for g in p["gaps"])
+    assert any("光学定位点" in g for g in p["gaps"]) == (p["board"]["fiducials"] < 2)
 
 
 def test_test_codes_survive_a_change_of_values():

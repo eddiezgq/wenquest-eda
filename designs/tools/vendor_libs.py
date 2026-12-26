@@ -21,6 +21,7 @@ from sexp import Sym  # noqa: E402
 SYS_SYM = os.environ.get("KICAD9_SYMBOL_DIR", "/usr/share/kicad/symbols")
 SYS_FP = os.environ.get("KICAD9_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3_Pad"  # wqeda/gen/board.py 的安装孔
+FID_FP = "Fiducial:Fiducial_1mm_Mask2mm"  # 同上，光学定位点
 
 
 # KiCad 9 里换了库的符号：设计描述里的旧名字 → 现在在哪个库（内容取新库的，名字照设计描述，设计不用改）
@@ -44,8 +45,9 @@ def used():
         syms.setdefault("Connector", set()).add("Screw_Terminal_01x{:02d}".format(n))
         fps.setdefault("TerminalBlock_Phoenix", set()).add(
             "TerminalBlock_Phoenix_PT-1,5-{0}-3.5-H_1x{0:02d}_P3.50mm_Horizontal".format(n))
-    lib, name = HOLE_FP.split(":")
-    fps.setdefault(lib, set()).add(name)
+    for one in (HOLE_FP, FID_FP):
+        lib, name = one.split(":")
+        fps.setdefault(lib, set()).add(name)
     return syms, fps
 
 

@@ -827,6 +827,40 @@ def add_test_points(board, tps, load_fp, clearance, outline, keepouts=(), pitch=
     return placed, failed
 
 
+def fiducial_spots(board, outline, n=3, edge_mm=5.0, reach=30.0, grid=0.5, keep=1.3):
+    """给贴片机找光学定位点（板子已经布好线）：三个角附近各一个，顶层半径 keep 内没有铜、没有器件、没有孔。
+    地的铺铜不算（重填时自己让开），别的网络的铺铜算。返回板上坐标 [(x, y)]，找不到的角跳过。纯几何计算。"""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+
+    mm, busy = pcbnew.ToMM, []
+    for g, net, zone in _copper(board, pcbnew.F_Cu):
+        if not (zone and net == "GND"):
+            busy.append(g)
+    for fp in board.GetFootprints():
+        if fp.GetLayer() == pcbnew.F_Cu:
+            fp.BuildCourtyardCaches()
+            c = fp.GetCourtyard(pcbnew.F_CrtYd)
+            for k in range(c.OutlineCount()):
+                o = c.Outline(k)
+                pts = [(mm(o.CPoint(i).x), mm(o.CPoint(i).y)) for i in range(o.PointCount())]
+                busy.append(Polygon(pts) if len(pts) >= 3 else Point(pts[0]))
+    busy = unary_union([g.buffer(0) for g in busy])
+    x0, y0, x1, y1 = outline.bounds
+    out = []
+    for cx, cy in ((x0, y1), (x1, y0), (x0, y0), (x1, y1)):  # 对角两个先放，第三个让贴片机分得清正反
+        if len(out) == n:
+            break
+        sx, sy, m = (1 if cx == x0 else -1), (1 if cy == y0 else -1), int(reach / grid)
+        cands = sorted((i * i + j * j, i, j) for i in range(m) for j in range(m))
+        for _, i, j in cands:
+            p = Point(round(cx + sx * (edge_mm + i * grid), 3), round(cy + sy * (edge_mm + j * grid), 3))
+            if outline.contains(p) and busy.distance(p) >= keep and all(p.distance(Point(q)) > 10 for q in out):
+                out.append((p.x, p.y))
+                break
+    return out
+
+
 def _via(board, net, v, via):
     mm = pcbnew.FromMM
     vi = pcbnew.PCB_VIA(board)

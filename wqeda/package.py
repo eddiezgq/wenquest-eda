@@ -19,7 +19,7 @@ import re
 from .schema import design as D
 
 ORIGIN = (100.0, 100.0)
-NO_PLACE = ("NetTie:", "Connector:TestPoint", "MountingHole:")
+NO_PLACE = ("NetTie:", "Connector:TestPoint", "MountingHole:", "Fiducial:")
 
 
 def _refkey(r):

@@ -3,7 +3,7 @@
   (generator "eeschema")
   (generator_version "9.0")
   (uuid "2baa3f1b-d5a2-5a6a-948e-9d011deebfcf")
-  (paper "A2")
+  (paper "A1")
   (title_block
     (title "MC-COMM · 主控与烧录口 MCU and programming")
     (date "2026-12-25")
@@ -3025,39 +3025,39 @@
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:R")
-    (at 60.96 167.64 0)
+    (at 576.58 58.42 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "5889e01f-c361-558c-8f98-3c1f4a125945")
     (property "Reference" "R30"
-      (at 60.96 160.02 0)
+      (at 576.58 53.34 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "10k"
-      (at 60.96 175.26 0)
+      (at 576.58 63.5 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-      (at 60.96 167.64 0)
+      (at 576.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 60.96 167.64 0)
+      (at 576.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" "RES-0402"
-      (at 60.96 167.64 0)
+      (at 576.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "BOOT0 下拉"
-      (at 60.96 167.64 0)
+      (at 576.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3072,83 +3072,83 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 60.96 163.83)
-      (xy 60.96 161.29))
+      (xy 576.58 54.61)
+      (xy 576.58 52.07))
     (stroke
       (width 0)
       (type default))
-    (uuid "c746f4d6-37de-5cca-a407-3c9beef6db01"))
+    (uuid "ee1101d6-c53b-5c3b-852f-4828e921569c"))
   (global_label "BOOT0"
     (shape passive)
-    (at 60.96 161.29 90)
+    (at 576.58 52.07 90)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "1ad0c156-7a4f-5ca0-9ca2-d7d74dd90dc9")
+    (uuid "83b8af89-ac1b-5e75-99ab-a19ad10f2630")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 161.29 0)
+      (at 576.58 52.07 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 60.96 171.45)
-      (xy 60.96 173.99))
+      (xy 576.58 62.23)
+      (xy 576.58 64.77))
     (stroke
       (width 0)
       (type default))
-    (uuid "334230d6-62e1-5c69-8309-680114abf17e"))
+    (uuid "95882353-bf39-56e3-97ad-e09592e596e1"))
   (global_label "GND"
     (shape passive)
-    (at 60.96 173.99 270)
+    (at 576.58 64.77 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "95301bda-90d1-56b5-a7d0-cef8a08e4477")
+    (uuid "5aebb705-9355-54de-84e6-525e3cdcf35e")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 173.99 0)
+      (at 576.58 64.77 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:Crystal_GND24")
-    (at 124.46 162.56 0)
+    (at 640.08 53.34 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "5dc6c1f5-68e2-55f0-b81b-5339060ad36a")
     (property "Reference" "Y1"
-      (at 124.46 160.02 0)
+      (at 640.08 50.8 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "8MHz"
-      (at 124.46 170.18 0)
+      (at 640.08 60.96 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
-      (at 124.46 162.56 0)
+      (at 640.08 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 124.46 162.56 0)
+      (at 640.08 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" "XTAL"
-      (at 124.46 162.56 0)
+      (at 640.08 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" ""
-      (at 124.46 162.56 0)
+      (at 640.08 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3167,105 +3167,105 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 120.65 162.56)
-      (xy 118.11 162.56))
+      (xy 636.27 53.34)
+      (xy 633.73 53.34))
     (stroke
       (width 0)
       (type default))
-    (uuid "825868e2-6216-5c69-ab3f-68ce12956e5a"))
+    (uuid "eb95e9ca-ad2f-549b-b668-3f4f92eb6a3c"))
   (global_label "OSC_IN"
     (shape passive)
-    (at 118.11 162.56 180)
+    (at 633.73 53.34 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "79e1f4ab-b20b-57b4-b79d-26fe5d68f617")
+    (uuid "54c623f3-34e6-5963-9dbb-f285156162ab")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 118.11 162.56 0)
+      (at 633.73 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 124.46 167.64)
-      (xy 124.46 170.18))
+      (xy 640.08 58.42)
+      (xy 640.08 60.96))
     (stroke
       (width 0)
       (type default))
-    (uuid "a3a522ef-2a18-5aac-bba3-60c3b70fd5d7"))
+    (uuid "60b5b122-db78-54a9-bfd5-3bbd23202e73"))
   (global_label "GND"
     (shape passive)
-    (at 124.46 170.18 270)
+    (at 640.08 60.96 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "cf99956e-2f7d-5856-8817-383e3ccdbf9f")
+    (uuid "65da104a-ae5d-5af1-bf93-006eb5581c72")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 124.46 170.18 0)
+      (at 640.08 60.96 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 128.27 162.56)
-      (xy 130.81 162.56))
+      (xy 643.89 53.34)
+      (xy 646.43 53.34))
     (stroke
       (width 0)
       (type default))
-    (uuid "988abc71-188d-5bd9-839f-63786bdbeb15"))
+    (uuid "6da73209-e2ae-5d86-a097-73426c8ef356"))
   (global_label "OSC_OUT"
     (shape passive)
-    (at 130.81 162.56 0)
+    (at 646.43 53.34 0)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "6baebf66-375e-5d34-adfd-2032a60f745f")
+    (uuid "1a2f4ac5-5ad5-5aec-bb4b-f86f5f91026b")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 130.81 162.56 0)
+      (at 646.43 53.34 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:C")
-    (at 187.96 167.64 0)
+    (at 703.58 58.42 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "8ea9bdb9-26f1-5d32-b704-24cc1faf7d78")
     (property "Reference" "C47"
-      (at 187.96 160.02 0)
+      (at 703.58 53.34 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "15p"
-      (at 187.96 175.26 0)
+      (at 703.58 63.5 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-      (at 187.96 167.64 0)
+      (at 703.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 187.96 167.64 0)
+      (at 703.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" "CAP-0402"
-      (at 187.96 167.64 0)
+      (at 703.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" ""
-      (at 187.96 167.64 0)
+      (at 703.58 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3280,83 +3280,83 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 187.96 163.83)
-      (xy 187.96 161.29))
+      (xy 703.58 54.61)
+      (xy 703.58 52.07))
     (stroke
       (width 0)
       (type default))
-    (uuid "dc8dcffb-32d0-50c3-9d8a-8e5dd5638091"))
+    (uuid "6d79adb8-f436-5ae1-b256-f707a46e4e28"))
   (global_label "OSC_IN"
     (shape passive)
-    (at 187.96 161.29 90)
+    (at 703.58 52.07 90)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "bbfab4bb-8237-5ee0-a83a-0d59caa72aa1")
+    (uuid "d976a49f-7479-5108-83d7-d73d2ebc2745")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 187.96 161.29 0)
+      (at 703.58 52.07 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 187.96 171.45)
-      (xy 187.96 173.99))
+      (xy 703.58 62.23)
+      (xy 703.58 64.77))
     (stroke
       (width 0)
       (type default))
-    (uuid "d6c1de41-7a94-5bb2-b85a-739b14e4ca67"))
+    (uuid "f40f926b-f462-55b7-aede-3518fa15193f"))
   (global_label "GND"
     (shape passive)
-    (at 187.96 173.99 270)
+    (at 703.58 64.77 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "15d25042-082c-5b5a-a361-e6bec8ed5c48")
+    (uuid "200264cd-dbce-5d02-9416-bae5d6ab3b8c")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 187.96 173.99 0)
+      (at 703.58 64.77 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:C")
-    (at 246.38 167.64 0)
+    (at 762 58.42 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "3ca08a08-ab1c-5bbb-a039-2894b63e66cf")
     (property "Reference" "C48"
-      (at 246.38 160.02 0)
+      (at 762 53.34 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "15p"
-      (at 246.38 175.26 0)
+      (at 762 63.5 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-      (at 246.38 167.64 0)
+      (at 762 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 246.38 167.64 0)
+      (at 762 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" "CAP-0402"
-      (at 246.38 167.64 0)
+      (at 762 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" ""
-      (at 246.38 167.64 0)
+      (at 762 58.42 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3371,83 +3371,83 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 246.38 163.83)
-      (xy 246.38 161.29))
+      (xy 762 54.61)
+      (xy 762 52.07))
     (stroke
       (width 0)
       (type default))
-    (uuid "ef512e3a-dc78-5f95-9b80-8e596da6c453"))
+    (uuid "69fbb1a5-8b32-555e-8a61-1c2fd2539195"))
   (global_label "OSC_OUT"
     (shape passive)
-    (at 246.38 161.29 90)
+    (at 762 52.07 90)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "3afdb77c-bee3-50c9-92ce-975de67982b4")
+    (uuid "f1741ede-2d5f-560d-9b04-bd0ebd9dba0c")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 246.38 161.29 0)
+      (at 762 52.07 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 246.38 171.45)
-      (xy 246.38 173.99))
+      (xy 762 62.23)
+      (xy 762 64.77))
     (stroke
       (width 0)
       (type default))
-    (uuid "a08efc75-d227-53cc-beaf-215df4f8272b"))
+    (uuid "fd732067-12e4-53ed-b22a-69133d6f7f9a"))
   (global_label "GND"
     (shape passive)
-    (at 246.38 173.99 270)
+    (at 762 64.77 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "1ade70cb-a042-5ec0-b110-ed7d3d6a05ed")
+    (uuid "4d7531b7-893d-5716-a7f6-1664a4e95d6d")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 246.38 173.99 0)
+      (at 762 64.77 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 307.34 162.56 0)
+    (at 60.96 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "f9d1dc37-f57c-504d-b334-4c1cae7d7dee")
     (property "Reference" "TP1"
-      (at 307.34 160.02 0)
+      (at 60.96 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "SWDIO"
-      (at 307.34 165.1 0)
+      (at 60.96 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 307.34 162.56 0)
+      (at 60.96 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 307.34 162.56 0)
+      (at 60.96 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 307.34 162.56 0)
+      (at 60.96 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "烧录口（烧录工位 PG-1 的弹簧针夹具）"
-      (at 307.34 162.56 0)
+      (at 60.96 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3460,61 +3460,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 307.34 162.56)
-      (xy 307.34 165.1))
+      (xy 60.96 162.56)
+      (xy 60.96 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "9085db6c-02d0-5e97-b7bf-69b07ab0f900"))
+    (uuid "5e34790b-623f-519a-a426-42aebc4058ce"))
   (global_label "SWDIO"
     (shape passive)
-    (at 307.34 165.1 270)
+    (at 60.96 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "afc4c365-26b6-5f66-a952-8a8056977408")
+    (uuid "f04d9755-193b-5706-b3fa-3ca9f4d143aa")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 307.34 165.1 0)
+      (at 60.96 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 368.3 162.56 0)
+    (at 119.38 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "3deab03e-fef9-51e3-9db0-af910bd341ca")
     (property "Reference" "TP2"
-      (at 368.3 160.02 0)
+      (at 119.38 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "SWCLK"
-      (at 368.3 165.1 0)
+      (at 119.38 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 368.3 162.56 0)
+      (at 119.38 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 368.3 162.56 0)
+      (at 119.38 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 368.3 162.56 0)
+      (at 119.38 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "烧录口"
-      (at 368.3 162.56 0)
+      (at 119.38 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3527,61 +3527,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 368.3 162.56)
-      (xy 368.3 165.1))
+      (xy 119.38 162.56)
+      (xy 119.38 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "f0c733a9-76ef-580d-9794-f7103986de16"))
+    (uuid "815d1535-f292-5496-a4eb-6ba6682af8bb"))
   (global_label "SWCLK"
     (shape passive)
-    (at 368.3 165.1 270)
+    (at 119.38 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "cddd3bc4-957a-52f7-ad5b-67777df3ef38")
+    (uuid "7ab185c5-6f2a-5cba-849d-ff58f0fd8511")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 368.3 165.1 0)
+      (at 119.38 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 426.72 162.56 0)
+    (at 180.34 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "91d1e933-629a-5a38-bd96-82cbfa4d19f6")
     (property "Reference" "TP3"
-      (at 426.72 160.02 0)
+      (at 180.34 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "NRST"
-      (at 426.72 165.1 0)
+      (at 180.34 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 426.72 162.56 0)
+      (at 180.34 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 426.72 162.56 0)
+      (at 180.34 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 426.72 162.56 0)
+      (at 180.34 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "烧录口"
-      (at 426.72 162.56 0)
+      (at 180.34 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3594,61 +3594,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 426.72 162.56)
-      (xy 426.72 165.1))
+      (xy 180.34 162.56)
+      (xy 180.34 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "709cdaf5-2f1d-592c-8f10-ec9706d43f4e"))
+    (uuid "99855627-ac31-5aa3-af8e-531ffe6560ff"))
   (global_label "NRST"
     (shape passive)
-    (at 426.72 165.1 270)
+    (at 180.34 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "839fea9c-1ca4-584d-9fe8-e3356b07c188")
+    (uuid "ae323288-40bc-5cea-a72c-b4dd1bc51e7c")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 426.72 165.1 0)
+      (at 180.34 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 487.68 162.56 0)
+    (at 238.76 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "8b222d07-4f06-521c-9e79-c0008f017006")
     (property "Reference" "TP4"
-      (at 487.68 160.02 0)
+      (at 238.76 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "+3V3"
-      (at 487.68 165.1 0)
+      (at 238.76 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 487.68 162.56 0)
+      (at 238.76 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 487.68 162.56 0)
+      (at 238.76 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 487.68 162.56 0)
+      (at 238.76 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "烧录口供电"
-      (at 487.68 162.56 0)
+      (at 238.76 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3661,61 +3661,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 487.68 162.56)
-      (xy 487.68 165.1))
+      (xy 238.76 162.56)
+      (xy 238.76 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "e4666831-ecbb-50ef-a545-ff79d94b7f64"))
+    (uuid "26db4f35-e849-586a-9f3e-15be3458aacb"))
   (global_label "+3V3"
     (shape passive)
-    (at 487.68 165.1 270)
+    (at 238.76 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "ff7c04c5-58d4-5a8d-abef-1a16ccb10572")
+    (uuid "2e9b026e-9809-540b-bc73-20cdb619ee9a")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 487.68 165.1 0)
+      (at 238.76 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 60.96 198.12 0)
+    (at 299.72 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "89f1cc3b-7a66-5117-bc8b-412da07643ab")
     (property "Reference" "TP5"
-      (at 60.96 195.58 0)
+      (at 299.72 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "GND"
-      (at 60.96 200.66 0)
+      (at 299.72 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 60.96 198.12 0)
+      (at 299.72 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 60.96 198.12 0)
+      (at 299.72 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 60.96 198.12 0)
+      (at 299.72 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "烧录口地"
-      (at 60.96 198.12 0)
+      (at 299.72 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3728,61 +3728,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 60.96 198.12)
-      (xy 60.96 200.66))
+      (xy 299.72 162.56)
+      (xy 299.72 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "4bf61b99-6ed3-542c-911a-13c67b365dea"))
+    (uuid "98d7e718-e6c9-5955-bf84-72f5b5144889"))
   (global_label "GND"
     (shape passive)
-    (at 60.96 200.66 270)
+    (at 299.72 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "d9b9a479-c118-5f62-8d63-50c1b9da1e58")
+    (uuid "c4df3bf3-e9dc-5f8f-b5fe-f88d4bd879f9")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 200.66 0)
+      (at 299.72 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 119.38 198.12 0)
+    (at 360.68 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "9cf5c657-1c5f-5ead-9945-a80c501802c1")
     (property "Reference" "TP10"
-      (at 119.38 195.58 0)
+      (at 360.68 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "BOOT0"
-      (at 119.38 200.66 0)
+    (property "Value" "+24V"
+      (at 360.68 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 119.38 198.12 0)
+      (at 360.68 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 198.12 0)
+      (at 360.68 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 119.38 198.12 0)
+      (at 360.68 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 119.38 198.12 0)
+      (at 360.68 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3795,61 +3795,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 119.38 198.12)
-      (xy 119.38 200.66))
+      (xy 360.68 162.56)
+      (xy 360.68 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "2c4c04a9-3cba-518c-9306-242bcd8df034"))
-  (global_label "BOOT0"
+    (uuid "d5b9e9a3-b089-5cb7-96c7-3c2b7e982ee6"))
+  (global_label "+24V"
     (shape passive)
-    (at 119.38 200.66 270)
+    (at 360.68 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "3d42a73e-caad-570f-8058-66be599763ce")
+    (uuid "1e857bdf-0ce1-58e8-bd42-ab44b7e65a1d")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 119.38 200.66 0)
+      (at 360.68 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 180.34 198.12 0)
+    (at 419.1 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "9488582b-1256-5262-b15d-3c9877825910")
     (property "Reference" "TP11"
-      (at 180.34 195.58 0)
+      (at 419.1 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DE1"
-      (at 180.34 200.66 0)
+    (property "Value" "+3V3"
+      (at 419.1 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 180.34 198.12 0)
+      (at 419.1 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 180.34 198.12 0)
+      (at 419.1 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 180.34 198.12 0)
+      (at 419.1 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 180.34 198.12 0)
+      (at 419.1 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3862,61 +3862,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 180.34 198.12)
-      (xy 180.34 200.66))
+      (xy 419.1 162.56)
+      (xy 419.1 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "c1db3821-4093-5aa0-9286-3f245dd6d8e3"))
-  (global_label "DE1"
+    (uuid "9b503126-afce-5159-a017-7b6860a0d684"))
+  (global_label "+3V3"
     (shape passive)
-    (at 180.34 200.66 270)
+    (at 419.1 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "eb537ef3-50ea-598f-8ca8-3ab96fc949ba")
+    (uuid "2ea729f3-5c5e-5842-8326-4adc62d3c8a3")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 180.34 200.66 0)
+      (at 419.1 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 238.76 198.12 0)
+    (at 480.06 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "817ceacb-0c72-5b0e-9acf-f96f79d1fdab")
     (property "Reference" "TP12"
-      (at 238.76 195.58 0)
+      (at 480.06 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DE2"
-      (at 238.76 200.66 0)
+    (property "Value" "BOOT0"
+      (at 480.06 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 238.76 198.12 0)
+      (at 480.06 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 238.76 198.12 0)
+      (at 480.06 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 238.76 198.12 0)
+      (at 480.06 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 238.76 198.12 0)
+      (at 480.06 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3929,61 +3929,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 238.76 198.12)
-      (xy 238.76 200.66))
+      (xy 480.06 162.56)
+      (xy 480.06 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "e1c63898-2c1f-5fc7-85d4-6d8ffa672966"))
-  (global_label "DE2"
+    (uuid "6e60b364-d446-5bbd-bf5e-f959791efc53"))
+  (global_label "BOOT0"
     (shape passive)
-    (at 238.76 200.66 270)
+    (at 480.06 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "a5e450d9-a358-5364-9995-75108c2705e2")
+    (uuid "a2e08100-8fca-502d-b552-39f9d0870dc4")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 238.76 200.66 0)
+      (at 480.06 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 299.72 198.12 0)
+    (at 541.02 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "d0ee057d-7bef-5d6f-b9d2-fd93246c0d3b")
     (property "Reference" "TP13"
-      (at 299.72 195.58 0)
+      (at 541.02 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_1"
-      (at 299.72 200.66 0)
+    (property "Value" "CAN_RXD"
+      (at 541.02 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 299.72 198.12 0)
+      (at 541.02 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 299.72 198.12 0)
+      (at 541.02 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 299.72 198.12 0)
+      (at 541.02 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 299.72 198.12 0)
+      (at 541.02 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3996,61 +3996,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 299.72 198.12)
-      (xy 299.72 200.66))
+      (xy 541.02 162.56)
+      (xy 541.02 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "1471903d-0304-5043-a117-db26c0e3f4bd"))
-  (global_label "DG_1"
+    (uuid "4f4907d4-294e-5043-9b76-c6b337595e92"))
+  (global_label "CAN_RXD"
     (shape passive)
-    (at 299.72 200.66 270)
+    (at 541.02 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "39402219-ac4c-5ca6-a044-99198afab3dd")
+    (uuid "d920d830-9635-599d-97d4-177f3a5bf501")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 299.72 200.66 0)
+      (at 541.02 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 360.68 198.12 0)
+    (at 599.44 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "d99f6821-d7ec-58ea-a0b5-d653626b33bc")
     (property "Reference" "TP14"
-      (at 360.68 195.58 0)
+      (at 599.44 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_2"
-      (at 360.68 200.66 0)
+    (property "Value" "CAN_TXD"
+      (at 599.44 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 360.68 198.12 0)
+      (at 599.44 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 360.68 198.12 0)
+      (at 599.44 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 360.68 198.12 0)
+      (at 599.44 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 360.68 198.12 0)
+      (at 599.44 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4063,61 +4063,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 360.68 198.12)
-      (xy 360.68 200.66))
+      (xy 599.44 162.56)
+      (xy 599.44 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "6a778773-0fed-5a0c-bd15-4963473b0072"))
-  (global_label "DG_2"
+    (uuid "34020157-41e4-5eb8-ad3c-64132e7fe4e7"))
+  (global_label "CAN_TXD"
     (shape passive)
-    (at 360.68 200.66 270)
+    (at 599.44 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "969568ba-dee2-5e0b-990c-598ba50e78be")
+    (uuid "54ca5919-1481-547f-9760-66848f42d027")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 360.68 200.66 0)
+      (at 599.44 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 419.1 198.12 0)
+    (at 660.4 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "695a849b-5212-5e29-bd42-15a473a174b2")
     (property "Reference" "TP15"
-      (at 419.1 195.58 0)
+      (at 660.4 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_3"
-      (at 419.1 200.66 0)
+    (property "Value" "DE1"
+      (at 660.4 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 419.1 198.12 0)
+      (at 660.4 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 419.1 198.12 0)
+      (at 660.4 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 419.1 198.12 0)
+      (at 660.4 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 419.1 198.12 0)
+      (at 660.4 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4130,61 +4130,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 419.1 198.12)
-      (xy 419.1 200.66))
+      (xy 660.4 162.56)
+      (xy 660.4 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "e00f04a7-fce0-58b2-8248-e066551670bc"))
-  (global_label "DG_3"
+    (uuid "f1531592-2f60-5d1d-841c-5dcac5df32a2"))
+  (global_label "DE1"
     (shape passive)
-    (at 419.1 200.66 270)
+    (at 660.4 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "aac70d01-e826-57f6-9b0f-76c54d2e07dc")
+    (uuid "2d63c023-2804-50ca-988e-bd4448f12ad3")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 419.1 200.66 0)
+      (at 660.4 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 480.06 198.12 0)
+    (at 718.82 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "a35d0097-50c9-5e46-b5d9-e5f55652ebc5")
     (property "Reference" "TP16"
-      (at 480.06 195.58 0)
+      (at 718.82 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_4"
-      (at 480.06 200.66 0)
+    (property "Value" "DE2"
+      (at 718.82 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 480.06 198.12 0)
+      (at 718.82 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 480.06 198.12 0)
+      (at 718.82 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 480.06 198.12 0)
+      (at 718.82 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 480.06 198.12 0)
+      (at 718.82 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4197,61 +4197,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 480.06 198.12)
-      (xy 480.06 200.66))
+      (xy 718.82 162.56)
+      (xy 718.82 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "65556d11-cc00-5fde-952d-3eabb6cdd54a"))
-  (global_label "DG_4"
+    (uuid "032b0ace-6cd2-53e9-97d8-4eb30242f97d"))
+  (global_label "DE2"
     (shape passive)
-    (at 480.06 200.66 270)
+    (at 718.82 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "3d6be982-2aea-5726-ac8e-f48e61f89df4")
+    (uuid "af567a32-fccb-543d-b284-44ff056688b1")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 480.06 200.66 0)
+      (at 718.82 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 60.96 226.06 0)
+    (at 779.78 162.56 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "a2918a8b-5f64-5408-b083-17fd09d5aebc")
     (property "Reference" "TP17"
-      (at 60.96 223.52 0)
+      (at 779.78 160.02 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_5"
-      (at 60.96 228.6 0)
+    (property "Value" "DG_1"
+      (at 779.78 165.1 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 60.96 226.06 0)
+      (at 779.78 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 60.96 226.06 0)
+      (at 779.78 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 60.96 226.06 0)
+      (at 779.78 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 60.96 226.06 0)
+      (at 779.78 162.56 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4264,61 +4264,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 60.96 226.06)
-      (xy 60.96 228.6))
+      (xy 779.78 162.56)
+      (xy 779.78 165.1))
     (stroke
       (width 0)
       (type default))
-    (uuid "b5fd8e33-fb4a-50ca-a5d6-92e8114e0ff8"))
-  (global_label "DG_5"
+    (uuid "298f9ae6-3be0-5526-b8d8-f2d3d6f88472"))
+  (global_label "DG_1"
     (shape passive)
-    (at 60.96 228.6 270)
+    (at 779.78 165.1 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "db9c8491-469e-56d8-ad5c-f851654d765d")
+    (uuid "b0b4f26a-e964-5324-b1cf-f0a27be0a170")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 228.6 0)
+      (at 779.78 165.1 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 119.38 226.06 0)
+    (at 60.96 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "aaa709d3-6972-5e32-a09f-eb935bc56e57")
     (property "Reference" "TP18"
-      (at 119.38 223.52 0)
+      (at 60.96 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_6"
-      (at 119.38 228.6 0)
+    (property "Value" "DG_2"
+      (at 60.96 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 119.38 226.06 0)
+      (at 60.96 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 226.06 0)
+      (at 60.96 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 119.38 226.06 0)
+      (at 60.96 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 119.38 226.06 0)
+      (at 60.96 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4331,61 +4331,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 119.38 226.06)
-      (xy 119.38 228.6))
+      (xy 60.96 190.5)
+      (xy 60.96 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "273ae599-4bbd-5585-bfdb-962ab564e639"))
-  (global_label "DG_6"
+    (uuid "0838e517-26a5-5679-a107-6e2e7d4bc708"))
+  (global_label "DG_2"
     (shape passive)
-    (at 119.38 228.6 270)
+    (at 60.96 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "aa9e43c3-e514-562e-82bf-1640f5f5dcdd")
+    (uuid "2df40c8d-7988-5bca-b415-03862ef8175e")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 119.38 228.6 0)
+      (at 60.96 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 180.34 226.06 0)
+    (at 119.38 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "341e6a7b-dec4-5290-ad24-0140b215098f")
     (property "Reference" "TP19"
-      (at 180.34 223.52 0)
+      (at 119.38 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_7"
-      (at 180.34 228.6 0)
+    (property "Value" "DG_3"
+      (at 119.38 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 180.34 226.06 0)
+      (at 119.38 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 180.34 226.06 0)
+      (at 119.38 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 180.34 226.06 0)
+      (at 119.38 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 180.34 226.06 0)
+      (at 119.38 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4398,61 +4398,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 180.34 226.06)
-      (xy 180.34 228.6))
+      (xy 119.38 190.5)
+      (xy 119.38 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "9f21db29-c5fb-5399-a620-46a586cad369"))
-  (global_label "DG_7"
+    (uuid "02fc23ad-761c-5738-8036-761d5450befe"))
+  (global_label "DG_3"
     (shape passive)
-    (at 180.34 228.6 270)
+    (at 119.38 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "0085db9d-76be-55b8-b9da-58fdee83972a")
+    (uuid "1dd1a90d-57fb-5713-b26e-d1aa720a9564")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 180.34 228.6 0)
+      (at 119.38 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 238.76 226.06 0)
+    (at 180.34 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "063b487e-af8d-555b-b47c-e33a624518c8")
     (property "Reference" "TP20"
-      (at 238.76 223.52 0)
+      (at 180.34 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DG_8"
-      (at 238.76 228.6 0)
+    (property "Value" "DG_4"
+      (at 180.34 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 238.76 226.06 0)
+      (at 180.34 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 238.76 226.06 0)
+      (at 180.34 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 238.76 226.06 0)
+      (at 180.34 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 238.76 226.06 0)
+      (at 180.34 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4465,61 +4465,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 238.76 226.06)
-      (xy 238.76 228.6))
+      (xy 180.34 190.5)
+      (xy 180.34 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "2c02aec5-7215-5d48-b895-cbef729f7f9e"))
-  (global_label "DG_8"
+    (uuid "fe802f26-98eb-5f2f-8811-d310122b8502"))
+  (global_label "DG_4"
     (shape passive)
-    (at 238.76 228.6 270)
+    (at 180.34 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "587f6182-3b28-57d2-b55d-f25e05c73752")
+    (uuid "3fd42c5e-99a0-52de-8d22-47a7bf565be0")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 238.76 228.6 0)
+      (at 180.34 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 299.72 226.06 0)
+    (at 238.76 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "78045f20-40df-5ea1-adee-3c402dd4c6b5")
     (property "Reference" "TP21"
-      (at 299.72 223.52 0)
+      (at 238.76 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_1"
-      (at 299.72 228.6 0)
+    (property "Value" "DG_5"
+      (at 238.76 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 299.72 226.06 0)
+      (at 238.76 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 299.72 226.06 0)
+      (at 238.76 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 299.72 226.06 0)
+      (at 238.76 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 299.72 226.06 0)
+      (at 238.76 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4532,61 +4532,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 299.72 226.06)
-      (xy 299.72 228.6))
+      (xy 238.76 190.5)
+      (xy 238.76 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "5dc57200-c56c-5de9-a3bd-39418863c22a"))
-  (global_label "DI_1"
+    (uuid "9a9087d4-0740-577c-8a9b-94591628fe57"))
+  (global_label "DG_5"
     (shape passive)
-    (at 299.72 228.6 270)
+    (at 238.76 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "cb89f878-92b8-510a-8990-246d4c88356f")
+    (uuid "833ecb1b-e35a-5e01-82e6-aad36db4c007")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 299.72 228.6 0)
+      (at 238.76 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 360.68 226.06 0)
+    (at 299.72 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "03d2f8af-dec2-5e30-af3f-3531bd8b6e3f")
     (property "Reference" "TP22"
-      (at 360.68 223.52 0)
+      (at 299.72 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_2"
-      (at 360.68 228.6 0)
+    (property "Value" "DG_6"
+      (at 299.72 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 360.68 226.06 0)
+      (at 299.72 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 360.68 226.06 0)
+      (at 299.72 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 360.68 226.06 0)
+      (at 299.72 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 360.68 226.06 0)
+      (at 299.72 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4599,61 +4599,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 360.68 226.06)
-      (xy 360.68 228.6))
+      (xy 299.72 190.5)
+      (xy 299.72 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "58781349-2f8f-56d8-bc80-b74e2eb0f93c"))
-  (global_label "DI_2"
+    (uuid "f2df4867-fc9f-5a38-b44f-9f659c109442"))
+  (global_label "DG_6"
     (shape passive)
-    (at 360.68 228.6 270)
+    (at 299.72 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "9dee687e-b334-5617-ba9d-6b98e0a1e203")
+    (uuid "9ad78c5d-5dba-575d-8d59-fad5f068b37c")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 360.68 228.6 0)
+      (at 299.72 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 419.1 226.06 0)
+    (at 360.68 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "2f648c70-dc2d-5f73-830c-4e5c8f967609")
     (property "Reference" "TP23"
-      (at 419.1 223.52 0)
+      (at 360.68 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_3"
-      (at 419.1 228.6 0)
+    (property "Value" "DG_7"
+      (at 360.68 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 419.1 226.06 0)
+      (at 360.68 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 419.1 226.06 0)
+      (at 360.68 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 419.1 226.06 0)
+      (at 360.68 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 419.1 226.06 0)
+      (at 360.68 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4666,61 +4666,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 419.1 226.06)
-      (xy 419.1 228.6))
+      (xy 360.68 190.5)
+      (xy 360.68 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "5d4b09e3-f41e-5eea-8a8a-727a70a34074"))
-  (global_label "DI_3"
+    (uuid "653b6c92-dcb7-5857-a412-b0a1134f1c79"))
+  (global_label "DG_7"
     (shape passive)
-    (at 419.1 228.6 270)
+    (at 360.68 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "b64334b9-86a1-5aff-a28c-e57834208c08")
+    (uuid "a78d2e4b-95f1-52ef-808b-9aab71ad7f7d")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 419.1 228.6 0)
+      (at 360.68 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 480.06 226.06 0)
+    (at 419.1 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "aa7e8eb1-c326-5cdc-91e5-7d9d7c2a853a")
     (property "Reference" "TP24"
-      (at 480.06 223.52 0)
+      (at 419.1 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_4"
-      (at 480.06 228.6 0)
+    (property "Value" "DG_8"
+      (at 419.1 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 480.06 226.06 0)
+      (at 419.1 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 480.06 226.06 0)
+      (at 419.1 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 480.06 226.06 0)
+      (at 419.1 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 480.06 226.06 0)
+      (at 419.1 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4733,61 +4733,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 480.06 226.06)
-      (xy 480.06 228.6))
+      (xy 419.1 190.5)
+      (xy 419.1 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "6da601b4-b11c-5dc6-af6c-0d9ef3ad7f3c"))
-  (global_label "DI_4"
+    (uuid "1e12f0aa-e2a8-5f77-89e3-e6855fbf479a"))
+  (global_label "DG_8"
     (shape passive)
-    (at 480.06 228.6 270)
+    (at 419.1 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "ee2bb7b6-c5b8-5b44-9c33-5d98fa8832e7")
+    (uuid "09122c27-6b91-5c19-976f-e8145929c629")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 480.06 228.6 0)
+      (at 419.1 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 60.96 254 0)
+    (at 480.06 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "88692c40-d077-501d-87e2-c0fffb113a51")
     (property "Reference" "TP25"
-      (at 60.96 251.46 0)
+      (at 480.06 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_5"
-      (at 60.96 256.54 0)
+    (property "Value" "DI_1"
+      (at 480.06 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 60.96 254 0)
+      (at 480.06 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 60.96 254 0)
+      (at 480.06 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 60.96 254 0)
+      (at 480.06 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 60.96 254 0)
+      (at 480.06 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4800,61 +4800,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 60.96 254)
-      (xy 60.96 256.54))
+      (xy 480.06 190.5)
+      (xy 480.06 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "44f394c8-6d3f-5114-8763-009cb848f3ed"))
-  (global_label "DI_5"
+    (uuid "0ae99e9a-6700-567a-9459-87a33b501be5"))
+  (global_label "DI_1"
     (shape passive)
-    (at 60.96 256.54 270)
+    (at 480.06 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "d8b30a06-54ef-53e4-a4ba-d69582e81ef7")
+    (uuid "1c7f328b-5382-5298-bf48-5da2a6be54f0")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 256.54 0)
+      (at 480.06 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 119.38 254 0)
+    (at 541.02 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "664577a7-7d7b-592e-bcfa-6de17d5f2d38")
     (property "Reference" "TP26"
-      (at 119.38 251.46 0)
+      (at 541.02 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_6"
-      (at 119.38 256.54 0)
+    (property "Value" "DI_2"
+      (at 541.02 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 119.38 254 0)
+      (at 541.02 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 254 0)
+      (at 541.02 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 119.38 254 0)
+      (at 541.02 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 119.38 254 0)
+      (at 541.02 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4867,61 +4867,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 119.38 254)
-      (xy 119.38 256.54))
+      (xy 541.02 190.5)
+      (xy 541.02 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "5b82e3e1-e915-53cd-8467-0d87f9b45f70"))
-  (global_label "DI_6"
+    (uuid "c32950d1-723f-59c3-b7b0-ed8c35e4dd7a"))
+  (global_label "DI_2"
     (shape passive)
-    (at 119.38 256.54 270)
+    (at 541.02 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "f111d35c-bf29-5ae3-9f54-a765ce0827c7")
+    (uuid "4e2f3aed-c4af-5dac-810a-e3767f1465a0")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 119.38 256.54 0)
+      (at 541.02 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 180.34 254 0)
+    (at 599.44 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "e707c43e-2bcc-5eb5-98f3-4dbba7ca2acc")
     (property "Reference" "TP27"
-      (at 180.34 251.46 0)
+      (at 599.44 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_7"
-      (at 180.34 256.54 0)
+    (property "Value" "DI_3"
+      (at 599.44 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 180.34 254 0)
+      (at 599.44 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 180.34 254 0)
+      (at 599.44 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 180.34 254 0)
+      (at 599.44 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 180.34 254 0)
+      (at 599.44 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -4934,61 +4934,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 180.34 254)
-      (xy 180.34 256.54))
+      (xy 599.44 190.5)
+      (xy 599.44 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "be0284d9-68d7-5571-880d-43ea352c1f2c"))
-  (global_label "DI_7"
+    (uuid "eada0d35-7713-555a-a8dc-ff782d3899db"))
+  (global_label "DI_3"
     (shape passive)
-    (at 180.34 256.54 270)
+    (at 599.44 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "104a688d-44ae-5a36-9eca-38f51dfbb983")
+    (uuid "409244a9-3877-5102-9558-524be0e56496")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 180.34 256.54 0)
+      (at 599.44 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 238.76 254 0)
+    (at 660.4 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "c0687e36-531b-5cfb-9476-47bf225b38d4")
     (property "Reference" "TP28"
-      (at 238.76 251.46 0)
+      (at 660.4 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DI_8"
-      (at 238.76 256.54 0)
+    (property "Value" "DI_4"
+      (at 660.4 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 238.76 254 0)
+      (at 660.4 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 238.76 254 0)
+      (at 660.4 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 238.76 254 0)
+      (at 660.4 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 238.76 254 0)
+      (at 660.4 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5001,61 +5001,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 238.76 254)
-      (xy 238.76 256.54))
+      (xy 660.4 190.5)
+      (xy 660.4 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "15e42c1d-dccc-569f-a8e3-0aef45bd0b25"))
-  (global_label "DI_8"
+    (uuid "38768527-c8f8-53c1-b41e-8ecb3d22fd80"))
+  (global_label "DI_4"
     (shape passive)
-    (at 238.76 256.54 270)
+    (at 660.4 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "b7b68e07-10c2-5cf9-8e85-fc2d43e3382c")
+    (uuid "3ad5dadb-3b2e-582b-95a6-5991eade8f19")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 238.76 256.54 0)
+      (at 660.4 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 299.72 254 0)
+    (at 718.82 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "5b97229d-19ae-5ef9-bbff-4da0d074c3c1")
     (property "Reference" "TP29"
-      (at 299.72 251.46 0)
+      (at 718.82 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_1"
-      (at 299.72 256.54 0)
+    (property "Value" "DI_5"
+      (at 718.82 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 299.72 254 0)
+      (at 718.82 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 299.72 254 0)
+      (at 718.82 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 299.72 254 0)
+      (at 718.82 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 299.72 254 0)
+      (at 718.82 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5068,61 +5068,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 299.72 254)
-      (xy 299.72 256.54))
+      (xy 718.82 190.5)
+      (xy 718.82 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "5f4bf2d8-1f44-5a66-b6da-3e1242b8b14f"))
-  (global_label "DO_1"
+    (uuid "8b9dfb71-7f0a-508a-864f-9253ddcbfa6c"))
+  (global_label "DI_5"
     (shape passive)
-    (at 299.72 256.54 270)
+    (at 718.82 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "27ecc931-49ac-5751-b611-f32fd53a0f9d")
+    (uuid "b41b1f35-0158-5d36-ae93-ac4571600a4b")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 299.72 256.54 0)
+      (at 718.82 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 360.68 254 0)
+    (at 779.78 190.5 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "9424db68-4c15-5c3e-8bd9-99042e18c167")
     (property "Reference" "TP30"
-      (at 360.68 251.46 0)
+      (at 779.78 187.96 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_2"
-      (at 360.68 256.54 0)
+    (property "Value" "DI_6"
+      (at 779.78 193.04 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 360.68 254 0)
+      (at 779.78 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 360.68 254 0)
+      (at 779.78 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 360.68 254 0)
+      (at 779.78 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 360.68 254 0)
+      (at 779.78 190.5 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5135,61 +5135,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 360.68 254)
-      (xy 360.68 256.54))
+      (xy 779.78 190.5)
+      (xy 779.78 193.04))
     (stroke
       (width 0)
       (type default))
-    (uuid "13f8dedf-dbc4-57f7-a67a-881c5d5b9d83"))
-  (global_label "DO_2"
+    (uuid "72e38f61-32d0-5646-8360-e667bb6a1961"))
+  (global_label "DI_6"
     (shape passive)
-    (at 360.68 256.54 270)
+    (at 779.78 193.04 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "2cb13d12-e7e8-53a6-926b-17cb3ddf879e")
+    (uuid "3a2507f7-3468-5471-870d-6101ab757e14")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 360.68 256.54 0)
+      (at 779.78 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 419.1 254 0)
+    (at 60.96 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "294c2efa-e142-56c0-9fbb-0ebd604d7191")
     (property "Reference" "TP31"
-      (at 419.1 251.46 0)
+      (at 60.96 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_3"
-      (at 419.1 256.54 0)
+    (property "Value" "DI_7"
+      (at 60.96 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 419.1 254 0)
+      (at 60.96 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 419.1 254 0)
+      (at 60.96 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 419.1 254 0)
+      (at 60.96 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 419.1 254 0)
+      (at 60.96 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5202,61 +5202,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 419.1 254)
-      (xy 419.1 256.54))
+      (xy 60.96 218.44)
+      (xy 60.96 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "f06a8107-82c2-526e-b4de-1335179f5724"))
-  (global_label "DO_3"
+    (uuid "7f80093a-6a7c-5b04-a012-bd6e75e0dc2a"))
+  (global_label "DI_7"
     (shape passive)
-    (at 419.1 256.54 270)
+    (at 60.96 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "39d0639e-ad21-5536-a078-f879097ebcdd")
+    (uuid "6b4551df-8eba-54ec-9e56-f74a68c6e2af")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 419.1 256.54 0)
+      (at 60.96 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 480.06 254 0)
+    (at 119.38 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "3951cac0-85d6-5c92-bb17-84f5e5785c37")
     (property "Reference" "TP32"
-      (at 480.06 251.46 0)
+      (at 119.38 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_4"
-      (at 480.06 256.54 0)
+    (property "Value" "DI_8"
+      (at 119.38 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 480.06 254 0)
+      (at 119.38 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 480.06 254 0)
+      (at 119.38 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 480.06 254 0)
+      (at 119.38 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 480.06 254 0)
+      (at 119.38 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5269,61 +5269,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 480.06 254)
-      (xy 480.06 256.54))
+      (xy 119.38 218.44)
+      (xy 119.38 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "f07596b9-42b1-5f07-969a-195d7e73e9f4"))
-  (global_label "DO_4"
+    (uuid "023d7c60-1824-515b-bdac-d91d7b51fda0"))
+  (global_label "DI_8"
     (shape passive)
-    (at 480.06 256.54 270)
+    (at 119.38 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "c91b075a-929e-59ca-8817-1d64213aea3a")
+    (uuid "e3c194ed-cf5f-574f-85ca-aaa7916a66bf")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 480.06 256.54 0)
+      (at 119.38 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 60.96 281.94 0)
+    (at 180.34 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "381d6520-f942-532b-a60d-0f109311f97b")
     (property "Reference" "TP33"
-      (at 60.96 279.4 0)
+      (at 180.34 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_5"
-      (at 60.96 284.48 0)
+    (property "Value" "DO_1"
+      (at 180.34 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 60.96 281.94 0)
+      (at 180.34 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 60.96 281.94 0)
+      (at 180.34 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 60.96 281.94 0)
+      (at 180.34 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 60.96 281.94 0)
+      (at 180.34 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5336,61 +5336,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 60.96 281.94)
-      (xy 60.96 284.48))
+      (xy 180.34 218.44)
+      (xy 180.34 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "1e078a45-127d-5f73-95f9-b8256269a79c"))
-  (global_label "DO_5"
+    (uuid "9955b2bc-f938-5fd3-a714-b1376b4e4c5a"))
+  (global_label "DO_1"
     (shape passive)
-    (at 60.96 284.48 270)
+    (at 180.34 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "f4326825-edfa-59ce-893b-b176665b1c68")
+    (uuid "bf00ffa1-e61f-59e7-a029-0110ce4327cf")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 284.48 0)
+      (at 180.34 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 119.38 281.94 0)
+    (at 238.76 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "986929d0-68fc-5063-853d-ccc10ff70349")
     (property "Reference" "TP34"
-      (at 119.38 279.4 0)
+      (at 238.76 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_6"
-      (at 119.38 284.48 0)
+    (property "Value" "DO_2"
+      (at 238.76 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 119.38 281.94 0)
+      (at 238.76 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 281.94 0)
+      (at 238.76 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 119.38 281.94 0)
+      (at 238.76 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 119.38 281.94 0)
+      (at 238.76 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5403,61 +5403,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 119.38 281.94)
-      (xy 119.38 284.48))
+      (xy 238.76 218.44)
+      (xy 238.76 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "bee615b2-e0b6-5a9c-9e8a-50bfbcfca416"))
-  (global_label "DO_6"
+    (uuid "f6137739-094c-532a-b5e6-e04b40e286eb"))
+  (global_label "DO_2"
     (shape passive)
-    (at 119.38 284.48 270)
+    (at 238.76 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "e8132370-6d81-5779-bd93-afc09be64991")
+    (uuid "a1319383-bf3e-5427-8b8f-0424b5b00ebc")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 119.38 284.48 0)
+      (at 238.76 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 180.34 281.94 0)
+    (at 299.72 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "e7a213fd-314a-512f-8eb8-bac6b0a81b57")
     (property "Reference" "TP35"
-      (at 180.34 279.4 0)
+      (at 299.72 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_7"
-      (at 180.34 284.48 0)
+    (property "Value" "DO_3"
+      (at 299.72 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 180.34 281.94 0)
+      (at 299.72 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 180.34 281.94 0)
+      (at 299.72 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 180.34 281.94 0)
+      (at 299.72 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 180.34 281.94 0)
+      (at 299.72 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5470,61 +5470,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 180.34 281.94)
-      (xy 180.34 284.48))
+      (xy 299.72 218.44)
+      (xy 299.72 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "8240485d-7958-59cf-9467-db3d9253aecf"))
-  (global_label "DO_7"
+    (uuid "53e5cb55-7b6e-5ae2-8085-89cfe75577b3"))
+  (global_label "DO_3"
     (shape passive)
-    (at 180.34 284.48 270)
+    (at 299.72 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "a7f5abf7-86be-5e43-abd6-c5b2ef555237")
+    (uuid "61a71506-dbce-55f8-a2bc-91cc64e0f812")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 180.34 284.48 0)
+      (at 299.72 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 238.76 281.94 0)
+    (at 360.68 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "23d2f583-4442-5764-8bfd-f34094eb73ff")
     (property "Reference" "TP36"
-      (at 238.76 279.4 0)
+      (at 360.68 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "DO_8"
-      (at 238.76 284.48 0)
+    (property "Value" "DO_4"
+      (at 360.68 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 238.76 281.94 0)
+      (at 360.68 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 238.76 281.94 0)
+      (at 360.68 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 238.76 281.94 0)
+      (at 360.68 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 238.76 281.94 0)
+      (at 360.68 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5537,61 +5537,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 238.76 281.94)
-      (xy 238.76 284.48))
+      (xy 360.68 218.44)
+      (xy 360.68 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "32a7f551-3b07-59ce-9fc4-7b5e380f6440"))
-  (global_label "DO_8"
+    (uuid "fd70e8a9-6b92-502d-9ddf-466bb4c3c6df"))
+  (global_label "DO_4"
     (shape passive)
-    (at 238.76 284.48 270)
+    (at 360.68 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "5f96fac3-138e-54dc-a2fa-46d3458c831d")
+    (uuid "624e3f67-fe55-5d60-b19d-711c97b1a46e")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 238.76 284.48 0)
+      (at 360.68 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 299.72 281.94 0)
+    (at 419.1 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "c9a2f877-b616-5f27-8dee-3ec4f384cbc4")
     (property "Reference" "TP37"
-      (at 299.72 279.4 0)
+      (at 419.1 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "EN"
-      (at 299.72 284.48 0)
+    (property "Value" "DO_5"
+      (at 419.1 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 299.72 281.94 0)
+      (at 419.1 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 299.72 281.94 0)
+      (at 419.1 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 299.72 281.94 0)
+      (at 419.1 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 299.72 281.94 0)
+      (at 419.1 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5604,61 +5604,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 299.72 281.94)
-      (xy 299.72 284.48))
+      (xy 419.1 218.44)
+      (xy 419.1 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "82309f74-d5d2-53db-b7c0-85a9574bae70"))
-  (global_label "EN"
+    (uuid "9364685a-69c8-5f8c-965f-957e6d250f51"))
+  (global_label "DO_5"
     (shape passive)
-    (at 299.72 284.48 270)
+    (at 419.1 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "96697f44-f13d-5151-9777-4756b7f37a91")
+    (uuid "f36a1c7d-cf63-518d-a7df-25fa53c9fc4a")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 299.72 284.48 0)
+      (at 419.1 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 360.68 281.94 0)
+    (at 480.06 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "dc343d9e-89f2-5b14-b4d0-63b925567aaf")
     (property "Reference" "TP38"
-      (at 360.68 279.4 0)
+      (at 480.06 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_1"
-      (at 360.68 284.48 0)
+    (property "Value" "DO_6"
+      (at 480.06 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 360.68 281.94 0)
+      (at 480.06 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 360.68 281.94 0)
+      (at 480.06 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 360.68 281.94 0)
+      (at 480.06 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 360.68 281.94 0)
+      (at 480.06 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5671,61 +5671,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 360.68 281.94)
-      (xy 360.68 284.48))
+      (xy 480.06 218.44)
+      (xy 480.06 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "ef87b84f-18cf-58d0-ab9c-9099e0b0af61"))
-  (global_label "GO_1"
+    (uuid "58cb87cf-f377-5c61-a12f-082d7f1e5957"))
+  (global_label "DO_6"
     (shape passive)
-    (at 360.68 284.48 270)
+    (at 480.06 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "5c40054a-3faa-57da-894b-3281911539db")
+    (uuid "d488665c-d6b9-51b1-9fdd-c875c84d13cb")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 360.68 284.48 0)
+      (at 480.06 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 419.1 281.94 0)
+    (at 541.02 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "b9dbf80a-a03b-5655-949f-b5c548c87df7")
     (property "Reference" "TP39"
-      (at 419.1 279.4 0)
+      (at 541.02 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_2"
-      (at 419.1 284.48 0)
+    (property "Value" "DO_7"
+      (at 541.02 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 419.1 281.94 0)
+      (at 541.02 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 419.1 281.94 0)
+      (at 541.02 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 419.1 281.94 0)
+      (at 541.02 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 419.1 281.94 0)
+      (at 541.02 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5738,61 +5738,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 419.1 281.94)
-      (xy 419.1 284.48))
+      (xy 541.02 218.44)
+      (xy 541.02 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "2a5c1375-d70b-53f1-9c29-f149608e16fb"))
-  (global_label "GO_2"
+    (uuid "29f6249f-8e45-5393-a336-ab5ccbcc3448"))
+  (global_label "DO_7"
     (shape passive)
-    (at 419.1 284.48 270)
+    (at 541.02 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "49b78a13-a1c1-58dd-8f29-a9d4e677d9a4")
+    (uuid "878ce7af-9552-5ac6-850d-9929fd4d8563")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 419.1 284.48 0)
+      (at 541.02 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 480.06 281.94 0)
+    (at 599.44 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "1f0a8cff-eea6-5ff1-bbd6-dcbc0a9296f2")
     (property "Reference" "TP40"
-      (at 480.06 279.4 0)
+      (at 599.44 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_3"
-      (at 480.06 284.48 0)
+    (property "Value" "DO_8"
+      (at 599.44 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 480.06 281.94 0)
+      (at 599.44 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 480.06 281.94 0)
+      (at 599.44 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 480.06 281.94 0)
+      (at 599.44 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 480.06 281.94 0)
+      (at 599.44 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5805,61 +5805,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 480.06 281.94)
-      (xy 480.06 284.48))
+      (xy 599.44 218.44)
+      (xy 599.44 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "3ad59c54-f666-5f6a-b952-5ab776343499"))
-  (global_label "GO_3"
+    (uuid "b7de1684-44d6-5c83-8160-c7cc71527212"))
+  (global_label "DO_8"
     (shape passive)
-    (at 480.06 284.48 270)
+    (at 599.44 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "bb462153-6520-584a-b9d0-964c08534532")
+    (uuid "2e5b49d8-ade1-589e-a656-f0c4e892dc99")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 480.06 284.48 0)
+      (at 599.44 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 60.96 309.88 0)
+    (at 660.4 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "00e7cd37-0bb8-5024-9f17-bfc0793f4d96")
     (property "Reference" "TP41"
-      (at 60.96 307.34 0)
+      (at 660.4 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_4"
-      (at 60.96 312.42 0)
+    (property "Value" "EN"
+      (at 660.4 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 60.96 309.88 0)
+      (at 660.4 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 60.96 309.88 0)
+      (at 660.4 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 60.96 309.88 0)
+      (at 660.4 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 60.96 309.88 0)
+      (at 660.4 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5872,61 +5872,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 60.96 309.88)
-      (xy 60.96 312.42))
+      (xy 660.4 218.44)
+      (xy 660.4 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "6d5f3e5e-1144-573f-bf42-64dfb0551043"))
-  (global_label "GO_4"
+    (uuid "67dd79ab-18cc-5141-97b0-41d4a9c7f8bf"))
+  (global_label "EN"
     (shape passive)
-    (at 60.96 312.42 270)
+    (at 660.4 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "7c3b0813-8d54-5480-a9ed-f3bc5db58896")
+    (uuid "b4381690-4c05-5ee2-8ca4-05c623b7aa1b")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 312.42 0)
+      (at 660.4 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 119.38 309.88 0)
+    (at 718.82 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "31b3dfaa-ad1a-5751-9c37-d05362f414d9")
     (property "Reference" "TP42"
-      (at 119.38 307.34 0)
+      (at 718.82 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_5"
-      (at 119.38 312.42 0)
+    (property "Value" "GO_1"
+      (at 718.82 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 119.38 309.88 0)
+      (at 718.82 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 309.88 0)
+      (at 718.82 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 119.38 309.88 0)
+      (at 718.82 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 119.38 309.88 0)
+      (at 718.82 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -5939,61 +5939,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 119.38 309.88)
-      (xy 119.38 312.42))
+      (xy 718.82 218.44)
+      (xy 718.82 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "b95a7f8c-a7ca-50ad-a1b6-b9374b1c1baf"))
-  (global_label "GO_5"
+    (uuid "95971a29-0e22-58bb-8fb4-4d2857f4706e"))
+  (global_label "GO_1"
     (shape passive)
-    (at 119.38 312.42 270)
+    (at 718.82 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "a4815a07-9e60-5aa3-9ed3-7ba7aa1fbdc1")
+    (uuid "66c276e3-1e42-51f8-8f0b-606cefd88f38")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 119.38 312.42 0)
+      (at 718.82 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 180.34 309.88 0)
+    (at 779.78 218.44 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "c078e0fb-6b31-53f4-89c0-164339fb886f")
     (property "Reference" "TP43"
-      (at 180.34 307.34 0)
+      (at 779.78 215.9 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_6"
-      (at 180.34 312.42 0)
+    (property "Value" "GO_2"
+      (at 779.78 220.98 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 180.34 309.88 0)
+      (at 779.78 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 180.34 309.88 0)
+      (at 779.78 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 180.34 309.88 0)
+      (at 779.78 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 180.34 309.88 0)
+      (at 779.78 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6006,61 +6006,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 180.34 309.88)
-      (xy 180.34 312.42))
+      (xy 779.78 218.44)
+      (xy 779.78 220.98))
     (stroke
       (width 0)
       (type default))
-    (uuid "f9c9e3df-fdac-5bfe-80ba-fe6a30753518"))
-  (global_label "GO_6"
+    (uuid "8cf4ce41-2bb2-5354-b5b4-f84cefb2f125"))
+  (global_label "GO_2"
     (shape passive)
-    (at 180.34 312.42 270)
+    (at 779.78 220.98 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "64562d4a-80e2-5a0d-9e7c-7114b3aaf9a0")
+    (uuid "e8419bb5-e1e6-5e24-a3fb-3f8308542ec1")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 180.34 312.42 0)
+      (at 779.78 220.98 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 238.76 309.88 0)
+    (at 60.96 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "583b5b02-c34a-5f4a-bc04-f9cf246e133d")
     (property "Reference" "TP44"
-      (at 238.76 307.34 0)
+      (at 60.96 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_7"
-      (at 238.76 312.42 0)
+    (property "Value" "GO_3"
+      (at 60.96 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 238.76 309.88 0)
+      (at 60.96 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 238.76 309.88 0)
+      (at 60.96 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 238.76 309.88 0)
+      (at 60.96 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 238.76 309.88 0)
+      (at 60.96 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6073,61 +6073,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 238.76 309.88)
-      (xy 238.76 312.42))
+      (xy 60.96 246.38)
+      (xy 60.96 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "cc6ff591-555a-57ff-806f-207a733b0f7f"))
-  (global_label "GO_7"
+    (uuid "937b2f1d-7aca-53d0-9423-3a1fb7914e9b"))
+  (global_label "GO_3"
     (shape passive)
-    (at 238.76 312.42 270)
+    (at 60.96 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "cd1a02a2-ba98-5b4c-9bae-c3091e0a0b53")
+    (uuid "462a6301-527c-5679-ac50-6c453d265e91")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 238.76 312.42 0)
+      (at 60.96 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 299.72 309.88 0)
+    (at 119.38 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "6e5fa62c-3dec-575b-ae4d-26975e1ed719")
     (property "Reference" "TP45"
-      (at 299.72 307.34 0)
+      (at 119.38 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "GO_8"
-      (at 299.72 312.42 0)
+    (property "Value" "GO_4"
+      (at 119.38 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 299.72 309.88 0)
+      (at 119.38 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 299.72 309.88 0)
+      (at 119.38 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 299.72 309.88 0)
+      (at 119.38 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 299.72 309.88 0)
+      (at 119.38 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6140,61 +6140,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 299.72 309.88)
-      (xy 299.72 312.42))
+      (xy 119.38 246.38)
+      (xy 119.38 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "f1309338-cd5f-5d68-a06c-6d2ac696e7af"))
-  (global_label "GO_8"
+    (uuid "0d1465e4-9401-5d13-8b0a-215582d48bb8"))
+  (global_label "GO_4"
     (shape passive)
-    (at 299.72 312.42 270)
+    (at 119.38 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "bec498fc-5196-5bd8-a3d4-f11fa055efb3")
+    (uuid "62602862-e2f3-546e-8093-62f3eb0452c3")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 299.72 312.42 0)
+      (at 119.38 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 360.68 309.88 0)
+    (at 180.34 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "f36e12c0-8d6c-55a2-8759-8dcd665e81af")
     (property "Reference" "TP46"
-      (at 360.68 307.34 0)
+      (at 180.34 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "NRST"
-      (at 360.68 312.42 0)
+    (property "Value" "GO_5"
+      (at 180.34 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 360.68 309.88 0)
+      (at 180.34 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 360.68 309.88 0)
+      (at 180.34 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 360.68 309.88 0)
+      (at 180.34 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 360.68 309.88 0)
+      (at 180.34 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6207,61 +6207,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 360.68 309.88)
-      (xy 360.68 312.42))
+      (xy 180.34 246.38)
+      (xy 180.34 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "b1f3dd8f-a52f-5776-b521-544370678f02"))
-  (global_label "NRST"
+    (uuid "bb3e63b4-e94a-5c9f-aa60-df9e6cf4a871"))
+  (global_label "GO_5"
     (shape passive)
-    (at 360.68 312.42 270)
+    (at 180.34 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "f8bc3ee3-6581-5b88-95c1-0e0498c3de8e")
+    (uuid "1ba61bb0-f7cc-5366-97e2-e431206a90c9")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 360.68 312.42 0)
+      (at 180.34 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 419.1 309.88 0)
+    (at 238.76 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "af43ac3e-5f61-555c-a383-a4c65b3772a8")
     (property "Reference" "TP47"
-      (at 419.1 307.34 0)
+      (at 238.76 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "RX1"
-      (at 419.1 312.42 0)
+    (property "Value" "GO_6"
+      (at 238.76 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 419.1 309.88 0)
+      (at 238.76 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 419.1 309.88 0)
+      (at 238.76 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 419.1 309.88 0)
+      (at 238.76 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 419.1 309.88 0)
+      (at 238.76 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6274,61 +6274,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 419.1 309.88)
-      (xy 419.1 312.42))
+      (xy 238.76 246.38)
+      (xy 238.76 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "a68815ea-4226-5cd9-a9fc-b49b5466bd77"))
-  (global_label "RX1"
+    (uuid "2dd42157-4021-58b2-beba-dcbbf7b12c63"))
+  (global_label "GO_6"
     (shape passive)
-    (at 419.1 312.42 270)
+    (at 238.76 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "bf33b09e-22fd-51e6-959b-87114349571c")
+    (uuid "cc3d1bd9-ad1b-5ad6-af8a-5df902497db3")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 419.1 312.42 0)
+      (at 238.76 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 480.06 309.88 0)
+    (at 299.72 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "0cc513b5-4d29-57f7-96c6-1213b410b4ff")
     (property "Reference" "TP48"
-      (at 480.06 307.34 0)
+      (at 299.72 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "RX2"
-      (at 480.06 312.42 0)
+    (property "Value" "GO_7"
+      (at 299.72 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 480.06 309.88 0)
+      (at 299.72 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 480.06 309.88 0)
+      (at 299.72 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 480.06 309.88 0)
+      (at 299.72 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 480.06 309.88 0)
+      (at 299.72 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6341,61 +6341,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 480.06 309.88)
-      (xy 480.06 312.42))
+      (xy 299.72 246.38)
+      (xy 299.72 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "89a4c851-fcf2-55c8-a4b3-bb1e4d183866"))
-  (global_label "RX2"
+    (uuid "4c9969f9-59bf-59db-a4f8-654d9f508f42"))
+  (global_label "GO_7"
     (shape passive)
-    (at 480.06 312.42 270)
+    (at 299.72 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "daa96539-caa8-5c9d-8f18-259cd76121f6")
+    (uuid "447cf4f2-d19b-575f-8d4b-380e70fe9112")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 480.06 312.42 0)
+      (at 299.72 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 60.96 337.82 0)
+    (at 360.68 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "3ac26fd2-74bb-5032-8e35-4bd931f3a09a")
     (property "Reference" "TP49"
-      (at 60.96 335.28 0)
+      (at 360.68 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "TX1"
-      (at 60.96 340.36 0)
+    (property "Value" "GO_8"
+      (at 360.68 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 60.96 337.82 0)
+      (at 360.68 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 60.96 337.82 0)
+      (at 360.68 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 60.96 337.82 0)
+      (at 360.68 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 60.96 337.82 0)
+      (at 360.68 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6408,61 +6408,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 60.96 337.82)
-      (xy 60.96 340.36))
+      (xy 360.68 246.38)
+      (xy 360.68 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "51e391ba-8552-51c9-aeb7-35b800c5114f"))
-  (global_label "TX1"
+    (uuid "814c6f6d-f9a0-5d9c-9a2e-f9590f5c3188"))
+  (global_label "GO_8"
     (shape passive)
-    (at 60.96 340.36 270)
+    (at 360.68 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "7a5ae76a-3ddb-50a0-9f74-78661edda5be")
+    (uuid "2ead54a5-8d18-586c-af39-db62ec5e71ab")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 60.96 340.36 0)
+      (at 360.68 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 119.38 337.82 0)
+    (at 419.1 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "ce7d6f77-83d1-5f84-ae34-38703cdb1246")
     (property "Reference" "TP50"
-      (at 119.38 335.28 0)
+      (at 419.1 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "TX2"
-      (at 119.38 340.36 0)
+    (property "Value" "NRST"
+      (at 419.1 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 119.38 337.82 0)
+      (at 419.1 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 337.82 0)
+      (at 419.1 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 119.38 337.82 0)
+      (at 419.1 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 119.38 337.82 0)
+      (at 419.1 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6475,61 +6475,61 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 119.38 337.82)
-      (xy 119.38 340.36))
+      (xy 419.1 246.38)
+      (xy 419.1 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "86c03989-27d4-50e8-a895-6b648f406bb2"))
-  (global_label "TX2"
+    (uuid "9a37cf02-8b7c-587c-8205-2f417ab5498e"))
+  (global_label "NRST"
     (shape passive)
-    (at 119.38 340.36 270)
+    (at 419.1 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "65961c8f-8348-5ef8-867d-2407bebb4340")
+    (uuid "9cc9ad24-55a2-52cd-a65c-0d22da148eb8")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 119.38 340.36 0)
+      (at 419.1 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 180.34 337.82 0)
+    (at 480.06 246.38 0)
     (unit 1)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (uuid "72f31617-ab32-52a1-9483-70a47ac92543")
     (property "Reference" "TP51"
-      (at 180.34 335.28 0)
+      (at 480.06 243.84 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "VIN_F"
-      (at 180.34 340.36 0)
+    (property "Value" "RX1"
+      (at 480.06 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-      (at 180.34 337.82 0)
+      (at 480.06 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 180.34 337.82 0)
+      (at 480.06 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "物料编号" ""
-      (at 180.34 337.82 0)
+      (at 480.06 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "说明" "ICT 测试点"
-      (at 180.34 337.82 0)
+      (at 480.06 246.38 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -6542,23 +6542,425 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 180.34 337.82)
-      (xy 180.34 340.36))
+      (xy 480.06 246.38)
+      (xy 480.06 248.92))
     (stroke
       (width 0)
       (type default))
-    (uuid "47a38a1b-69bf-5188-86ac-94e6be245808"))
-  (global_label "VIN_F"
+    (uuid "efce50fd-2951-566b-bdf1-024fb4362d85"))
+  (global_label "RX1"
     (shape passive)
-    (at 180.34 340.36 270)
+    (at 480.06 248.92 270)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "16bf4fc6-879d-57c5-bab1-2f01e33886e1")
+    (uuid "b0a4a334-1a0c-5f5a-8093-e4f55c46ed29")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 180.34 340.36 0)
+      (at 480.06 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 541.02 246.38 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "32625421-06d6-5096-a847-4043fecfa857")
+    (property "Reference" "TP52"
+      (at 541.02 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "RX2"
+      (at 541.02 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 541.02 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 541.02 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 541.02 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 541.02 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ea089c47-3bf9-5081-a208-73a49ee2000e"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/10eeda88-fce2-5c95-b945-d6c957a552e3"
+          (reference "TP52")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 541.02 246.38)
+      (xy 541.02 248.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "31acb286-d528-5d57-9938-fdd1599fffde"))
+  (global_label "RX2"
+    (shape passive)
+    (at 541.02 248.92 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c637adc7-88d5-5f3f-b99c-59319b9dfd96")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 541.02 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 599.44 246.38 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "fb889bcb-a91a-5cb6-a00f-d091b51b7248")
+    (property "Reference" "TP53"
+      (at 599.44 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SWCLK"
+      (at 599.44 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 599.44 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 599.44 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 599.44 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 599.44 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "12e13a45-5d52-5de2-af6e-003f02157d69"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/10eeda88-fce2-5c95-b945-d6c957a552e3"
+          (reference "TP53")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 599.44 246.38)
+      (xy 599.44 248.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1be667b8-752a-5204-a748-e17aad636708"))
+  (global_label "SWCLK"
+    (shape passive)
+    (at 599.44 248.92 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fd52472a-6d53-53cf-816b-06e7761f0c8e")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 599.44 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 660.4 246.38 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "39a66265-df94-5f05-b66d-9464ac798844")
+    (property "Reference" "TP54"
+      (at 660.4 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SWDIO"
+      (at 660.4 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 660.4 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 660.4 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 660.4 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 660.4 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ccbeb90f-fb0f-5bc2-be77-c82ee24cdfd7"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/10eeda88-fce2-5c95-b945-d6c957a552e3"
+          (reference "TP54")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 660.4 246.38)
+      (xy 660.4 248.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ca9ee129-ce8f-59cc-90de-858b9a44b4ae"))
+  (global_label "SWDIO"
+    (shape passive)
+    (at 660.4 248.92 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5bf9a434-1578-593d-a891-5bdefadc8b70")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 660.4 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 718.82 246.38 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "61fe860f-e383-539f-86d8-edf80fb0fc2e")
+    (property "Reference" "TP55"
+      (at 718.82 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "TX1"
+      (at 718.82 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 718.82 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 718.82 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 718.82 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 718.82 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3a383b73-e14a-5c28-8c1a-64a74852cd8d"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/10eeda88-fce2-5c95-b945-d6c957a552e3"
+          (reference "TP55")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 718.82 246.38)
+      (xy 718.82 248.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c688a36d-321b-505a-b9dd-4944e1878a9f"))
+  (global_label "TX1"
+    (shape passive)
+    (at 718.82 248.92 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9a933a7b-d6d0-588b-bc09-40d6b26e28e7")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 718.82 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 779.78 246.38 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "7af6a374-06df-58dd-9bf1-5ac373b62070")
+    (property "Reference" "TP56"
+      (at 779.78 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "TX2"
+      (at 779.78 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 779.78 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 779.78 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 779.78 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 779.78 246.38 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "c2c4f2a0-6ab3-56b8-8238-ed5180c546d0"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/10eeda88-fce2-5c95-b945-d6c957a552e3"
+          (reference "TP56")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 779.78 246.38)
+      (xy 779.78 248.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3b3d4bbc-0ad1-5cab-893d-094bfbbebd20"))
+  (global_label "TX2"
+    (shape passive)
+    (at 779.78 248.92 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "78acf0cb-9cef-51db-ba54-d506471e90e5")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 779.78 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 60.96 274.32 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "457e79f2-30ae-5f95-a15a-c6550d65ccb5")
+    (property "Reference" "TP57"
+      (at 60.96 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "VIN_F"
+      (at 60.96 276.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+      (at 60.96 274.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 60.96 274.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "物料编号" ""
+      (at 60.96 274.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "说明" "ICT 测试点"
+      (at 60.96 274.32 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "82035893-8c04-5f2e-a36e-01df42188a85"))
+    (instances
+      (project "mc-comm"
+        (path "/66d4a3ff-a135-57fb-b5ce-51b6dbacd96d/10eeda88-fce2-5c95-b945-d6c957a552e3"
+          (reference "TP57")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 60.96 274.32)
+      (xy 60.96 276.86))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bb84736b-fa4c-5c6f-afa0-bd8286bcbb1e"))
+  (global_label "VIN_F"
+    (shape passive)
+    (at 60.96 276.86 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "72ca6a8a-984c-595a-90a2-c2583cdd8179")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 60.96 276.86 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))

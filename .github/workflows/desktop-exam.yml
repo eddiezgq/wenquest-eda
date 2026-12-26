@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       who: { description: "哪一家", type: choice, options: [claude, deepseek], default: claude }
+      paper: { description: "哪份考卷：cases 旧题，exam2 新题", type: choice, options: [cases, exam2], default: exam2 }
       times: { description: "每条跑几遍", default: "3" }
       budget: { description: "最多花几美元（不超过 10）", default: "10" }
 permissions:
@@ -26,9 +27,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           WHO: ${{ inputs.who }}
+          PAPER: ${{ inputs.paper }}
           TIMES: ${{ inputs.times }}
           BUDGET: ${{ inputs.budget }}
-        run: python desktop/exam.py --who "$WHO" --times "$TIMES" --budget "$BUDGET" --out exam | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python desktop/exam.py --who "$WHO" --paper "$PAPER" --times "$TIMES" --budget "$BUDGET" --out exam | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: exam, path: exam, retention-days: 30, if-no-files-found: ignore }
