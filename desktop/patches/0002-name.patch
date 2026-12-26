@@ -1,0 +1,97 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c0e111f..09fbe4a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -311,7 +311,7 @@ add_compile_definitions( $<$<CONFIG:Debug>:DEBUG> )
+ # Add option to add user directories for linker, if any
+ link_directories( ${LINK_DIRECTORIES_PATH} )
+ 
+-set( KICAD_CONFIG_DIR "kicad" CACHE STRING "Location of user specific KiCad config files" )
++set( KICAD_CONFIG_DIR "WenQuestEDA" CACHE STRING "Location of user specific KiCad config files" )
+ mark_as_advanced( KICAD_CONFIG_DIR )
+ add_compile_definitions( KICAD_CONFIG_DIR=${KICAD_CONFIG_DIR} )
+ 
+diff --git a/common/dialog_about/AboutDialog_main.cpp b/common/dialog_about/AboutDialog_main.cpp
+index f032085..2586604 100644
+--- a/common/dialog_about/AboutDialog_main.cpp
++++ b/common/dialog_about/AboutDialog_main.cpp
+@@ -113,6 +113,9 @@ static void buildKicadAboutBanner( EDA_BASE_FRAME* aParent, ABOUT_APP_INFO& aInf
+                 << wxT( "</u></b>" ); // bold & underlined font for caption
+ 
+     description << wxT( "<p>" )
++                << wxString::FromUTF8( "问渠电子 WenQuest Electronics is a modified version of KiCad, not made or endorsed by "
++                                       "the KiCad project. Changed source code: https://github.com/eddiezgq/wenquest-eda" )
++                << HtmlNewline( 2 )
+                 << _( "The KiCad EDA Suite is a set of open source applications for the "
+                       "creation of electronic schematics and printed circuit boards." )
+                 << wxT( "</p>" );
+diff --git a/common/paths.cpp b/common/paths.cpp
+index 4b64101..74a9139 100644
+--- a/common/paths.cpp
++++ b/common/paths.cpp
+@@ -32,7 +32,10 @@
+ #include <wx_filename.h>
+ 
+ // lowercase or pretty case depending on platform
+-#if defined( __WXMAC__ ) || defined( __WXMSW__ )
++// WenQuest: own folders, so an official KiCad on the same computer is left alone
++#if defined( __WXMSW__ )
++#define KICAD_PATH_STR wxT( "WenQuestEDA" )
++#elif defined( __WXMAC__ )
+ #define KICAD_PATH_STR wxT( "KiCad" )
+ #else
+ #define KICAD_PATH_STR  wxT( "kicad" )
+diff --git a/common/settings/common_settings.cpp b/common/settings/common_settings.cpp
+index 1568fbf..9594ec1 100644
+--- a/common/settings/common_settings.cpp
++++ b/common/settings/common_settings.cpp
+@@ -431,7 +431,7 @@ COMMON_SETTINGS::COMMON_SETTINGS() :
+             &m_Api.python_interpreter, wxS( "" ) ) );
+ 
+     m_params.emplace_back( new PARAM<bool>( "api.enable_server",
+-            &m_Api.enable_server, false ) );
++            &m_Api.enable_server, true ) );  // WenQuest: the docked panel talks to the editors through it
+ 
+     registerMigration( 0, 1, std::bind( &COMMON_SETTINGS::migrateSchema0to1, this ) );
+     registerMigration( 1, 2, std::bind( &COMMON_SETTINGS::migrateSchema1to2, this ) );
+diff --git a/kicad/kicad_manager_frame.cpp b/kicad/kicad_manager_frame.cpp
+index 8669f8c..bd8f125 100644
+--- a/kicad/kicad_manager_frame.cpp
++++ b/kicad/kicad_manager_frame.cpp
+@@ -262,9 +262,9 @@ KICAD_MANAGER_FRAME::KICAD_MANAGER_FRAME( wxWindow* parent, const wxString& titl
+     }
+ 
+     if( ADVANCED_CFG::GetCfg().m_HideVersionFromTitle )
+-        SetTitle( wxT( "KiCad" ) );
++        SetTitle( wxString::FromUTF8( "问渠电子 WenQuest Electronics" ) );
+     else
+-        SetTitle( wxString( "KiCad " ) + GetMajorMinorVersion() );
++        SetTitle( wxString::FromUTF8( "问渠电子 WenQuest Electronics" ) );
+ 
+     // Do not let the messages window have initial focus
+     m_leftWin->SetFocus();
+@@ -1082,9 +1082,9 @@ void KICAD_MANAGER_FRAME::ProjectChanged()
+     }
+ 
+     if( ADVANCED_CFG::GetCfg().m_HideVersionFromTitle )
+-        title += wxT( " \u2014 " ) + wxString( wxS( "KiCad" ) );
++        title += wxString::FromUTF8( " \u2014 问渠电子 WenQuest Electronics" );
+     else
+-        title += wxT( " \u2014 " ) + wxString( wxS( "KiCad " ) ) + GetMajorMinorVersion();
++        title += wxString::FromUTF8( " \u2014 问渠电子 WenQuest Electronics" );
+ 
+     SetTitle( title );
+ }
+diff --git a/resources/msw/kicad.rc b/resources/msw/kicad.rc
+index 0b16988..f00b5e4 100644
+--- a/resources/msw/kicad.rc
++++ b/resources/msw/kicad.rc
+@@ -15,7 +15,7 @@ IDI_FILE_SCHEMATIC_ICON ICON "../resources/bitmaps_png/icons/fileicon_schematic.
+ IDI_FILE_SYMBOL_ICON ICON "../resources/bitmaps_png/icons/fileicon_symbol.ico"
+ IDI_FILE_WORKSHEET_ICON ICON "../resources/bitmaps_png/icons/fileicon_worksheet.ico"
+ 
+-#define RC_VER_FILE_DESCRIPTION "KiCad EDA " KICAD_WIN32_RC_PRODVER_STR
++#define RC_VER_FILE_DESCRIPTION "WenQuest Electronics (based on KiCad " KICAD_WIN32_RC_PRODVER_STR ")"
+ #define RC_VER_INTERNALNAME "kicad"
+ #define RC_VER_ORIGINALFILENAME "kicad.exe"
+ #include "kiwin32.rc"

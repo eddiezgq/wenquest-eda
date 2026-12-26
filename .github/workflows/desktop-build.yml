@@ -102,6 +102,7 @@ jobs:
             $n++
           }
           "打上 $n 个补丁"
+          Copy-Item "$env:GITHUB_WORKSPACE\kit\desktop\branding\resources" C:\k\src -Recurse -Force   # 图标
           $t = [datetime]'2020-01-01'   # 比缓存里的目标文件旧，Ninja 才不会全部重编
           Get-ChildItem -Recurse -File -Force C:\k\src | Where-Object { $_.FullName -notmatch '\\\.git\\' } | ForEach-Object { $_.LastWriteTime = $t }
           git clone -q https://github.com/microsoft/vcpkg.git C:\k\vcpkg
@@ -126,7 +127,7 @@ jobs:
           cmake -G Ninja -S C:\k\src -B C:\k\build -Wno-dev -DCMAKE_BUILD_TYPE=Release `
             "-DCMAKE_TOOLCHAIN_FILE=C:\k\vcpkg\scripts\buildsystems\vcpkg.cmake" "-DCMAKE_INSTALL_PREFIX=C:\k\out" `
             "-DVCPKG_OVERLAY_TRIPLETS=C:\k\src\tools\custom_vcpkg_triplets" `
-            -DKICAD_BUILD_QA_TESTS=OFF -DKICAD_BUILD_I18N=ON -DKICAD_WIN32_DPI_AWARE=ON -DKICAD_SCRIPTING_WXPYTHON=ON
+            -DKICAD_BUILD_QA_TESTS=OFF -DKICAD_BUILD_I18N=ON -DKICAD_WIN32_DPI_AWARE=ON -DKICAD_SCRIPTING_WXPYTHON=ON -DKICAD_UPDATE_CHECK=OFF
           if ($LASTEXITCODE -ne 0) { Get-ChildItem C:\k\build\vcpkg-manifest-install.log -ErrorAction SilentlyContinue | Get-Content -Tail 40; throw "配置出错" }
           "配置用时 {0:n0} 分钟" -f ((Get-Date) - $t0).TotalMinutes
           $p = Start-Process cmake -ArgumentList @("--build", "C:\k\build") -NoNewWindow -PassThru -RedirectStandardOutput C:\k\build.log -RedirectStandardError C:\k\build-err.log

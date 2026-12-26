@@ -1,1 +1,2 @@
 desktop/patches/*.patch -text
+*.patch -text

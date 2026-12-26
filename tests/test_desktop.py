@@ -164,3 +164,29 @@ def test_the_panel_speaks_both_languages_and_holds_no_data(app):
     keys = [set(re.findall(r"(?:^|,|\n)(\w+):'", x)) for x in (zh, en)]
     used = set(re.findall(r'data-[tp]="(\w+)"', page)) | set(re.findall(r"\bt\('(\w+)'\)", page))
     assert keys[0] == keys[1] and used <= keys[0] and not re.search("[\u4e00-\u9fff]", en.replace("中文", ""))
+
+
+def test_engine_leaves_with_its_parent(tmp_path):
+    import subprocess
+    import sys
+
+    parent = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    folder = os.path.join(ROOT, "desktop", "wq_desktop")
+    cmd = [sys.executable, folder, "--no-browser", "--work", str(tmp_path), "--parent", str(parent.pid)]
+    engine = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
+    try:
+        assert '"url": "http://127.0.0.1:' in engine.stdout.readline()
+        assert engine.poll() is None
+        parent.kill()
+        parent.wait()
+        assert engine.wait(timeout=15) == 0
+    finally:
+        parent.kill()
+        engine.kill()
+
+
+def test_patches_listed():
+    folder = os.path.join(ROOT, "desktop", "patches")
+    with open(os.path.join(folder, "series.txt"), encoding="utf-8") as f:
+        listed = f.read().split()
+    assert listed == sorted(n for n in os.listdir(folder) if n.endswith(".patch"))

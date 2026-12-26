@@ -1,0 +1,581 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 73dbf90..c0e111f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1058,7 +1058,7 @@ endif()
+ # See line 49 of cmake/FindwxWidgets.cmake
+ set( wxWidgets_CONFIG_OPTIONS ${wxWidgets_CONFIG_OPTIONS} --static=no )
+ 
+-find_package( wxWidgets ${wxWidgets_REQ_VERSION} COMPONENTS gl aui adv html core net base propgrid xml stc richtext REQUIRED )
++find_package( wxWidgets ${wxWidgets_REQ_VERSION} COMPONENTS gl aui adv html core net base propgrid xml stc richtext webview REQUIRED )
+ 
+ # Include wxWidgets macros.
+ include( ${wxWidgets_USE_FILE} )
+diff --git a/common/CMakeLists.txt b/common/CMakeLists.txt
+index 689a158..087f29b 100644
+--- a/common/CMakeLists.txt
++++ b/common/CMakeLists.txt
+@@ -207,6 +207,8 @@ set( KICOMMON_SRCS
+     io/io_base.cpp
+     io/io_utils.cpp
+ 
++    widgets/wq_panel.cpp
++
+     api/serializable.cpp
+     api/api_utils.cpp
+     )
+diff --git a/common/tool/actions.cpp b/common/tool/actions.cpp
+index ae2d8b8..8a75124 100644
+--- a/common/tool/actions.cpp
++++ b/common/tool/actions.cpp
+@@ -474,6 +474,12 @@ TOOL_ACTION ACTIONS::showSearch( TOOL_ACTION_ARGS()
+         .Tooltip( _( "Show/hide the search panel" ) )
+         .Icon( BITMAPS::find ) );
+ 
++TOOL_ACTION ACTIONS::showWenQuest( TOOL_ACTION_ARGS()
++        .Name( "common.Interactive.wenquest" )
++        .Scope( AS_GLOBAL )
++        .FriendlyName( _( "WenQuest" ) )
++        .Tooltip( _( "Show/hide the WenQuest panel" ) ) );
++
+ TOOL_ACTION ACTIONS::find( TOOL_ACTION_ARGS()
+         .Name( "common.Interactive.find" )
+         .Scope( AS_GLOBAL )
+diff --git a/common/widgets/wq_panel.cpp b/common/widgets/wq_panel.cpp
+new file mode 100644
+index 0000000..36b9e94
+--- /dev/null
++++ b/common/widgets/wq_panel.cpp
+@@ -0,0 +1,257 @@
++/*
++ * This file is part of WenQuest Electronics, a modified version of KiCad.
++ *
++ * Copyright (C) 2026 Guoqing Zhang
++ *
++ * This program is free software: you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by the
++ * Free Software Foundation, either version 3 of the License, or (at your
++ * option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License along
++ * with this program.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <widgets/wq_panel.h>
++
++#include <api/api_server.h>
++#include <paths.h>
++#include <pgm_base.h>
++
++#include <wx/aui/framemanager.h>
++#include <wx/filename.h>
++#include <wx/process.h>
++#include <wx/sizer.h>
++#include <wx/stattext.h>
++#include <wx/stream.h>
++#include <wx/translation.h>
++#include <wx/utils.h>
++#include <wx/webview.h>
++
++#include <algorithm>
++#include <functional>
++#include <nlohmann/json.hpp>
++
++
++namespace
++{
++constexpr int POLL_MS = 250;
++constexpr int GIVE_UP_TICKS = 240; // one minute
++
++
++/// Tells the owner when the program ends; wxWidgets then deletes this object
++class WQ_PROCESS : public wxProcess
++{
++public:
++    WQ_PROCESS( std::function<void()> aOnEnd ) :
++            wxProcess( wxPROCESS_REDIRECT ),
++            m_onEnd( std::move( aOnEnd ) )
++    {
++    }
++
++    void OnTerminate( int aPid, int aStatus ) override
++    {
++        m_onEnd();
++        wxProcess::OnTerminate( aPid, aStatus );
++    }
++
++private:
++    std::function<void()> m_onEnd;
++};
++
++
++/// The one engine of this process; shared by the board and schematic editors
++struct WQ_ENGINE
++{
++    wxProcess*  process = nullptr;
++    std::string line;
++    wxString    url;
++    wxString    error;
++
++    void Start()
++    {
++        if( process || !error.IsEmpty() )
++            return;
++
++        wxFileName python( PATHS::GetExecutablePath(), wxS( "pythonw.exe" ) );
++        wxFileName engine( PATHS::GetExecutablePath(), wxEmptyString );
++
++        engine.RemoveLastDir();
++        engine.AppendDir( wxS( "wenquest" ) );
++        engine.AppendDir( wxS( "desktop" ) );
++        engine.AppendDir( wxS( "wq_desktop" ) );
++
++        if( !python.FileExists() || !engine.DirExists() )
++        {
++            error = _( "The WenQuest engine is not installed." );
++            return;
++        }
++
++        // No trailing separator: a backslash before the closing quote would swallow the quote
++        wxString cmd = wxString::Format( wxS( "\"%s\" \"%s\" --no-browser --parent %lu" ),
++                                         python.GetFullPath(), engine.GetPath(), wxGetProcessId() );
++
++        process = new WQ_PROCESS(
++                [this]()
++                {
++                    process = nullptr;
++                    url.clear();
++                    error = _( "The WenQuest engine has stopped. Restart the program to use it again." );
++                } );
++
++        wxExecuteEnv env;
++        wxGetEnvMap( &env.env );
++
++#ifdef KICAD_IPC_API
++        // So that it talks to this program, not to another one that happens to be open
++        env.env[wxS( "KICAD_API_SOCKET" )] = Pgm().GetApiServer().SocketPath();
++        env.env[wxS( "KICAD_API_TOKEN" )] = Pgm().GetApiServer().Token();
++#endif
++
++        if( wxExecute( cmd, wxEXEC_ASYNC | wxEXEC_HIDE_CONSOLE, process, &env ) <= 0 )
++        {
++            delete process;
++            process = nullptr;
++            error = _( "The WenQuest engine could not be started." );
++        }
++    }
++
++    void Poll()
++    {
++        if( !process || !url.IsEmpty() )
++            return;
++
++        while( process->IsInputAvailable() )
++        {
++            char c = static_cast<char>( process->GetInputStream()->GetC() );
++
++            if( process->GetInputStream()->LastRead() == 0 )
++                return;
++
++            if( c != '\n' )
++            {
++                line += c;
++                continue;
++            }
++
++            nlohmann::json js = nlohmann::json::parse( line, nullptr, false );
++            line.clear();
++
++            if( js.is_object() && js.contains( "url" ) && js["url"].is_string() )
++            {
++                wxString found = wxString::FromUTF8( js["url"].get<std::string>() );
++
++                // Only ever show our own local page
++                if( found.StartsWith( wxS( "http://127.0.0.1:" ) ) )
++                    url = found;
++            }
++        }
++    }
++};
++
++
++WQ_ENGINE& engine()
++{
++    static WQ_ENGINE instance;
++    return instance;
++}
++} // namespace
++
++
++WQ_PANEL::WQ_PANEL( wxWindow* aParent ) :
++        wxPanel( aParent ),
++        m_timer( this ),
++        m_text( new wxStaticText( this, wxID_ANY, _( "Starting WenQuest..." ) ) ),
++        m_web( nullptr ),
++        m_ticks( 0 )
++{
++    wxBoxSizer* sizer = new wxBoxSizer( wxVERTICAL );
++    sizer->Add( m_text, 0, wxALL | wxEXPAND, FromDIP( 10 ) );
++    SetSizer( sizer );
++
++    Bind( wxEVT_TIMER, &WQ_PANEL::onTimer, this );
++    m_timer.Start( POLL_MS );
++}
++
++
++void WQ_PANEL::Toggle( wxWindow* aFrame )
++{
++    wxAuiManager* manager = wxAuiManager::GetManager( aFrame );
++
++    if( !manager )
++        return;
++
++    wxAuiPaneInfo& pane = manager->GetPane( PaneName() );
++
++    if( !pane.IsOk() )
++        return;
++
++    pane.Show( !pane.IsShown() );
++    manager->Update();
++}
++
++
++WQ_PANEL::~WQ_PANEL()
++{
++    m_timer.Stop();
++}
++
++
++void WQ_PANEL::onTimer( wxTimerEvent& aEvent )
++{
++    WQ_ENGINE& e = engine();
++
++    e.Start();
++    e.Poll();
++
++    if( !e.url.IsEmpty() )
++        showPage( e.url );
++    else if( !e.error.IsEmpty() )
++        say( e.error );
++    else if( ++m_ticks > GIVE_UP_TICKS )
++        say( _( "The WenQuest engine did not answer." ) );
++}
++
++
++void WQ_PANEL::say( const wxString& aText )
++{
++    m_timer.Stop();
++    m_text->SetLabel( aText );
++    m_text->Wrap( std::max( GetClientSize().x - FromDIP( 20 ), FromDIP( 120 ) ) );
++    Layout();
++}
++
++
++void WQ_PANEL::showPage( const wxString& aUrl )
++{
++    m_timer.Stop();
++
++    // The page needs a current browser engine; the old Internet Explorer one cannot run it
++    if( wxWebView::IsBackendAvailable( wxASCII_STR( wxWebViewBackendEdge ) ) )
++        m_web = wxWebView::New( this, wxID_ANY, aUrl, wxDefaultPosition, wxDefaultSize, wxASCII_STR( wxWebViewBackendEdge ) );
++
++    if( !m_web )
++    {
++        say( _( "The WenQuest panel needs the Microsoft Edge WebView2 Runtime. It opens in your browser instead." ) );
++        wxLaunchDefaultBrowser( aUrl );
++        return;
++    }
++
++    // Stay on our own page
++    m_web->Bind( wxEVT_WEBVIEW_NAVIGATING,
++                 []( wxWebViewEvent& aEvt )
++                 {
++                     if( !aEvt.GetURL().StartsWith( wxS( "http://127.0.0.1:" ) ) && aEvt.GetURL() != wxS( "about:blank" ) )
++                         aEvt.Veto();
++                 } );
++
++    m_web->EnableContextMenu( false );
++    m_text->Hide();
++    GetSizer()->Add( m_web, 1, wxEXPAND );
++    Layout();
++}
+diff --git a/eeschema/menubar.cpp b/eeschema/menubar.cpp
+index a0c3950..ba6e260 100644
+--- a/eeschema/menubar.cpp
++++ b/eeschema/menubar.cpp
+@@ -182,6 +182,7 @@ void SCH_EDIT_FRAME::doReCreateMenuBar()
+ 
+     showHidePanels->Add( ACTIONS::showProperties, ACTION_MENU::CHECK );
+     showHidePanels->Add( ACTIONS::showSearch, ACTION_MENU::CHECK );
++    showHidePanels->Add( ACTIONS::showWenQuest, ACTION_MENU::CHECK );
+     showHidePanels->Add( SCH_ACTIONS::showHierarchy, ACTION_MENU::CHECK );
+ 
+     if( ADVANCED_CFG::GetCfg().m_IncrementalConnectivity )
+diff --git a/eeschema/sch_edit_frame.cpp b/eeschema/sch_edit_frame.cpp
+index 3f95ccf..91e6e83 100644
+--- a/eeschema/sch_edit_frame.cpp
++++ b/eeschema/sch_edit_frame.cpp
+@@ -91,6 +91,7 @@
+ #include <unordered_set>
+ #include <view/view_controls.h>
+ #include <widgets/wx_infobar.h>
++#include <widgets/wq_panel.h>
+ #include <widgets/hierarchy_pane.h>
+ #include <widgets/sch_properties_panel.h>
+ #include <widgets/sch_search_pane.h>
+@@ -272,6 +273,16 @@ SCH_EDIT_FRAME::SCH_EDIT_FRAME( KIWAY* aKiway, wxWindow* aParent ) :
+                       .DestroyOnClose( false )
+                       .Show( m_show_search ) );
+ 
++    // WenQuest: always shown at start; closing it lasts until the editor is opened again
++    m_auimgr.AddPane( new WQ_PANEL( this ), EDA_PANE().Name( WQ_PANEL::PaneName() )
++                      .Right().Layer( 5 )
++                      .Caption( _( "WenQuest" ) ).PaneBorder( false )
++                      .MinSize( FromDIP( wxSize( 300, 200 ) ) )
++                      .BestSize( FromDIP( wxSize( 400, 600 ) ) )
++                      .FloatingSize( FromDIP( wxSize( 420, 700 ) ) )
++                      .DestroyOnClose( false )
++                      .CloseButton( true ) );
++
+     FinishAUIInitialization();
+ 
+     wxAuiPaneInfo& hierarchy_pane = m_auimgr.GetPane( SchematicHierarchyPaneName() );
+@@ -620,6 +631,11 @@ void SCH_EDIT_FRAME::setupUIConditions()
+     mgr->SetConditions( ACTIONS::redo,                ENABLE( cond.RedoAvailable() ) );
+ 
+     mgr->SetConditions( SCH_ACTIONS::showSearch,           CHECK( searchPaneCond ) );
++    mgr->SetConditions( ACTIONS::showWenQuest,
++                        CHECK( [this]( const SELECTION& )
++                               {
++                                   return m_auimgr.GetPane( WQ_PANEL::PaneName() ).IsShown();
++                               } ) );
+     mgr->SetConditions( SCH_ACTIONS::showHierarchy,        CHECK( hierarchyNavigatorCond ) );
+     mgr->SetConditions( SCH_ACTIONS::showNetNavigator,     CHECK( netNavigatorCond ) );
+     mgr->SetConditions( ACTIONS::showProperties,           CHECK( propertiesCond ) );
+diff --git a/eeschema/tools/sch_editor_control.cpp b/eeschema/tools/sch_editor_control.cpp
+index a8382e9..1709524 100644
+--- a/eeschema/tools/sch_editor_control.cpp
++++ b/eeschema/tools/sch_editor_control.cpp
+@@ -24,6 +24,7 @@
+ 
+ #include "tools/sch_editor_control.h"
+ 
++#include <widgets/wq_panel.h>
+ #include <clipboard.h>
+ #include <confirm.h>
+ #include <connection_graph.h>
+@@ -2580,6 +2581,13 @@ int SCH_EDITOR_CONTROL::ShowSearch( const TOOL_EVENT& aEvent )
+ }
+ 
+ 
++int SCH_EDITOR_CONTROL::ToggleWenQuest( const TOOL_EVENT& aEvent )
++{
++    WQ_PANEL::Toggle( getEditFrame<SCH_EDIT_FRAME>() );
++    return 0;
++}
++
++
+ int SCH_EDITOR_CONTROL::ShowHierarchy( const TOOL_EVENT& aEvent )
+ {
+     getEditFrame<SCH_EDIT_FRAME>()->ToggleSchematicHierarchy();
+@@ -2996,6 +3004,7 @@ void SCH_EDITOR_CONTROL::setTransitions()
+     Go( &SCH_EDITOR_CONTROL::DrawSheetOnClipboard,   SCH_ACTIONS::drawSheetOnClipboard.MakeEvent() );
+ 
+     Go( &SCH_EDITOR_CONTROL::ShowSearch,             SCH_ACTIONS::showSearch.MakeEvent() );
++    Go( &SCH_EDITOR_CONTROL::ToggleWenQuest,         ACTIONS::showWenQuest.MakeEvent() );
+     Go( &SCH_EDITOR_CONTROL::ShowHierarchy,          SCH_ACTIONS::showHierarchy.MakeEvent() );
+     Go( &SCH_EDITOR_CONTROL::ShowNetNavigator,       SCH_ACTIONS::showNetNavigator.MakeEvent() );
+     Go( &SCH_EDITOR_CONTROL::ToggleProperties,       ACTIONS::showProperties.MakeEvent() );
+diff --git a/eeschema/tools/sch_editor_control.h b/eeschema/tools/sch_editor_control.h
+index 6e3b355..d94a44e 100644
+--- a/eeschema/tools/sch_editor_control.h
++++ b/eeschema/tools/sch_editor_control.h
+@@ -128,6 +128,7 @@ public:
+     int DrawSheetOnClipboard( const TOOL_EVENT& aEvent );
+ 
+     int ShowSearch( const TOOL_EVENT& aEvent );
++    int ToggleWenQuest( const TOOL_EVENT& aEvent );
+     int ShowHierarchy( const TOOL_EVENT& aEvent );
+     int ShowNetNavigator( const TOOL_EVENT& aEvent );
+     int ToggleProperties( const TOOL_EVENT& aEvent );
+diff --git a/include/tool/actions.h b/include/tool/actions.h
+index 8a020e0..c789ee7 100644
+--- a/include/tool/actions.h
++++ b/include/tool/actions.h
+@@ -106,6 +106,7 @@ public:
+ 
+     // Find and Replace
+     static TOOL_ACTION showSearch;
++    static TOOL_ACTION showWenQuest;
+     static TOOL_ACTION find;
+     static TOOL_ACTION findAndReplace;
+     static TOOL_ACTION findNext;
+diff --git a/include/widgets/wq_panel.h b/include/widgets/wq_panel.h
+new file mode 100644
+index 0000000..0db2a46
+--- /dev/null
++++ b/include/widgets/wq_panel.h
+@@ -0,0 +1,59 @@
++/*
++ * This file is part of WenQuest Electronics, a modified version of KiCad.
++ *
++ * Copyright (C) 2026 Guoqing Zhang
++ *
++ * This program is free software: you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License as published by the
++ * Free Software Foundation, either version 3 of the License, or (at your
++ * option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful, but
++ * WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License along
++ * with this program.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef WQ_PANEL_H
++#define WQ_PANEL_H
++
++#include <kicommon.h>
++#include <wx/panel.h>
++#include <wx/timer.h>
++
++class wxStaticText;
++class wxWebView;
++
++
++/**
++ * Docked pane that shows the page of the WenQuest engine.
++ *
++ * The engine is a separate local program.  It is started once per KiCad process, prints one line
++ * of JSON with the address of its page, and exits by itself when this process is gone.
++ */
++class KICOMMON_API WQ_PANEL : public wxPanel
++{
++public:
++    WQ_PANEL( wxWindow* aParent );
++    ~WQ_PANEL() override;
++
++    static wxString PaneName() { return wxS( "WenQuest" ); }
++
++    /// Show or hide the pane of an editor frame
++    static void Toggle( wxWindow* aFrame );
++
++private:
++    void onTimer( wxTimerEvent& aEvent );
++    void showPage( const wxString& aUrl );
++    void say( const wxString& aText );
++
++    wxTimer       m_timer;
++    wxStaticText* m_text;
++    wxWebView*    m_web;
++    int           m_ticks;
++};
++
++#endif // WQ_PANEL_H
+diff --git a/pcbnew/menubar_pcb_editor.cpp b/pcbnew/menubar_pcb_editor.cpp
+index 80ed540..0809185 100644
+--- a/pcbnew/menubar_pcb_editor.cpp
++++ b/pcbnew/menubar_pcb_editor.cpp
+@@ -232,6 +232,7 @@ void PCB_EDIT_FRAME::doReCreateMenuBar()
+     showHidePanels->SetTitle( _( "Panels" ) );
+     showHidePanels->Add( ACTIONS::showProperties,                 ACTION_MENU::CHECK );
+     showHidePanels->Add( PCB_ACTIONS::showSearch,                 ACTION_MENU::CHECK );
++    showHidePanels->Add( ACTIONS::showWenQuest,                   ACTION_MENU::CHECK );
+     showHidePanels->Add( PCB_ACTIONS::showLayersManager,          ACTION_MENU::CHECK );
+     showHidePanels->Add( PCB_ACTIONS::showNetInspector,           ACTION_MENU::CHECK );
+     viewMenu->Add( showHidePanels );
+diff --git a/pcbnew/pcb_edit_frame.cpp b/pcbnew/pcb_edit_frame.cpp
+index d883fda..53e3b14 100644
+--- a/pcbnew/pcb_edit_frame.cpp
++++ b/pcbnew/pcb_edit_frame.cpp
+@@ -106,6 +106,7 @@
+ #include <widgets/appearance_controls.h>
+ #include <widgets/pcb_search_pane.h>
+ #include <widgets/wx_infobar.h>
++#include <widgets/wq_panel.h>
+ #include <widgets/panel_selection_filter.h>
+ #include <widgets/pcb_properties_panel.h>
+ #include <widgets/pcb_net_inspector_panel.h>
+@@ -376,6 +377,16 @@ PCB_EDIT_FRAME::PCB_EDIT_FRAME( KIWAY* aKiway, wxWindow* aParent ) :
+                       .CloseButton( true ) );
+ 
+ 
++    // WenQuest: always shown at start; closing it lasts until the editor is opened again
++    m_auimgr.AddPane( new WQ_PANEL( this ), EDA_PANE().Name( WQ_PANEL::PaneName() )
++                      .Right().Layer( 5 )
++                      .Caption( _( "WenQuest" ) ).PaneBorder( false )
++                      .MinSize( FromDIP( wxSize( 300, 200 ) ) )
++                      .BestSize( FromDIP( wxSize( 400, 600 ) ) )
++                      .FloatingSize( FromDIP( wxSize( 420, 700 ) ) )
++                      .DestroyOnClose( false )
++                      .CloseButton( true ) );
++
+     m_auimgr.GetPane( "LayersManager" ).Show( m_show_layer_manager_tools );
+     m_auimgr.GetPane( "SelectionFilter" ).Show( m_show_layer_manager_tools );
+     m_auimgr.GetPane( PropertiesPaneName() ).Show( GetPcbNewSettings()->m_AuiPanels.show_properties );
+@@ -944,6 +955,11 @@ void PCB_EDIT_FRAME::setupUIConditions()
+     mgr->SetConditions( PCB_ACTIONS::showProperties,       CHECK( propertiesCond ) );
+     mgr->SetConditions( PCB_ACTIONS::showNetInspector,     CHECK( netInspectorCond ) );
+     mgr->SetConditions( PCB_ACTIONS::showSearch,           CHECK( searchPaneCond ) );
++    mgr->SetConditions( ACTIONS::showWenQuest,
++                        CHECK( [this]( const SELECTION& )
++                               {
++                                   return m_auimgr.GetPane( WQ_PANEL::PaneName() ).IsShown();
++                               } ) );
+ 
+     auto isArcKeepCenterMode =
+             [this]( const SELECTION& )
+diff --git a/pcbnew/tools/board_editor_control.cpp b/pcbnew/tools/board_editor_control.cpp
+index 784996d..f8abfe1 100644
+--- a/pcbnew/tools/board_editor_control.cpp
++++ b/pcbnew/tools/board_editor_control.cpp
+@@ -25,6 +25,7 @@
+ 
+ #include "board_editor_control.h"
+ 
++#include <widgets/wq_panel.h>
+ #include <functional>
+ #include <memory>
+ 
+@@ -716,6 +717,13 @@ int BOARD_EDITOR_CONTROL::ToggleSearch( const TOOL_EVENT& aEvent )
+ }
+ 
+ 
++int BOARD_EDITOR_CONTROL::ToggleWenQuest( const TOOL_EVENT& aEvent )
++{
++    WQ_PANEL::Toggle( getEditFrame<PCB_EDIT_FRAME>() );
++    return 0;
++}
++
++
+ int BOARD_EDITOR_CONTROL::TogglePythonConsole( const TOOL_EVENT& aEvent )
+ {
+     m_frame->ScriptingConsoleEnableDisable();
+@@ -1756,6 +1764,7 @@ void BOARD_EDITOR_CONTROL::setTransitions()
+     Go( &BOARD_EDITOR_CONTROL::ToggleProperties,       ACTIONS::showProperties.MakeEvent() );
+     Go( &BOARD_EDITOR_CONTROL::ToggleNetInspector,     PCB_ACTIONS::showNetInspector.MakeEvent() );
+     Go( &BOARD_EDITOR_CONTROL::ToggleSearch,           PCB_ACTIONS::showSearch.MakeEvent() );
++    Go( &BOARD_EDITOR_CONTROL::ToggleWenQuest,         ACTIONS::showWenQuest.MakeEvent() );
+     Go( &BOARD_EDITOR_CONTROL::TogglePythonConsole,    PCB_ACTIONS::showPythonConsole.MakeEvent() );
+     Go( &BOARD_EDITOR_CONTROL::RepairBoard,            PCB_ACTIONS::repairBoard.MakeEvent() );
+ }
+diff --git a/pcbnew/tools/board_editor_control.h b/pcbnew/tools/board_editor_control.h
+index 6318a4f..a79af90 100644
+--- a/pcbnew/tools/board_editor_control.h
++++ b/pcbnew/tools/board_editor_control.h
+@@ -81,6 +81,7 @@ public:
+     int ToggleProperties( const TOOL_EVENT& aEvent );
+     int ToggleNetInspector( const TOOL_EVENT& aEvent );
+     int ToggleSearch( const TOOL_EVENT& aEvent );
++    int ToggleWenQuest( const TOOL_EVENT& aEvent );
+     int TogglePythonConsole( const TOOL_EVENT& aEvent );
+ 
+     // Track & via size control
