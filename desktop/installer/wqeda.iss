@@ -2,13 +2,14 @@
 ; 不关联 .kicad_pcb 等文件，不碰电脑上官方的 KiCad。
 [Setup]
 AppId={{3B7D1F52-8E0A-4C57-9A44-2D6C0E51B7A9}
-AppName=问渠电子
-AppVerName=问渠电子 {#AppVersion}（测试版）
+AppName=问渠电子 WenQuest Electronics
+AppVerName=问渠电子 WenQuest Electronics {#AppVersion} beta
+UninstallDisplayName={cm:Title} {#AppVersion}
 AppVersion={#AppVersion}
 AppPublisher=WenQuest 问渠
 AppPublisherURL=https://wenquestrobotics.com/download
 DefaultDirName={autopf}\WenQuestEDA
-DefaultGroupName=问渠电子
+DefaultGroupName={cm:Title}
 DisableProgramGroupPage=yes
 OutputBaseFilename=WenQuestEDA-{#AppVersion}-Setup
 Compression=lzma2/max
@@ -27,6 +28,15 @@ UninstallDisplayIcon={app}\bin\kicad.exe
 [Languages]
 Name: "zh"; MessagesFile: "ChineseSimplified.isl"; LicenseFile: "license-zh.txt"
 Name: "en"; MessagesFile: "compiler:Default.isl"; LicenseFile: "license-en.txt"
+[CustomMessages]
+zh.Title=问渠电子
+en.Title=WenQuest Electronics
+zh.Library=问渠电子建库命令
+en.Library=WenQuest Electronics part library
+zh.Help=帮助
+en.Help=Help
+zh.Remove=卸载问渠电子
+en.Remove=Uninstall WenQuest Electronics
 [Files]
 Source: "{#Src}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "license-zh.txt"; DestDir: "{app}"; Flags: ignoreversion
@@ -41,8 +51,10 @@ Type: filesandordirs; Name: "{app}\bin"
 Type: filesandordirs; Name: "{app}\wenquest"
 Type: filesandordirs; Name: "{app}\share"
 [Icons]
-Name: "{group}\问渠电子"; Filename: "{app}\bin\kicad.exe"; WorkingDir: "{userdocs}"
-Name: "{autodesktop}\问渠电子"; Filename: "{app}\bin\kicad.exe"; WorkingDir: "{userdocs}"
-Name: "{group}\卸载问渠电子"; Filename: "{uninstallexe}"
+Name: "{group}\{cm:Title}"; Filename: "{app}\bin\kicad.exe"; WorkingDir: "{userdocs}"
+Name: "{autodesktop}\{cm:Title}"; Filename: "{app}\bin\kicad.exe"; WorkingDir: "{userdocs}"
+Name: "{group}\{cm:Library}"; Filename: "{cmd}"; Parameters: "/k ""{app}\wenquest\desktop\library-shell.cmd"""; WorkingDir: "{userdocs}"; IconFilename: "{app}\bin\kicad.exe"
+Name: "{group}\{cm:Help}"; Filename: "{app}\wenquest\desktop\help\{language}\index.html"
+Name: "{group}\{cm:Remove}"; Filename: "{uninstallexe}"
 [Run]
 Filename: "{app}\bin\kicad.exe"; Description: "启动问渠电子 / Launch WenQuest Electronics"; Flags: postinstall nowait skipifsilent

@@ -33,6 +33,7 @@ from .. import parts
 from ..schema import design as D
 from . import bom, categories, select, settle
 
+USES_LIB = {"bom": "--lib", "select": "--lib", "settle": "--into"}  # 各命令用哪个参数指器件库
 ASK = """# 读规格书：{part}（{maker}），第 {n} 遍
 
 {way}

@@ -35,6 +35,17 @@ if ($Fresh) {
 Move-Item "$dir\wenquest\desktop\RELEASE" "$env:TEMP\RELEASE"
 & "$bin\python.exe" "$repo\desktop\smoke.py" "$dir\wenquest" "$bin\pythonw.exe" "$Shots\smoke"; if ($LASTEXITCODE -ne 0) { throw "没走通" }
 
+"—— 帮助和建库命令"
+foreach ($l in "zh", "en") {
+  $page = "$dir\wenquest\desktop\help\$l\index.html"
+  foreach ($m in [regex]::Matches((Get-Content $page -Raw -Encoding utf8), 'src="(img/[^"]+)"')) { if (-not (Test-Path (Join-Path (Split-Path $page) $m.Groups[1].Value))) { throw "帮助缺图 $l $($m.Groups[1].Value)" } }
+}
+$menu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\问渠电子"
+foreach ($n in "问渠电子", "帮助", "问渠电子建库命令", "卸载问渠电子") { if (-not (Test-Path "$menu\$n.lnk")) { throw "开始菜单缺：$n" } }
+Set-Content "$env:TEMP\bom.csv" "Reference,Value,MPN,Qty`nQ1,2N7002,2N7002,1" -Encoding utf8
+cmd /c "call `"$dir\wenquest\desktop\library-shell.cmd`" && wq-library bom `"$env:TEMP\bom.csv`" --out `"$env:TEMP\bom-result`""; if ($LASTEXITCODE -ne 0) { throw "建库命令跑不起来" }
+Get-ChildItem "$env:TEMP\bom-result" | ForEach-Object Name
+
 "—— 打开界面（没有显卡，临时放 Mesa 软件渲染）"
 $h = @{}; if ($env:GH_TOKEN) { $h.Authorization = "Bearer $env:GH_TOKEN" }
 $a = (Invoke-RestMethod -Headers $h https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest).assets | Where-Object name -Match '^mesa3d-.*-release-msvc\.7z$' | Select-Object -First 1

@@ -9,15 +9,17 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import pathlib
 import shutil
 import sys
 import threading
+import webbrowser
 import zipfile
 
 import yaml
 
 from mcp_server.tools import Desk, ToolInputError
-from wq_desktop import ai, wq_license
+from wq_desktop import ai, english_pack, wq_license
 from wqeda import parts, report
 from wqeda.ai import loop, plan
 from wqeda.checks import basic, layout, limits, netlist, process
@@ -25,6 +27,7 @@ from wqeda.schema import capability
 from wqeda.schema import design as D
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HELP = os.path.join(ROOT, "desktop", "help")  # desktop/help/build.py 从 docs/帮助 生成
 FACTORY = os.path.join(ROOT, "examples", "factories", "example-smt.yaml")
 CASES = os.path.join(ROOT, "examples", "ai-design", "cases.yaml")
 DEMOS = os.path.join(ROOT, "examples", "demo")  # 全程走通过的板子（E7），教学实验用第一块
@@ -127,6 +130,12 @@ class Core:
         region = wq_license.status().get("region", "us")
         got = wq_license.check_update(PRODUCT, self.release, region)
         return {"new": got["version"] if got else None, "page": wq_license.DOWNLOAD[region]}
+
+    def help(self, lang=None):
+        """在浏览器里打开随包带的帮助，不联网"""
+        page = os.path.join(HELP, "zh" if lang == "zh" else "en", "index.html")
+        webbrowser.open(pathlib.Path(page).as_uri())
+        return {"page": page}
 
     # ---------------------------------------------------------------- 检查
     def check(self, path=None):
@@ -406,6 +415,9 @@ class Core:
                 "未经硬件验证，不能直接投产。检查：通过 {pass}、不通过 {fail}、待核对 {pending}、未知 {unknown}。\n"
                 "“未知”是器件数据没录，判不了，不是通过。\n".format(**got["count"]),
             )
+            z.writestr("{}/English/report.html".format(name), english_pack.report(got, pack["gaps"]))
+            have = [n.split("/", 1)[1] for n in z.namelist() if not n.endswith("先读我.txt")]
+            z.writestr("{}/English/README.txt".format(name), english_pack.readme(got["count"], have))
         return {
             "file": path,
             "count": got["count"],

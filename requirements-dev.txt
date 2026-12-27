@@ -1,5 +1,6 @@
 -r requirements.txt
 pytest
+markdown==3.10.2  # 只有生成网页帮助才要（desktop/help/build.py）
 ruff==0.16.9
 jsonschema
 fastmcp>=2.10  # 只有给外部 AI 客户端用的 MCP 服务才要（mcp_server）

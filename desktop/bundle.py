@@ -17,6 +17,10 @@ TAKE = [
     "parts",
     "mcp_server",
     "desktop/wq_desktop",
+    "desktop/help/zh",
+    "desktop/help/en",
+    "desktop/wq-library.cmd",
+    "desktop/library-shell.cmd",
     "examples/factories",
     "examples/ai-design/cases.yaml",
     "examples/demo",
@@ -30,7 +34,6 @@ TAKE = [
     "designs/ctrl-ls/safety.yaml",
     "designs/mc-comm/design.yaml",
     "designs/mc-comm/parts.yaml",
-    "docs/帮助",
 ]
 
 

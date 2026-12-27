@@ -125,6 +125,18 @@ def test_export_one_package(app, tmp_path):
     with zipfile.ZipFile(got["file"]) as z:
         names = set(z.namelist())
         assert "未经硬件验证" in z.read("mc-comm/先读我.txt").decode("utf-8")
+        rep, guide = (z.read("mc-comm/English/" + n).decode("utf-8") for n in ("report.html", "README.txt"))
+    # 英文版：和中文报告同一套数，一个中文字不剩；包里每个文件都有英文说明
+    from wqeda.i18n import CJK
+
+    k = got["count"]
+    assert [rep.count("<b>{}</b>".format(w)) for w in ("Pass", "Fail", "To verify", "Unknown")] == [
+        k["pass"], k["fail"], k["pending"], k["unknown"]
+    ]  # fmt: skip
+    assert [ln for ln in rep.split("\n") if CJK.search(ln)] == []
+    lines = guide.split("\n")
+    for n in names - {"mc-comm/先读我.txt", "mc-comm/English/README.txt"}:
+        assert lines[lines.index(n.split("/", 1)[1]) + 1].startswith("    "), n
     assert {
         "mc-comm/制造/gerber.zip",
         "mc-comm/制造/bom.csv",

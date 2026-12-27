@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """python desktop/wq_desktop [--work 文件夹] [--no-browser] [--parent 进程号]
 
+python desktop/wq_desktop --library bom 物料表.csv --out 文件夹    （建库命令，见帮助“建自己的器件库”）
+
 KiCad 自带的 Python 不认 PYTHONPATH，所以按文件夹跑。
 
 启动后打印一行 JSON：{"url": 面板地址}。KiCad 里的面板和测试都读这一行。"""
@@ -95,7 +97,19 @@ def release():
         return None
 
 
+def library(argv):
+    """开始菜单里的建库命令：和 python -m wqeda.library 一样，器件库缺省就是面板用的那个文件夹"""
+    from wqeda.library import __main__ as lib
+
+    mine = core.Core(default_work()).lib_folder()
+    if argv and argv[0] in lib.USES_LIB and lib.USES_LIB[argv[0]] not in argv:
+        argv = [*argv, lib.USES_LIB[argv[0]], mine]
+    return lib.main(argv)
+
+
 def main():
+    if sys.argv[1:2] == ["--library"]:
+        return library(sys.argv[2:])
     ap = argparse.ArgumentParser(prog="wq_desktop")
     ap.add_argument("--work", default=default_work())
     ap.add_argument("--no-browser", action="store_true")

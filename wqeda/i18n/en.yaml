@@ -252,7 +252,65 @@ exact:
   # 还缺什么
   板子上没有光学定位点，贴片机对不准: No fiducials on the board, so the placement machine cannot align
   接市电的板子：耐压、绝缘、接地测试要按安规另做: "Mains board: hipot, insulation and earth tests must follow the safety standard separately"
+  # 报告英文版（资料包 English 文件夹）
+  'BV_DSS ≥ 1.25 × (过压点 + 钳位)': 'BV_DSS ≥ 1.25 × (overvoltage point + clamp)'
+  'I_F(AV) ≥ 24 V 平均电流': 'I_F(AV) ≥ average 24 V current'
+  'I_FSM ≥ 线圈电流（只在释放的几毫秒里导通）': 'I_FSM ≥ coil current (conducts only for the few milliseconds of release)'
+  'KiCad 设计规则检查（DRC）': 'KiCad design rule check (DRC)'
+  'P_表 ≥ P_o（校正级未起时按宽电压栏）': 'P_table ≥ P_o (wide-voltage column while the PFC stage is off)'
+  'P_额定(70 ℃) ≥ 峰值时功耗': 'P_rated(70 ℃) ≥ dissipation at peak'
+  'R_sa,要求 ≥ R_sa,选用': 'R_sa,required ≥ R_sa,chosen'
+  'V_DS ≥ 1.25 × 关断尖峰': 'V_DS ≥ 1.25 × turn-off spike'
+  'V_RRM ≥ 1.25 × 反向电压': 'V_RRM ≥ 1.25 × reverse voltage'
+  'V_输入 ≥ 认有电压': 'V_input ≥ voltage read as “on”'
+  'V_额定 ≥ 过压保护点': 'V_rated ≥ overvoltage protection point'
+  '|I_设 − I_线圈| ≤ 10 %': '|I_set − I_coil| ≤ 10 %'
+  '≥ 12 V 输入': '≥ 12 V input'
+  '≥ 输入电压': '≥ input voltage'
+  '仿真核对': 'Simulation check'
+  'LC 谐振频率': 'LC resonant frequency'
+  'RC 截止频率': 'RC cut-off frequency'
+  '−3 dB 带宽': '−3 dB bandwidth'
+  '从有电到过门限': 'time from power-on to threshold'
+  '关断时漏极电压最高': 'highest drain voltage at turn-off'
+  '初级峰值电流': 'primary peak current'
+  '升到一半的时间': 'time to reach half'
+  '半个保护电流时的输出': 'output at half the protection current'
+  '峰值电流时的输出': 'output at peak current'
+  '整流后平均电流': 'average rectified current'
+  '晶振看到的负载电容': 'load capacitance seen by the crystal'
+  '正弦电流下的导通损耗': 'conduction loss with sinusoidal current'
+  '母线二倍工频纹波（峰峰）': 'bus ripple at twice mains frequency (peak to peak)'
+  '母线电压纹波（峰峰）': 'bus voltage ripple (peak to peak)'
+  '每相采样电阻损耗': 'loss in each phase shunt'
+  '比较器翻转延时': 'comparator delay'
+  '浪涌电流峰值': 'peak inrush current'
+  '滤波后最低电压': 'lowest filtered voltage'
+  '滤波后最高电压': 'highest filtered voltage'
+  '漏压上升时间（10%→90%）': 'drain voltage rise time (10% to 90%)'
+  '漏压下降时间（90%→10%）': 'drain voltage fall time (90% to 10%)'
+  '电感电流纹波（峰峰）': 'inductor current ripple (peak to peak)'
+  '电感电流纹波（峰峰，V_x = V_o/2 处）': 'inductor current ripple (peak to peak, at V_x = V_o/2)'
+  '电流基准电压': 'current reference voltage'
+  '电流降到 10 % 的时间': 'time for the current to fall to 10 %'
+  '电缆远端电压最高（没有反射抬高）': 'highest voltage at the far end of the cable (no rise from reflection)'
+  '空闲时 A−B 电压': 'idle A−B voltage'
+  '米勒平台电压': 'Miller plateau voltage'
+  '谐振峰': 'resonant peak'
+  '输出跌落': 'output dip'
+  '释放时间（电流降到 1 %）': 'release time (current falls to 1 %)'
+  '零电流时的输出': 'output at zero current'
+  '器件数据 = 设计值': 'part data = design value'
+  '没有 DRC 结果': 'No DRC result'
+  '片内 PGA 可选增益含 G': 'G is one of the on-chip PGA gains'
+  '要晶振的负载电容 C_L 数据才能算（C = 2·(C_L − C_杂散)）': 'Needs the crystal’s load capacitance C_L (C = 2·(C_L − C_stray))'
+  '要材料损耗曲线': 'Needs the material loss curve'
+  '警告是丝印类问题，不影响电气和制造（工程设置里降为警告）': 'Warnings are silkscreen issues with no effect on function or fabrication (set to warning in the project)'
 patterns:
+  - ['错误 (\d+)、未连接 (\d+)、警告 (\d+)', '\1 errors, \2 unconnected, \3 warnings', first]
+  - ['错误 (\d+)、未连接 (\d+)', '\1 errors, \2 unconnected', first]
+  - ['仿真：(.+)', 'Simulation: \1', first]
+  - ['要求列是公式值、实有列是仿真值，相差 ≤ ([0-9.]+%)', 'The limit column holds the formula value and the value column the simulated one; difference ≤ \1', first]
   - ['(\S+) 没有谁供：(.+?) 要用。能供它的块：(.+)', 'Nothing supplies \1, needed by \2. Blocks that can: \3', first]
   - ['(\S+) 没有谁供：(.+?) 要用', 'Nothing supplies \1, needed by \2', first]
   - ['(\w+)（([^（），]+)，要 ([^（）]+)）', '\1 (\2, needs \3)', first]

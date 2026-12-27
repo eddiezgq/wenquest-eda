@@ -1,5 +1,5 @@
 # 问渠电子桌面版安装包（E5 第 6 步）：拿 desktop-build 编好的 KiCad，拼上引擎和要用的程序，打成安装包，再到另一台干净的 Windows 上验收。
-# 只手动启动；安装包只存成附件给自己验收用，不发布、不登记下载页（Eddie 12-25）。
+# 只手动启动；安装包只存成附件；发布另跑 desktop-release.yml（Eddie 说“上线”才跑）。
 name: desktop-installer
 on:
   workflow_dispatch:
