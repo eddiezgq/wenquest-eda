@@ -15,7 +15,7 @@ button.go{background:var(--mask);border-color:var(--mask);color:var(--card);font
 :focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 input,textarea,select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 9px}textarea{min-height:92px;resize:vertical}
 label{display:block;margin:8px 0 3px;color:var(--soft)}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.say{white-space:pre-wrap;padding:8px 10px;border-left:3px solid var(--cu);background:var(--card);margin:8px 0}.say.bad{border-color:var(--bad)}.say:empty{display:none}
+.say{white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 10px;border-left:3px solid var(--cu);background:var(--card);margin:8px 0}.say.bad{border-color:var(--bad)}.say:empty{display:none}header .say{max-height:35vh;overflow:auto}
 .sum{display:flex;gap:6px;margin:8px 0}.sum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px;text-align:center}.sum b{display:block;font-size:19px}
 .pass{color:var(--mask)}.fail{color:var(--bad)}.unknown,.pending{color:var(--wait)}
 ul.list{list-style:none;margin:6px 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:6px}.list li{padding:7px 10px;border-top:1px solid var(--line);overflow-wrap:anywhere}.list li:first-child{border-top:0}
@@ -28,8 +28,9 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mask)}
 <button role="tab" id="t-design" aria-controls="design" aria-selected="true" data-t="tDesign"></button>
 <button role="tab" id="t-check" aria-controls="check" aria-selected="false" data-t="tCheck"></button>
 <button role="tab" id="t-lib" aria-controls="lib" aria-selected="false" data-t="tLib"></button>
-<button role="tab" id="t-export" aria-controls="export" aria-selected="false" data-t="tExport"></button></nav></header>
-<main><div id="msg" class="say bad" role="alert"></div><p id="newer"></p>
+<button role="tab" id="t-export" aria-controls="export" aria-selected="false" data-t="tExport"></button></nav>
+<div id="msg" class="say bad" role="alert"></div><div id="job" class="say" role="status"></div></header>
+<main><p id="newer"></p>
 <section id="gate" hidden><h2 data-t="gate"></h2><p data-t="gateHow"></p><p id="gatewhy"></p><label for="code" data-t="gateCode"></label><input id="code" autocomplete="off" spellcheck="false">
 <div class="row"><button class="go" id="open" data-t="gateGo"></button></div><p data-t="gateFree"></p></section>
 <section id="design" role="tabpanel" aria-labelledby="t-design">
@@ -40,7 +41,7 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mask)}
 <label for="key" data-t="keyLabel"></label><input id="key" type="password" autocomplete="off" spellcheck="false">
 <div class="row"><button id="savekey" data-t="keySave"></button><button id="dropkey" data-t="keyDrop"></button></div></details>
 <label for="ex" data-t="exLabel"></label><div class="row" style="flex-wrap:nowrap"><select id="ex"></select><button id="play" data-t="play" style="white-space:nowrap"></button></div>
-<div id="job" class="say" role="status"></div><div id="out"></div></section>
+<div id="out"></div></section>
 <section id="check" role="tabpanel" aria-labelledby="t-check" hidden>
 <label for="file" data-t="fileLabel"></label><input id="file" data-p="fileHint" spellcheck="false">
 <div class="row"><button class="go" id="run" data-t="run"></button></div><div id="rows"></div>
@@ -58,7 +59,7 @@ libHow:'自己的器件文件放进下面这个文件夹就能用；同一型号
 expHow:'把光绘、物料清单、贴片坐标、报告、生产资料和设计描述打成一个包。生产资料有贴片程序、在线测试、功能测试，还有给工厂的产品包。现在只能导出问渠出的板子。',mkTitle:'生产资料',mkSum:'贴片 {s} 个、后焊 {b} 个；在线测试 {i} 条，扎得到 {c} % 的网络；功能测试 {f} 步；定位点 {d} 个。',mkGaps:'还缺什么',mkPack:'给工厂的产品包：',expLabel:'板子文件',pack:'打包',
 ready:'没有不通过，等你确认',again:'还没改到合格',askEnd:'停下来，等你回答',cannot:'停下来，有做不了的',stuck:'三轮没改到合格',
 clash:'需求前后对不上，定了改好需求再做',pass:'通过',fail:'不通过',pending:'待核对',unknown:'未知',blocks:'用了哪些功能块',filled:'需求没说、程序补的数，请逐条看',missing:'要你回答',cant:'做不了的',questions:'AI 想问的',rounds:'每一轮哪里不行',by:'回答来自：',
-warn:'AI 起草，未经硬件验证，不能直接投产。“未知”是器件数据没录，不是通过。',make:'出板子',making:'正在摆放、布线、出图、检查，三到六分钟。可以先看别的页签。',made:'板子出好了：错误 {e}、未连接 {u}。确认后才放进你的工程文件夹。',notmade:'板子没出成：',
+warn:'AI 起草，未经硬件验证，不能直接投产。“未知”是器件数据没录，不是通过。',make:'出板子',makeNow:'正在出板子 ',making:'正在摆放、布线、出图、检查，三到六分钟。可以先看别的页签。',made:'板子出好了：错误 {e}、未连接 {u}。确认后才放进你的工程文件夹。',notmade:'板子没出成：',
 folder:'放进哪个工程文件夹',person:'确认人',confirm:'我看过了，确认',done:'放好了，用 KiCad 打开这个文件：',jump:'定位',selected:'KiCad 里选中了 ',nosel:'KiCad 里没找到这几个件',
 issueLabel:'工厂的问题单（.json）',issueRun:'连着 {n} 块不合格',issueLimit:'限值 ',issueRead:'最近一块读数 ',issueSim:'读数是仿真值，不是真机数据。',issueRefs:'先看这些器件：',issueSame:'打开的就是出问题的那份设计。',issueNew:'设计已经改过，和出问题的那份不一样。',issueNow:'现在的设计这一项算出来是 ',issueOk:'，在限值里。重出产品包，请工厂再投一次。',issueBad:'，还不在限值里。',issueNone:'没打开这块板，只显示单子。',nodesign:'旁边没有设计描述，只做了不依赖它的检查。',exfac:'用的是示例工厂的能力（虚构）。把你的工厂能力表存成 wqeda-factory.yaml 放在板子旁边，就按你的查。',own:'自己的',checked:'核对过 {a} / {b} 个数',need:'要 ',have:'有 ',file:'文件：',lost:'引擎没回应，请关掉面板重开。',offline:'没连 KiCad',gate:'填测试授权码',gateHow:'登录问渠官网下载页（wenquestrobotics.com/download，国内 wenquestech.online/download），点“领取一年测试授权”，把授权码粘贴到下面。领过别的问渠软件的码，也能用。',gateCode:'授权码',gateGo:'开始用',gateFree:'不填也不影响画图：电路板、原理图编辑器照常用。',expired:'授权已到期。',left:'测试授权还有 {n} 天到期。',newer:'有新版本 {v}，到下载页下载：'},
 en:{name:'WenQuest Electronics',help:'Help',tDesign:'Design',tCheck:'Check',tLib:'Parts',tExport:'Export',reqLabel:'What board do you need? Give the numbers',reqHint:'For example: RS-485 remote I/O station, 24 V supply, 12 digital inputs, 4 digital outputs at 0.5 A each, board 80 × 60 mm.',
@@ -68,7 +69,7 @@ libHow:'Put your own part files in the folder below. If a part exists in both pl
 mkTitle:'Production files',mkSum:'{s} surface-mount parts, {b} soldered later. {i} in-circuit tests reach {c} % of nets, {f} functional tests, {d} fiducials.',mkGaps:'Still missing',mkPack:'Product package for the factory: ',expHow:'Packs Gerbers, bill of materials, placement file, report, production files and design description into one file. Production files are the placement program, in-circuit and functional tests, and the product package for the factory. Only boards made by WenQuest can be exported for now.',expLabel:'Board file',pack:'Make package',
 ready:'Nothing failed. Waiting for your confirmation',again:'Not there yet',askEnd:'Stopped. It needs your answer',cannot:'Stopped. Something cannot be done',stuck:'Three rounds and still failing',
 clash:'The request contradicts itself. Decide, edit the request, then try again',pass:'Pass',fail:'Fail',pending:'To verify',unknown:'Unknown',blocks:'Function blocks used',filled:'Values you did not give, filled in by the program. Please read each one',missing:'Please answer',cant:'Cannot be done',questions:'Questions from the AI',rounds:'What went wrong in each round',by:'Answers from: ',
-warn:'Drafted by AI, not verified on hardware, not ready for production. “Unknown” means part data is missing. It is not a pass.',make:'Make the board',making:'Placing, routing, exporting and checking. Three to six minutes. You can use the other tabs meanwhile.',made:'The board is ready: {e} errors, {u} unconnected. It goes into your project only after you confirm.',notmade:'The board was not made: ',
+warn:'Drafted by AI, not verified on hardware, not ready for production. “Unknown” means part data is missing. It is not a pass.',make:'Make the board',makeNow:'Making the board ',making:'Placing, routing, exporting and checking. Three to six minutes. You can use the other tabs meanwhile.',made:'The board is ready: {e} errors, {u} unconnected. It goes into your project only after you confirm.',notmade:'The board was not made: ',
 folder:'Project folder',person:'Confirmed by',confirm:'I have reviewed it. Confirm',done:'Done. Open this file in KiCad: ',jump:'Show',selected:'Selected in KiCad: ',nosel:'KiCad does not have these parts',
 issueLabel:'Issue from the factory (.json)',issueRun:'{n} boards in a row failed',issueLimit:'limit ',issueRead:'latest reading ',issueSim:'Readings are simulated, not from real hardware.',issueRefs:'Check these parts first: ',issueSame:'The open design is the one that failed. ',issueNew:'The design has changed since it failed. ',issueNow:'With the current design this test should read ',issueOk:', within the limit. Export a new product package and run it again.',issueBad:', still outside the limit.',issueNone:'This board is not open, so only the issue is shown.',nodesign:'No design description next to the board, so only checks that do not need one were run.',exfac:'Using the example factory (fictional). Save your factory’s limits as wqeda-factory.yaml next to the board to check against them.',own:'Yours',checked:'{a} of {b} values verified',need:'need ',have:'have ',file:'File: ',lost:'The engine is not answering. Close and reopen this panel.',offline:'KiCad not connected',gate:'Enter your beta licence code',gateHow:'Sign in on the WenQuest download page (wenquestrobotics.com/download), get a one-year beta licence and paste the code below. A code you already have for other WenQuest software works too.',gateCode:'Licence code',gateGo:'Start',gateFree:'The board and schematic editors work without it.',expired:'Your licence has expired.',left:'Your beta licence expires in {n} days.',newer:'Version {v} is available on the download page: '}};
 let L=(navigator.language||'zh').startsWith('zh')?'zh':'en',cur=null,last=null,libRows=null,state=null,ai=null;
@@ -94,13 +95,14 @@ function draw(){const o=$('out');o.replaceChildren();if(!cur)return;const d=cur;
  if(bad.length){const de=el('details'),u=el('ul','list');de.append(el('summary','',t('rounds')));for(const s of bad)u.append(el('li','',s));de.append(u);o.append(de)}
  o.append(el('p','',t('by')+tr(d.by)),el('p','',t('warn')));
  if(d.status!=='ready'||d.placed)return;
- if(!d.board){const b=el('button','go',t('make'));b.onclick=()=>busy(b,()=>make(d.id));const r=el('div','row');r.append(b);o.append(r);return}
+ if(!d.board){const b=el('button','go',t('make'));b.id='make';b.disabled=!!going;b.onclick=()=>busy(b,()=>make(d.id));const r=el('div','row');r.append(b);o.append(r);tick();return}
  const f=el('input'),p=el('input'),b=el('button','go',t('confirm')),lf=el('label','',t('folder')),lp=el('label','',t('person'));f.id='cf';p.id='cp';lf.htmlFor='cf';lp.htmlFor='cp';f.spellcheck=false;
  if(state&&state.board)f.value=state.board.replace(/[\\/][^\\/]*$/,'');
  b.onclick=()=>busy(b,async()=>{const j=await api('design/confirm',{id:d.id,folder:f.value.trim(),person:p.value});$('job').textContent=t('done')+j.board;$('file').value=$('efile').value=j.board;d.placed=true;draw()});
  const r=el('div','row');r.append(b);o.append(lf,f,lp,p,r)}
-async function make(id){let j=await api('design/board',{id});$('job').textContent=t('making');j=await wait(j);
- if(j.state==='done'&&j.result.ok)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+tr(j.error||j.result.why||'');
+let going=0;function tick(){if(!going)return;const s=Math.round((Date.now()-going)/1000),b=$('make');$('job').textContent=t('making');if(b)b.textContent=t('makeNow')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+async function make(id){let j=await api('design/board',{id});going=Date.now();tick();const every=setInterval(tick,1000);try{j=await wait(j)}finally{going=0;clearInterval(every);draw()}
+ if(j.state==='done'&&j.result.kicad)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+tr(j.error||j.result.why||'');
  cur=await api('design/get',{id});draw()}
 function checks(){const o=$('rows');o.replaceChildren();if(!last)return;o.append(sum(last.count));if(!last.design)o.append(el('p','',t('nodesign')));if(last.example_factory)o.append(el('p','',t('exfac')));
  const u=el('ul','list');last.rows.forEach((r,i)=>{const li=el('li'),h=el('div','head');h.append(el('span','',tr(r.name)),el('b',r.status,t(r.status)));

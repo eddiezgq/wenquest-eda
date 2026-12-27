@@ -38,7 +38,7 @@ def app(tmp_path):
         except urllib.error.HTTPError as e:
             return e.code, json.load(e)
 
-    call.core, call.base = c, base
+    call.core, call.base, call.url = c, base, url
     yield call
     srv.shutdown()
 
