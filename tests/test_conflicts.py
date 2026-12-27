@@ -101,3 +101,58 @@ def test_three_bridges_are_sent_back_with_the_real_reason(world):
     ans = {"spec": [], "blocks": [{"type": "half_bridge", "count": 3, "why": "三相"}]}
     bad = plan.check(ans, req, *world)["rejected"]
     assert [b["key"] for b in bad] == ["half_bridge"] and "没写个数就放 1 块" in bad[0]["reason"]
+
+
+ARM = "六轴机械臂腕部关节的伺服驱动，48 V 母线，电机额定 8 A。关节里装的是 SSI 接口的绝对值编码器，通信用 RS-485。"
+MOTOR = ("bus_input", "aux_supply", "half_bridge", "gate_drive", "current_sense", "mcu_core")
+
+
+def arm(blocks, **more):
+    spec = [
+        {"key": "bus_voltage_v", "value": 48, "quote": "48 V 母线"},
+        {"key": "phase_current_a", "value": 8, "quote": "电机额定 8 A"},
+    ]
+    named = [{"type": t, "count": 1, "quote": "SSI 接口的绝对值编码器，通信用 RS-485"} for t in blocks]
+    return {"spec": spec, "blocks": [{"type": t, "count": 1, "why": "配套"} for t in MOTOR] + named, **more}
+
+
+def test_a_named_interface_cannot_be_explained_away(world):
+    """ADR-0015：DeepSeek 说编码器已经用了 RS-485，把通信口跳过，以前标成“没有不通过”"""
+    skip = {"type": "rs485", "quote": "通信用 RS-485", "why": "已由 ssi_rs485 覆盖"}
+    rep = plan.check(arm(["ssi_rs485"], skipped=[skip]), ARM, *world)
+    assert rep["status"] == "rejected"
+    assert [(b["where"], b["key"]) for b in rep["rejected"]] == [("不做的", "rs485")]
+    assert plan.check(arm(["ssi_rs485", "rs485"]), ARM, *world)["status"] == "ok"
+    # 需求真说了不要，照样能跳过
+    req = ARM.replace("通信用 RS-485", "不要 RS-485 通信口")
+    no = {"type": "rs485", "quote": "不要 RS-485 通信口", "why": "需求说不要"}
+    ans = arm([], skipped=[no])
+    ans["blocks"].append({"type": "ssi_rs485", "count": 1, "quote": "SSI 接口的绝对值编码器"})
+    assert plan.check(ans, req, *world)["status"] == "ok"
+
+
+def test_a_supply_nobody_uses_is_sent_back(world):
+    ans = arm(["ssi_rs485", "rs485"])
+    ans["blocks"].insert(0, {"type": "dc_input", "count": 1, "why": "进线"})
+    ans["spec"].append({"key": "vin_v", "value": 24, "quote": "24 V 控制电源"})
+    first = loop.run(ARM + "另有 24 V 控制电源。", lambda *_: ans, *world)["rounds"][0]
+    assert first["status"] == "ok" and any("多余" in p for p in first["problems"])
+    assert all(not i18n.CJK.search(i18n.en(p)) for p in first["problems"])
+
+
+@pytest.mark.parametrize(
+    "quote, said",
+    [
+        ("不要 RS-485 通信口", True),
+        ("RS-485 和 CAN 都不需要", True),
+        ("It has no RS-485 port", True),
+        ("RS-485 isn't needed", True),
+        ("通信用 RS-485", False),
+        ("不要以太网，通信用 RS-485", False),
+        ("两路分别走 RS-485", False),
+        ("The node talks over RS-485", False),
+        ("No Ethernet. RS-485 to the host", False),
+    ],
+)
+def test_what_counts_as_saying_no(quote, said):
+    assert plan._refused("rs485", quote) is said

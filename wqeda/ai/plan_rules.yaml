@@ -4,6 +4,7 @@
 #   asked    只有需求里明说了才能改的参数（负载、编码器线数、检查限值……）
 #   free     AI 可以调的参数；没列在 asked、free 里的，AI 一律不能动
 #   words    需求里出现这些词，就要有对应的功能块，或说明为什么不做
+#   refuse   需求说“不要”的说法
 #   cannot   现在没有功能块能做的东西；需求里提到就停
 format: wqeda.plan-rules/1.0
 boards:            # 参数的缺省值照现有哪块板子；同一种块几块板子都有时，前面的优先
@@ -11,8 +12,8 @@ boards:            # 参数的缺省值照现有哪块板子；同一种块几�
   motor: [drv-joint, mc-comm, ctrl-ls]
   mains: [ctrl-ls, mc-comm, drv-joint]
 must:
-  vin_v: {name: 输入电压, unit: V, min: 9, max: 36}
-  bus_voltage_v: {name: 母线电压, unit: V, min: 12, max: 60}
+  vin_v: {name: 输入电压, unit: V, min: 9, max: 36, note: 不带电机驱动的控制板写这个，进线用 dc_input}
+  bus_voltage_v: {name: 母线电压, unit: V, min: 12, max: 60, note: 直流供电的电机驱动板写这个，进线用 bus_input。板上不升压，电池或直流电源多少伏，母线就是多少伏}
   phase_current_a: {name: 额定相电流, unit: A, min: 0.5, max: 40}
   motor_power_w: {name: 电机功率, unit: W, min: 10, max: 2000, only: [pfc_boost]}
 derive:
@@ -66,6 +67,8 @@ words:
   dio_out_low: ['数字输出', '开关量输出', '输出\d+路', '\d+路(数字)?输出', 'digitaloutput']
   stepper: ['步进']
   solenoid_drive: ['电磁铁']
+# 说“不要”的话：skipped 引用的原话里，点名那个分句要有其中一种（ADR-0015）
+refuse: ['不要', '不用', '不需要', '不必', '不带', '不做', '不接', '无需', '没有', '(?<!分)(?<!级)(?<!区)别', '\bno\b', '\bnot\b', '\bwithout\b', "n't"]
 cannot:
   以太网: ['以太网', 'ethernet', 'rj-?45', 'ethercat', 'profinet', '网口']
   无线: ['wi-?fi', '蓝牙', 'bluetooth', 'lora', 'zigbee', '4g', '5g', '无线']

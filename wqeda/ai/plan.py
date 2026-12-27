@@ -136,7 +136,7 @@ def catalog(houses, devices):
             }
         )
     spec = [
-        {"key": k, "how": how, **{x: m[x] for x in ("name", "unit", "min", "max")}}
+        {"key": k, "how": how, **{x: m[x] for x in ("name", "unit", "min", "max", "note") if x in m}}
         for how in ("must", "derive", "optional", "board")
         for k, m in r[how].items()
     ]
@@ -304,6 +304,15 @@ def _conflicts(ans, chk):
     return out
 
 
+def _refused(kind, quote):
+    """原话有没有说不要这种块：否定和它的名字要在同一个分句里。“不要以太网，通信用 RS-485”不算不要 RS-485"""
+    r = rules()
+    return any(
+        _said(r["words"][kind], _norm(s)) and _said(r["refuse"], s.lower())
+        for s in re.split(r"[，。；！？,;!?\n]|\.\s", quote)
+    )
+
+
 def _said(patterns, text):
     return next((m.group(0) for p in patterns for m in [re.search(p, text)] if m), None)
 
@@ -333,7 +342,10 @@ def check(ans, requirement, houses, devices, before=None):
     skipped = set()
     for e in _rows(ans, "skipped", chk):
         if chk.quoted(e, "不做的", e.get("type")) and str(e.get("why") or "").strip():
-            skipped.add(e.get("type"))
+            if e.get("type") not in r["words"] or not _said(r["words"][e["type"]], text) or _refused(e["type"], e["quote"]):
+                skipped.add(e.get("type"))
+            else:  # 需求点了名，又没说不要（ADR-0015）
+                chk.no("不做的", e["type"], None, "引用的话没说不要它：放上这种块；拿不准就写进 conflicts 让人定")
     for what, ps in r["cannot"].items():
         hit = _said(ps, text)
         if hit and what not in skipped:
@@ -358,7 +370,7 @@ def check(ans, requirement, houses, devices, before=None):
     types = {q["type"] for q in picks}
     for t, ps in r["words"].items():
         hit = _said(ps, text)
-        if hit and t not in types | skipped:
+        if hit and t not in types | skipped and not any(b["where"] == "不做的" and b["key"] == t for b in chk.bad):
             chk.no("功能块", t, None, "需求里提到“{}”，没放这种块，也没说为什么不做".format(hit))
     for k, v in (before or {}).items():
         if spec.get(k) != v:
