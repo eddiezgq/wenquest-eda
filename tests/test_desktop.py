@@ -125,6 +125,10 @@ def test_export_one_package(app, tmp_path):
     with zipfile.ZipFile(got["file"]) as z:
         names = set(z.namelist())
         assert "未经硬件验证" in z.read("mc-comm/先读我.txt").decode("utf-8")
+        steps = z.read("mc-comm/生产资料/功能测试.csv").decode("utf-8").count("\n")
+        assert z.read("mc-comm/English/functional-test.csv").decode("utf-8").count("\n") == steps
+        calc = z.read("mc-comm/English/calculations.html").decode("utf-8")
+        assert "lang='en'" in calc and "<h2>Buck converter</h2>" in calc
         rep, guide = (z.read("mc-comm/English/" + n).decode("utf-8") for n in ("report.html", "README.txt"))
     # 英文版：和中文报告同一套数，一个中文字不剩；包里每个文件都有英文说明
     from wqeda.i18n import CJK

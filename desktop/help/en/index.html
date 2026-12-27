@@ -110,7 +110,7 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 </table>
 <p>Checks use a factory’s limits. Save yours as <code>wqeda-factory.yaml</code> next to the board. Without it, a fictional example factory is used. Step 1 of the company guide explains how to fill it in.</p>
 <h2>Export and factory issues</h2>
-<p>Export packs Gerbers, bill of materials, placement data, placement program, test programs, report and a product package for the factory into one ZIP file, and lists what is still missing. For now it only works for boards made by WenQuest. Tolerances and probe rules are example values. Change them to match your own fixture and tester before use. File names and table headings in the package are in Chinese; the <code>English</code> folder has the check report in English and explains every file and column.</p>
+<p>Export packs Gerbers, bill of materials, placement data, placement program, test programs, report and a product package for the factory into one ZIP file, and lists what is still missing. For now it only works for boards made by WenQuest. Tolerances and probe rules are example values. Change them to match your own fixture and tester before use. The <code>English</code> folder holds the check report, calculations, test lists and placement program in English, with the same values. The files next to it are in Chinese.</p>
 <figure><img src="img/en-导出.jpg" alt="Export tab: production files and what is missing" loading="lazy"><figcaption>Export tab: production files and what is missing</figcaption></figure>
 <p>An issue from the factory is a <code>.json</code> file. Open it on the Check tab and press Show to select the parts. The panel says what the current design should read and whether it is within the limit.</p>
 <figure><img src="img/en-问题单.jpg" alt="Factory issue: the parts are selected" loading="lazy"><figcaption>Factory issue: the parts are selected</figcaption></figure>
@@ -288,15 +288,15 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 <p>Datasheet text goes only to the AI you use yourself. The program does not go online.</p>
 <h2>Open the library command</h2>
 <p>In the Start menu, choose “WenQuest Electronics part library”. A command window opens in your Documents folder; type the commands below there. They use the same library as the panel. Its location is shown on the Parts tab.</p>
-<p>For now, the messages, lists and task files from this command are in Chinese only.</p>
+<p>Messages and files follow the language of your computer: Chinese on a Chinese system, English on any other. Add <code>--lang zh</code> or <code>--lang en</code> to change it.</p>
 <h2>Step 1: compare with your bill of materials</h2>
 <p>Save your bill of materials as CSV, then run:</p>
 <pre><code>wq-library bom bom.csv --out bom-result
 </code></pre>
 <ul>
-<li>Open <code>完整度和待补清单.md</code> in the output folder. It lists which parts are complete and which values are missing.</li>
+<li>Open <code>missing-data.md</code> in the output folder. It lists which parts are complete and which values are missing.</li>
 <li>If the part number column is not recognised, add <code>--col mpn=</code> followed by your column heading.</li>
-<li><code>确认.yaml</code> lists parts that may be the same. Enter the library’s part number if they match, or <code>不是</code> if they do not, and run the command again.</li>
+<li><code>confirm.yaml</code> lists parts that may be the same. Enter the library’s part number if they match, or <code>no</code> if they do not, and run the command again.</li>
 </ul>
 <h2>Step 2: add values from a datasheet</h2>
 <table class="num">
@@ -312,11 +312,11 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 </tr>
 <tr>
 <td>3</td>
-<td>Open two new AI chats. Give <code>任务1.md</code> to one and <code>任务2.md</code> to the other. Save the answers as <code>读数1.yaml</code> and <code>读数2.yaml</code> in the same folder. <strong>Do not show the second chat the first result.</strong></td>
+<td>Open two new AI chats. Give <code>task1.md</code> to one and <code>task2.md</code> to the other. Save the answers as <code>reading1.yaml</code> and <code>reading2.yaml</code> in the same folder. <strong>Do not show the second chat the first result.</strong></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Compare the two readings. Values that agree and are found in the datasheet go into the library. The rest are listed in <code>待办.md</code> for you to check.</td>
+<td>Compare the two readings. Values that agree and are found in the datasheet go into the library. The rest are listed in <code>todo.md</code> for you to check.</td>
 </tr>
 </tbody>
 </table>

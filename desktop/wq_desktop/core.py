@@ -20,7 +20,7 @@ import yaml
 
 from mcp_server.tools import Desk, ToolInputError
 from wq_desktop import ai, english_pack, wq_license
-from wqeda import parts, report
+from wqeda import i18n, parts, report
 from wqeda.ai import loop, plan
 from wqeda.checks import basic, layout, limits, netlist, process
 from wqeda.schema import capability
@@ -417,6 +417,15 @@ class Core:
                 "“未知”是器件数据没录，判不了，不是通过。\n".format(**got["count"]),
             )
             z.writestr("{}/English/report.html".format(name), english_pack.report(got, pack["gaps"]))
+            for src, to, turn in (
+                (os.path.join(rep, "calc.html"), "calculations.html", english_pack.calculations),
+                (os.path.join(make, "功能测试.csv"), "functional-test.csv", i18n.en_csv),
+                (os.path.join(make, "在线测试.csv"), "in-circuit-test.csv", i18n.en_csv),
+                (os.path.join(make, "扎针表.csv"), "probes.csv", i18n.en_csv),
+                (os.path.join(make, "贴片程序.csv"), "placement.csv", i18n.en_csv),
+            ):
+                with open(src, encoding="utf-8", newline="") as f:
+                    z.writestr("{}/English/{}".format(name, to), turn(f.read()))
             have = [n.split("/", 1)[1] for n in z.namelist() if not n.endswith("先读我.txt")]
             z.writestr("{}/English/README.txt".format(name), english_pack.readme(got["count"], have))
         return {
