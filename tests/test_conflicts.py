@@ -172,3 +172,10 @@ def test_a_screen_outside_the_board_is_not_a_block(world, said, blocked):
     """ADR-0016"""
     got = plan.check({"spec": [], "blocks": []}, "24 V 供电的控制板，" + said + "。", *world)["cannot"]
     assert [c["what"] for c in got] == (["显示屏"] if blocked else [])
+
+
+@pytest.mark.parametrize("said", ["4-20 mA", "4–20 mA", "4—20mA", "4～20 mA", "4 到 20 mA"])
+def test_current_loop_is_recognised_however_it_is_typed(world, said):
+    """第四份考卷第 5 题写的是长横线，以前只认短横，全靠 AI 自己说做不了"""
+    got = plan.check({"spec": [], "blocks": []}, "24 V 供电，读两路 " + said + " 变送器。", *world)["cannot"]
+    assert [c["what"] for c in got] == ["模拟量输入输出"]
