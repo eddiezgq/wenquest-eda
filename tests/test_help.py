@@ -41,6 +41,14 @@ def test_a_paragraph_without_english_is_refused():
             build.one(bad, "en", "试")
 
 
+def test_the_china_page_names_only_models_used_there():
+    pytest.importorskip("markdown")
+    import build
+
+    text = build.page("zh", web=True, cn=True)
+    assert "claude" not in text.lower() and "DeepSeek" in text and "tutorial-zh" in text and "第一" not in text
+
+
 def test_the_panel_opens_the_help(tmp_path, monkeypatch):
     from wq_desktop import core, service
 

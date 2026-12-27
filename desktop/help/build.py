@@ -2,7 +2,7 @@
 """docs/帮助/*.md（中英对照）→ 中文、英文各一页网页帮助：python3 desktop/help/build.py（要 pip install markdown）
 
 生成 desktop/help/zh、desktop/help/en，跟安装包走，面板上点“帮助”就开；官网 /help/wqeda/ 用同一份，
-加 --web <文件夹> 时另带教程和演示视频（media/ 由官网仓库放）。
+加 --web <文件夹> 时另带教程和演示视频（media/ 由官网仓库放）；再加 --cn 是国内站的，只写国内用的模型。
 
 对照的写法只有四种，缺哪一种语言就报错，不会漏译：
   标题、表头、第一列、图说明：中文 / English
@@ -117,11 +117,26 @@ with open(os.path.join(HERE, "style.css"), encoding="utf-8") as _f:
     CSS = _f.read()
 
 
-def page(lang, web=False):
-    w, nav, body = WORDS[lang], [], []
+# 国内站只有中文页：只讲国内用的模型，也不用广告法不许的字眼。对不上就报错，不会悄悄漏
+CN = [
+    ("在中国用 DeepSeek，在美国用 Claude。", "国内用 DeepSeek。"),
+    ("我们用 `claude-sonnet-5-6` 实测，一次 2 到 6 美分。", "具体多少，看你选的模型和需求长短。"),
+    ("第一次打开", "首次打开"),
+    ("第一块板", "首块板"),
+    ("第一个的结果", "前一个的结果"),
+    ("弄坏第一处", "先弄坏一处"),
+    ("弄坏第二处", "再弄坏一处"),
+]
+
+
+def page(lang, web=False, cn=False):
+    w, nav, body, used = WORDS[lang], [], [], set()
     for key, name in PAGES:
         with open(os.path.join(DOCS, name), encoding="utf-8") as f:
             md = one(f.read(), lang, name)
+        for a, b in CN if cn else ():
+            used |= {a} if a in md else set()
+            md = md.replace(a, b)
         title = re.match(r"# (.*)", md)[1]
         nav.append('<li><a href="#{}">{}</a></li>'.format(key, html.escape(title)))
         h = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
@@ -130,6 +145,8 @@ def page(lang, web=False):
         h = re.sub(r"<thead>.*?</thead>", "", h, flags=re.S)
         h = re.sub(r"<table>(?=\s*<tbody>\s*<tr>\s*<td>\d+</td>)", '<table class="num">', h)
         body.append('<section id="{}">\n{}\n</section>'.format(key, h))
+    if cn and len(used) != len(CN):
+        raise SystemExit("国内站要换的这几句找不到了：{}".format([a for a, _ in CN if a not in used]))
     if web:
         v = "".join(
             '<figure><video controls preload="none" poster="media/{k}-{l}.jpg" src="media/{k}-{l}.mp4"></video>'
@@ -139,24 +156,35 @@ def page(lang, web=False):
         body.insert(0, '<section id="video"><h1>{}</h1>{}<p>{}</p></section>'.format(w["video"], v, w["note"]))
         nav.insert(0, '<li><a href="#video">{}</a></li>'.format(w["video"]))
     other = "en" if lang == "zh" else "zh"
+    link = "" if cn else '<a class="lang" href="../{}/index.html">{}</a>'.format(other, w["other"])
     return """<!doctype html>
 <html lang="{hl}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><link rel="icon" href="data:,"><style>{css}</style></head><body><div class="page">
-<aside><b>{brand}</b><a class="lang" href="../{other}/index.html">{ol}</a>
+<aside><b>{brand}</b>{link}
 <nav aria-label="{nl}"><ul>{nav}</ul></nav></aside>
 <main>{body}</main></div></body></html>
-""".format(hl="zh-CN" if lang == "zh" else "en", title=w["title"], css=CSS, brand=w["brand"], other=other,
-           ol=w["other"], nl=w["nav"], nav="".join(nav), body="\n".join(body))  # fmt: skip
+""".format(
+        hl="zh-CN" if lang == "zh" else "en",
+        title=w["title"],
+        css=CSS,
+        brand=w["brand"],
+        link=link,
+        nl=w["nav"],
+        nav="".join(nav),
+        body="\n".join(body),
+    )
 
 
 def main(argv):
+    cn = "--cn" in argv
+    argv = [x for x in argv if x != "--cn"]
     web = argv[1] if argv[:1] == ["--web"] else None
-    for lang in ("zh", "en"):
+    for lang in ("zh",) if cn else ("zh", "en"):
         out = os.path.join(web or HERE, lang)
         shutil.rmtree(os.path.join(out, "img"), ignore_errors=True)
         os.makedirs(os.path.join(out, "img"))
         with open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(page(lang, bool(web)))
+            f.write(page(lang, bool(web), cn))
         for n in sorted(os.listdir(os.path.join(DOCS, "图"))):
             if n.startswith(lang + "-"):
                 shutil.copy2(os.path.join(DOCS, "图", n), os.path.join(out, "img", n))
