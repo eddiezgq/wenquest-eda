@@ -104,7 +104,8 @@ def report(rep, gaps):
             last = group
         value, limit = ("{} {}".format(_num(v), e(unit)).strip() if v is not None else "" for v in (have, need))
         L.append(
-            "<tr><td>{}</td><td style='color:{}'><b>{}</b></td><td class='n'>{}</td><td class='n'>{}</td><td>{}</td></tr>".format(
+            "<tr><td>{}</td><td style='color:{}'><b>{}</b></td>"
+            "<td class='n'>{}</td><td class='n'>{}</td><td>{}</td></tr>".format(
                 e(name), COLOUR[status], WORD[status], value, limit, e(note)
             )
         )
