@@ -77,6 +77,14 @@ def own_tools():
         os.environ["FREEROUTING_JAR"] = jar
 
 
+def speak_utf8():
+    """英文 Windows 的默认编码写不了中文，中文 Windows 的写不全；自己和叫起来的程序一律用 UTF-8"""
+    os.environ["PYTHONUTF8"], os.environ["PYTHONIOENCODING"] = "1", "utf-8"
+    for s in (sys.stdout, sys.stderr):  # pythonw 没有接管道时是 None
+        if s is not None:
+            s.reconfigure(encoding="utf-8", errors="replace")
+
+
 def quiet_children():
     """Windows 上引擎没有窗口，它叫起来的命令行程序也不许弹黑窗口"""
     if os.name != "nt":
@@ -112,6 +120,7 @@ def library(argv):
 
 
 def main():
+    speak_utf8()
     if sys.argv[1:2] == ["--library"]:
         return library(sys.argv[2:])
     ap = argparse.ArgumentParser(prog="wq_desktop")

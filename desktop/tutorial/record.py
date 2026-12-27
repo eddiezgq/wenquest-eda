@@ -92,6 +92,7 @@ class Show:
     def open(self, exe, *args):
         self.close()
         env = {**os.environ, "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--remote-debugging-port={}".format(PORT)}
+        env.pop("PYTHONUTF8", None)  # 像用户点图标那样打开
         self.proc = subprocess.Popen([os.path.join(self.bin, exe), *args], env=env)
         for _ in range(60):
             time.sleep(1)
