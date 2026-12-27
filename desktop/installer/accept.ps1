@@ -57,6 +57,7 @@ $added = Get-ChildItem "$env:TEMP\mesa\x64" -Filter *.dll | Where-Object { -not 
 $env:GALLIUM_DRIVER = "llvmpipe"
 $pcb = (Get-ChildItem "$Shots\smoke" -Recurse -Filter *.kicad_pcb | Where-Object FullName -Match "我的工程" | Select-Object -First 1).FullName
 Add-Type -AssemblyName Microsoft.VisualBasic
+Remove-Item Env:PYTHONUTF8   # 界面要像用户点图标那样打开，不替它开 UTF-8
 function Look($exe, $arg, $name, [switch]$Page) {
   $q = Start-Process "$bin\$exe" -ArgumentList $arg -PassThru
   foreach ($i in 1..4) {   # 第一次开会问几句（符号库、封装库用缺省的），回车就过

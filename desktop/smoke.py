@@ -50,7 +50,9 @@ def main(app, py, out):
     out = os.path.abspath(out)
     proj = os.path.join(out, "我的工程")  # 故意带中文
     os.makedirs(proj, exist_ok=True)
-    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONNOUSERSITE": "1"}
+    # 和用户点图标打开时一样：不替引擎开 UTF-8。12-27 就是这里开了，英文 Windows 上出不了板子没查出来
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
+    env["PYTHONNOUSERSITE"] = "1"
     p = subprocess.Popen(
         [py, os.path.join(app, "desktop", "wq_desktop"), "--no-browser", "--work", os.path.join(out, "work")],
         stdout=subprocess.PIPE,
