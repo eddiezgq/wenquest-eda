@@ -9,6 +9,7 @@ on:
       script:
         description: script.yaml 是教程；film.yaml 是演示视频（只录，工厂和网页的镜头在本机拍，也在本机合成）
         default: script.yaml
+      edition: { description: "intl 国际版，cn 国内版（没有 Claude，AI 只有 DeepSeek）", type: choice, options: [intl, cn], default: intl }
 permissions:
   contents: read
   actions: read
@@ -43,7 +44,7 @@ jobs:
         env: { PYTHONUTF8: "1", PYTHONDONTWRITEBYTECODE: "1" }
         run: |
           $d = "$env:ProgramFiles\WenQuestEDA"; $v = (Get-Content "$d\wenquest\desktop\RELEASE" -Raw).Trim()
-          & "$d\bin\python.exe" desktop\bundle.py "$env:TEMP\fresh" $v; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
+          & "$d\bin\python.exe" desktop\bundle.py "$env:TEMP\fresh" $v --edition ${{ inputs.edition }}; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
           foreach ($x in Get-ChildItem "$env:TEMP\fresh") {
             if (Test-Path "$d\wenquest\$($x.Name)") { Remove-Item "$d\wenquest\$($x.Name)" -Recurse -Force }
             Copy-Item $x.FullName "$d\wenquest" -Recurse

@@ -36,7 +36,7 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mask)}
 <label for="req" data-t="reqLabel"></label><textarea id="req" data-p="reqHint"></textarea>
 <div class="row"><button class="go" id="ask" data-t="ask"></button></div><p id="ainow"></p>
 <details id="keys"><summary data-t="keySet"></summary><p data-t="keyHow"></p>
-<label for="who" data-t="keyWho"></label><select id="who"><option value="claude">Claude</option><option value="deepseek">DeepSeek</option></select>
+<label for="who" data-t="keyWho"></label><select id="who"></select>
 <label for="key" data-t="keyLabel"></label><input id="key" type="password" autocomplete="off" spellcheck="false">
 <div class="row"><button id="savekey" data-t="keySave"></button><button id="dropkey" data-t="keyDrop"></button></div></details>
 <label for="ex" data-t="exLabel"></label><div class="row" style="flex-wrap:nowrap"><select id="ex"></select><button id="play" data-t="play" style="white-space:nowrap"></button></div>
@@ -52,7 +52,7 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mask)}
 <script>
 const T={
 zh:{name:'问渠电子',help:'帮助',tDesign:'设计',tCheck:'检查',tLib:'器件库',tExport:'导出',reqLabel:'要什么板子？把数写清楚',reqHint:'例如：RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 mm。',
-ask:'让 AI 设计',noAi:'还没填 AI 密钥。填好就能用；不填也可以放例子、做检查。',aiUse:'会用 ',thinking:'AI 正在看需求、挑功能块，最多三轮，一两分钟。',spent:'这次花了约 {u} 美元。',keySet:'AI 密钥',keyHow:'密钥只存在这台电脑上，不上传，也不进设计记录。国内用 DeepSeek，其他地方用 Claude，自动选。',keyWho:'哪一家',keyLabel:'密钥',keySave:'存下',keyDrop:'删掉',keyOk:'存好了。',keyGone:'删掉了。',exLabel:'例子（不用密钥，放的是录好的回答）',play:'放一遍',
+ask:'让 AI 设计',noAi:'还没填 AI 密钥。填好就能用；不填也可以放例子、做检查。',aiUse:'会用 ',thinking:'AI 正在看需求、挑功能块，最多三轮，一两分钟。',spent:'这次花了约 {u} 美元。',keySet:'AI 密钥',keyHow:'密钥只存在这台电脑上，不上传，也不进设计记录。填了几家时，按所在地自动选一家，不通再换。',keyWho:'哪一家',keyLabel:'密钥',keySave:'存下',keyDrop:'删掉',keyOk:'存好了。',keyGone:'删掉了。',exLabel:'例子（不用密钥，放的是录好的回答）',play:'放一遍',
 fileLabel:'板子文件（留空就查 KiCad 里打开的这块）',fileHint:'C:\\工程\\板子.kicad_pcb',run:'检查',
 libHow:'自己的器件文件放进下面这个文件夹就能用；同一型号，用你自己的。数没对照规格书的，判定只到“待核对”。',libFind:'找型号、厂家、品类',
 expHow:'把光绘、物料清单、贴片坐标、报告、生产资料和设计描述打成一个包。生产资料有贴片程序、在线测试、功能测试，还有给工厂的产品包。现在只能导出问渠出的板子。',mkTitle:'生产资料',mkSum:'贴片 {s} 个、后焊 {b} 个；在线测试 {i} 条，扎得到 {c} % 的网络；功能测试 {f} 步；定位点 {d} 个。',mkGaps:'还缺什么',mkPack:'给工厂的产品包：',expLabel:'板子文件',pack:'打包',
@@ -62,7 +62,7 @@ warn:'AI 起草，未经硬件验证，不能直接投产。“未知”是器�
 folder:'放进哪个工程文件夹',person:'确认人',confirm:'我看过了，确认',done:'放好了，用 KiCad 打开这个文件：',jump:'定位',selected:'KiCad 里选中了 ',nosel:'KiCad 里没找到这几个件',
 issueLabel:'工厂的问题单（.json）',issueRun:'连着 {n} 块不合格',issueLimit:'限值 ',issueRead:'最近一块读数 ',issueSim:'读数是仿真值，不是真机数据。',issueRefs:'先看这些器件：',issueSame:'打开的就是出问题的那份设计。',issueNew:'设计已经改过，和出问题的那份不一样。',issueNow:'现在的设计这一项算出来是 ',issueOk:'，在限值里。重出产品包，请工厂再投一次。',issueBad:'，还不在限值里。',issueNone:'没打开这块板，只显示单子。',nodesign:'旁边没有设计描述，只做了不依赖它的检查。',exfac:'用的是示例工厂的能力（虚构）。把你的工厂能力表存成 wqeda-factory.yaml 放在板子旁边，就按你的查。',own:'自己的',checked:'核对过 {a} / {b} 个数',need:'要 ',have:'有 ',file:'文件：',lost:'引擎没回应，请关掉面板重开。',offline:'没连 KiCad',gate:'填测试授权码',gateHow:'登录问渠官网下载页（wenquestrobotics.com/download，国内 wenquestech.online/download），点“领取一年测试授权”，把授权码粘贴到下面。领过别的问渠软件的码，也能用。',gateCode:'授权码',gateGo:'开始用',gateFree:'不填也不影响画图：电路板、原理图编辑器照常用。',expired:'授权已到期。',left:'测试授权还有 {n} 天到期。',newer:'有新版本 {v}，到下载页下载：'},
 en:{name:'WenQuest Electronics',help:'Help',tDesign:'Design',tCheck:'Check',tLib:'Parts',tExport:'Export',reqLabel:'What board do you need? Give the numbers',reqHint:'For example: RS-485 remote I/O station, 24 V supply, 12 digital inputs, 4 digital outputs at 0.5 A each, board 80 × 60 mm.',
-ask:'Design with AI',noAi:'No AI key yet. Add one to design with AI. Examples and checks work without it.',aiUse:'Will use ',thinking:'The AI is reading your request and choosing blocks. Up to three rounds, a minute or two.',spent:'This run cost about ${u}.',keySet:'AI key',keyHow:'The key stays on this computer. It is not uploaded and not written into design records. DeepSeek is used in China and Claude elsewhere, chosen automatically.',keyWho:'Service',keyLabel:'Key',keySave:'Save',keyDrop:'Remove',keyOk:'Saved.',keyGone:'Removed.',exLabel:'Examples (no key needed; the answers are recorded)',play:'Play',
+ask:'Design with AI',noAi:'No AI key yet. Add one to design with AI. Examples and checks work without it.',aiUse:'Will use ',thinking:'The AI is reading your request and choosing blocks. Up to three rounds, a minute or two.',spent:'This run cost about ${u}.',keySet:'AI key',keyHow:'The key stays on this computer. It is not uploaded and not written into design records. If you add more than one, the first is chosen by region and the other is the fallback.',keyWho:'Service',keyLabel:'Key',keySave:'Save',keyDrop:'Remove',keyOk:'Saved.',keyGone:'Removed.',exLabel:'Examples (no key needed; the answers are recorded)',play:'Play',
 fileLabel:'Board file (leave empty to check the board open in KiCad)',fileHint:'C:\\project\\board.kicad_pcb',run:'Check',
 libHow:'Put your own part files in the folder below. If a part exists in both places, yours is used. Values not checked against the datasheet only reach “to verify”.',libFind:'Find a part, maker or category',
 mkTitle:'Production files',mkSum:'{s} surface-mount parts, {b} soldered later. {i} in-circuit tests reach {c} % of nets, {f} functional tests, {d} fiducials.',mkGaps:'Still missing',mkPack:'Product package for the factory: ',expHow:'Packs Gerbers, bill of materials, placement file, report, production files and design description into one file. Production files are the placement program, in-circuit and functional tests, and the product package for the factory. Only boards made by WenQuest can be exported for now.',expLabel:'Board file',pack:'Make package',
@@ -122,7 +122,7 @@ let news=null;function notes(){const l=state&&state.licence;$('gatewhy').textCon
  $('newer').textContent=[l&&l.need&&l.ok&&l.days_left<30?t('left').replace('{n}',l.days_left):'',news&&news.new?t('newer').replace('{v}',news.new)+news.page:''].filter(Boolean).join(' ')}
 function locked(x){$('gate').hidden=!x;document.querySelector('nav').hidden=x;if(x)for(const s of document.querySelectorAll('main section:not(#gate)'))s.hidden=true;else show('design')}
 let shown=[];function examples(){const at=$('ex').value;$('ex').replaceChildren(...shown.map(c=>{const o=el('option','',L==='zh'?c.requirement:c.requirement_en);o.value=c.key;return o}));if(at)$('ex').value=at}
-function aiNow(){$('ask').disabled=!(ai&&ai.use);$('ainow').textContent=ai&&ai.use?t('aiUse')+ai.model:t('noAi')}
+function aiNow(){if(ai&&!$('who').options.length)for(const w in ai.names)$('who').add(new Option(ai.names[w],w));$('ask').disabled=!(ai&&ai.use);$('ainow').textContent=ai&&ai.use?t('aiUse')+ai.model:t('noAi')}
 async function wait(j){while(j.state==='running'){await new Promise(r=>setTimeout(r,1500));j=await api('job',{id:j.id})}return j}
 $('help').onclick=()=>busy($('help'),()=>api('help',{lang:L}));
 $('lang').onclick=()=>{L=L==='zh'?'en':'zh';try{localStorage.setItem('wq-lang',L)}catch(e){}words()};

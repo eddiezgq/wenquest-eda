@@ -5,8 +5,10 @@
 name: nightly-smoke
 on:
   schedule:
-    - cron: "37 6 * * *"
+    - cron: "23 6 * * *"
   workflow_dispatch:
+    inputs:
+      edition: { description: "intl 国际版，cn 国内版（没有 Claude，AI 只有 DeepSeek）", type: choice, options: [intl, cn], default: intl }
 permissions:
   contents: read
   actions: read
@@ -30,7 +32,7 @@ jobs:
       - name: 真用一遍
         shell: pwsh
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: desktop\installer\accept.ps1 -Setup (Get-ChildItem C:\dist\*.exe).FullName -Shots C:\shots -Fresh
+        run: desktop\installer\accept.ps1 -Setup (Get-ChildItem C:\dist\*.exe).FullName -Shots C:\shots -Fresh -Edition ${{ inputs.edition || 'intl' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: nightly, path: 'C:\shots', retention-days: 7, if-no-files-found: ignore }

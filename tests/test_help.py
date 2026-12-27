@@ -27,6 +27,8 @@ def test_the_web_help_is_up_to_date(lang):
     assert set(n for _, n in build.PAGES) == {n for n in os.listdir(build.DOCS) if n.endswith(".md")}
     text = read("desktop", "help", lang, "index.html")
     assert text == build.page(lang)
+    cn = read("desktop", "help", "cn-{}.html".format(lang))
+    assert cn == build.page(lang, cn=True) and "claude" not in cn.lower()
     for src in re.findall(r'src="([^"]+)"', text):
         assert os.path.isfile(os.path.join(DESK, "help", lang, src))
 

@@ -127,7 +127,7 @@ class Core:
         """有新版就告诉版本号和下载页；没网当没有。不自动下载"""
         if not self.release:
             return {"new": None}
-        region = wq_license.status().get("region", "us")
+        region = "cn" if ai.edition() == "cn" else wq_license.status().get("region", "us")
         got = wq_license.check_update(PRODUCT, self.release, region)
         return {"new": got["version"] if got else None, "page": wq_license.DOWNLOAD[region]}
 
@@ -250,7 +250,7 @@ class Core:
             raise ToolInputError("没有这个例子：{}".format(key))
         name = self._name(key)
         self.desk.start_design(case["requirement"], name, "例子")
-        self.desk.jobs[name].rec["by"] = "Claude 事先作答并录下，不是接口调用"
+        self.desk.jobs[name].rec["by"] = ai.RECORDED
         for a in case["answers"]:
             self.desk.submit_answer(name, a)
         return self.design(name)
@@ -260,6 +260,7 @@ class Core:
         who = self.keys.order()
         return {
             "region": ai.region(),
+            "names": {w: ai.LABELS[w] for w in ai.MODELS},
             "have": {w: bool(self.keys.get(w)) for w in ai.MODELS},
             "use": who[0] if who else None,
             "model": ai.MODELS[who[0]]["model"] if who else None,

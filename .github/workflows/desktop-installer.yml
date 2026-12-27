@@ -10,6 +10,7 @@ on:
       version:
         description: 安装包版本号
         default: 0.1.0-beta
+      edition: { description: "intl 国际版，cn 国内版（没有 Claude，AI 只有 DeepSeek）", type: choice, options: [intl, cn], default: intl }
 permissions:
   contents: read
   actions: read
@@ -44,13 +45,13 @@ jobs:
       - name: 拼内容
         shell: pwsh
         env: { FREEROUTING_SHA: 9084a4888937a7f31f857ecc12aa7a37407f51160e4d2892dff9c9bb47ae3102 }
-        run: desktop\installer\assemble.ps1 -Kicad C:\kicad -Tools C:\wqtools -Out C:\pkg -Version "${{ inputs.version }}"
+        run: desktop\installer\assemble.ps1 -Kicad C:\kicad -Tools C:\wqtools -Out C:\pkg -Version "${{ inputs.version }}" -Edition ${{ inputs.edition }}
       - name: 打安装包
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Select-Object -Last 2 }
-          & $iscc /Q "/DSrc=C:\pkg" "/DAppVersion=${{ inputs.version }}" "/OC:\dist" desktop\installer\wqeda.iss
+          & $iscc /Q "/DSrc=C:\pkg" "/DAppVersion=${{ inputs.version }}" "/DSuffix=${{ inputs.edition == 'cn' && '-cn' || '' }}" "/OC:\dist" desktop\installer\wqeda.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup" }
           Get-ChildItem C:\dist\*.exe | ForEach-Object { "$($_.Name) $([math]::Round($_.Length/1MB)) MB $((Get-FileHash $_.FullName).Hash)" }
       - uses: actions/upload-artifact@v4
@@ -73,7 +74,7 @@ jobs:
       - name: 验收
         shell: pwsh
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: desktop\installer\accept.ps1 -Setup (Get-ChildItem C:\dist\*.exe).FullName -Shots C:\shots -NoPanel:("${{ inputs.build_run }}" -eq "official")
+        run: desktop\installer\accept.ps1 -Setup (Get-ChildItem C:\dist\*.exe).FullName -Shots C:\shots -Edition ${{ inputs.edition }} -NoPanel:("${{ inputs.build_run }}" -eq "official")
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: accept, path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }

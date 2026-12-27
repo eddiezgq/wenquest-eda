@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""AI 接口（E5 第 4 步）：国内用 DeepSeek，其他地方用 Claude；一家不通换另一家。
+"""AI 接口（E5 第 4 步）：国内用 DeepSeek；国际版另带一家（ai_intl.py），一家不通换另一家。
 
 模型只填一张单子（wqeda.ai.plan 的回答格式），核对、改错、结局都由 wqeda.ai.loop 管。
 密钥只存在本机，不进记录、不进报错。
 花费按每次返回的用量算，到了上限就不再调。接口细节 2026-12-25 查自两家官方文档：
-Claude 5.6 总是先想再答，不许强制调用工具、不许设采样参数；DeepSeek 用 OpenAI 格式。"""
+DeepSeek 用 OpenAI 格式。"""
 
 from __future__ import annotations
 
@@ -17,13 +17,19 @@ import urllib.request
 
 from mcp_server.tools import FORM
 
+try:
+    from wq_desktop import ai_intl
+except ImportError:  # 国内版没有这个文件
+    ai_intl = None
+
 # 每百万词元的美元价：(输入, 输出)。DeepSeek 按高峰价算，宁可多算
 MODELS = {
-    "claude": {"model": "claude-sonnet-5-6", "url": "https://api.anthropic.com/v1/messages", "price": (2.0, 10.0),
-               "key": "ANTHROPIC_API_KEY"},
     "deepseek": {"model": "deepseek-flash", "url": "https://api.deepseek.com/chat/completions", "price": (0.30, 1.20),
                  "key": "DEEPSEEK_API_KEY"},
 }  # fmt: skip
+LABELS = {"deepseek": "DeepSeek"}
+RECORDED = "AI 事先作答并录下，不是接口调用"
+EDITION = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "EDITION")
 MAX_TOKENS = 16000
 TIMEOUT_S = 300
 CN_TZ = ("Asia/Shanghai", "Asia/Chongqing", "Asia/Urumqi", "PRC")
@@ -80,8 +86,19 @@ class OverBudget(AiError):
     pass
 
 
+def edition():
+    """cn 是国内版，空是国际版：打包时写在 desktop/EDITION"""
+    try:
+        with open(EDITION, encoding="utf-8") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
 def region(env=None):
-    """cn 或 intl：先看设置，再看时区和系统语言"""
+    """cn 或 intl：国内版就是 cn；国际版先看设置，再看时区和系统语言"""
+    if edition() == "cn":
+        return "cn"
     env = os.environ if env is None else env
     if env.get("WQEDA_AI_REGION") in ("cn", "intl"):
         return env["WQEDA_AI_REGION"]
@@ -127,7 +144,7 @@ class Keys:
             json.dump(d, f)
 
     def order(self):
-        first = ["deepseek", "claude"] if region() == "cn" else ["claude", "deepseek"]
+        first = sorted(MODELS, key=lambda w: (w == "deepseek") != (region() == "cn"))  # 国内先用 DeepSeek，别处后用
         return [w for w in first if self.get(w)]
 
 
@@ -145,18 +162,6 @@ def _post(url, headers, body):
     r = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", **headers})
     with urllib.request.urlopen(r, timeout=TIMEOUT_S) as f:
         return json.load(f)
-
-
-def _claude(m, key, text, post):
-    got = post(m["url"], {"x-api-key": key, "anthropic-version": "2023-06-01"}, {
-        "model": m["model"], "max_tokens": MAX_TOKENS, "system": SYSTEM,
-        "messages": [{"role": "user", "content": text}],
-        "tools": [{"name": "submit_plan", "description": "交单子，只调用一次", "input_schema": SCHEMA}],
-    })  # fmt: skip
-    use = got.get("usage") or {}
-    n_in = sum(int(use.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
-    calls = [b.get("input") for b in got.get("content") or [] if b.get("type") == "tool_use"]
-    return calls, n_in, int(use.get("output_tokens") or 0), got.get("stop_reason") == "max_tokens"
 
 
 def _deepseek(m, key, text, post):
@@ -181,7 +186,11 @@ def _deepseek(m, key, text, post):
 
 
 HTTP_WHY = {401: "（密钥不对）", 402: "（余额不足）", 429: "（太频繁或额度用完）"}
-CALL = {"claude": _claude, "deepseek": _deepseek}
+CALL = {"deepseek": _deepseek}
+if ai_intl:  # 国际版才有
+    MODELS[ai_intl.NAME], LABELS[ai_intl.NAME] = ai_intl.MODEL, ai_intl.LABEL
+    RECORDED = ai_intl.RECORDED
+    CALL[ai_intl.NAME] = lambda *a: ai_intl.call(*a, SYSTEM, SCHEMA, MAX_TOKENS)
 
 
 class Model:

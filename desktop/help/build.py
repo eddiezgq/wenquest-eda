@@ -117,8 +117,9 @@ with open(os.path.join(HERE, "style.css"), encoding="utf-8") as _f:
     CSS = _f.read()
 
 
-# 国内站只有中文页：只讲国内用的模型，也不用广告法不许的字眼。对不上就报错，不会悄悄漏
-CN = [
+# 国内版安装包、国内站的说法：只讲国内用的模型；中文页也不用广告法不许的字眼。对不上就报错，不会悄悄漏
+CN = {}
+CN["zh"] = [
     ("在中国用 DeepSeek，在美国用 Claude。", "国内用 DeepSeek。"),
     ("我们用 `claude-sonnet-5-6` 实测，一次 2 到 6 美分。", "具体多少，看你选的模型和需求长短。"),
     ("第一次打开", "首次打开"),
@@ -127,6 +128,13 @@ CN = [
     ("弄坏第一处", "先弄坏一处"),
     ("弄坏第二处", "再弄坏一处"),
 ]
+CN["en"] = [
+    ("get your own key: Claude in the US, DeepSeek in China.", "get your own key. Use DeepSeek."),
+    (
+        "In our tests with `claude-sonnet-5-6`, one design cost 2 to 6 US cents.",
+        "The cost depends on the model you choose and the length of the request.",
+    ),
+]
 
 
 def page(lang, web=False, cn=False):
@@ -134,7 +142,7 @@ def page(lang, web=False, cn=False):
     for key, name in PAGES:
         with open(os.path.join(DOCS, name), encoding="utf-8") as f:
             md = one(f.read(), lang, name)
-        for a, b in CN if cn else ():
+        for a, b in CN[lang] if cn else ():
             used |= {a} if a in md else set()
             md = md.replace(a, b)
         title = re.match(r"# (.*)", md)[1]
@@ -145,8 +153,8 @@ def page(lang, web=False, cn=False):
         h = re.sub(r"<thead>.*?</thead>", "", h, flags=re.S)
         h = re.sub(r"<table>(?=\s*<tbody>\s*<tr>\s*<td>\d+</td>)", '<table class="num">', h)
         body.append('<section id="{}">\n{}\n</section>'.format(key, h))
-    if cn and len(used) != len(CN):
-        raise SystemExit("国内站要换的这几句找不到了：{}".format([a for a, _ in CN if a not in used]))
+    if cn and len(used) != len(CN[lang]):
+        raise SystemExit("国内站要换的这几句找不到了：{}".format([a for a, _ in CN[lang] if a not in used]))
     if web:
         v = "".join(
             '<figure><video controls preload="none" poster="../media/{k}-{l}.jpg" src="../media/{k}-{l}.mp4"></video>'
@@ -156,7 +164,7 @@ def page(lang, web=False, cn=False):
         body.insert(0, '<section id="video"><h1>{}</h1>{}<p>{}</p></section>'.format(w["video"], v, w["note"]))
         nav.insert(0, '<li><a href="#video">{}</a></li>'.format(w["video"]))
     other = "en" if lang == "zh" else "zh"
-    link = "" if cn else '<a class="lang" href="../{}/index.html">{}</a>'.format(other, w["other"])
+    link = "" if cn and web else '<a class="lang" href="../{}/index.html">{}</a>'.format(other, w["other"])
     return """<!doctype html>
 <html lang="{hl}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><link rel="icon" href="data:,"><style>{css}</style></head><body><div class="page">
@@ -189,6 +197,9 @@ def main(argv):
             if n.startswith(lang + "-"):
                 shutil.copy2(os.path.join(DOCS, "图", n), os.path.join(out, "img", n))
         print(os.path.join(out, "index.html"))
+        if not web:  # 国内版安装包用的，打包时换掉上面那一页（bundle.py --edition cn）
+            with open(os.path.join(HERE, "cn-{}.html".format(lang)), "w", encoding="utf-8", newline="\n") as f:
+                f.write(page(lang, cn=True))
 
 
 if __name__ == "__main__":
