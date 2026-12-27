@@ -76,7 +76,7 @@ def test_the_panel_opens_the_help(tmp_path, monkeypatch):
 def test_library_command_uses_the_panels_library(tmp_path):
     csv = tmp_path / "bom.csv"
     csv.write_text("Reference,Value,MPN,Qty\nQ1,2N7002,2N7002,1\n", encoding="utf-8")
-    env = {**os.environ, "LOCALAPPDATA": str(tmp_path / "me"), "PYTHONUTF8": "1"}
+    env = {**os.environ, "LOCALAPPDATA": str(tmp_path / "me"), "PYTHONUTF8": "1", "WQEDA_LANG": "zh"}
     app = os.path.join(DESK, "wq_desktop")
     p = subprocess.run(
         [sys.executable, app, "--library", "bom", str(csv), "--out", str(tmp_path / "out")],

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import locale
 import os
 import subprocess
 import sys
@@ -101,6 +102,9 @@ def library(argv):
     """开始菜单里的建库命令：和 python -m wqeda.library 一样，器件库缺省就是面板用的那个文件夹"""
     from wqeda.library import __main__ as lib
 
+    if not os.environ.get("WQEDA_LANG"):  # 跟电脑语言走；中文以外都用英文
+        here = (locale.getlocale()[0] or "").lower()
+        os.environ["WQEDA_LANG"] = "zh" if here.startswith(("zh", "chinese")) else "en"
     mine = core.Core(default_work()).lib_folder()
     if argv and argv[0] in lib.USES_LIB and lib.USES_LIB[argv[0]] not in argv:
         argv = [*argv, lib.USES_LIB[argv[0]], mine]

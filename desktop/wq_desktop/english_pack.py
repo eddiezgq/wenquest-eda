@@ -6,8 +6,9 @@
 from __future__ import annotations
 
 import html
+import re
 
-from wqeda.i18n import en
+from wqeda.i18n import en, en_html
 
 WORD = {"fail": "Fail", "unknown": "Unknown", "pending": "To verify", "pass": "Pass"}
 COLOUR = {"fail": "#a8231b", "unknown": "#7d5a00", "pending": "#7d5a00", "pass": "#14613f"}
@@ -49,11 +50,16 @@ FILES = [
     ("生产资料/mfg.json", "The same production data for other programs."),
     ("报告/report.html", "Full report in Chinese, with the temperature map."),
     ("报告/report.md", "The same report as plain text, in Chinese."),
-    ("报告/calc.html", "Calculations for every function block, in Chinese."),
+    ("报告/calc.html", "Calculations for every function block, in Chinese. English copy: English/calculations.html."),
     ("报告/calc.md", "The same calculations as plain text, in Chinese."),
     ("报告/board-model.json.gz", "Board geometry as data, for other programs."),
     ("报告/report.json", "The report as data, for other programs."),
     ("English/report.html", "Every check result, in English."),
+    ("English/calculations.html", "Calculations for every function block, in English."),
+    ("English/functional-test.csv", "Functional test in English, same rows and values."),
+    ("English/in-circuit-test.csv", "In-circuit test in English, same rows and values."),
+    ("English/probes.csv", "Probe list in English, same rows and values."),
+    ("English/placement.csv", "Placement program in English, same rows and values."),
 ]
 
 
@@ -116,11 +122,18 @@ def report(rep, gaps):
     return "\n".join(L)
 
 
+def calculations(page):
+    """计算书英文版。中文版标题后面跟着英文名，译完成了两遍，去掉一遍"""
+    return re.sub(r"<h2>([^<]+) <span class='sub'>\1</span></h2>", r"<h2>\1</h2>", en_html(page))
+
+
 def readme(count, names):
     """names：包里真有的文件；说明里没写到的也列出来，不漏"""
     known = dict(FILES)
     L = [WARN, "Checks: pass {pass}, fail {fail}, to verify {pending}, unknown {unknown}.".format(**count), ""]
-    L.append("Files in this package. File names and table headings are in Chinese; this list explains them.\n")
+    L.append("Files in this package. The English folder holds the documents you need to read. "
+             "This list also explains the Chinese files. Text you typed yourself "
+             "and original datasheet titles are not translated.\n")
     for n in names:
         L.append("{}\n    {}".format(n, known.get(n, "")).rstrip())
     return "\n".join(L) + "\n"

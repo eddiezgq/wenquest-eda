@@ -1,0 +1,166 @@
+# 建库命令英文版的词表（E8 第 4 步）。写法同 en.yaml。
+exact:
+  # 参数名（wqeda/library/categories.yaml）
+  25 ℃ 阻值: resistance at 25 ℃
+  低栅压时的导通电阻（最大）: on-resistance at low gate voltage (max)
+  低栅压那一栏导通电阻的栅压: gate voltage of the low-voltage on-resistance row
+  供电极限: supply absolute maximum
+  供电范围: supply range
+  共模电压（最大）: common-mode voltage (max)
+  击穿电压（最大）: breakdown voltage (max)
+  击穿电压（最小）: breakdown voltage (min)
+  反向重复峰值耐压: repetitive peak reverse voltage
+  吸合电压（额定的百分比）: pick-up voltage (percent of rated)
+  增益: gain
+  容量: capacitance
+  导通电阻（最大）: on-resistance (max)
+  导通电阻（高温，最大）: on-resistance (hot, max)
+  峰值功率: peak power
+  工作电压范围: operating voltage range
+  平均整流电流（壳温 100 ℃）: average rectified current (case 100 ℃)
+  开关电荷（典型）: switching charge (typ)
+  开启电压（最大）: gate threshold (max)
+  开启电压（最小）: gate threshold (min)
+  总栅极电荷（典型）: total gate charge (typ)
+  截止电压: stand-off voltage
+  推荐母线电压（最大）: recommended bus voltage (max)
+  散热器到环境热阻: heatsink-to-ambient thermal resistance
+  最大电流: maximum current
+  最高工作电压（交流有效值）: highest working voltage (AC RMS)
+  有效截面积: effective area
+  有效磁路长: effective magnetic path length
+  栅源电压极限: gate-source voltage limit
+  标称频率: nominal frequency
+  正向压降（最大）: forward voltage (max)
+  正向电流（壳温 135 ℃）: forward current (case 135 ℃)
+  正向电流（平均或连续，条件里写清是哪种）: forward current (average or continuous; state which in the condition)
+  每脚额定电流: rated current per pin
+  浪涌电流 8/20 µs: surge current 8/20 µs
+  浮动电源极限: floating supply limit
+  漏源耐压: drain-source voltage rating
+  熔化 I²t: melting I²t
+  爬电距离（最小）: creepage distance (min)
+  电感量: inductance
+  电流（壳温 25 ℃）: current (case 25 ℃)
+  等效串联电阻（最大）: equivalent series resistance (max)
+  纹波电流: ripple current
+  线圈电阻: coil resistance
+  结到壳热阻: junction-to-case thermal resistance
+  结到底面热阻: junction-to-base thermal resistance
+  绕线窗口面积: winding window area
+  触点电流（250 V 交流）: contact current (250 V AC)
+  负载电容: load capacitance
+  输出拉电流（最小）: output source current (min)
+  输出灌电流（最小）: output sink current (min)
+  输出电流（最大）: output current (max)
+  连续电流（壳温 100 ℃）: continuous current (case 100 ℃)
+  连续电流（壳温 25 ℃）: continuous current (case 25 ℃)
+  连续电流（有效值）: continuous current (RMS)
+  钳位电压: clamp voltage
+  阻值: resistance
+  隔离耐压（有效值，1 分钟）: isolation voltage (RMS, 1 minute)
+  隔离耐压（直流）: isolation voltage (DC)
+  集射耐压: collector-emitter voltage rating
+  额定功率（70 ℃）: rated power (70 ℃)
+  额定电压（交流）: rated voltage (AC)
+  额定电压（直流）: rated voltage (DC)
+  额定电流: rated current
+  # 物料表
+  器件库完整度: Part library completeness
+  待补清单: To do
+  品类: Category
+  齐: Complete
+  没核对: Not verified
+  缺关键参数: Key data missing
+  待确认: To confirm
+  库里没有: Not in library
+  没写型号: No part number
+  通用件: Generic
+  自制件: Custom-made
+  没归类: unclassified
+  企业库: your library
+  公共库: the public library
+  行号: Row
+  物料编号: Item number
+  型号: Part number
+  状态: State
+  哪个库: Library
+  库里的型号: Part in library
+  先归类: classify it first
+  参数都有，但没人对照过规格书；用到它的判定只到“待核对”: The data is there but nobody compared it with the datasheet, so checks that use it stop at “To verify”
+  补读规格书: Read the missing values from the datasheet
+  在 确认.yaml 里写明是不是同一个: In confirm.yaml, state whether they are the same part
+  从厂家网站下载规格书，用 python3 -m wqeda.library task 读: 'Download the datasheet from the maker’s website and read it with the command: wq-library task'
+  查不到规格书，先定型号: No datasheet can be found without a part number; choose one first
+  电阻、电容按数值和封装配料，不必逐个建库；下面只列没写耐压的电容，要补写: Resistors and capacitors are chosen by value and package and need no library entry. Only capacitors without a voltage rating are listed; add the rating
+  不用规格书，按自己的图纸和计算书: No datasheet needed; use your own drawings and calculations
+  读 Excel 要先装 openpyxl，或者把物料表另存成 CSV: Save the bill of materials as CSV first; Excel files need openpyxl
+  认不出物料表的文字编码，请另存成 UTF-8 的 CSV: The text encoding is not recognised. Save the file as UTF-8 CSV
+  # 双读核对
+  两遍不一样，或没读到: the two readings differ, or it was not read
+  规格书版本: datasheet revision
+  参数表里没有这一项: this parameter is not in the table
+  没有数值: no value
+  两遍都没读到：规格书里可能没有，或只在图上: 'neither reading found it: it may be missing from the datasheet or only in a graph'
+  只有第一遍读到: only the first reading found it
+  只有第二遍读到: only the second reading found it
+  没有: none
+  一项都没核对上: no value could be confirmed
+  这份 PDF 里没有文字（可能是扫描件），读不了: This PDF has no text (it may be a scan) and cannot be read
+  要先装 pypdf：pip install pypdf: 'pypdf is needed: pip install pypdf'
+  # 选型
+  现用: current
+  关键参数（括号里是现用的）: Key data (current part in brackets)
+  “够用”只说计算书里的判定都过了。没算发热，没核对引脚；封装不同的要改板子。: “Good enough” only means the calculated checks pass. Heating and pins are not checked; a different package needs a board change.
+  换之前看关键参数，再重出报告看温升。: Compare the key data before changing, then make a new report to see the temperatures.
+  倍数: Ratio
+patterns:
+  - ['单位 (.+) 换不成 (.+)', 'the unit \1 cannot be converted to \2', first]
+  - ['(.+) ([0-9.e+-]+|—)（([0-9.e+-]+|—)）([^（）\s]*)', '\1 \2 (\3) \4', first]
+  - ['选型核对：(\S+) 的 (\S+)', 'Part selection: \2 of \1', first]
+  - ['现在用 (.+)。只列，不替你换。', 'Current part: \1. This only lists parts; it does not change anything.', first]
+  - ['够用（(\d+) 个）', 'Good enough (\1)', first]
+  - ['待核对（(\d+) 个）', 'To verify (\1)', first]
+  - ['判不了（(\d+) 个）', 'Cannot tell (\1)', first]
+  - ['不够（(\d+) 个）', 'Not enough (\1)', first]
+  - ['\*\*(.+?)\*\*（现用）', '**\1** (current)', first]
+  - ['\*\*(.+?)\*\*，封装相同', '**\1**, same package', first]
+  - ['\*\*(.+?)\*\*，封装没录', '**\1**, package not entered', first]
+  - ['\*\*(.+?)\*\*，封装不同（(.+)）', '**\1**, different package (\2)', first]
+  - ['\*\*(.+?)\*\*（现用），封装(相同|没录)', '**\1** (current)', first]
+  - ['算不下去：(.+)', 'cannot be calculated: \1', first]
+  - ['设计里没有单元 (.+)', 'The design has no unit \1', first]
+  - ['(\S+) 里能换型号的参数是：没有', '\1 has no parameter that is a part', first]
+  - ['(\S+) 里能换型号的参数是：(.+)', 'Parts that can be changed in \1: \2', first]
+  - ['库里没有现在用的 (\S+)，不知道是哪个品类；先把它建进库', 'The current part \1 is not in the library, so its category is unknown. Add it first', first]
+  - ['物料 (\d+) 种：(.+?)。?', '\1 parts: \2', first]
+  - ['认出的列：(.+)', 'Columns found: \1', first]
+  - ['企业库和公共库都有、用企业库的：(.+)', 'In both libraries, yours is used: \1', first]
+  - ['(.+)（(\d+) 种）', '\1 (\2)', first]
+  - ['(齐|没核对|缺关键参数|待确认|库里没有|没写型号|通用件|自制件) (\d+)', '\1 \2', first]
+  - ['可能是 (企业库|公共库) 里的 (.+)', 'may be \2 in \1', first]
+  - ['缺 (.+)', 'missing \1', first]
+  - ['要 (.+)', 'needs \1', first]
+  - ['(.+?) 或 (.+)', '\1 or \2', first]
+  - ['第一遍：(.+)', 'first reading: \1', first]
+  - ['第二遍：(.+)', 'second reading: \1', first]
+  - ['第一遍：([^；]+)；第二遍：(.+)', 'first reading: \1; second reading: \2', first]
+  - ['两遍不一样：(.+)；(.+)（(.*)）', 'the two readings differ: \1; \2 (\3)', first]
+  - ['没有第 (.+) 页', 'there is no page \1', first]
+  - ['引用的原文不在第 (.+) 页上', 'the quoted text is not on page \1', first]
+  - ['(.+) 不是数', '\1 is not a number', first]
+  - ['引用的原文里没有 (.+) 这个数', 'the quoted text does not contain \1', first]
+  - ['(.+) 不像真的（(.+)）', '\1 is not plausible (\2)', first]
+  - ['第 (.+) 页上没有单位 (.+)', 'page \1 does not contain the unit \2', first]
+  - ['没有 (\S+) 这一列；可以指定的有 (.+)', 'There is no column \1. You can set: \2', first]
+  - ['表头里没有“(.+)”；表头是：(.+)', 'The header has no “\1”. The header is: \2', first]
+  - ['认不出哪一列是型号。表头是：(.+)。用 --col mpn=表头文字 指定', 'The part number column was not found. The header is: \1. Set it with --col mpn=header text', first]
+  - ['待办：(.+)', 'To do: \1', first]
+  - ['(\d+) 页，要读 (\d+) 项。接下来做 (\S+)、(\S+)', '\1 pages, \2 values to read. Next, do \3 and \4', first]
+  - ['还没有 (\S+)', 'Not found yet: \1', first]
+  - ['(\S+) 里没有 params', '\1 has no params', first]
+  - ['没有写器件文件：(.+)', 'No part file written: \1', first]
+  - ['(.+) 已经有了，要覆盖加 --replace', '\1 already exists. Add --replace to overwrite it', first]
+  - ['(.+)：核对上 (\d+) 项，待办 (\d+) 项', '\1: \2 values confirmed, \3 to do', first]
+  - ['规格书 → 两份读数任务', 'datasheet → two reading tasks', first]
+terms: {}
