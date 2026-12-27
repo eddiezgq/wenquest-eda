@@ -107,7 +107,7 @@ def test_the_other_service_steps_in(keys):
         return deepseek_says('{"spec": [], "blocks": []}')
 
     m = ai.Model(keys, post=post)
-    assert m("x", {}, None) == {"spec": [], "blocks": []} and m.by() == "deepseek-flash"
+    assert m("x", {}, None) == {"spec": [], "blocks": []} and m.by() == ai.MODELS["deepseek"]["model"]
     with pytest.raises(ai.AiError, match="claude 返回 529"):
         ai.Model(keys, only="claude", post=post)("x", {}, None)
 
@@ -192,3 +192,11 @@ def test_the_exam_tells_the_truth(keys):
     assert (
         "没跑完" in rows[-1]["error"] and m.spent <= 0.3 and "跑完 {} 遍".format(len(rows) - 1) in exam.text(rows, m, 6)
     )
+
+
+def test_an_extra_wrapper_is_taken_off():
+    """deepseek-v4-pro 有时交 {"plan": {单子}}，以前当成一种块都没放"""
+    plan = {"spec": [], "blocks": [{"type": "can", "count": 1}]}
+    assert ai._bare({"plan": plan}) == plan and ai._bare(plan) == plan
+    for odd in ({"plan": {"note": "x"}}, {"a": plan, "b": 1}, {"plan": [plan]}, None, []):
+        assert ai._bare(odd) == odd

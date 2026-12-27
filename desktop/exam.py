@@ -91,7 +91,7 @@ def text(rows, model, total):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--who", choices=[*ai.MODELS, "deepseek-pro"], required=True)
+    ap.add_argument("--who", choices=[*ai.MODELS, "deepseek-flash"], required=True)
     ap.add_argument("--times", type=int, default=3)
     ap.add_argument("--budget", type=float, default=10.0)
     ap.add_argument("--out", required=True)
@@ -106,8 +106,8 @@ def main():
         raise SystemExit("上限最多 10 美元（Eddie 2026-12-25 定）")
     with open(os.path.join(ROOT, "examples", "ai-design", a.paper + ".yaml"), encoding="utf-8") as f:
         cases = yaml.safe_load(f)["cases"]
-    if a.who == "deepseek-pro":
-        a.who, ai.MODELS["deepseek"] = "deepseek", ai.DEEPSEEK_PRO
+    if a.who == "deepseek-flash":
+        a.who, ai.MODELS["deepseek"] = "deepseek", ai.DEEPSEEK_FLASH
     model = ai.Model(ai.Keys(os.path.join(a.out, "没有")), only=a.who, budget_usd=a.budget)
     rows, recs = exam(model, a.times, loop.load_houses(ROOT), parts.Devices.load(), cases)
     os.makedirs(a.out, exist_ok=True)

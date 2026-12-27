@@ -24,11 +24,11 @@ except ImportError:  # 国内版没有这个文件
 
 # 每百万词元的美元价：(输入, 输出)。DeepSeek 按高峰价算，宁可多算
 MODELS = {
-    "deepseek": {"model": "deepseek-flash", "url": "https://api.deepseek.com/chat/completions", "price": (0.30, 1.20),
+    "deepseek": {"model": "deepseek-v4-pro", "url": "https://api.deepseek.com/chat/completions", "price": (1.32, 3.96),
                  "key": "DEEPSEEK_API_KEY"},
 }  # fmt: skip
-# 同一家更强的型号，面板还没用，只给考试（desktop/exam.py --who deepseek-pro）。高峰价，2026-12-27 查
-DEEPSEEK_PRO = {**MODELS["deepseek"], "model": "deepseek-v4-pro", "price": (1.32, 3.96)}
+# 便宜的型号没考过（第四份考卷把矛盾的需求做成了“没有不通过”），面板不用，只留给考试
+DEEPSEEK_FLASH = {**MODELS["deepseek"], "model": "deepseek-flash", "price": (0.30, 1.20)}
 LABELS = {"deepseek": "DeepSeek"}
 RECORDED = "AI 事先作答并录下，不是接口调用"
 EDITION = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "EDITION")
@@ -169,6 +169,15 @@ def _post(url, headers, body):
         return json.load(f)
 
 
+def _bare(ans):
+    """有时在单子外面多包一层，如 {"plan": {单子}}：只有一项、里面才是单子的，拆开。内容不动，照样核对"""
+    if isinstance(ans, dict) and len(ans) == 1:
+        (inner,) = ans.values()
+        if isinstance(inner, dict) and {"spec", "blocks"} <= set(inner):
+            return inner
+    return ans
+
+
 def _deepseek(m, key, text, post):
     got = post(m["url"], {"Authorization": "Bearer " + key}, {
         "model": m["model"], "max_tokens": MAX_TOKENS,
@@ -179,7 +188,7 @@ def _deepseek(m, key, text, post):
     ch, use, calls = got["choices"][0], got.get("usage") or {}, []
     for c in ch["message"].get("tool_calls") or []:
         try:
-            calls.append(json.loads(c["function"].get("arguments") or "{}"))
+            calls.append(_bare(json.loads(c["function"].get("arguments") or "{}")))
         except ValueError:
             calls.append(None)  # 不是合法 JSON：当没答好，下一轮让它重写
     return (
