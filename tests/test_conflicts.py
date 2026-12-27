@@ -80,3 +80,24 @@ def test_a_missing_supply_names_the_block_to_add(world):
     assert "+3V3 没有谁供" in said and "ldo（线性稳压，要 +5V）" in said and "flyback_aux" not in said
     assert rec["status"] == "ready" and len(rec["rounds"]) == 2
     assert all(not i18n.CJK.search(i18n.en(p)) for p in seen[1]["problems"])
+
+
+def test_catalog_says_what_comes_from_outside_the_board(world):
+    """ADR-0014：母线从端子进来。以前写成“要 VBUS”，DeepSeek 就去找市电的升压校正块来供"""
+    cat = {b["type"]: b for b in plan.catalog(*world)["blocks"]}
+    assert cat["bus_input"]["external"] == ["VBUS"]
+    assert "VBUS" in cat["bus_input"]["gives"] and "VBUS" not in cat["bus_input"]["needs"]
+    assert cat["dio_out_low"]["external"] == ["VLOAD"] and cat["dio_out_low"]["needs"] == []
+    # 不接市电的块，要的每一路都有另一种不接市电的块供，或从板外进来
+    low = [b for b in cat.values() if not b.get("mains_only")]
+    given = {n for b in low for n in b["gives"]}
+    left = {b["type"]: set(b["needs"]) - given for b in low}
+    assert {t: n for t, n in left.items() if n} == {"solenoid_drive": {"+24V", "+15V"}, "stepper": {"+24V"}}
+    assert cat["pfc_boost"]["mains_only"] and "mains_only" not in cat["bus_input"]
+
+
+def test_three_bridges_are_sent_back_with_the_real_reason(world):
+    req = "24 V 直流母线的电机驱动板，额定相电流 4 A。"
+    ans = {"spec": [], "blocks": [{"type": "half_bridge", "count": 3, "why": "三相"}]}
+    bad = plan.check(ans, req, *world)["rejected"]
+    assert [b["key"] for b in bad] == ["half_bridge"] and "没写个数就放 1 块" in bad[0]["reason"]

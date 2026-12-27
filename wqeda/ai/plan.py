@@ -70,12 +70,18 @@ def _parts(devices, kind, key, now):
     return sorted({now, *same})
 
 
+def _external(kind):
+    return list(pins.roles()["types"].get(kind, {}).get("external") or [])
+
+
 def _rails(kind, ports, way, params):
-    """这个块供（out）或要（in）哪几路电源：按缺省参数算出网络名；跟着规格走的写“输入电压”"""
+    """这个块供（out）或要（in）哪几路电源：按缺省参数算出网络名；跟着规格走的写“输入电压”。
+    从板外端子接进来的算它供的，不算它要的（ADR-0014）"""
+    outside = _external(kind)
     where = pins.roles()["types"].get(kind, {}).get("rails") or {}
     out = []
     for k, m in ports.items():
-        if m["kind"] == "power" and m["dir"] == way:
+        if m["kind"] == "power" and way == ("out" if k in outside else m["dir"]):
             box, _, key = where.get(k, "").partition(".")
             out.append(k if not box else "输入电压" if box == "spec" else compose.rail(params[key]))
     return out
@@ -125,6 +131,8 @@ def catalog(houses, devices):
                 "params": prm,
                 "gives": _rails(t, d["ports"], "out", base[t]),
                 "needs": _rails(t, d["ports"], "in", base[t]),
+                **({"external": _external(t)} if _external(t) else {}),
+                **({"mains_only": True} if t in r["mains"] else {}),
             }
         )
     spec = [
@@ -242,6 +250,9 @@ def _blocks(ans, chk):
             continue
         if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MAX_COUNT:
             chk.no("功能块", t, n, "个数应是 1–{}".format(MAX_COUNT))
+            continue
+        if n > 1 and not e.get("quote"):
+            chk.no("功能块", t, n, "放两块以上要写 quote，引用需求里写了这个个数的原话；需求没写个数就放 1 块")
             continue
         if t not in r["support"] or n > 1:
             if not chk.quoted(e, "功能块", t, n if n > 1 else None):

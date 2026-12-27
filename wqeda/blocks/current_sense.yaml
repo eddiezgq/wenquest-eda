@@ -3,7 +3,7 @@ format: wqeda.block/1.0
 type: current_sense
 name: 相电流采样
 name_en: Phase current sensing
-summary: 相线上串采样电阻，放大后给 ADC；电阻两端用开尔文引线。
+summary: 一块就是三相。相线上串采样电阻，放大后给 ADC；电阻两端用开尔文引线。
 ports:
   '+3V3': {kind: power, dir: in}
   GND: {kind: ground, dir: passive}

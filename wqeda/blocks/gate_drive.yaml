@@ -3,7 +3,7 @@ format: wqeda.block/1.0
 type: gate_drive
 name: 栅极驱动与自举
 name_en: Gate drive and bootstrap
-summary: 每相一片半桥驱动，栅极串电阻，上管靠自举供电。
+summary: 一块就是三相。每相一片半桥驱动，栅极串电阻，上管靠自举供电。
 ports:
   '+12V': {kind: power, dir: in, note: 驱动供电}
   GND: {kind: ground, dir: passive}
