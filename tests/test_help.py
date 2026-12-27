@@ -49,6 +49,16 @@ def test_the_china_page_names_only_models_used_there():
     assert "claude" not in text.lower() and "DeepSeek" in text and "tutorial-zh" in text and "第一" not in text
 
 
+def test_web_videos_sit_next_to_the_language_folders():
+    """官网上视频在 help/wqeda/media/，页面在 help/wqeda/zh/、en/：少一层 ../ 就放不出来"""
+    pytest.importorskip("markdown")
+    import build
+
+    for lang in ("zh", "en"):
+        got = re.findall(r'(?:src|poster)="([^"]*media/[^"]+)"', build.page(lang, web=True))
+        assert len(got) == 4 and all(u.startswith("../media/") and "-" + lang + "." in u for u in got)
+
+
 def test_the_panel_opens_the_help(tmp_path, monkeypatch):
     from wq_desktop import core, service
 

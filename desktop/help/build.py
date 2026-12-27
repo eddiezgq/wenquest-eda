@@ -149,7 +149,7 @@ def page(lang, web=False, cn=False):
         raise SystemExit("国内站要换的这几句找不到了：{}".format([a for a, _ in CN if a not in used]))
     if web:
         v = "".join(
-            '<figure><video controls preload="none" poster="media/{k}-{l}.jpg" src="media/{k}-{l}.mp4"></video>'
+            '<figure><video controls preload="none" poster="../media/{k}-{l}.jpg" src="../media/{k}-{l}.mp4"></video>'
             "<figcaption>{t}</figcaption></figure>".format(k=k, l=lang, t=w[k])
             for k in ("tutorial", "demo")
         )
