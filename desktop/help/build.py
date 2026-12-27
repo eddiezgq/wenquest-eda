@@ -159,7 +159,7 @@ def page(lang, web=False, cn=False):
         v = "".join(
             '<figure><video controls preload="none" poster="../media/{k}-{l}.jpg" src="../media/{k}-{l}.mp4"></video>'
             "<figcaption>{t}</figcaption></figure>".format(k=k, l=lang, t=w[k])
-            for k in ("tutorial", "demo")
+            for k in (("tutorial",) if cn else ("tutorial", "demo"))  # 演示视频里有国外模型的名字，国内站不放
         )
         body.insert(0, '<section id="video"><h1>{}</h1>{}<p>{}</p></section>'.format(w["video"], v, w["note"]))
         nav.insert(0, '<li><a href="#video">{}</a></li>'.format(w["video"]))
@@ -170,7 +170,7 @@ def page(lang, web=False, cn=False):
 <title>{title}</title><link rel="icon" href="data:,"><style>{css}</style></head><body><div class="page">
 <aside><b>{brand}</b>{link}
 <nav aria-label="{nl}"><ul>{nav}</ul></nav></aside>
-<main>{body}</main></div></body></html>
+<main>{body}</main></div>{tail}</body></html>
 """.format(
         hl="zh-CN" if lang == "zh" else "en",
         title=w["title"],
@@ -180,6 +180,7 @@ def page(lang, web=False, cn=False):
         nl=w["nav"],
         nav="".join(nav),
         body="\n".join(body),
+        tail='<script src="/assist.js" defer></script>' if web else "",  # 官网每一页都要有客服
     )
 
 

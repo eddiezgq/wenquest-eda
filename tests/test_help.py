@@ -58,6 +58,7 @@ def test_web_videos_sit_next_to_the_language_folders():
 
     for lang in ("zh", "en"):
         got = re.findall(r'(?:src|poster)="([^"]*media/[^"]+)"', build.page(lang, web=True))
+        assert "/assist.js" in build.page(lang, web=True) and "assist.js" not in build.page(lang)
         assert len(got) == 4 and all(u.startswith("../media/") and "-" + lang + "." in u for u in got)
 
 
