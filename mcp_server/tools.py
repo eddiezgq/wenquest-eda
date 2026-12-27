@@ -128,7 +128,13 @@ class Desk:
         py = os.environ.get("WQEDA_KICAD_PYTHON") or sys.executable
         tool = os.path.join(ROOT, "designs", "tools", "ai_design.py")
         r = subprocess.run(
-            [py, tool, "--record", path, "--out", out, "--route"], capture_output=True, text=True, timeout=1800
+            [py, tool, "--record", path, "--out", out, "--route"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},  # 英文 Windows 默认编码写不了中文
+            timeout=1800,
         )
         drc = os.path.join(out, "out", "drc.json")
         if r.returncode or not os.path.exists(drc):

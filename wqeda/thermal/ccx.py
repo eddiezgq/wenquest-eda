@@ -40,11 +40,12 @@ def run(text, workdir=None):
     if not found():
         raise RuntimeError("没有找到 CalculiX（ccx）")
     tmp = workdir or tempfile.mkdtemp(prefix="wqeda-th-")
-    with open(os.path.join(tmp, "job.inp"), "w") as f:
+    with open(os.path.join(tmp, "job.inp"), "w", encoding="utf-8") as f:
         f.write(text)
     # 线程数照数字工厂（cae/solve.py）：不设时 CalculiX 的 OpenMP 在 CI 机器上会卡住
     env = dict(os.environ, OMP_NUM_THREADS=os.environ.get("WQ_CAE_THREADS", "2"))
-    r = subprocess.run([CCX, "-i", "job"], cwd=tmp, capture_output=True, text=True, timeout=TIME_LIMIT_S,
+    r = subprocess.run([CCX, "-i", "job"], cwd=tmp, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=TIME_LIMIT_S,
                        stdin=subprocess.DEVNULL, env=env)
     frd = os.path.join(tmp, "job.frd")
     if r.returncode != 0 or not os.path.exists(frd):

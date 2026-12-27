@@ -539,9 +539,9 @@ def run(netlist, timeout=20, max_points=4000, vectors=True):
         with open(mcir, "w", encoding="utf-8") as f:
             f.write(body if body.endswith("\n") else body + "\n")
         try:                                     # 批处理带 -r 时 ngspice 不打印 .meas：读数、曲线各跑一遍（电路小，很快）
-            r = subprocess.run([exe, "-b", mcir], capture_output=True, text=True, timeout=timeout, cwd=d, env=env)
+            r = subprocess.run([exe, "-b", mcir], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, cwd=d, env=env)
             if vectors:
-                subprocess.run([exe, "-b", "-r", raw, cir], capture_output=True, text=True, timeout=timeout, cwd=d, env=env)
+                subprocess.run([exe, "-b", "-r", raw, cir], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, cwd=d, env=env)
         except subprocess.TimeoutExpired:
             raise RuntimeError("仿真超过 {} 秒，停了（步长太小或时间太长？）".format(timeout)) from None
         log = (r.stdout or "") + "\n" + (r.stderr or "")

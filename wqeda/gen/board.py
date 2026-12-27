@@ -347,7 +347,8 @@ def autoroute(board, workdir, jar, classes, passes=40, timeout=1800, plane_layer
     cmd = ["java", "-jar", jar, "-de", dsn, "-do", ses, "-mp", str(passes), "-mt", "0", "-dct", "0"]
     if os.environ.get("DISPLAY") is None and shutil.which("xvfb-run"):
         cmd = ["xvfb-run", "-a"] + cmd
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=java_dir)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=timeout, cwd=java_dir)
     if not os.path.exists(ses):
         raise RuntimeError("Freerouting 没有产出：" + (r.stdout[-2000:] + r.stderr[-2000:]))
     if replace:  # 板上已有的线（上一遍的结果）导出时一起给了布线器，它可能改过：没锁定的先删掉，按它的结果整个换

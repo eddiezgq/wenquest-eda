@@ -55,7 +55,7 @@ def env():
 
 
 def run(cmd, **kw):
-    r = subprocess.run(cmd, capture_output=True, text=True, env=env(), **kw)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env(), **kw)
     if r.returncode != 0:
         raise RuntimeError("{} 失败：{}{}".format(" ".join(cmd[:4]), r.stdout[-1500:], r.stderr[-1500:]))
     return r
