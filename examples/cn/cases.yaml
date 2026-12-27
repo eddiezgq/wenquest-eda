@@ -1,0 +1,333 @@
+# 国内版安装包里的例子（bundle.py --edition cn 换上）。需求和国际版一样，回答是 deepseek-v4-pro 2026-12-27 的原话（运行 52146545168），一字没改。
+by: DeepSeek 事先作答并录下，不是接口调用
+cases:
+- key: drive-36v
+  requirement_en: Three-phase servo drive for a robot joint, 36 V bus, 6 A rated phase current. Incremental encoder, SSI absolute encoder and CAN.
+  want: ready
+  requirement: 给机器人关节做一块三相伺服驱动板，母线 36 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。
+  answers:
+  - spec:
+    - key: bus_voltage_v
+      value: 36
+      quote: 母线 36 V
+    - key: phase_current_a
+      value: 6
+      quote: 额定相电流 6 A
+    blocks:
+    - type: bus_input
+      count: 1
+      quote: 母线 36 V
+    - type: aux_supply
+      count: 1
+      why: 母线降压出 12V/5V/3.3V，给主控、编码器、CAN、SSI 和驱动供电
+    - type: half_bridge
+      count: 1
+      quote: 三相伺服驱动板
+    - type: gate_drive
+      count: 1
+      why: 三相半桥需要栅极驱动与自举供电
+    - type: current_sense
+      count: 1
+      quote: 额定相电流 6 A
+    - type: mcu_core
+      count: 1
+      why: 伺服控制需要主控
+    - type: encoder
+      count: 1
+      quote: 带增量编码器
+    - type: ssi_rs485
+      count: 1
+      quote: SSI 绝对值编码器
+    - type: can
+      count: 1
+      quote: CAN
+- key: mc-comm
+  requirement_en: Main controller and communication board for a multi-joint robot, 24 V supply. One CAN for the joint drives, two RS-485 for the host and
+    instruments, 8 digital inputs at 24 V, 8 digital outputs at 0.5 A each. Board 100 × 80 mm.
+  want: ready
+  requirement: 多关节机器人的主控通信板，24 V 供电。一路 CAN 带关节驱动板，两路 RS-485 接上位机和仪表， 8 路 24 V 数字输入，8 路数字输出，每路 0.5 A。板子 100 × 80 mm。
+  answers:
+  - spec:
+    - key: vin_v
+      value: 24
+      quote: 24 V 供电
+    - key: width_mm
+      value: 100
+      quote: 板子 100 × 80 mm
+    - key: height_mm
+      value: 80
+      quote: 板子 100 × 80 mm
+    blocks:
+    - type: dc_input
+      count: 1
+      why: 24 V 直流供电，从直流输入端子进线，给板上后续电源供电
+    - type: buck
+      count: 1
+      why: 从 24 V 输入降压产生 +5V，给 CAN 收发器和 3.3V 稳压供电
+    - type: ldo
+      count: 1
+      why: 从 +5V 产生 +3V3，给主控、CAN、RS-485、数字输入等供电
+    - type: mcu_core
+      count: 1
+      why: 主控通信板需要主控芯片最小系统与烧录口
+    - type: can
+      count: 1
+      quote: 一路 CAN 带关节驱动板
+    - type: rs485
+      count: 2
+      quote: 两路 RS-485 接上位机和仪表
+    - type: dio_in24
+      count: 1
+      quote: 8 路 24 V 数字输入
+      params:
+      - key: channels
+        value:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        quote: 8 路 24 V 数字输入
+    - type: dio_out_low
+      count: 1
+      quote: 8 路数字输出，每路 0.5 A
+      params:
+      - key: channels
+        value:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        quote: 8 路数字输出
+      - key: i_out_a
+        value: 0.5
+        quote: 每路 0.5 A
+- key: remote-io
+  requirement_en: RS-485 remote I/O station, 24 V supply, 12 digital inputs, 4 digital outputs at 0.5 A each, board 80 × 60 mm.
+  want: ready
+  requirement: RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 mm。
+  answers:
+  - spec:
+    - key: vin_v
+      value: 24
+      quote: 24 V 供电
+    - key: width_mm
+      value: 80
+      quote: 板子 80 × 60 mm
+    - key: height_mm
+      value: 60
+      quote: 板子 80 × 60 mm
+    blocks:
+    - type: dc_input
+      count: 1
+      quote: 24 V 供电
+    - type: rs485
+      count: 1
+      quote: RS-485 远程输入输出站
+    - type: dio_in24
+      count: 1
+      quote: 12 路数字输入
+      params:
+      - key: channels
+        value:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        - '9'
+        - '10'
+        - '11'
+        - '12'
+        quote: 12 路数字输入
+    - type: dio_out_low
+      count: 1
+      quote: 4 路数字输出，每路 0.5 A
+      params:
+      - key: channels
+        value:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        quote: 4 路数字输出
+      - key: i_out_a
+        value: 0.5
+        quote: 每路 0.5 A
+    - type: buck
+      count: 1
+      why: 24 V 输入降压出 5 V，供后续稳压使用
+    - type: ldo
+      count: 1
+      why: 5 V 线性稳压出 3.3 V，供 MCU、RS-485 与数字输入使用
+    - type: mcu_core
+      count: 1
+      why: 远程 IO 站需要主控处理 RS-485 协议并驱动数字输入输出
+- key: ethernet
+  requirement_en: A control board with 24 V supply, 8 digital inputs and Ethernet for the factory network.
+  want: cannot
+  requirement: 一块 24 V 供电的控制板，8 路数字输入，带以太网接口接工厂网络。
+  answers:
+  - spec:
+    - key: vin_v
+      value: 24
+      quote: 24 V 供电
+    blocks:
+    - type: dc_input
+      count: 1
+      quote: 24 V 供电
+    - type: dio_in24
+      count: 1
+      quote: 8 路数字输入
+      params:
+      - key: channels
+        value:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '7'
+        - '8'
+        quote: 8 路数字输入
+    - type: buck
+      count: 1
+      why: 把 24V 输入降压成 5V，供后级稳压
+    - type: ldo
+      count: 1
+      why: 5V 稳压到 3.3V，给数字输入和主控供电
+    - type: mcu_core
+      count: 1
+      why: 控制板主控，采集 8 路数字输入
+    unsupported:
+    - what: 以太网接口
+      quote: 带以太网接口接工厂网络
+- key: no-numbers
+  requirement_en: Make a motor drive.
+  want: ask
+  requirement: 做个电机驱动。
+  answers:
+  - spec: []
+    blocks:
+    - type: bus_input
+      count: 1
+      why: 直流供电电机驱动的母线输入，给三相半桥供电、给主控提供母线电压检测，并单独引一路 VBUS_AUX 给辅助电源。
+    - type: aux_supply
+      count: 1
+      why: 把母线降到 12V/5V/3.3V，给栅极驱动、相电流采样和主控供电。
+    - type: half_bridge
+      count: 1
+      why: 三相半桥，驱动电机三相绕组。
+    - type: gate_drive
+      count: 1
+      why: 三相栅极驱动与自举，驱动半桥的功率管。
+    - type: current_sense
+      count: 1
+      why: 三相相电流采样，供主控做电流环。
+    - type: mcu_core
+      count: 1
+      why: 主控最小系统与烧录口，运行电机控制。
+- key: drive-60v
+  requirement_en: Three-phase servo drive for a robot joint, 60 V bus, 6 A rated phase current. Incremental encoder, SSI absolute encoder and CAN.
+  want: ready
+  requirement: 给机器人关节做一块三相伺服驱动板，母线 60 V，额定相电流 6 A。带增量编码器、SSI 绝对值编码器和 CAN。
+  answers:
+  - spec:
+    - key: bus_voltage_v
+      value: 60
+      quote: 母线 60 V
+    - key: phase_current_a
+      value: 6
+      quote: 额定相电流 6 A
+    blocks:
+    - type: bus_input
+      count: 1
+      quote: 母线 60 V
+      why: 直流母线从端子进来，给三相半桥供电并检测母线电压
+    - type: aux_supply
+      count: 1
+      why: 从母线降压出 12V、5V、3.3V，给主控、CAN、编码器和相电流采样供电
+    - type: half_bridge
+      count: 1
+      quote: 给机器人关节做一块三相伺服驱动板
+      why: 三相伺服驱动需要三相半桥功率级
+    - type: gate_drive
+      count: 1
+      why: 三相半桥需要栅极驱动与自举供电
+    - type: current_sense
+      count: 1
+      why: 三相伺服驱动需要采样相电流做控制，额定相电流 6 A
+    - type: mcu_core
+      count: 1
+      why: 需要主控运行伺服控制并采集编码器、相电流和 CAN
+    - type: encoder
+      count: 1
+      quote: 带增量编码器、SSI 绝对值编码器和 CAN
+      why: 需求点名的增量编码器接口
+    - type: ssi_rs485
+      count: 1
+      quote: 带增量编码器、SSI 绝对值编码器和 CAN
+      why: 需求点名的 SSI 绝对值编码器接口
+    - type: can
+      count: 1
+      quote: 带增量编码器、SSI 绝对值编码器和 CAN
+      why: 需求点名的 CAN 总线接口
+  - spec:
+    - key: bus_voltage_v
+      value: 60
+      quote: 母线 60 V
+    - key: phase_current_a
+      value: 6
+      quote: 额定相电流 6 A
+    blocks:
+    - type: bus_input
+      count: 1
+      quote: 母线 60 V
+      why: 直流母线从端子进来，给三相半桥供电并检测母线电压
+      params:
+      - key: c_bus_v
+        value: 100.0
+        why: 检查要求母线电容耐压 ≥1.25×60V=75V，原63V不够，提高到100V
+    - type: aux_supply
+      count: 1
+      why: 从母线降压出 12V、5V、3.3V，给主控、CAN、编码器和相电流采样供电
+      params:
+      - key: d_freewheel
+        value: 100V 1A
+        why: 检查要求续流二极管反向耐压 ≥1.25×60V=75V，原60V不够，提高到100V
+    - type: half_bridge
+      count: 1
+      quote: 给机器人关节做一块三相伺服驱动板
+      why: 三相伺服驱动需要三相半桥功率级
+    - type: gate_drive
+      count: 1
+      why: 三相半桥需要栅极驱动与自举供电
+    - type: current_sense
+      count: 1
+      why: 三相伺服驱动需要采样相电流做控制，额定相电流 6 A
+    - type: mcu_core
+      count: 1
+      why: 需要主控运行伺服控制并采集编码器、相电流和 CAN
+    - type: encoder
+      count: 1
+      quote: 带增量编码器、SSI 绝对值编码器和 CAN
+      why: 需求点名的增量编码器接口
+    - type: ssi_rs485
+      count: 1
+      quote: 带增量编码器、SSI 绝对值编码器和 CAN
+      why: 需求点名的 SSI 绝对值编码器接口
+    - type: can
+      count: 1
+      quote: 带增量编码器、SSI 绝对值编码器和 CAN
+      why: 需求点名的 CAN 总线接口

@@ -65,3 +65,34 @@ def test_a_leftover_stops_the_package(two, tmp_path):
     (tmp_path / "x" / "a.bin").write_bytes(b"\x00\xffapi.ANTHROPIC.com")
     (tmp_path / "x" / "ok.txt").write_text("DeepSeek", encoding="utf-8")
     assert bundle.scan(tmp_path) == [os.path.join("x", "a.bin")]
+
+
+def test_china_examples_are_the_same_questions_answered_by_deepseek(two):
+    """换的只有回答和出处；每条都走到该有的结局，点名的块一个不少"""
+    import yaml
+
+    from wqeda import parts
+    from wqeda.ai import loop
+
+    houses, dev = loop.load_houses(ROOT), parts.Devices.load()
+
+    def read(d, p):
+        with open(os.path.join(d, "examples", p), encoding="utf-8") as f:
+            return yaml.safe_load(f)
+
+    def run(c):
+        left = iter(c["answers"])
+        return loop.run(c["requirement"], lambda *_: next(left), houses, dev)
+
+    def kinds(rec):
+        return rec["design"] and sorted(u["type"] for b in rec["design"]["blocks"] for u in b["units"])
+
+    pairs = list(zip(*(read(two / e, "ai-design/cases.yaml")["cases"] for e in ("intl", "cn")), strict=True))
+    pairs += [tuple(read(two / e, "demo/{}.yaml".format(n)) for e in ("intl", "cn")) for n in ("greenhouse", "packing")]
+    for a, b in pairs:
+        assert {k: v for k, v in a.items() if k not in ("by", "answers")} == {
+            k: v for k, v in b.items() if k not in ("by", "answers")
+        }
+        assert a["answers"] != b["answers"]
+        x, y = run(a), run(b)
+        assert x["status"] == y["status"] and kinds(x) == kinds(y)

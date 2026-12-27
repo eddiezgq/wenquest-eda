@@ -41,7 +41,7 @@ TAKE = [
 
 
 NOT_IN_CN = re.compile("claude|anthropic", re.I)
-RECORDED = "AI 事先作答并录下，不是接口调用"
+RECORDED = "DeepSeek 事先作答并录下，不是接口调用"
 
 
 def make_cn(out):
@@ -52,21 +52,21 @@ def make_cn(out):
     for lang in ("zh", "en"):
         page = os.path.join(ROOT, "desktop", "help", "cn-{}.html".format(lang))
         shutil.copy2(page, os.path.join(out, "desktop", "help", lang, "index.html"))
-    # 例子的出处和注释、英文词表里的那一条
-    for p in ("examples/ai-design/cases.yaml", "examples/demo/greenhouse.yaml", "examples/demo/packing.yaml"):
-        _lines(os.path.join(out, p), lambda ln: "by: " + RECORDED if ln.startswith("by:") else None)
-    _lines(os.path.join(out, "wqeda", "i18n", "en.yaml"), lambda ln: None)
+    # 例子换成 DeepSeek 自己录的回答；英文词表里的那一条删掉
+    for p in ("ai-design/cases.yaml", "demo/greenhouse.yaml", "demo/packing.yaml"):
+        shutil.copy2(os.path.join(ROOT, "examples", "cn", os.path.basename(p)), os.path.join(out, "examples", p))
+    _drop(os.path.join(out, "wqeda", "i18n", "en.yaml"))
     left = scan(out)
     if left:
         raise SystemExit("国内版里还有不该有的字样：\n" + "\n".join(left))
 
 
-def _lines(path, change):
-    """有那家名字的行：change 给了新写法就换，没给就删"""
+def _drop(path):
+    """删掉有那家名字的行"""
     with open(path, encoding="utf-8") as f:
-        rows = [change(ln) if NOT_IN_CN.search(ln) else ln for ln in f.read().split("\n")]
+        rows = [ln for ln in f.read().split("\n") if not NOT_IN_CN.search(ln)]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(ln for ln in rows if ln is not None))
+        f.write("\n".join(rows))
 
 
 def scan(out):

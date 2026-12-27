@@ -30,7 +30,7 @@ MODELS = {
 # 便宜的型号没考过（第四份考卷把矛盾的需求做成了“没有不通过”），面板不用，只留给考试
 DEEPSEEK_FLASH = {**MODELS["deepseek"], "model": "deepseek-flash", "price": (0.30, 1.20)}
 LABELS = {"deepseek": "DeepSeek"}
-RECORDED = "AI 事先作答并录下，不是接口调用"
+RECORDED = "DeepSeek 事先作答并录下，不是接口调用"
 EDITION = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "EDITION")
 MAX_TOKENS = 16000
 TIMEOUT_S = 300

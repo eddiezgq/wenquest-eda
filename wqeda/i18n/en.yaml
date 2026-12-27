@@ -218,7 +218,7 @@ exact:
   "负载是什么（继电器、电磁阀等）？负载电感目前按示例值 0.1 H。": "What are the loads (relays, solenoid valves or others)? The example value 0.1 H is used for load inductance."
   "这块板是否在 CAN 总线末端？目录里的 CAN 块板上带 120 Ω 终端电阻。": "Is this board at the end of the CAN bus? The CAN block has a 120 Ω terminating resistor on the board."
   Claude 事先作答并录下，不是接口调用: Claude answered beforehand and it was recorded, not a live call
-  AI 事先作答并录下，不是接口调用: AI answered beforehand and it was recorded, not a live call
+  DeepSeek 事先作答并录下，不是接口调用: DeepSeek answered beforehand and it was recorded, not a live call
   以太网: Ethernet
   无线: Wireless
   显示屏: Display

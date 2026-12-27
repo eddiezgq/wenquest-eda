@@ -1,0 +1,116 @@
+# 国内版安装包里的演示板。回答是 deepseek-v4-pro 2026-12-27 的原话（运行 52147020566），一字没改；其余和 examples/demo/ 那份一样。
+name: PACKING
+by: DeepSeek 事先作答并录下，不是接口调用
+requirement_en: Control board for a packing machine. It runs from 24 V DC, reads 12 digital inputs, drives 6 digital outputs of 0.3 A each and talks to
+  the line controller over CAN.
+requirement: Control board for a packing machine. It runs from 24 V DC, reads 12 digital inputs, drives 6 digital outputs of 0.3 A each and talks to the
+  line controller over CAN.
+wrong:
+  unit: can
+  param: r_term
+  value: 240
+  say: CAN 终端电阻用成 240 Ω
+answers:
+- spec:
+  - key: vin_v
+    value: 24
+    quote: It runs from 24 V DC
+  blocks:
+  - type: dc_input
+    count: 1
+    quote: It runs from 24 V DC
+    why: 24 V 直流输入，给整板供电
+  - type: buck
+    count: 1
+    why: 从 24 V 输入降压出 +5V，供 CAN 等
+  - type: ldo
+    count: 1
+    why: 从 +5V 线性稳压出 +3V3，供 MCU、数字输入、CAN
+  - type: dio_in24
+    count: 1
+    quote: reads 12 digital inputs
+    params:
+    - key: channels
+      value:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      quote: reads 12 digital inputs
+  - type: dio_out_low
+    count: 1
+    quote: drives 6 digital outputs of 0.3 A each
+    params:
+    - key: channels
+      value:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      quote: drives 6 digital outputs of 0.3 A each
+    - key: i_out_a
+      value: 0.3
+      quote: drives 6 digital outputs of 0.3 A each
+  - type: can
+    count: 1
+    quote: talks to the line controller over CAN
+  - type: mcu_core
+    count: 1
+    why: 主控最小系统，读取输入、驱动输出、跑 CAN
+expect:
+  status: ready
+  kicad:
+    errors: 0
+    unconnected: 0
+  checks:
+    fail: 0
+    pass: 56
+    pending: 2
+    unknown: 20
+  making:
+    back: 4
+    covered: 0.933
+    fct: 15
+    fiducials: 3
+    ict: 61
+    smt: 118
+  gaps:
+  - 在线测试要在底面开窗的过孔所在网络：+24V
+  - 在线测试扎不到、没测的器件：R90、R91、R92、R102、R105、R108、R111、R114、R117、R120、R123、R126、R129、R132、R135、C90、C91、C92、C93、C96、C40、C41、C42、C43、C44、C45、C56、D90、D91、D92
+  - 功能测试第 4 步限值要人定：24 V 直流输入 反接不通电
+  - 功能测试第 8 步限值要人定：MCU 最小系统与烧录口 晶振频率
+  - 功能测试第 13 步限值要人定：低边数字输出 导通压降
+  factory:
+    wrong:
+      boards: 10
+      bad: 10
+      issues:
+      - code: ict_fail
+        hi: 0
+        lo: 0
+        name: 在线测试不合格条数（共 61 条）
+        read: 1.0
+        refs:
+        - R35
+        tests:
+        - ict_r_r35
+        unit_id: null
+    good:
+      boards: 10
+      bad: 0
+      state: 试产
+      pending:
+      - 24 V 直流输入：反接不通电
+      - MCU 最小系统与烧录口：晶振频率
+      - 低边数字输出：导通压降
+      issues: []

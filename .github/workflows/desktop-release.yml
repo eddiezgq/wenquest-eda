@@ -7,6 +7,9 @@ on:
       setup_run:
         description: desktop-installer 的运行号（打包、验收两步都要通过）
         required: true
+      cn_run:
+        description: 国内版的 desktop-installer 运行号；不发国内版就空着
+        required: false
       version:
         description: 版本号，和那次打包时填的一样；标签是 v<版本号>
         required: true
@@ -17,15 +20,23 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.setup_run }}", V: "${{ inputs.version }}", R: "${{ github.repository }}" }
+    env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.setup_run }}", CN: "${{ inputs.cn_run }}", V: "${{ inputs.version }}", R: "${{ github.repository }}" }
     steps:
       - uses: actions/checkout@v4
       - name: 核对那次运行，取安装包
         run: |
-          [ "$(gh api "repos/$R/actions/runs/$RUN" --jq '.name + " " + .conclusion')" = "desktop-installer success" ] || { echo "::error::$RUN 不是验收通过的打包"; exit 1; }
-          gh run download "$RUN" -R "$R" -n setup -D out
-          [ "$(ls out)" = "WenQuestEDA-$V-Setup.exe" ] || { echo "::error::安装包名字和版本号对不上：$(ls out)"; exit 1; }
-          cd out && sha256sum *.exe | tee "WenQuestEDA-$V-Setup.exe.sha256"; stat -c "size %s" *.exe
+          take() {   # 运行号 安装包名字
+            [ "$(gh api "repos/$R/actions/runs/$1" --jq '.name + " " + .conclusion')" = "desktop-installer success" ] || { echo "::error::$1 不是验收通过的打包"; exit 1; }
+            rm -rf one; gh run download "$1" -R "$R" -n setup -D one
+            [ "$(ls one)" = "$2" ] || { echo "::error::安装包名字对不上：$(ls one)"; exit 1; }
+            mkdir -p out; mv "one/$2" out/
+            (cd out && sha256sum "$2" | tee "$2.sha256"; stat -c "size %s" "$2")
+          }
+          take "$RUN" "WenQuestEDA-$V-Setup.exe"
+          if [ -n "$CN" ]; then
+            [ "$(gh api "repos/$R/actions/runs/$CN" --jq .head_sha)" = "$(gh api "repos/$R/actions/runs/$RUN" --jq .head_sha)" ] || { echo "::error::两版不是同一个提交打的"; exit 1; }
+            take "$CN" "WenQuestEDA-$V-cn-Setup.exe"
+          fi
       - name: 发布
         run: |
           sha=$(gh api "repos/$R/actions/runs/$RUN" --jq .head_sha)
