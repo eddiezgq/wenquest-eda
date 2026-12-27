@@ -1,7 +1,8 @@
 # 干净的 Windows 上验收安装包（E5 细则第四节）：先装官方 KiCad 当对照 → 装问渠电子 → 走一遍 → 真把界面打开截图 → 卸载，看干不干净。
 #   pwsh accept.ps1 -Setup <安装包.exe> -Shots <截图放哪>
 #   -Fresh：装好以后换上本仓库现在的引擎和面板再走（每晚冒烟用）；安装包可以是前些天打的
-param([Parameter(Mandatory)][string]$Setup, [Parameter(Mandatory)][string]$Shots, [switch]$NoPanel, [switch]$Fresh)
+#   -Edition cn：国内版。和 -Fresh 一起用时，把国际版安装包的内容换成国内版再走
+param([Parameter(Mandatory)][string]$Setup, [Parameter(Mandatory)][string]$Shots, [switch]$NoPanel, [switch]$Fresh, [ValidateSet("intl", "cn")][string]$Edition = "intl")
 $ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"; $env:PYTHONUTF8 = "1"
 $repo = (Resolve-Path "$PSScriptRoot\..\..").Path; $dir = "$env:ProgramFiles\WenQuestEDA"; $bin = "$dir\bin"
 New-Item -ItemType Directory -Force $Shots | Out-Null
@@ -22,12 +23,14 @@ if ($p.ExitCode -ne 0) { throw "安装失败 $($p.ExitCode)" }
 if ($Fresh) {
   "—— 换上现在的引擎和面板"
   $env:PYTHONDONTWRITEBYTECODE = "1"; $ver = (Get-Content "$dir\wenquest\desktop\RELEASE" -Raw).Trim()
-  & "$bin\python.exe" "$repo\desktop\bundle.py" "$env:TEMP\fresh" $ver; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
+  & "$bin\python.exe" "$repo\desktop\bundle.py" "$env:TEMP\fresh" $ver --edition $Edition; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
   foreach ($d in Get-ChildItem "$env:TEMP\fresh") {
     if (Test-Path "$dir\wenquest\$($d.Name)") { Remove-Item "$dir\wenquest\$($d.Name)" -Recurse -Force }
     Copy-Item $d.FullName "$dir\wenquest" -Recurse
   }
 }
+"—— 是哪一版"
+& "$bin\python.exe" "$repo\desktop\installer\edition.py" $dir $Edition; if ($LASTEXITCODE -ne 0) { throw "版本不对" }
 "—— 没填授权码：面板锁着"
 & "$bin\python.exe" "$repo\desktop\installer\locked.py" $dir; if ($LASTEXITCODE -ne 0) { throw "授权门不对" }
 

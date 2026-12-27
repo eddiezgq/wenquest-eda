@@ -1,5 +1,8 @@
 ﻿; 问渠电子安装向导（Inno Setup 6）。ISCC /DSrc=<拼好的文件夹> /DAppVersion=<版本> /O<输出文件夹> wqeda.iss
 ; 不关联 .kicad_pcb 等文件，不碰电脑上官方的 KiCad。
+#ifndef Suffix
+  #define Suffix ""
+#endif
 [Setup]
 AppId={{3B7D1F52-8E0A-4C57-9A44-2D6C0E51B7A9}
 AppName=问渠电子 WenQuest Electronics
@@ -11,7 +14,7 @@ AppPublisherURL=https://wenquestrobotics.com/download
 DefaultDirName={autopf}\WenQuestEDA
 DefaultGroupName={cm:Title}
 DisableProgramGroupPage=yes
-OutputBaseFilename=WenQuestEDA-{#AppVersion}-Setup
+OutputBaseFilename=WenQuestEDA-{#AppVersion}{#Suffix}-Setup
 Compression=lzma2/max
 SolidCompression=yes
 LZMANumBlockThreads=4

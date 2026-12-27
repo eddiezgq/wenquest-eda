@@ -1,6 +1,6 @@
 # 拼安装内容：编好的 KiCad + 官方元件符号和封装库 + 问渠引擎和它要的程序
 #   pwsh assemble.ps1 -Kicad <编好的文件夹> -Tools <tools.sh 的输出> -Out C:\pkg -Version 0.1.0-beta
-param([Parameter(Mandatory)][string]$Kicad, [Parameter(Mandatory)][string]$Tools, [Parameter(Mandatory)][string]$Out, [Parameter(Mandatory)][string]$Version)
+param([Parameter(Mandatory)][string]$Kicad, [Parameter(Mandatory)][string]$Tools, [Parameter(Mandatory)][string]$Out, [Parameter(Mandatory)][string]$Version, [ValidateSet("intl", "cn")][string]$Edition = "intl")
 $ErrorActionPreference = "Stop"; $ProgressPreference = "SilentlyContinue"
 $repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 function Get-Checked($url, $file, $sha) {
@@ -22,7 +22,7 @@ foreach ($l in @(
 }
 $py = "$Out\bin\python.exe"; $app = "$Out\wenquest"
 $env:PYTHONUTF8 = "1"
-& $py "$repo\desktop\bundle.py" $app $Version; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
+& $py "$repo\desktop\bundle.py" $app $Version --edition $Edition; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
 & $py -m pip install -q --no-warn-script-location --target "$app\lib" -r "$repo\desktop\requirements.txt"; if ($LASTEXITCODE -ne 0) { throw "装引擎的库" }
 Remove-Item "$app\lib\bin" -Recurse -Force -ErrorAction SilentlyContinue
 # 我们自己的程序只放编译过的（和问渠 CAD 一样）；designs\tools 是按文件名调用的，留源码
