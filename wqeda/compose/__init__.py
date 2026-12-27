@@ -88,6 +88,13 @@ def _check_power(rows, bad):
     for net, who in take.items():
         if net not in give:
             bad.append("{} 没有谁供：{} 要用".format(net, "、".join(who)))
+    outs = {}
+    for u, _, m, net in rows:
+        if m["kind"] in POWER and m["dir"] == "out":
+            outs.setdefault(u["id"], []).append(net)
+    for uid, nets in outs.items():
+        if not any(n in take for n in nets):
+            bad.append("{} 供的电没有谁用（{}）：多余，去掉".format(uid, "、".join(nets)))
     for net, who in give.items():
         if len(who) > 1:
             bad.append("{} 有不止一家在供：{}".format(net, "、".join(who)))

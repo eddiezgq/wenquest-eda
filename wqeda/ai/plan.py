@@ -70,12 +70,18 @@ def _parts(devices, kind, key, now):
     return sorted({now, *same})
 
 
+def _external(kind):
+    return list(pins.roles()["types"].get(kind, {}).get("external") or [])
+
+
 def _rails(kind, ports, way, params):
-    """这个块供（out）或要（in）哪几路电源：按缺省参数算出网络名；跟着规格走的写“输入电压”"""
+    """这个块供（out）或要（in）哪几路电源：按缺省参数算出网络名；跟着规格走的写“输入电压”。
+    从板外端子接进来的算它供的，不算它要的（ADR-0014）"""
+    outside = _external(kind)
     where = pins.roles()["types"].get(kind, {}).get("rails") or {}
     out = []
     for k, m in ports.items():
-        if m["kind"] == "power" and m["dir"] == way:
+        if m["kind"] == "power" and way == ("out" if k in outside else m["dir"]):
             box, _, key = where.get(k, "").partition(".")
             out.append(k if not box else "输入电压" if box == "spec" else compose.rail(params[key]))
     return out
@@ -125,10 +131,12 @@ def catalog(houses, devices):
                 "params": prm,
                 "gives": _rails(t, d["ports"], "out", base[t]),
                 "needs": _rails(t, d["ports"], "in", base[t]),
+                **({"external": _external(t)} if _external(t) else {}),
+                **({"mains_only": True} if t in r["mains"] else {}),
             }
         )
     spec = [
-        {"key": k, "how": how, **{x: m[x] for x in ("name", "unit", "min", "max")}}
+        {"key": k, "how": how, **{x: m[x] for x in ("name", "unit", "min", "max", "note") if x in m}}
         for how in ("must", "derive", "optional", "board")
         for k, m in r[how].items()
     ]
@@ -243,6 +251,9 @@ def _blocks(ans, chk):
         if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MAX_COUNT:
             chk.no("功能块", t, n, "个数应是 1–{}".format(MAX_COUNT))
             continue
+        if n > 1 and not e.get("quote"):
+            chk.no("功能块", t, n, "放两块以上要写 quote，引用需求里写了这个个数的原话；需求没写个数就放 1 块")
+            continue
         if t not in r["support"] or n > 1:
             if not chk.quoted(e, "功能块", t, n if n > 1 else None):
                 continue
@@ -293,6 +304,15 @@ def _conflicts(ans, chk):
     return out
 
 
+def _refused(kind, quote):
+    """原话有没有说不要这种块：否定和它的名字要在同一个分句里。“不要以太网，通信用 RS-485”不算不要 RS-485"""
+    r = rules()
+    return any(
+        _said(r["words"][kind], _norm(s)) and _said(r["refuse"], s.lower())
+        for s in re.split(r"[，。；！？,;!?\n]|\.\s", quote)
+    )
+
+
 def _said(patterns, text):
     return next((m.group(0) for p in patterns for m in [re.search(p, text)] if m), None)
 
@@ -322,7 +342,11 @@ def check(ans, requirement, houses, devices, before=None):
     skipped = set()
     for e in _rows(ans, "skipped", chk):
         if chk.quoted(e, "不做的", e.get("type")) and str(e.get("why") or "").strip():
-            skipped.add(e.get("type"))
+            named = _said(r["words"].get(e.get("type"), []), text)
+            if not named or _refused(e["type"], e["quote"]):
+                skipped.add(e.get("type"))
+            else:  # 需求点了名，又没说不要（ADR-0015）
+                chk.no("不做的", e["type"], None, "引用的话没说不要它：放上这种块；拿不准就写进 conflicts 让人定")
     for what, ps in r["cannot"].items():
         hit = _said(ps, text)
         if hit and what not in skipped:
@@ -347,7 +371,7 @@ def check(ans, requirement, houses, devices, before=None):
     types = {q["type"] for q in picks}
     for t, ps in r["words"].items():
         hit = _said(ps, text)
-        if hit and t not in types | skipped:
+        if hit and t not in types | skipped and not any(b["where"] == "不做的" and b["key"] == t for b in chk.bad):
             chk.no("功能块", t, None, "需求里提到“{}”，没放这种块，也没说为什么不做".format(hit))
     for k, v in (before or {}).items():
         if spec.get(k) != v:

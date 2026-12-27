@@ -3,7 +3,7 @@ format: wqeda.block/1.0
 type: half_bridge
 name: 三相半桥
 name_en: Three-phase half bridge
-summary: 每一相上下两只功率管，中点出相线；每相旁边一只吸收电容。
+summary: 一块就是三相。每一相上下两只功率管，中点出相线；每相旁边一只吸收电容。
 ports:
   VBUS: {kind: power, dir: in}
   GND: {kind: ground, dir: passive}

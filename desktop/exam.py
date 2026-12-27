@@ -19,7 +19,7 @@ import yaml  # noqa: E402
 from wq_desktop import ai  # noqa: E402
 
 from wqeda import parts  # noqa: E402
-from wqeda.ai import loop  # noqa: E402
+from wqeda.ai import loop, plan  # noqa: E402
 
 
 def kinds(rec):
@@ -52,6 +52,9 @@ def exam(model, times, houses, devices, cases):
             rec["by"] = model.by()
             recs["{}-{}".format(c["key"], n)] = rec
             row.update(got=rec["status"], ok=rec["status"] == c["want"], rounds=len(rec["rounds"]))
+            if rec["design"] and std is not None:  # 点名的块少了，结局对也不算对（ADR-0015）
+                row["lost"] = sorted((set(std) & set(plan.rules()["words"])) - set(kinds(rec)))
+                row["ok"] = row["ok"] and not row["lost"]
             row["same_blocks"] = None if std is None or not rec["design"] else kinds(rec) == std
             row["rejected"] = [
                 "{} {}：{}".format(x["where"], x["key"], x["reason"]) for r in rec["rounds"] for x in r["rejected"]
@@ -76,6 +79,9 @@ def text(rows, model, total):
     for r in rows:
         for x in r["rejected"]:
             why[x] = why.get(x, 0) + 1
+    lost = ["- {} 第 {} 遍：{}".format(r["case"], r["n"], "、".join(r["lost"])) for r in rows if r.get("lost")]
+    if lost:
+        L += ["", "## 需求点了名、却没放上的块", "", *lost]
     if why:
         L += ["", "## 程序退回了什么", ""] + [
             "- {} 次：{}".format(n, x) for x, n in sorted(why.items(), key=lambda t: -t[1])
