@@ -75,6 +75,7 @@ def test_calculations(name):
 
 @pytest.mark.parametrize("name", BOARDS)
 def test_production_tables(name):
+    pytest.importorskip("pcbnew")  # 没装 KiCad 的跳过，kicad.yml 里跑
     folder = os.path.join(ROOT, "designs", name.split("/")[0], "kicad")
     pcb = os.path.join(folder, name.split("/")[0] + ".kicad_pcb")
     m = mfg.build(os.path.join(ROOT, "designs", name + ".yaml"), kicad.read(pcb), parts.Devices.load())
