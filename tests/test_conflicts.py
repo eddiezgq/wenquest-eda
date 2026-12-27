@@ -156,3 +156,19 @@ def test_a_supply_nobody_uses_is_sent_back(world):
 )
 def test_what_counts_as_saying_no(quote, said):
     assert plan._refused("rs485", quote) is said
+
+
+@pytest.mark.parametrize(
+    "said, blocked",
+    [
+        ("RS-485 接触摸屏", False),
+        ("触摸屏走 CAN", False),
+        ("RS-485 通信，板上带一块触摸屏", True),
+        ("RS-485 接触摸屏，板上再要一块显示屏", True),
+        ("要接一块触摸屏", True),
+    ],
+)
+def test_a_screen_outside_the_board_is_not_a_block(world, said, blocked):
+    """ADR-0016"""
+    got = plan.check({"spec": [], "blocks": []}, "24 V 供电的控制板，" + said + "。", *world)["cannot"]
+    assert [c["what"] for c in got] == (["显示屏"] if blocked else [])

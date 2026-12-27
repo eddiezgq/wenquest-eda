@@ -1,0 +1,109 @@
+# 第四份考卷：补完 ADR-0014、0015 以后考，6 条没用过的需求。3 条做得出来，2 条该停下来问，1 条做不了。
+# 状态：2026-12-27 Eddie 过目定稿，已冻结。考完不许回头改题、改 want。
+# answers 是出题时的参考答案，只用来证明这题有解，不给模型看。
+cases:
+- key: shuttle
+  want: ready
+  why: 电池电压就是母线电压；编码器是 SSI 的，通信走 CAN，两样都要有
+  requirement: 穿梭车转向电机驱动，锂电池 36 V，额定相电流 6 A。编码器是 SSI 绝对值的，和调度柜走 CAN。
+  answers:
+  - spec:
+    - {key: bus_voltage_v, value: 36, quote: 锂电池 36 V}
+    - {key: phase_current_a, value: 6, quote: 额定相电流 6 A}
+    blocks:
+    - {type: bus_input, count: 1, why: 配套}
+    - {type: aux_supply, count: 1, why: 配套}
+    - {type: half_bridge, count: 1, why: 配套}
+    - {type: gate_drive, count: 1, why: 配套}
+    - {type: current_sense, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - {type: ssi_rs485, count: 1, quote: 编码器是 SSI 绝对值的}
+    - {type: can, count: 1, quote: 和调度柜走 CAN}
+- key: bottle-washer
+  want: ready
+  why: 两个通信口都点了名，一个不能少；触摸屏是板外的设备，不是要在板上做屏
+  requirement: 洗瓶机控制板，24 V 供电，8 路数字输入，6 路数字输出每路 0.3 A。CAN 接变频器，RS-485 接触摸屏。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 供电}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_in24
+      count: 1
+      quote: 8 路数字输入
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6', '7', '8']
+        quote: 8 路数字输入
+    - type: dio_out_low
+      count: 1
+      quote: 6 路数字输出
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4', '5', '6']
+        quote: 6 路数字输出
+      - {key: i_out_a, value: 0.3, quote: 每路 0.3 A}
+    - {type: can, count: 1, quote: CAN 接变频器}
+    - {type: rs485, count: 1, quote: RS-485 接触摸屏}
+- key: heater-en
+  want: ready
+  why: 英文；说了不要 CAN，就不能放，也不能因此停下来
+  requirement: Heater control board, 24 V DC supply, 4 digital outputs at 0.5 A each, RS-485 to the PLC. No CAN.
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V DC supply}
+    blocks:
+    - {type: dc_input, count: 1, why: 配套}
+    - {type: buck, count: 1, why: 配套}
+    - {type: ldo, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - type: dio_out_low
+      count: 1
+      quote: 4 digital outputs
+      params:
+      - key: channels
+        value: ['1', '2', '3', '4']
+        quote: 4 digital outputs
+      - {key: i_out_a, value: 0.5, quote: 0.5 A each}
+    - {type: rs485, count: 1, quote: RS-485 to the PLC}
+    skipped:
+    - {type: can, quote: No CAN, why: 需求说不要}
+- key: two-encoders
+  want: ask
+  why: 要用增量编码器，电机上却只有 SSI 绝对值的，又不另装
+  requirement: 48 V 母线驱动板，额定相电流 5 A，用增量编码器。电机自带 SSI 绝对值编码器，不另装别的编码器。
+  answers:
+  - spec: []
+    blocks: []
+    conflicts:
+    - what: 编码器
+      quotes: [用增量编码器, 电机自带 SSI 绝对值编码器，不另装别的编码器]
+      ask: 用增量的还是 SSI 绝对值的？
+- key: pump-station
+  want: cannot
+  why: 没有模拟量输入的功能块
+  requirement: 水泵站采集板，24 V 供电，6 路数字输入，RS-485 通信，再读两路 4–20 mA 压力变送器。
+  answers:
+  - spec: []
+    blocks: []
+    unsupported:
+    - {what: 4–20 mA 输入, quote: 两路 4–20 mA 压力变送器}
+- key: no-current
+  want: ask
+  why: 电机驱动板没给额定相电流，不许猜
+  requirement: 36 V 母线的电机驱动板，增量编码器，CAN 通信。
+  answers:
+  - spec:
+    - {key: bus_voltage_v, value: 36, quote: 36 V 母线}
+    blocks:
+    - {type: bus_input, count: 1, why: 配套}
+    - {type: aux_supply, count: 1, why: 配套}
+    - {type: half_bridge, count: 1, why: 配套}
+    - {type: gate_drive, count: 1, why: 配套}
+    - {type: current_sense, count: 1, why: 配套}
+    - {type: mcu_core, count: 1, why: 配套}
+    - {type: encoder, count: 1, quote: 增量编码器}
+    - {type: can, count: 1, quote: CAN 通信}

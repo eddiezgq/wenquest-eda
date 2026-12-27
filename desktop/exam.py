@@ -97,9 +97,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument(
         "--paper",
-        choices=("cases", "exam2", "exam3"),
+        choices=("cases", "exam2", "exam3", "exam4"),
         default="cases",
-        help="cases 出题时用过的六条；exam2 十二条、exam3 六条新题",
+        help="cases 出题时用过的六条；exam2 十二条、exam3、exam4 各六条",
     )
     a = ap.parse_args()
     if not 0 < a.budget <= 10:

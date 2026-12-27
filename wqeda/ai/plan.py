@@ -348,7 +348,7 @@ def check(ans, requirement, houses, devices, before=None):
             else:  # 需求点了名，又没说不要（ADR-0015）
                 chk.no("不做的", e["type"], None, "引用的话没说不要它：放上这种块；拿不准就写进 conflicts 让人定")
     for what, ps in r["cannot"].items():
-        hit = _said(ps, text)
+        hit = _said(ps, functools.reduce(lambda t, p: re.sub(p, "；", t), r["outside"].get(what, []), text))
         if hit and what not in skipped:
             rep["cannot"].append({"what": what, "quote": hit})
     for e in _rows(ans, "unsupported", chk):
