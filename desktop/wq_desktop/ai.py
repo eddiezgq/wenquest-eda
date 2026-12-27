@@ -27,6 +27,8 @@ MODELS = {
     "deepseek": {"model": "deepseek-flash", "url": "https://api.deepseek.com/chat/completions", "price": (0.30, 1.20),
                  "key": "DEEPSEEK_API_KEY"},
 }  # fmt: skip
+# 同一家更强的型号，面板还没用，只给考试（desktop/exam.py --who deepseek-pro）。高峰价，2026-12-27 查
+DEEPSEEK_PRO = {**MODELS["deepseek"], "model": "deepseek-v4-pro", "price": (1.32, 3.96)}
 LABELS = {"deepseek": "DeepSeek"}
 RECORDED = "AI 事先作答并录下，不是接口调用"
 EDITION = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "EDITION")
