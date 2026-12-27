@@ -157,8 +157,8 @@ def page(lang, web=False, cn=False):
         raise SystemExit("国内站要换的这几句找不到了：{}".format([a for a, _ in CN[lang] if a not in used]))
     if web:
         v = "".join(
-            '<figure><video controls preload="none" poster="../media/{k}-{l}.jpg" src="../media/{k}-{l}.mp4"></video>'
-            "<figcaption>{t}</figcaption></figure>".format(k=k, l=lang, t=w[k])
+            '<figure><video controls preload="none" poster="../media/{f}-{l}.jpg" src="../media/{f}-{l}.mp4"></video>'
+            "<figcaption>{t}</figcaption></figure>".format(f=k + "-cn" if cn else k, l=lang, t=w[k])
             for k in (("tutorial",) if cn else ("tutorial", "demo"))  # 演示视频里有国外模型的名字，国内站不放
         )
         body.insert(0, '<section id="video"><h1>{}</h1>{}<p>{}</p></section>'.format(w["video"], v, w["note"]))
