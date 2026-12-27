@@ -342,7 +342,8 @@ def check(ans, requirement, houses, devices, before=None):
     skipped = set()
     for e in _rows(ans, "skipped", chk):
         if chk.quoted(e, "不做的", e.get("type")) and str(e.get("why") or "").strip():
-            if e.get("type") not in r["words"] or not _said(r["words"][e["type"]], text) or _refused(e["type"], e["quote"]):
+            named = _said(r["words"].get(e.get("type"), []), text)
+            if not named or _refused(e["type"], e["quote"]):
                 skipped.add(e.get("type"))
             else:  # 需求点了名，又没说不要（ADR-0015）
                 chk.no("不做的", e["type"], None, "引用的话没说不要它：放上这种块；拿不准就写进 conflicts 让人定")
