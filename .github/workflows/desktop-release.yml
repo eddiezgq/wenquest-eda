@@ -1,0 +1,33 @@
+# 问渠电子安装包发布：把 desktop-installer 那次运行里已经打好、验收过的安装包，原样发成 GitHub 发布版（不重打）。
+# 只手动启动，Eddie 说“上线”才跑。下载页登记在 WenQuest 仓库（site/download/versions.json）。
+name: desktop-release
+on:
+  workflow_dispatch:
+    inputs:
+      setup_run:
+        description: desktop-installer 的运行号（打包、验收两步都要通过）
+        required: true
+      version:
+        description: 版本号，和那次打包时填的一样；标签是 v<版本号>
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.setup_run }}", V: "${{ inputs.version }}", R: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: 核对那次运行，取安装包
+        run: |
+          [ "$(gh api "repos/$R/actions/runs/$RUN" --jq '.name + " " + .conclusion')" = "desktop-installer success" ] || { echo "::error::$RUN 不是验收通过的打包"; exit 1; }
+          gh run download "$RUN" -R "$R" -n setup -D out
+          [ "$(ls out)" = "WenQuestEDA-$V-Setup.exe" ] || { echo "::error::安装包名字和版本号对不上：$(ls out)"; exit 1; }
+          cd out && sha256sum *.exe | tee "WenQuestEDA-$V-Setup.exe.sha256"; stat -c "size %s" *.exe
+      - name: 发布
+        run: |
+          sha=$(gh api "repos/$R/actions/runs/$RUN" --jq .head_sha)
+          sed "s/{version}/$V/g; s/{commit}/$sha/g" .github/release-notes.md > notes.md
+          gh release create "v$V" -R "$R" --title "问渠电子 WenQuest Electronics $V（测试版 beta）" --notes-file notes.md out/*

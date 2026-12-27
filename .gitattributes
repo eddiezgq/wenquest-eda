@@ -1,3 +1,4 @@
 *.patch -text
 *.isl -text
 *.sh eol=lf
+*.cmd eol=crlf

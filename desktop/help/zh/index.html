@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问渠电子帮助</title><link rel="icon" href="data:,"><style>:root{--ink:#17231d;--soft:#55645c;--line:#cfd8d1;--bg:#f6f8f6;--card:#fff;--mask:#14613f;--mask2:#e2efe7;--cu:#9c5316}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ede8;--soft:#9db0a5;--line:#33443b;--bg:#121a16;--card:#1b2620;--mask:#58b98a;--mask2:#1f3a2d;--cu:#e0a06a}}
+*{box-sizing:border-box}html{scroll-padding-top:16px}
+body{margin:0;font:16px/1.7 "Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--mask)}:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.page{display:grid;grid-template-columns:250px minmax(0,820px);gap:48px;max-width:1160px;margin:auto;padding:28px 24px 80px}
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:15px}
+aside b{display:block;font-size:19px;margin-bottom:4px}aside ul{list-style:none;margin:16px 0;padding:0}aside li{margin:2px 0}
+aside a{text-decoration:none;display:block;padding:4px 0;color:var(--ink)}aside a:hover{color:var(--mask);text-decoration:underline}aside .lang{color:var(--mask)}
+h1{font-size:29px;line-height:1.3;margin:0 0 14px;text-wrap:balance}h2{font-size:21px;margin:34px 0 10px}
+section+section{border-top:1px solid var(--line);margin-top:56px;padding-top:44px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);margin:12px 0}
+th,td{border-top:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}thead th{border-top:0;color:var(--soft);font-weight:600;font-size:14px}
+td:first-child:not(:last-child){font-weight:600;min-width:7.5em}td:first-child:last-child{font-weight:400}
+.num td:first-child{min-width:3.4em;color:var(--mask);font-size:19px}
+code{background:var(--mask2);border-radius:4px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--cu);background:var(--card)}blockquote p{margin:0}
+figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#000}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+@media(max-width:860px){.page{display:block;padding:18px 16px 60px}aside{position:static;max-height:none;border-bottom:1px solid var(--line);margin-bottom:26px}th,td{padding:8px 9px}td:first-child:not(:last-child){min-width:5em}}
+@media print{aside{display:none}.page{display:block}}
+</style></head><body><div class="page">
+<aside><b>问渠电子</b><a class="lang" href="../en/index.html">English</a>
+<nav aria-label="目录"><ul><li><a href="#install">问渠电子：安装和使用</a></li><li><a href="#design">用一段话设计电路板</a></li><li><a href="#company">企业版：从需求到投产资料</a></li><li><a href="#library">建自己的器件库</a></li><li><a href="#lab">教学实验：从一句话到一块电路板</a></li></ul></nav></aside>
+<main><section id="install">
+<h1>问渠电子：安装和使用</h1>
+<p>问渠电子是一套装在 Windows 上的电路板设计软件，由开源的 KiCad 9 改来，右边多一栏问渠面板：写一句话出板子，检查板子能不能用，再导出给工厂的资料。</p>
+<p>现在是测试版。AI 起草的设计未经硬件验证，不能直接投产。</p>
+<h2>安装</h2>
+<table class="num">
+
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>看电脑</strong>：64 位 Windows 10（1809 以后）或 11，内存 8 GB 以上，硬盘留 3 GB。不用另装 KiCad、Python、Java。电脑上已有官方 KiCad 也没关系，两个互不影响。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>下载</strong>：到官网“软件下载”页，点“问渠电子”下面的“下载”。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>安装</strong>：双击安装包，选语言，一路“下一步”，一两分钟。安装包没有签名，Windows 会拦一下：点“更多信息”，再点“仍要运行”。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>第一次打开</strong>：会问元件符号库、封装库用哪个，选推荐的那项。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>填授权码</strong>：到官网下载页登录，点“领取一年测试授权”，把码粘贴到面板里。领过别的问渠软件的码，直接能用。不填码也能画图，只是面板用不了。</td>
+</tr>
+</tbody>
+</table>
+<p>面板在电路板编辑器和原理图编辑器的右边。关掉了，从“视图 → 面板 → WenQuest”再打开。右上角“EN / 中文”换语言，“帮助”打开这份说明，不用联网。</p>
+<h2>十分钟走一遍</h2>
+<table class="num">
+
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>放一个例子</strong>：“设计”页选一个例子，点“放一遍”。不用密钥，也不用联网。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>看程序补的数</strong>：需求没说的数都列在下面，逐条看。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>出板子</strong>：点“出板子”，三到六分钟。布线时会弹出布线器的窗口，别关它。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>确认</strong>：填工程文件夹和名字，点“我看过了，确认”。板子放进工程文件夹里新开的子文件夹，不动你原来的文件。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>检查</strong>：在电路板编辑器里打开这块板，到“检查”页点“检查”。点“定位”，编辑器会选中那几个器件。</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>导出</strong>：“导出”页点“打包”。</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="img/zh-设计.jpg" alt="设计页：程序补的数和 AI 的问题" loading="lazy"><figcaption>设计页：程序补的数和 AI 的问题</figcaption></figure>
+<figure><img src="img/zh-检查.jpg" alt="检查页：四个数和每一条的结果" loading="lazy"><figcaption>检查页：四个数和每一条的结果</figcaption></figure>
+<h2>检查结果怎么看</h2>
+<table>
+
+<tbody>
+<tr>
+<td>通过</td>
+<td>有数据，算过，够用。</td>
+</tr>
+<tr>
+<td>不通过</td>
+<td>算过，不够用。必须改。</td>
+</tr>
+<tr>
+<td>待核对</td>
+<td>算出来够用，但用到的数据没有人对照过规格书。</td>
+</tr>
+<tr>
+<td>未知</td>
+<td>缺数据，算不了。<strong>它不是通过</strong>，要查规格书补上。</td>
+</tr>
+</tbody>
+</table>
+<p>检查按工厂的能力判断。把你工厂的能力表存成 <code>wqeda-factory.yaml</code>，放在板子旁边；没有这个文件，用的是虚构的示例工厂。怎么填，看企业版说明第 1 步。</p>
+<h2>导出和工厂的问题单</h2>
+<p>“导出”把光绘、物料清单、贴片坐标、贴片程序、测试程序、报告和一份给工厂的产品包打成一个压缩文件，并列出还缺什么。现在只能导出问渠出的板子。公差、探针规则是示例值，用以前按自己的治具和测试机改。包里的 <code>English</code> 文件夹是英文检查报告和各文件的英文说明。</p>
+<figure><img src="img/zh-导出.jpg" alt="导出页：生产资料和还缺什么" loading="lazy"><figcaption>导出页：生产资料和还缺什么</figcaption></figure>
+<p>工厂发回的问题单是一个 <code>.json</code> 文件。在“检查”页打开，点“定位”选中有关的器件；面板会说现在的设计这一项算出来多少、在不在限值里。</p>
+<figure><img src="img/zh-问题单.jpg" alt="问题单：选中有关的器件" loading="lazy"><figcaption>问题单：选中有关的器件</figcaption></figure>
+<h2>常见问题</h2>
+<table>
+
+<tbody>
+<tr>
+<td>Windows 不让装</td>
+<td>蓝色框先点“更多信息”，才会出现“仍要运行”。框里没有这一项：右键安装包 → 属性 → 勾“解除锁定” → 确定，再双击。公司或学校的电脑可能不准装没签名的软件，请找管理员。</td>
+</tr>
+<tr>
+<td>面板是空白的</td>
+<td>电脑上缺微软的 WebView2 组件时，面板会改在浏览器里打开。装上 WebView2，重开编辑器就好。</td>
+</tr>
+<tr>
+<td>“定位”按不了</td>
+<td>先在电路板编辑器里打开板子，再点“检查”。</td>
+</tr>
+<tr>
+<td>板子没布通</td>
+<td>板子太小或接口太多。需求里把板子写大一点，重来。</td>
+</tr>
+<tr>
+<td>要联网吗</td>
+<td>放例子、检查、出板子、导出都不用。只有让 AI 设计和查新版要。</td>
+</tr>
+<tr>
+<td>资料会上传吗</td>
+<td>板子和器件库只在你的电脑上。让 AI 设计时，需求文字会发给你填了密钥的那家 AI。</td>
+</tr>
+</tbody>
+</table>
+<h2>更新和卸载</h2>
+<p>有新版时面板会提示。到下载页下载，直接装在原来的位置，授权码不用重填。</p>
+<p>卸载：Windows 设置 → 应用 → 问渠电子 → 卸载。程序全部删掉；你的工程、草稿和器件库留着，草稿和器件库在 <code>%LOCALAPPDATA%\WenQuestEDA</code>。</p>
+<h2>和 KiCad 的关系</h2>
+<p>电路板、原理图编辑器由 KiCad 9 改来，按 GPL 许可发布，和 KiCad 官方无关。改动的源代码在 <code>github.com/eddiezgq/wenquest-eda</code> 的 <code>desktop/patches</code> 里。</p>
+</section>
+<section id="design">
+<h1>用一段话设计电路板</h1>
+<p>写一段话说要什么板子，AI 挑功能块、填数，程序拼电路、检查、摆放、布线。出来的都是草稿，没做过实物，不能直接投产。</p>
+<h2>先填 AI 密钥</h2>
+<table class="num">
+
+<tbody>
+<tr>
+<td>1</td>
+<td>到 AI 厂家的网站开一个账户，拿到自己的密钥。在中国用 DeepSeek，在美国用 Claude。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>“设计”页打开“AI 密钥”，选厂家，粘贴密钥，保存。密钥只存在这台电脑上。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>费用算在你自己的账户上，每次做完显示花了多少。我们用 <code>claude-sonnet-5-6</code> 实测，一次 2 到 6 美分。</td>
+</tr>
+</tbody>
+</table>
+<p>没有密钥，可以先放录好的例子。</p>
+<h2>需求怎么写</h2>
+<p>把数写清楚，程序只认你写过的数。例子：</p>
+<blockquote>
+<p>RS-485 远程输入输出站，24 V 供电，12 路数字输入，4 路数字输出，每路 0.5 A，板子 80 × 60 mm。</p>
+</blockquote>
+<table>
+
+<tbody>
+<tr>
+<td>必须写</td>
+<td>供电电压。电机驱动板还要写额定相电流。没写会停下来问你。</td>
+</tr>
+<tr>
+<td>最好写</td>
+<td>板子多大、每样接口几路、每路多大电流。没写的由程序补，会列出来，请逐条看。</td>
+</tr>
+<tr>
+<td>不要的也写</td>
+<td>例如“不要 CAN”。</td>
+</tr>
+<tr>
+<td>前后要一致</td>
+<td>前面写 8 路、后面写 12 个传感器各占一路，程序会停下来问，不出设计。</td>
+</tr>
+</tbody>
+</table>
+<h2>会得到什么结局</h2>
+<table>
+
+<tbody>
+<tr>
+<td>没有不通过，等你确认</td>
+<td>能查的都过了。看“未知”和“待核对”，再点“出板子”。</td>
+</tr>
+<tr>
+<td>停下来，等你回答</td>
+<td>缺关键的数，或者前后对不上。把需求改好，重来。</td>
+</tr>
+<tr>
+<td>有做不了的</td>
+<td>例如以太网、无线、USB，现在没有这种功能块。去掉，或者等以后加。</td>
+</tr>
+<tr>
+<td>三轮没改到合格</td>
+<td>要求太高，或者现有的块够不着。看差在哪几条。</td>
+</tr>
+</tbody>
+</table>
+<h2>哪些板子能做</h2>
+<ul>
+<li>低压控制板：24 V 输入、CAN、RS-485、数字输入输出这几样随便组合，能一直做到布好线。</li>
+<li>关节驱动板：用到的块和现有驱动板一样时，能做到布好线。</li>
+<li>接市电的板子：只到原理图和计算书。</li>
+<li>超过四层、高速、射频的板子：现在不做。</li>
+</ul>
+</section>
+<section id="company">
+<h1>企业版：从需求到投产资料</h1>
+<p>给设计工程师和工艺工程师。按顺序做，第一块板大约半天。安装和界面见《问渠电子桌面版》。</p>
+<p>设计由 AI 起草，未经硬件验证。投产前要有工程师核对、打样、实测。</p>
+<table>
+
+<tbody>
+<tr>
+<td>1 填自己工厂的能力</td>
+<td>把安装文件夹里 <code>wenquest\examples\factories\example-smt.yaml</code> 拷到工程文件夹，改名 <code>wqeda-factory.yaml</code>，按你的板厂和贴片线改数。<strong>不知道的填 <code>null</code>，检查会判“未知”，不要猜。</strong> 顶上的工厂名改成你的，<code>fictional</code>、<code>example_values</code> 改成 <code>false</code>。</td>
+</tr>
+<tr>
+<td>2 看库里缺什么</td>
+<td>照“建自己的器件库”第 1 步，用你的物料表对一遍，得到待补清单。库只在你自己的电脑上，不上传。</td>
+</tr>
+<tr>
+<td>3 写需求</td>
+<td>写清供电电压、每样接口几路、每路多大电流、板子多大。前后不要矛盾：发现矛盾，程序会停下来问，不出设计。</td>
+</tr>
+<tr>
+<td>4 看补数和问题</td>
+<td>程序补的数、AI 提的问题，逐条看。不对就改需求重来。</td>
+</tr>
+<tr>
+<td>5 出板子、确认</td>
+<td>点“出板子”，再确认进工程文件夹。确认的是设计意图，不代表板子验证过。</td>
+</tr>
+<tr>
+<td>6 清“未知”和“待核对”</td>
+<td>“不通过”必须改。“未知”是缺数据：找到规格书，补进器件库再查。“待核对”是数据没人核对过：对着规格书看一遍。</td>
+</tr>
+<tr>
+<td>7 定测试限值</td>
+<td>导出以后看“还缺什么”。限值写“要人定”的，由你们的工程师定，写进测试程序。公差、探针规则是示例值，照自己的治具改。</td>
+</tr>
+<tr>
+<td>8 发给工厂</td>
+<td>资料包里有光绘、物料清单、坐标、贴片程序、测试程序、报告。贴片程序是通用表格，要导入你们贴片机的软件再转。</td>
+</tr>
+<tr>
+<td>9 收到问题单</td>
+<td>工厂测出连着不合格，会发回一个 <code>.json</code>。在“检查”页打开，点“定位”看有关器件。先分清是设计、来料还是治具的问题。改好设计，重新导出，再投一批。</td>
+</tr>
+</tbody>
+</table>
+<h2>现在做不到的</h2>
+<ul>
+<li>高速、射频、超过四层、接市电的板子，不能自动摆放布线。</li>
+<li>没有厂家模型的芯片，内部没有仿真。</li>
+<li>过孔能过多少电流没有检查。</li>
+<li>安规、电磁兼容、可靠性要另外做试验。</li>
+</ul>
+<p>样例资料包在安装文件夹的 <code>wenquest\examples\demo\样例\温室控制_资料包.zip</code>。</p>
+</section>
+<section id="library">
+<h1>建自己的器件库</h1>
+<p>检查里出现“未知”，多半是器件数据没录。把规格书里的数补进自己的器件库，再查一次就有结果。器件库是一个文件夹，每个型号一个文件，只在你自己的电脑上。</p>
+<p>规格书文字只交给你自己用的那个 AI，程序本身不联网。</p>
+<h2>打开建库命令</h2>
+<p>在开始菜单点“问渠电子建库命令”，会打开一个命令窗口，停在你的“文档”文件夹，下面的命令都在这里敲。读写的就是面板用的那个器件库，位置在“器件库”页上能看到。</p>
+<p>这个窗口里程序的提示、生成的清单和任务目前只有中文。</p>
+<h2>第 1 步 拿物料表对一遍</h2>
+<p>把物料表另存成 CSV，然后：</p>
+<pre><code>wq-library bom 物料表.csv --out 对库结果
+</code></pre>
+<ul>
+<li>看 <code>对库结果</code> 文件夹里的 <code>完整度和待补清单.md</code>：哪些齐了、哪些缺、缺哪几个参数。</li>
+<li>认不出型号那一列时，加 <code>--col mpn=你表里的表头</code>。</li>
+<li><code>确认.yaml</code> 里列着“可能是同一个”的型号。是就写库里的型号，不是就写“不是”，再跑一遍。</li>
+</ul>
+<h2>第 2 步 读规格书补数</h2>
+<table class="num">
+
+<tbody>
+<tr>
+<td>1</td>
+<td>自己从厂家网站下载规格书。用途要符合厂家的条款。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>生成两份读数任务，命令在下面。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>开两个新对话，分别把 <code>任务1.md</code>、<code>任务2.md</code> 交给你的 AI，答案存成同一文件夹里的 <code>读数1.yaml</code>、<code>读数2.yaml</code>。<strong>第二个对话不要给它看第一个的结果。</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>双读核对。两遍一致、原文里也找得到的，写进器件库；其余在 <code>待办.md</code>，要自己对着规格书看。</td>
+</tr>
+</tbody>
+</table>
+<pre><code>wq-library task 规格书.pdf --part 2N7002 --maker 厂家 --category mosfet --work 读2N7002
+wq-library settle 读2N7002
+</code></pre>
+<p>两遍有可能一起看错，要紧的数请自己再看一眼。</p>
+<h2>第 3 步 看库里哪些型号够用</h2>
+<pre><code>wq-library select design.yaml half_bridge fet
+</code></pre>
+<p>它把同品类的型号逐个放进这块板重算。<strong>“够用”没算发热，也没核对引脚和封装。</strong>换型号后重新检查。</p>
+<p>同一型号公共库和你的库都有时，用你自己的。</p>
+</section>
+<section id="lab">
+<h1>教学实验：从一句话到一块电路板</h1>
+<p>一节课 90 分钟，一人一台电脑。学生从一句需求做出一块板子，亲手弄坏两处，看程序和工厂怎么发现。不用密钥，不用联网。</p>
+<p>板子未经硬件验证，不要拿去打样通电。</p>
+<h2>课前准备</h2>
+<table>
+
+<tbody>
+<tr>
+<td>每台电脑装好问渠电子，填好授权码（见《问渠电子桌面版》）。</td>
+</tr>
+<tr>
+<td>新建文件夹 <code>C:\实验</code>，把安装文件夹里的 <code>wenquest\examples\demo\样例\温室控制_问题单.json</code> 拷进去。</td>
+</tr>
+<tr>
+<td>学生要会：欧姆定律、分压、什么是电容。不用学过画电路板。</td>
+</tr>
+</tbody>
+</table>
+<h2>实验步骤</h2>
+<table>
+
+<tbody>
+<tr>
+<td>1（10 分钟）</td>
+<td><strong>读需求</strong>：温室控制柜用的板子，24 V 供电，10 个干接点输入，4 路 0.4 A 输出带继电器，RS-485 接上位机。先在纸上写：你觉得还缺哪些数？</td>
+</tr>
+<tr>
+<td>2（15 分钟）</td>
+<td><strong>看 AI 怎么选</strong>：打开电路板编辑器，右边面板“设计”页选“温室控制柜……”，点“放一遍”。读“程序补的数”和 AI 提的问题，和你写的比一比。点“出板子”，等三到六分钟。</td>
+</tr>
+<tr>
+<td>3（10 分钟）</td>
+<td><strong>确认</strong>：文件夹填 <code>C:\实验</code>，写名字，点确认。用编辑器打开面板给出的那个文件。</td>
+</tr>
+<tr>
+<td>4（15 分钟）</td>
+<td><strong>检查</strong>：“检查”页点“检查”，记下四个数。挑两条“未知”，写明缺哪个器件的什么数据。</td>
+</tr>
+<tr>
+<td>5（15 分钟）</td>
+<td><strong>弄坏第一处</strong>：点中电容 C97，按 M，往下挪 12 mm 左右，再检查。看多了哪一条，点“定位”。按 Ctrl+Z 退回，再查一次。</td>
+</tr>
+<tr>
+<td>6（15 分钟）</td>
+<td><strong>弄坏第二处</strong>：用记事本打开板子上一层文件夹里的 <code>design.yaml</code>，把 <code>r_bias: 390</code> 改成 <code>r_bias: 680</code>，存盘，再检查。然后在“检查”页打开 <code>温室控制_问题单.json</code>，这是虚拟工厂测同一个错测出来的。看面板说现在的设计算出来多少、限值多少。改回 390，存盘，再打开一次问题单。</td>
+</tr>
+<tr>
+<td>7（10 分钟）</td>
+<td><strong>导出</strong>：“导出”页点“打包”。看“还缺什么”，挑一条，写明要找谁、要什么数。写报告。</td>
+</tr>
+</tbody>
+</table>
+<h2>报告模板</h2>
+<ol>
+<li>我写的缺数和程序补的数，有哪些不一样？</li>
+<li>检查四个数：不通过 <strong>、未知 </strong>、待核对 <strong>、通过 </strong>。</li>
+<li>两条“未知”，各缺什么数据？为什么不能当“通过”？</li>
+<li>C97 挪远以后哪一条不通过？量到多少、要多少？</li>
+<li>电阻换成 680 Ω 以后，总线空闲电压从多少变到多少？用分压公式自己算一遍。</li>
+<li>问题单让你先看哪几个器件？真正错的是哪一类？</li>
+<li>这块板现在能不能直接拿去生产？说两条理由。</li>
+</ol>
+<h2>老师用：答案</h2>
+<table class="num">
+
+<tbody>
+<tr>
+<td>2</td>
+<td>不通过 0、未知 12、待核对 3、通过 47。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>“C97 去耦 U92 第 8 脚”。原来 3 mm 以内，挪 12 mm 后约 9 mm。电容离芯片远，芯片突然用电时电压会掉。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.24 V 变到 0.14 V，要至少 0.2 V。两头终端电阻并联 60 Ω，上下各一个偏置电阻：3.3 × 60 ÷ (60 + 2 × 390) = 0.236；换成 680 是 0.139。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>列了 U92、C97、R93–R96、D94、J91。错的是偏置电阻。问题单的限值是 0.231–0.240 V，按电阻公差算，比设计要求的 0.2 V 严。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>不能。有 12 条“未知”；三项测试限值没定；没有做过实物。</td>
+</tr>
+</tbody>
+</table>
+<p>问题单里的读数是仿真值，不是真机数据。</p>
+</section></main></div></body></html>
