@@ -126,3 +126,12 @@ def test_language_is_kept_for_the_next_window(app, page):  # noqa: F811
         sync.expect(page.locator("#lang")).to_have_text(now)
     finally:
         srv.shutdown()
+
+
+def test_examples_cannot_be_played_before_they_are_listed(app, page):  # noqa: F811
+    """面板刚开、例子还没列好就点“放一遍”，没有反应（12-28 测试时好时坏查出来的）"""
+    page.route("**/api/examples", lambda r: None)  # 一直不回
+    page.reload()
+    sync.expect(page.locator("#lang")).to_be_enabled()
+    page.wait_for_timeout(500)
+    assert page.locator("#play").is_disabled()

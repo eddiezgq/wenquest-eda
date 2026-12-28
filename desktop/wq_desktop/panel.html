@@ -40,7 +40,7 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--mask)}
 <label for="who" data-t="keyWho"></label><select id="who"></select>
 <label for="key" data-t="keyLabel"></label><input id="key" type="password" autocomplete="off" spellcheck="false">
 <div class="row"><button id="savekey" data-t="keySave"></button><button id="dropkey" data-t="keyDrop"></button></div></details>
-<label for="ex" data-t="exLabel"></label><div class="row" style="flex-wrap:nowrap"><select id="ex"></select><button id="play" data-t="play" style="white-space:nowrap"></button></div>
+<label for="ex" data-t="exLabel"></label><div class="row" style="flex-wrap:nowrap"><select id="ex"></select><button id="play" data-t="play" style="white-space:nowrap" disabled></button></div>
 <div id="out"></div></section>
 <section id="check" role="tabpanel" aria-labelledby="t-check" hidden>
 <label for="file" data-t="fileLabel"></label><input id="file" data-p="fileHint" spellcheck="false">
@@ -140,6 +140,6 @@ words();
 $('open').onclick=()=>busy($('open'),async()=>{await api('licence',{code:$('code').value.trim()});$('code').value='';await start()});
 async function look(){const s=await api('state').catch(()=>null);if(s&&s.board!==(state&&state.board)){state=s;$('where').textContent=s.board||t('offline')}}
 addEventListener('focus',()=>{if(state&&state.licence.ok)look()});let tries=0;const early=setInterval(()=>{if(++tries>24||state&&state.board)clearInterval(early);else if(state&&state.licence.ok)look()},5000);
-async function start(){state=await api('state');L=state.lang||L;locked(!state.licence.ok);words();api('update').then(j=>{news=j;notes()}).catch(()=>{});if(!state.licence.ok)return;ai=await api('ai/state');words();shown=await api('examples');examples()}
+async function start(){state=await api('state');L=state.lang||L;locked(!state.licence.ok);words();api('update').then(j=>{news=j;notes()}).catch(()=>{});if(!state.licence.ok)return;ai=await api('ai/state');words();shown=await api('examples');examples();$('play').disabled=false}
 start().catch(()=>{});
 </script></body></html>
