@@ -62,8 +62,9 @@ class User(Show):
                             print("   KiCad 问了：", asked, flush=True)
                         self.top = w[0]
                         return asked
-            ask = [w for w in windows() if w[1] == "#32770" or w[1].startswith("wxWindow")]
-            ask = [w for w in ask if w[2] and ENTRY not in w[2] and "\u2014" not in w[2]]
+            mine = {w[4] for w in self.tops()} | {w[4] for w in windows() if "KiCad Settings" in w[2]}
+            ask = [w for w in windows() if w[4] in mine and (w[1] == "#32770" or w[1].startswith("wxWindow"))]
+            ask = [w for w in ask if w[2] and ENTRY not in w[2] and "\u2014" not in w[2] and "Loading" not in w[2]]
             ask = [w for w in ask if user32.IsWindowEnabled(w[0])]
             if ask:
                 self.shot("问 " + "".join(c for c in ask[0][2] if c.isalnum() or c == " "))

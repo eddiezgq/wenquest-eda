@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 env:
-  NEXT_BUILD: "52248029298"   # desktop-build 的运行号
+  NEXT_BUILD: "52301745536"   # desktop-build 的运行号
   NEXT_VERSION: "1.3.0"
 jobs:
   walk:
