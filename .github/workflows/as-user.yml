@@ -8,9 +8,14 @@ permissions:
   contents: read
 jobs:
   walk:
+    name: walk (${{ matrix.name }})
     strategy:
       fail-fast: false
-      matrix: { site: [us, cn] }
+      matrix:
+        include:
+          - { name: us, site: us }
+          - { name: cn, site: cn }
+          - { name: next, site: us, fresh: true }   # 换上仓库里现在的引擎和面板：下一版会是什么样
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
@@ -41,10 +46,21 @@ jobs:
           Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
           Set-DisplayResolution -Width 1920 -Height 1080 -Force; (New-Object -ComObject Shell.Application).MinimizeAll()
           pip install -q pyautogui pillow pyyaml playwright
+      - name: 换上现在的引擎和面板
+        if: matrix.fresh
+        shell: pwsh
+        run: |
+          $env:PYTHONUTF8 = "1"; $env:PYTHONDONTWRITEBYTECODE = "1"
+          $d = "$env:ProgramFiles\WenQuestEDA"; $v = (Get-Content "$d\wenquest\desktop\RELEASE" -Raw).Trim()
+          & "$d\bin\python.exe" desktop\bundle.py "$env:TEMP\fresh" $v --edition intl; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
+          foreach ($x in Get-ChildItem "$env:TEMP\fresh") {
+            if (Test-Path "$d\wenquest\$($x.Name)") { Remove-Item "$d\wenquest\$($x.Name)" -Recurse -Force }
+            Copy-Item $x.FullName "$d\wenquest" -Recurse
+          }
       - name: 走一遍
         shell: pwsh
         env: { GALLIUM_DRIVER: llvmpipe }
         run: python desktop\tutorial\as_user.py "$env:ProgramFiles\WenQuestEDA" C:\shots; if ($LASTEXITCODE -ne 0) { throw "没走通" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "as-user-${{ matrix.site }}", path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
+        with: { name: "as-user-${{ matrix.name }}", path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }

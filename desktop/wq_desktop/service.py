@@ -40,6 +40,7 @@ def routes(core):
         "/api/design/get": lambda q: core.design(q["id"]),
         "/api/design/board": lambda q: core.make_board(q["id"]),
         "/api/design/confirm": lambda q: core.confirm(q["id"], q.get("folder"), q.get("person")),
+        "/api/board/open": lambda q: core.open_board(q.get("path")),
         "/api/job": lambda q: core.jobs.get(q["id"]),
         "/api/export": lambda q: core.export(q.get("board")),
         "/api/library": lambda q: core.library(),

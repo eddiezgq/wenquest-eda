@@ -80,3 +80,26 @@ def test_a_refusal_is_seen_too(app, page):  # noqa: F811
         assert seen(page, "#msg") and button.is_enabled()
     finally:
         hold.set()
+
+
+def test_open_the_board_after_confirming(app, page, tmp_path, monkeypatch):  # noqa: F811
+    """从启动页进来的编辑器没有“打开”菜单，只给路径用户打不开（12-28 当一回用户时发现）"""
+    from wq_desktop import core
+
+    ran = []
+    monkeypatch.setattr(core, "editor", lambda: "pcbnew")
+    monkeypatch.setattr(core.subprocess, "Popen", lambda cmd, **kw: ran.append(cmd))
+    page.click("#play")
+    made = os.path.join(app.core.desk.work, "drive-36v", "kicad")
+    os.makedirs(made)
+    with open(os.path.join(made, "drive-36v.kicad_pcb"), "w") as f:
+        f.write("(kicad_pcb)")
+    monkeypatch.setattr(app.core.desk, "make_board", lambda n: {"ok": True, "kicad": {"errors": 0, "unconnected": 0}})
+    page.locator("#make").click()
+    page.fill("#cf", str(tmp_path))
+    page.fill("#cp", "Eddie")
+    page.locator("#out button.go").click()
+    page.locator("#openit").click()
+    sync.expect(page.locator("#openit")).to_be_enabled()
+    assert seen(page, "#openit")
+    assert ran == [["pcbnew", str(tmp_path / "drive-36v" / "kicad" / "drive-36v.kicad_pcb")]]

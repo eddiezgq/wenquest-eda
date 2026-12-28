@@ -11,6 +11,7 @@ import json
 import os
 import pathlib
 import shutil
+import subprocess
 import sys
 import threading
 import webbrowser
@@ -59,6 +60,12 @@ def load_design(path):
         return D.apply_variant(base, var)[0], D.expand(base, var)
     doc = D.load_design(path)
     return doc, D.expand(doc)
+
+
+def editor():
+    """随包带的电路板编辑器，和引擎用的 Python 在同一个文件夹；没装成桌面版就没有"""
+    exe = os.path.join(os.path.dirname(sys.executable), "pcbnew.exe" if os.name == "nt" else "pcbnew")
+    return exe if os.path.isfile(exe) else None
 
 
 class Jobs:
@@ -371,6 +378,16 @@ class Core:
                 indent=1,
             )
         return {"folder": dst, "board": os.path.join(dst, "kicad", name + ".kicad_pcb")}
+
+    def open_board(self, path):
+        """另开一个电路板编辑器窗口。从启动页进来的编辑器，菜单里没有“打开”，光给个路径用户打不开"""
+        path = os.path.abspath(path or "")
+        if not path.endswith(".kicad_pcb") or not os.path.isfile(path):
+            raise ToolInputError("要一个 .kicad_pcb 文件")
+        if not editor():
+            raise ToolInputError("这里没有电路板编辑器，请自己用 KiCad 打开")
+        subprocess.Popen([editor(), path], cwd=os.path.dirname(path))
+        return {"board": path}
 
     # ---------------------------------------------------------------- 导出
     def export(self, board):

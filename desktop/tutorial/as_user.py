@@ -84,11 +84,11 @@ class User(Show):
         pyautogui.moveTo(r[0] - 30, r[3], duration=0.6)
         pyautogui.click()
 
-    def panel(self, pw):
+    def panel(self, pw, old=None):
         for _ in range(60):
             try:
                 self.browser = pw.chromium.connect_over_cdp("http://127.0.0.1:{}".format(PORT))
-                self.page = next(p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url)
+                self.page = next(p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url and p.url != old)
                 time.sleep(2)
                 return
             except Exception:  # noqa: BLE001 —— 还没起来
@@ -159,7 +159,7 @@ class User(Show):
             self.shot("面板开了")
             print("面板语言按钮：", self.page.inner_text("#lang"))
             self.make()
-            self.look()
+            self.look(pw)
 
     def make(self):
         self.page.select_option("#ex", BOARD)
@@ -197,17 +197,40 @@ class User(Show):
         if not found or not os.path.isfile(self.file):
             self.fail("确认以后没给出板子文件：" + said + self.page.inner_text("#msg"))
 
-    def look(self):
+    def open_it(self, pw):
+        """1.3.0 起面板上有“打开这块板”；以前只能回启动页开它的工程（编辑器菜单里没有“打开”）"""
+        if self.page.locator("#openit").count():
+            old = self.page.url
+            self.click("#openit", 5)
+            others = [w for w in windows() if w[1].startswith("wx") and BOARD in w[2]]
+            for _ in range(60):
+                if others:
+                    break
+                time.sleep(1)
+                others = [w for w in windows() if w[1].startswith("wx") and BOARD in w[2]]
+            if not others:
+                self.fail("点了打开这块板，没有新窗口")
+            self.top = others[0][0]
+            user32.ShowWindow(self.top, 3)
+            user32.SetForegroundWindow(self.top)
+            self.panel(pw, old)  # 新窗口有自己的面板
+            return
+        self.top = next(w[0] for w in self.tops() if ENTRY in w[2])
         user32.SetForegroundWindow(self.top)
-        x0, y0, x1, y1 = next(w[3] for w in windows() if w[0] == self.top)
-        pyautogui.moveTo(x0 + (x1 - x0) * 0.3, (y0 + y1) / 2, duration=0.5)
-        pyautogui.click()
+        time.sleep(1)
         pyautogui.hotkey("ctrl", "o")
         time.sleep(3)
-        self.shot("打开板子")
-        pyautogui.write(self.file, interval=0.02) if self.file.isascii() else self.fail("路径有中文，打不了字")
+        self.shot("回启动页开工程")
+        pyautogui.write(self.file.replace(".kicad_pcb", ".kicad_pro"), interval=0.02)
         pyautogui.press("enter")
-        self.until(BOARD)
+        self.until(BOARD + " \u2014 ")
+        self.launcher("PCB Editor")
+        self.until("PCB Editor")
+        user32.ShowWindow(self.top, 3)
+        self.panel(pw)
+
+    def look(self, pw):
+        self.open_it(pw)
         time.sleep(5)
         self.shot("板子在编辑器里")
         self.click("#t-check")
