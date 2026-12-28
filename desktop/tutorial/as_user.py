@@ -21,7 +21,7 @@ from record import PORT, Show, user32, windows
 
 ENTRY = "WenQuest Electronics"
 BOARD = "drive-36v"
-OTHERS = ("remote-io", "mc-comm", "drive-60v")  # greenhouse 单独走，它有工厂的问题单
+OTHERS = ("mc-comm", "remote-io", "drive-60v")  # greenhouse 单独走，它有工厂的问题单
 
 
 class User(Show):
@@ -190,8 +190,8 @@ class User(Show):
             now = self.page.locator("#out button.go")
             if now.count() and now.is_enabled() and not self.page.locator("#cf").count():
                 self.fail("板子没出成：" + self.page.inner_text("#job"))
-            if time.time() - t > 1500:
-                self.fail("25 分钟还没出来")
+            if time.time() - t > 3000:
+                self.fail("50 分钟还没出来")
         print("   出板子 {:.0f} 秒：{}".format(time.time() - t, self.page.inner_text("#job")))
         self.shot("板子出来了")
         print("   工程文件夹缺省：", self.page.input_value("#cf"))

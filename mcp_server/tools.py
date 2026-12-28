@@ -121,6 +121,9 @@ class Desk:
         rec = self._ready(design_id)
         out = os.path.join(self.work, design_id)
         os.makedirs(out, exist_ok=True)
+        drc = os.path.join(out, "out", "drc.json")
+        if os.path.exists(drc):  # 上一回的结果不能当成这一回的
+            os.remove(drc)
         path = os.path.join(out, "record.json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(rec, f, ensure_ascii=False, indent=1, sort_keys=True)
@@ -134,16 +137,20 @@ class Desk:
             encoding="utf-8",
             errors="replace",
             env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},  # 英文 Windows 默认编码写不了中文
-            timeout=1800,
+            timeout=5400,  # 最多布三遍
         )
-        drc = os.path.join(out, "out", "drc.json")
-        if r.returncode or not os.path.exists(drc):
+        if not os.path.exists(drc):
             say = [ln for ln in r.stdout.splitlines() if "摆不下" in ln or "只到原理图" in ln]
             return {"ok": False, "why": say[0] if say else (r.stdout + r.stderr)[-1500:], "folder": out}
         with open(drc, encoding="utf-8") as f:
             d = json.load(f)
+        clean = d["errors"] == 0 and d["unconnected"] == 0
+        if r.returncode and clean:  # 规则检查过了，别的没过（比如网表核对）
+            return {"ok": False, "why": (r.stdout + r.stderr)[-1500:], "folder": out}
+        why = "布了几遍还没布通：错误 {}、未连接 {}。可以再出一遍，或者把板子改大、减少路数"
         return {
-            "ok": d["errors"] == 0 and d["unconnected"] == 0,
+            "ok": clean,
+            **({} if clean else {"why": why.format(d["errors"], d["unconnected"])}),
             "folder": out,
             "kicad": {k: d[k] for k in ("errors", "unconnected", "warnings")},
             "notice": "AI 起草，未经硬件验证，不能直接投产；要人确认",

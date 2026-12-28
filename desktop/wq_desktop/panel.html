@@ -101,7 +101,7 @@ function draw(){const o=$('out');o.replaceChildren();if(!cur)return;const d=cur;
  const r=el('div','row');r.append(b);o.append(lf,f,lp,p,r)}
 let going=0;function tick(){if(!going)return;const s=Math.round((Date.now()-going)/1000),b=$('make');$('job').textContent=t('making');if(b)b.textContent=t('makeNow')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 async function make(id){let j=await api('design/board',{id});going=Date.now();tick();const every=setInterval(tick,1000);try{j=await wait(j)}finally{going=0;clearInterval(every);draw()}
- if(j.state==='done'&&j.result.kicad)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+tr(j.error||j.result.why||'');
+ if(j.state==='done'&&j.result.ok)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+tr(j.error||j.result.why||'');
  cur=await api('design/get',{id});draw()}
 function checks(){const o=$('rows');o.replaceChildren();if(!last)return;o.append(sum(last.count));if(!last.design)o.append(el('p','',t('nodesign')));if(last.example_factory)o.append(el('p','',t('exfac')));
  const u=el('ul','list');last.rows.forEach((r,i)=>{const li=el('li'),h=el('div','head');h.append(el('span','',tr(r.name)),el('b',r.status,t(r.status)));

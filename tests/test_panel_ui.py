@@ -97,6 +97,9 @@ def test_open_the_board_after_confirming(app, page, tmp_path, monkeypatch):  # n
         os.makedirs(made)
         with open(os.path.join(made, name + ".kicad_pcb"), "w") as f:
             f.write("(kicad_pcb)")
+        os.makedirs(os.path.join(app.core.desk.work, name, "out"))
+        with open(os.path.join(app.core.desk.work, name, "out", "drc.json"), "w") as f:
+            f.write('{"errors": 0, "unconnected": 0}')
         return {"ok": True, "kicad": {"errors": 0, "unconnected": 0}}
 
     monkeypatch.setattr(app.core.desk, "make_board", make)

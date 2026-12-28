@@ -78,6 +78,9 @@ def test_only_a_person_can_put_it_into_the_project(app, tmp_path):
     os.makedirs(made)
     with open(os.path.join(made, "remote-io.kicad_pcb"), "w") as f:
         f.write("(kicad_pcb)")
+    os.makedirs(os.path.join(made, "..", "out"))
+    with open(os.path.join(made, "..", "out", "drc.json"), "w") as f:
+        f.write('{"errors": 0, "unconnected": 0}')  # 布通了
     assert "写名字" in app("/api/design/confirm", {**q, "person": " "})[1]["error"]
     assert "不存在" in app("/api/design/confirm", {**q, "folder": str(proj / "x")})[1]["error"]
     assert os.listdir(proj) == []

@@ -308,6 +308,8 @@ exact:
   '要材料损耗曲线': 'Needs the material loss curve'
   '警告是丝印类问题，不影响电气和制造（工程设置里降为警告）': 'Warnings are silkscreen issues with no effect on function or fabrication (set to warning in the project)'
 patterns:
+  - ['布了几遍还没布通：错误 (\d+)、未连接 (\d+)。可以再出一遍，或者把板子改大、减少路数', 'Routing did not finish after several tries: \1 errors, \2 unconnected. Make the board again, or use a larger board or fewer channels', first]
+  - ['板子摆不下：.*', 'The parts do not fit on the board. Use a larger board or fewer channels', first]
   - ['引用的话没说不要它：放上这种块；拿不准就写进 conflicts 让人定', 'The quote does not say it is unwanted: add the block, or list it in conflicts for a person to decide', first]
   - ['(\S+) 供的电没有谁用（(.+)）：多余，去掉', 'Nothing uses the power from \1 (\2): remove it', first]
   - ['放两块以上要写 quote，引用需求里写了这个个数的原话；需求没写个数就放 1 块', 'Two or more need a quote from the request that states the number; otherwise use one', first]
