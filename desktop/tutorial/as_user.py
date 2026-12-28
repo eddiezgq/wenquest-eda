@@ -7,9 +7,11 @@
 不预先填设置、不替引擎开 UTF-8、不直接开 pcbnew.exe。1.3.0 起改从启动页的问渠入口进，不建工程。
 调试口只用来问“按钮在屏幕上哪里、面板上写着什么”。没有真授权码：先看见门锁着，再把门拿掉。"""
 
+import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -45,6 +47,8 @@ class User(Show):
 
     def fail(self, why):
         self.shot("不对")
+        for d in glob.glob(os.path.join(os.environ["LOCALAPPDATA"], "WenQuestEDA", "**", "草稿"), recursive=True):
+            shutil.copytree(d, os.path.join(self.out, "草稿"), dirs_exist_ok=True)  # 出的板子带回来看
         raise SystemExit(why)
 
     def tops(self):
@@ -241,6 +245,7 @@ class User(Show):
         self.launcher("PCB Editor")
         self.until("PCB Editor")
         user32.ShowWindow(self.top, 3)
+        self.met.clear()  # 同一个程序里换工程，面板还是那一个
         self.panel(pw)
 
     def look(self, pw):
