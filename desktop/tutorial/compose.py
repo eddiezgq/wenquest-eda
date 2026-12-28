@@ -23,7 +23,7 @@ WORDS = {
     "selects": "s ə l ˈ ɛ k t s", "datasheet": "d ˈ A ɾ ə ʃ ˌ i t", "gerbers": "ɡ ˈ ɜ ɹ b ə ɹ z",
     "materials": "m ə t ˈ ɪ ɹ i ə l z", "verified": "v ˈ ɛ ɹ ə f ˌ I d",
     "inputs": "ˈ ɪ n p ˌ ʊ t s", "outputs": "ˈ W t p ˌ ʊ t s", "circuits": "s ˈ ɜ ɹ k ə t s", "errors": "ˈ ɛ ɹ ə ɹ z",
-    "exported": "ɛ k s p ˈ ɔ ɹ t ə d", "programs": "p ɹ ˈ O ɡ ɹ ˌ æ m z", "resistors": "ɹ ə z ˈ ɪ s t ə ɹ z",
+    "opens": "ˈ O p ə n z", "exported": "ɛ k s p ˈ ɔ ɹ t ə d", "programs": "p ɹ ˈ O ɡ ɹ ˌ æ m z", "resistors": "ɹ ə z ˈ ɪ s t ə ɹ z",
 }  # fmt: skip
 FONT = "Noto Sans CJK SC"
 ZOOM = {"top": "crop=1440:810:480:0,", "bottom": "crop=1440:810:480:230,"}  # 面板字小，放大 1.33 倍

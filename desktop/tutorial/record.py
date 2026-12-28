@@ -19,6 +19,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORT = 9333
+ENTRY = "WenQuest Electronics"  # 启动页上的入口，中英文界面都是这个名字
 user32 = ctypes.windll.user32
 pyautogui.FAILSAFE = False
 
@@ -51,6 +52,7 @@ class Show:
     def __init__(self, root, out, lang):
         self.bin, self.root, self.out, self.lang = os.path.join(root, "bin"), root, out, lang
         self.proc = self.page = self.rec = None
+        self.met = set()  # 见过的面板：开了第二个窗口别认错
         self.proj = os.path.join("C:\\", "工程" if lang == "zh" else "Projects")
         shutil.rmtree(self.proj, ignore_errors=True)
         os.makedirs(self.proj)
@@ -108,7 +110,9 @@ class Show:
         for _ in range(40):
             try:
                 self.browser = pw.chromium.connect_over_cdp("http://127.0.0.1:{}".format(PORT))
-                self.page = next(p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url)
+                here = [p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url]
+                self.page = next(p for p in here if p.url not in self.met)
+                self.met.add(self.page.url)
                 break
             except Exception:  # noqa: BLE001 —— 还没起来
                 time.sleep(1)
@@ -123,8 +127,32 @@ class Show:
     def close(self):
         if self.proc:
             subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.proc.pid)], capture_output=True)
+            subprocess.run(["taskkill", "/F", "/T", "/IM", "pcbnew.exe"], capture_output=True)  # “打开这块板”另开的窗口
             time.sleep(3)
             self.proc = self.page = None
+            self.met.clear()
+
+    def editor(self, title, secs=90):
+        """等标题里有 title 的电路板编辑器开好，放到最大、最前面"""
+        for _ in range(secs):
+            time.sleep(1)
+            new = [w for w in windows() if w[1].startswith("wx") and title in w[2] and "PCB" in w[2] and w[0] != self.top]
+            if new and user32.IsWindowEnabled(new[0][0]):
+                self.top = new[0][0]
+                user32.ShowWindow(self.top, 3)
+                user32.SetForegroundWindow(self.top)
+                return
+        raise SystemExit("电路板编辑器没开出来：{}".format([w[2] for w in windows() if w[2]]))
+
+    def enter(self):
+        """点启动页最上面的入口（名字左边的大图标），等编辑器出来"""
+        r = next((w[3] for w in windows(self.top) if w[2] == ENTRY), None)
+        if not r:
+            raise SystemExit("启动页上没有 " + ENTRY)
+        pyautogui.moveTo(r[0] - 30, r[3], duration=1.5, tween=pyautogui.easeInOutQuad)
+        time.sleep(1.5)
+        pyautogui.click()
+        self.editor("WenQuest")
 
     def spot(self, sel):
         """元素中心在屏幕上的位置"""
@@ -161,13 +189,12 @@ class Show:
         self.open("kicad.exe")
         time.sleep(4)
         self.start("manager")
-        r = next(w[3] for w in windows() if w[0] == self.top)
-        pyautogui.moveTo((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, duration=1.5)
+        time.sleep(2)
+        self.enter()
         time.sleep(3)
         self.stop()
 
     def gate(self, pw):
-        self.open("pcbnew.exe")
         self.panel(pw)
         self.start("gate")
         self.click("#code", 3)
@@ -180,7 +207,9 @@ class Show:
         os.replace(os.path.join(self.root, "wenquest", "desktop", "RELEASE"), os.path.join(self.out, "RELEASE"))
 
     def example(self, pw):
-        self.open("pcbnew.exe")
+        self.open("kicad.exe")
+        time.sleep(4)
+        self.enter()
         self.panel(pw)
         self.start("example")
         self.click("#ex", 1.2)
@@ -221,10 +250,11 @@ class Show:
             raise SystemExit("没放进工程：" + self.page.inner_text("#msg"))
 
     def board(self, pw):
-        self.open("pcbnew.exe", self.board_file)
-        self.panel(pw)
-        time.sleep(3)
+        self.spot("#openit")
         self.start("board")
+        self.click("#openit", 1)
+        self.editor("remote-io")
+        time.sleep(2)
         r = next(w[3] for w in windows() if w[0] == self.top)
         x, y = r[0] + (r[2] - r[0]) * 0.33, (r[1] + r[3]) / 2
         pyautogui.moveTo(x, y, duration=1)
@@ -232,6 +262,8 @@ class Show:
             pyautogui.scroll(120 * d)
             time.sleep(0.8)
         self.stop()
+        self.panel(pw)  # 新窗口有自己的面板
+        time.sleep(3)
 
     def check(self, pw):
         self.start("check")
@@ -255,7 +287,7 @@ class Show:
     def export(self, pw):
         self.start("export")
         self.click("#t-export")
-        self.type("#efile", self.board_file)
+        time.sleep(1)  # 文件留空：导出的就是打开的这块板
         self.click("#pack", 0.5)
         self.page.wait_for_selector("#packed .say", timeout=300000)
         self.spot("#packed .say")
