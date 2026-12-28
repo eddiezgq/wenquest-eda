@@ -3,10 +3,14 @@
 name: desktop-build
 on:
   workflow_dispatch:
+    inputs:
+      try_run: { description: "只测启动页入口、不编：用哪次运行编好的 KiCad（运行编号）", default: "" }
+      allow: { description: "只测时：旧程序里已知会问的窗口标题，按掉接着试", default: "" }
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: desktop-build
+  group: desktop-build-${{ inputs.try_run != '' && 'try' || 'full' }}
   cancel-in-progress: false
 env:
   KICAD_TAG: 9.0.9.1
@@ -14,7 +18,23 @@ env:
   VCPKG_BINARY_SOURCES: clear;files,C:\vcache,readwrite
   BUDGET_MIN: "290"
 jobs:
+  try:
+    if: inputs.try_run != ''
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kit }
+      - uses: actions/download-artifact@v4
+        with: { name: kicad-out, path: 'C:\k\out', run-id: "${{ inputs.try_run }}", github-token: "${{ github.token }}" }
+      - shell: pwsh
+        env: { ALLOW: "${{ inputs.allow }}" }
+        run: kit\desktop\installer\start_bare.ps1 -Out C:\k\out -Shots C:\shots -Allow $env:ALLOW
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: start-page, path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
   deps:
+    if: inputs.try_run == ''
     strategy:
       max-parallel: 1
       matrix:
@@ -184,12 +204,8 @@ jobs:
         if: steps.build.outputs.finished == 'true'
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force C:\shots | Out-Null
-          $tpl = "C:\k\out\share\kicad\template"; New-Item -ItemType Directory -Force $tpl | Out-Null
-          $fake = foreach ($n in "fp", "sym") { $f = "$tpl\$n-lib-table"; if (-not (Test-Path $f)) { Set-Content $f "($($n)_lib_table`n  (version 7)`n)"; $f } }   # 库打安装包时才放，先垫两张空表
-          C:\k\out\bin\python.exe kit\desktop\installer\start_page.py C:\k\out\bin C:\shots kit\designs\mc-comm\kicad\mc-comm.kicad_pcb --bare
+          kit\desktop\installer\start_bare.ps1 -Out C:\k\out -Shots C:\shots
           if ($LASTEXITCODE -ne 0) { "::warning::从启动页走不进编辑器"; "start=bad" >> $env:GITHUB_ENV }
-          $fake | Where-Object { $_ } | Remove-Item
           exit 0   # 先把编好的存下，最后一步再报没通过
       - uses: actions/upload-artifact@v4
         if: always() && steps.build.outputs.finished == 'true'

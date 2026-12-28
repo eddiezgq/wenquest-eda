@@ -1,3 +1,25 @@
+diff --git a/common/settings/settings_manager.cpp b/common/settings/settings_manager.cpp
+index 15d0c7c..72ac0ad 100644
+--- a/common/settings/settings_manager.cpp
++++ b/common/settings/settings_manager.cpp
+@@ -579,6 +579,17 @@ bool SETTINGS_MANAGER::MigrateIfNeeded()
+         }
+     }
+ 
++    // WenQuest: with no earlier version to import from there is nothing to ask
++    std::vector<wxString> earlier;
++
++    if( !GetPreviousVersionPaths( &earlier ) )
++    {
++        if( !path.DirExists() )
++            path.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL );
++
++        return true;
++    }
++
+     // Now we have an empty path, let's figure out what to put in it
+     DIALOG_MIGRATE_SETTINGS dlg( this );
+ 
 diff --git a/kicad/dialogs/panel_kicad_launcher.cpp b/kicad/dialogs/panel_kicad_launcher.cpp
 index 59be109..4ea779c 100644
 --- a/kicad/dialogs/panel_kicad_launcher.cpp

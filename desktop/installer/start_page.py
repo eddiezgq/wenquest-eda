@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """从启动页走进问渠面板，用真鼠标点（accept.ps1、desktop-build.yml 用）：
-    python start_page.py <bin 文件夹> <截图文件夹> <一块现成的 .kicad_pcb> [--engine] [--bare]
+    python start_page.py <bin 文件夹> <截图文件夹> <一块现成的 .kicad_pcb> [--engine] [--bare] [--allow=窗口标题]
 
 12-27 Eddie 第一次装就卡在启动页；以前的验收都是直接开 pcbnew.exe，没从这里走过。
-走两遍：第一遍没有工程；第二遍工程里已经有板子，不许动它。点完入口，KiCad 不许再问任何问题。
---engine：还要看面板的引擎起来了。--bare：裸编出来的、没放软件渲染的，只有“没有 OpenGL”的提示可以按掉。
+走两遍：第一遍没有工程；第二遍工程里已经有板子，不许动它。从打开到编辑器出来，KiCad 不许问任何问题。
+--engine：还要看面板的引擎起来了。--bare：裸编出来的、没放软件渲染的，只有“没有 OpenGL”的提示可以按掉。--allow：再放过一个窗口。
 会先清掉问渠的 KiCad 设置，好像第一次打开一样，所以只在 CI 上跑。"""
 
 import ctypes
@@ -73,7 +73,7 @@ def project():
     return None
 
 
-def walk(exe, shot, engine, bare):
+def walk(exe, shot, engine, skip):
     p = subprocess.Popen([exe])
     try:
         clicked, seen, same = 0, [], 0
@@ -99,11 +99,11 @@ def walk(exe, shot, engine, bare):
                 u.SetForegroundWindow(u.GetAncestor(label[0], 2))
                 click(label[0])
                 clicked = 1
-            elif front and not label and bare and text(front[0]) in ("Information", "Warning"):
+            elif front and not label and text(front[0]) in skip:
                 enter(front[0])
-            elif clicked and front and not label and same > 5:  # 停了 15 秒：在等人回答
+            elif front and not label and same > 5:  # 停了 15 秒：在等人回答
                 ImageGrab.grab().save(shot + "-问了.png")
-                raise SystemExit("点了入口还要人回答：{}".format(text(front[0])))
+                raise SystemExit("KiCad 在等人回答：{}".format(text(front[0])))
         else:
             ImageGrab.grab().save(shot + "-没开.png")
             raise SystemExit("点了入口，电路板编辑器没开" if clicked else "启动页上没有问渠的入口")
@@ -124,8 +124,13 @@ def digest(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def skips(rest):
+    more = [r[8:] for r in rest if r.startswith("--allow=") and r[8:]]
+    return more + (["Information", "Warning"] if "--bare" in rest else [])
+
+
 def main(bin_, shots, sample, *rest):
-    exe, opt = os.path.join(bin_, "kicad.exe"), ("--engine" in rest, "--bare" in rest)
+    exe, opt = os.path.join(bin_, "kicad.exe"), ("--engine" in rest, skips(rest))
     if not os.environ.get("CI"):
         raise SystemExit("只在 CI 上跑：它会清掉问渠的 KiCad 设置")
     if project():
