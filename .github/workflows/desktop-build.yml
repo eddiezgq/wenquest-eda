@@ -3,10 +3,14 @@
 name: desktop-build
 on:
   workflow_dispatch:
+    inputs:
+      try_run: { description: "只测启动页入口、不编：用哪次运行编好的 KiCad（运行编号）", default: "" }
+      allow: { description: "只测时：旧程序里已知会问的窗口标题，按掉接着试", default: "" }
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: desktop-build
+  group: desktop-build-${{ inputs.try_run != '' && 'try' || 'full' }}
   cancel-in-progress: false
 env:
   KICAD_TAG: 9.0.9.1
@@ -14,7 +18,23 @@ env:
   VCPKG_BINARY_SOURCES: clear;files,C:\vcache,readwrite
   BUDGET_MIN: "290"
 jobs:
+  try:
+    if: inputs.try_run != ''
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kit }
+      - uses: actions/download-artifact@v4
+        with: { name: kicad-out, path: 'C:\k\out', run-id: "${{ inputs.try_run }}", github-token: "${{ github.token }}" }
+      - shell: pwsh
+        env: { ALLOW: "${{ inputs.allow }}" }
+        run: kit\desktop\installer\start_bare.ps1 -Out C:\k\out -Shots C:\shots -Allow $env:ALLOW
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: start-page, path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
   deps:
+    if: inputs.try_run == ''
     strategy:
       max-parallel: 1
       matrix:
@@ -105,10 +125,19 @@ jobs:
           Copy-Item "$env:GITHUB_WORKSPACE\kit\desktop\branding\resources" C:\k\src -Recurse -Force   # 图标
           $t = [datetime]'2020-01-01'   # 比缓存里的目标文件旧，Ninja 才不会全部重编
           Get-ChildItem -Recurse -File -Force C:\k\src | Where-Object { $_.FullName -notmatch '\\\.git\\' } | ForEach-Object { $_.LastWriteTime = $t }
-          # 我们改过的文件用补丁提交的时间：补丁换了才重编，没换不重编
-          $pt = [datetime](git -C "$env:GITHUB_WORKSPACE\kit" log -1 --format=%cI -- desktop/patches desktop/branding)
+          # 我们改过的文件用碰过它的那个补丁的提交时间：哪个补丁换了才重编哪些。图标按 branding 的时间
+          function When($p) { [datetime](git -C "$env:GITHUB_WORKSPACE\kit" log -1 --format=%cI -- $p) }
           git add -A
-          foreach ($f in git -c core.quotepath=off diff --cached --name-only) { (Get-Item "C:\k\src\$f").LastWriteTime = $pt }
+          $times = @{}
+          foreach ($p in Get-Content "$env:GITHUB_WORKSPACE\kit\desktop\patches\series.txt" -Encoding UTF8) {
+            if (-not $p) { continue }
+            $w = When "desktop/patches/$p"
+            foreach ($l in git -c core.quotepath=off apply --numstat "$env:GITHUB_WORKSPACE\kit\desktop\patches\$p") {
+              $n = ($l -split "`t")[2]; if (-not $times[$n] -or $times[$n] -lt $w) { $times[$n] = $w }
+            }
+          }
+          $bw = When "desktop/branding"
+          foreach ($f in git -c core.quotepath=off diff --cached --name-only) { (Get-Item "C:\k\src\$f").LastWriteTime = $(if ($times[$f]) { $times[$f] } else { $bw }) }
           git clone -q https://github.com/microsoft/vcpkg.git C:\k\vcpkg
           git -C C:\k\vcpkg checkout -q $env:VCPKG_COMMIT
           C:\k\vcpkg\bootstrap-vcpkg.bat -disableMetrics
@@ -171,6 +200,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "kicad-cli 跑不起来" }
           C:\k\out\bin\kicad-cli.exe pcb drc -o C:\k\drc.json --format json "$env:GITHUB_WORKSPACE\kit\designs\mc-comm\kicad\mc-comm.kicad_pcb"
           if ($LASTEXITCODE -ne 0) { throw "检查板子跑不起来" }
+      - name: 从启动页点进电路板编辑器（E9；引擎打安装包时才放进来，这里只看编辑器）
+        if: steps.build.outputs.finished == 'true'
+        shell: pwsh
+        run: |
+          kit\desktop\installer\start_bare.ps1 -Out C:\k\out -Shots C:\shots
+          if ($LASTEXITCODE -ne 0) { "::warning::从启动页走不进编辑器"; "start=bad" >> $env:GITHUB_ENV }
+          exit 0   # 先把编好的存下，最后一步再报没通过
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outputs.finished == 'true'
+        with: { name: start-page, path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
       - uses: actions/cache/save@v4
         if: steps.build.outputs.finished == 'true'
         with: { path: 'C:\k\out', key: "kc-out-${{ github.run_id }}" }
@@ -180,3 +219,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "build-log-${{ matrix.leg }}", path: 'C:\k\build*.log', retention-days: 7, if-no-files-found: ignore }
+      - name: 入口走不通算没通过（编好的已经存下，不用重编）
+        if: env.start == 'bad'
+        shell: pwsh
+        run: throw "从启动页走不进编辑器，看 start-page 里的截图"
