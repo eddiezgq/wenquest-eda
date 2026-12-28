@@ -4,7 +4,8 @@
 
 12-27 Eddie 第一次装就卡在启动页；以前的验收都是直接开 pcbnew.exe，没从这里走过。
 走两遍：第一遍没有工程；第二遍工程里已经有板子，不许动它。从打开到编辑器出来，KiCad 不许问任何问题。
---engine：还要看面板的引擎起来了。--bare：裸编出来的、没放软件渲染的，只有“没有 OpenGL”的提示可以按掉。--allow：再放过一个窗口。
+--engine：还要看面板的引擎起来了。--bare：裸编出来的、没放软件渲染的，只有“没有 OpenGL”的提示可以按掉。
+--allow：再放过一个窗口。
 会先清掉问渠的 KiCad 设置，好像第一次打开一样，所以只在 CI 上跑。"""
 
 import ctypes
@@ -109,6 +110,9 @@ def walk(exe, shot, engine, skip):
             raise SystemExit("点了入口，电路板编辑器没开" if clicked else "启动页上没有问渠的入口")
         time.sleep(15)
         ImageGrab.grab().save(shot + "-2.png")
+        top = text(u.GetForegroundWindow())
+        if "PCB" not in top and "电路板" not in top:
+            raise SystemExit("编辑器开了，但被挡在后面，最前面是：" + top)
         if engine:
             q = "Get-CimInstance Win32_Process -Filter 'ParentProcessId={}' | % CommandLine".format(p.pid)
             kids = subprocess.run(["powershell", "-NoProfile", "-Command", q], capture_output=True).stdout

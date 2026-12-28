@@ -34,6 +34,33 @@ index 59be109..4ea779c 100644
      addLauncher( KICAD_MANAGER_ACTIONS::editSchematic, BITMAPS::icon_eeschema,
                   _( "Edit the project schematic" ) );
  
+diff --git a/kicad/kicad_manager_frame.cpp b/kicad/kicad_manager_frame.cpp
+index bd8f125..20426a8 100644
+--- a/kicad/kicad_manager_frame.cpp
++++ b/kicad/kicad_manager_frame.cpp
+@@ -1198,9 +1198,8 @@ void KICAD_MANAGER_FRAME::OnIdle( wxIdleEvent& aEvent )
+ 
+     if( !Pgm().GetCommonSettings()->m_DoNotShowAgain.update_check_prompt )
+     {
+-        auto prompt = new DIALOG_UPDATE_CHECK_PROMPT( this );
+-        prompt->ShowModal();
+-
++        // WenQuest: do not ask; no checks over the network unless turned on in Preferences
++        settings->m_PcmUpdateCheck = false;
+         Pgm().GetCommonSettings()->m_DoNotShowAgain.update_check_prompt = true;
+     }
+ 
+@@ -1221,8 +1220,10 @@ void KICAD_MANAGER_FRAME::OnIdle( wxIdleEvent& aEvent )
+     }
+ #endif
+ 
++#ifdef __WXMAC__   // WenQuest: elsewhere this would cover the editor that StartWenQuest has just opened
+     // This little diddy is needed to get the window put into the Mac dock icon's context menu.
+     Raise();
++#endif
+ }
+ 
+ 
 diff --git a/kicad/tools/kicad_manager_actions.cpp b/kicad/tools/kicad_manager_actions.cpp
 index 86abe54..7778899 100644
 --- a/kicad/tools/kicad_manager_actions.cpp
@@ -66,10 +93,10 @@ index 74c638c..46c20a0 100644
      static TOOL_ACTION editSymbols;
      static TOOL_ACTION editPCB;
 diff --git a/kicad/tools/kicad_manager_control.cpp b/kicad/tools/kicad_manager_control.cpp
-index fe137a2..165309f 100644
+index fe137a2..5b68937 100644
 --- a/kicad/tools/kicad_manager_control.cpp
 +++ b/kicad/tools/kicad_manager_control.cpp
-@@ -26,12 +26,14 @@
+@@ -26,6 +26,7 @@
  #include <policy_keys.h>
  #include <kiway.h>
  #include <kicad_manager_frame.h>
@@ -77,14 +104,7 @@ index fe137a2..165309f 100644
  #include <kiplatform/policy.h>
  #include <kiplatform/secrets.h>
  #include <confirm.h>
- #include <kidialog.h>
- #include <project/project_file.h>
- #include <project/project_local_settings.h>
-+#include <settings/common_settings.h>
- #include <settings/settings_manager.h>
- #include <settings/kicad_settings.h>
- #include <tool/selection.h>
-@@ -777,6 +779,63 @@ int KICAD_MANAGER_CONTROL::UpdateMenu( const TOOL_EVENT& aEvent )
+@@ -777,6 +778,54 @@ int KICAD_MANAGER_CONTROL::UpdateMenu( const TOOL_EVENT& aEvent )
  }
  
  
@@ -103,15 +123,6 @@ index fe137a2..165309f 100644
 +        {
 +            KIPLATFORM::IO::MakeWriteable( mine.GetFullPath() );
 +        }
-+    }
-+
-+    // Nor ask about update checks; not asked means no checks over the network.  Preferences can turn them on.
-+    if( !Pgm().GetCommonSettings()->m_DoNotShowAgain.update_check_prompt )
-+    {
-+        Pgm().GetCommonSettings()->m_DoNotShowAgain.update_check_prompt = true;
-+
-+        if( KICAD_SETTINGS* cfg = Pgm().GetSettingsManager().GetAppSettings<KICAD_SETTINGS>( "kicad" ) )
-+            cfg->m_PcmUpdateCheck = false;
 +    }
 +
 +    if( !m_frame->IsProjectActive() )
@@ -148,7 +159,7 @@ index fe137a2..165309f 100644
  int KICAD_MANAGER_CONTROL::ShowPlayer( const TOOL_EVENT& aEvent )
  {
      FRAME_T       playerType = aEvent.Parameter<FRAME_T>();
-@@ -1035,6 +1094,7 @@ void KICAD_MANAGER_CONTROL::setTransitions()
+@@ -1035,6 +1084,7 @@ void KICAD_MANAGER_CONTROL::setTransitions()
      Go( &KICAD_MANAGER_CONTROL::Refresh,         ACTIONS::zoomRedraw.MakeEvent() );
      Go( &KICAD_MANAGER_CONTROL::UpdateMenu,      ACTIONS::updateMenu.MakeEvent() );
  
