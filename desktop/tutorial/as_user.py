@@ -292,7 +292,7 @@ class User(Show):
         now = [w[2] for w in windows() if w[1].startswith(("Chrome_WidgetWin", "MozillaWindow")) and w[2]]
         self.shot("帮助")
         print("   浏览器窗口：", now)
-        if not any("问渠电子帮助" in t or "WenQuest Electronics Help" in t for t in now):
+        if not any("问渠电子帮助" in t or "WenQuest Electronics help" in t for t in now):
             self.fail("点了帮助，浏览器没打开帮助：" + self.said())
         for exe in ("msedge.exe", "chrome.exe"):
             os.system("taskkill /F /IM {} >nul 2>nul".format(exe))  # 面板用的是 msedgewebview2.exe，不受影响
