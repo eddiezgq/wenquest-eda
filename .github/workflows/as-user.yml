@@ -1,0 +1,50 @@
+# 当一回用户（12-28 Eddie：“你能否自己想办法验证”）：从公开的下载页拿安装包，在干净的英文 Windows 上装好，
+# 从桌面图标打开，用真鼠标真键盘走完“建工程 → 出板子 → 检查 → 打包”。每次上线后手动跑一遍，不再等 Eddie 在自己电脑上试。
+name: as-user
+on:
+  workflow_dispatch:
+  push: { branches: [e9/as-user] }
+permissions:
+  contents: read
+jobs:
+  walk:
+    strategy:
+      fail-fast: false
+      matrix: { site: [us, cn] }
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 从下载页拿安装包，对指纹，装好
+        shell: pwsh
+        run: |
+          $ProgressPreference = "SilentlyContinue"
+          $site = @{ us = "https://wenquestrobotics.com"; cn = "https://wenquestech.online" }["${{ matrix.site }}"]
+          $v = (Invoke-RestMethod "$site/download/versions.json").wqeda
+          if ("${{ matrix.site }}" -eq "cn" -and $v.cn) { $v = $v.cn }
+          $url = if ($v.url_cn) { $v.url_cn } else { $v.url }
+          "$site 上是 $($v.version)：$url"
+          $t = Get-Date; Invoke-WebRequest -UseBasicParsing $url -OutFile C:\setup.exe; "下载 {0:n0} 秒" -f ((Get-Date) - $t).TotalSeconds
+          if ((Get-FileHash C:\setup.exe).Hash -ne $v.sha256) { throw "指纹和下载页写的不一样" }
+          Start-Process C:\setup.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/ALLUSERS", "/TASKS=desktopicon" -Wait
+          Get-ChildItem "$env:PUBLIC\Desktop" -Filter *.lnk | ForEach-Object Name
+          "系统编码 $([System.Text.Encoding]::Default.CodePage) / $((Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage).ACP)，系统语言 $((Get-Culture).Name)"
+      - name: 这台机器没有显卡，放 Mesa 软件渲染；屏幕调成 1920×1080
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          $ProgressPreference = "SilentlyContinue"; $h = @{ Authorization = "Bearer $env:GH_TOKEN" }
+          $a = (Invoke-RestMethod -Headers $h https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest).assets | Where-Object name -Match '^mesa3d-.*-release-msvc\.7z$' | Select-Object -First 1
+          Invoke-WebRequest -UseBasicParsing $a.browser_download_url -OutFile C:\mesa.7z; 7z x C:\mesa.7z -oC:\mesa -y | Out-Null
+          Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force; (New-Object -ComObject Shell.Application).MinimizeAll()
+          pip install -q pyautogui pillow pyyaml playwright
+      - name: 走一遍
+        shell: pwsh
+        env: { GALLIUM_DRIVER: llvmpipe }
+        run: python desktop\tutorial\as_user.py "$env:ProgramFiles\WenQuestEDA" C:\shots; if ($LASTEXITCODE -ne 0) { throw "没走通" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "as-user-${{ matrix.site }}", path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }

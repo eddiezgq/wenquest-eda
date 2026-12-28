@@ -1,0 +1,238 @@
+# -*- coding: utf-8 -*-
+"""当一回用户：装好的问渠电子，从桌面图标打开，用真鼠标、真键盘走完 Eddie 12-27 走的那条路。
+
+    python as_user.py <安装文件夹> <截图文件夹>
+
+新建工程 → PCB 编辑器 → 放例子 → 出板子（中途换一次语言）→ 确认 → 打开这块板 → 检查 → 打包。
+不预先填设置、不替引擎开 UTF-8、不直接开 pcbnew.exe。1.3.0 起改从启动页的问渠入口进，不建工程。
+调试口只用来问“按钮在屏幕上哪里、面板上写着什么”。没有真授权码：先看见门锁着，再把门拿掉。"""
+
+import json
+import os
+import sys
+import time
+import zipfile
+
+import pyautogui
+from playwright.sync_api import sync_playwright
+from record import PORT, Show, user32, windows
+
+ENTRY = "WenQuest Electronics"
+BOARD = "drive-36v"
+
+
+class User(Show):
+    def __init__(self, root, out):
+        self.root, self.out, self.n = root, out, 0
+        self.proc = self.page = None
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(root, "wenquest", "desktop", "RELEASE"), encoding="utf-8") as f:
+            self.version = tuple(int(x) for x in f.read().strip().split("."))
+        import ctypes
+
+        b = ctypes.create_unicode_buffer(300)
+        ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, b)
+        self.docs = b.value
+
+    def shot(self, name):
+        self.n += 1
+        pyautogui.screenshot(os.path.join(self.out, "{:02d}-{}.png".format(self.n, name)))
+        print("{:02d} {}".format(self.n, name), flush=True)
+
+    def fail(self, why):
+        self.shot("不对")
+        raise SystemExit(why)
+
+    def tops(self):
+        """KiCad 的顶层窗口，标题 → 句柄"""
+        pids = {w[4] for w in windows() if ENTRY in w[2] and w[1].startswith("wx")}
+        return [w for w in windows() if w[4] in pids and w[2]]
+
+    def until(self, title, secs=90):
+        """等标题里有 title 的窗口能用；中间问什么就按回车（缺省的就是推荐的），问过什么都记下"""
+        asked = []
+        for _ in range(secs):
+            time.sleep(1)
+            for w in self.tops() or [w for w in windows() if "KiCad Settings" in w[2]]:
+                if title in w[2] and user32.IsWindowEnabled(w[0]):
+                    time.sleep(2)
+                    if user32.IsWindowEnabled(w[0]):
+                        if asked:
+                            print("   KiCad 问了：", asked, flush=True)
+                        self.top = w[0]
+                        return asked
+            ask = [w for w in windows() if w[1] == "#32770" or w[1].startswith("wxWindow")]
+            ask = [w for w in ask if w[2] and ENTRY not in w[2] and "\u2014" not in w[2]]
+            ask = [w for w in ask if user32.IsWindowEnabled(w[0])]
+            if ask:
+                self.shot("问 " + "".join(c for c in ask[0][2] if c.isalnum() or c == " "))
+                asked.append(ask[0][2])
+                user32.SetForegroundWindow(ask[0][0])
+                time.sleep(0.5)
+                pyautogui.press("enter")
+                time.sleep(1)
+        self.fail("等不到窗口：{}；现在有 {}".format(title, [w[2] for w in windows() if w[2]]))
+
+    def launcher(self, label):
+        """点启动页上的一项：名字左边的大图标"""
+        user32.SetForegroundWindow(self.top)
+        time.sleep(0.5)
+        r = next((w[3] for w in windows(self.top) if w[2] == label), None)
+        if not r:
+            self.fail("启动页上没有 " + label)
+        pyautogui.moveTo(r[0] - 30, r[3], duration=0.6)
+        pyautogui.click()
+
+    def panel(self, pw):
+        for _ in range(60):
+            try:
+                self.browser = pw.chromium.connect_over_cdp("http://127.0.0.1:{}".format(PORT))
+                self.page = next(p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url)
+                time.sleep(2)
+                return
+            except Exception:  # noqa: BLE001 —— 还没起来
+                time.sleep(1)
+        self.fail("面板没出来")
+
+    def seen(self, sel):
+        return self.page.evaluate(
+            """s=>{const r=document.querySelector(s).getBoundingClientRect();
+            return r.height>0&&r.top>=0&&r.bottom<=innerHeight}""",
+            sel,
+        )
+
+    def icon(self):
+        os.environ["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = "--remote-debugging-port={}".format(PORT)
+        for k in ("PYTHONUTF8", "PYTHONIOENCODING"):
+            os.environ.pop(k, None)
+        links = [os.path.join(os.environ["PUBLIC"], "Desktop", n) for n in ("问渠电子.lnk", "WenQuest Electronics.lnk")]
+        link = next((x for x in links if os.path.isfile(x)), None) or self.fail("桌面上没有图标")
+        print("桌面图标：", os.path.basename(link))
+        os.startfile(link)
+        self.until(ENTRY)
+        user32.ShowWindow(self.top, 3)
+        time.sleep(2)
+        self.shot("启动页")
+
+    def editor(self):
+        if self.version >= (1, 3, 0):
+            self.launcher(ENTRY)
+            asked = self.until("PCB")
+            if asked:
+                self.fail("点了入口还问：{}".format(asked))
+        else:
+            pyautogui.hotkey("ctrl", "n")
+            time.sleep(3)
+            self.shot("新建工程")
+            pyautogui.write(os.path.join(self.docs, "11"), interval=0.03)
+            pyautogui.press("enter")
+            self.until("11 \u2014")
+            self.shot("工程建好")
+            self.launcher("PCB Editor")
+            self.until("PCB Editor")
+        user32.ShowWindow(self.top, 3)
+        user32.SetForegroundWindow(self.top)
+        time.sleep(3)
+
+    def go(self):
+        with sync_playwright() as pw:
+            self.icon()
+            self.editor()
+            self.panel(pw)
+            self.shot("面板锁着")
+            if not self.page.locator("#code").is_visible():
+                self.fail("没填授权码，面板却没锁")
+            # 没有真授权码：关掉，把门拿掉，再从头打开一次，正好也是“第二次打开”
+            os.system("taskkill /F /T /IM kicad.exe >nul")
+            time.sleep(4)
+            os.remove(os.path.join(self.root, "wenquest", "desktop", "RELEASE"))
+            self.icon()
+            if self.version >= (1, 3, 0):
+                self.launcher(ENTRY)
+            else:
+                self.launcher("PCB Editor")
+            self.until("PCB")
+            user32.ShowWindow(self.top, 3)
+            user32.SetForegroundWindow(self.top)
+            self.panel(pw)
+            self.shot("面板开了")
+            print("面板语言按钮：", self.page.inner_text("#lang"))
+            self.make()
+            self.look()
+
+    def make(self):
+        self.page.select_option("#ex", BOARD)
+        self.click("#play")
+        self.page.wait_for_selector("#out .end", timeout=60000)
+        self.click("#out button.go", 3)
+        self.shot("点了出板子")
+        said, job = self.page.inner_text("#out button.go"), self.page.inner_text("#job")
+        print("   按钮：", said, "｜ 顶上：", job)
+        if "0:0" not in said or not job or not self.seen("#job"):
+            self.fail("点了出板子，看不出它在做")
+        self.click("#lang", 2)  # Eddie 做到一半换了语言
+        if "0:" not in self.page.inner_text("#out button.go") or not self.page.locator("#out button.go").is_disabled():
+            self.fail("换语言以后，按钮看着像没在做")
+        self.shot("做着的时候换语言")
+        t = time.time()
+        while not self.page.locator("#cf").count():
+            time.sleep(3)
+            now = self.page.locator("#out button.go")
+            if now.count() and now.is_enabled() and not self.page.locator("#cf").count():
+                self.fail("板子没出成：" + self.page.inner_text("#job"))
+            if time.time() - t > 1500:
+                self.fail("25 分钟还没出来")
+        print("   出板子 {:.0f} 秒：{}".format(time.time() - t, self.page.inner_text("#job")))
+        self.shot("板子出来了")
+        print("   工程文件夹缺省：", self.page.input_value("#cf"))
+        if not self.page.input_value("#cf"):
+            self.type("#cf", self.docs)
+        self.type("#cp", "Eddie")
+        self.click("#out button.go", 3)
+        said = self.page.inner_text("#job")
+        self.shot("确认")
+        self.file = next((x for x in said.splitlines() if x.strip().endswith(".kicad_pcb")), "").strip()
+        if not os.path.isfile(self.file):
+            self.fail("确认以后没给出板子文件：" + said + self.page.inner_text("#msg"))
+
+    def look(self):
+        user32.SetForegroundWindow(self.top)
+        x0, y0, x1, y1 = next(w[3] for w in windows() if w[0] == self.top)
+        pyautogui.moveTo(x0 + (x1 - x0) * 0.3, (y0 + y1) / 2, duration=0.5)
+        pyautogui.click()
+        pyautogui.hotkey("ctrl", "o")
+        time.sleep(3)
+        self.shot("打开板子")
+        pyautogui.write(self.file, interval=0.02) if self.file.isascii() else self.fail("路径有中文，打不了字")
+        pyautogui.press("enter")
+        self.until(BOARD)
+        time.sleep(5)
+        self.shot("板子在编辑器里")
+        self.click("#t-check")
+        self.click("#run", 1)
+        self.page.wait_for_selector("#rows .sum", timeout=300000)
+        self.shot("检查")
+        nums = self.page.locator("#rows .sum").inner_text().split()
+        print("   检查：", " ".join(nums))
+        if nums[0] != "0":
+            self.fail("检查有不通过")
+        self.click("#t-export")
+        self.click("#pack", 1)
+        self.page.wait_for_selector("#packed .say", timeout=300000)
+        self.shot("打包")
+        said = self.page.inner_text("#packed")
+        print("   打包：", said.replace("\n", " ｜ ")[:600])
+        made = [os.path.join(d, n) for d, _, ns in os.walk(os.path.dirname(os.path.dirname(self.file))) for n in ns]
+        packs = [p for p in made if p.endswith(".zip")]
+        if not packs:
+            self.fail("没有资料包")
+        with zipfile.ZipFile(packs[0]) as z:
+            if z.testzip():
+                self.fail("资料包坏了")
+            print("   资料包：", os.path.basename(packs[0]), json.dumps(z.namelist(), ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    User(*sys.argv[1:]).go()
+    print("走完了")
