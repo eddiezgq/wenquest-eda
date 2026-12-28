@@ -275,6 +275,7 @@ class User(Show):
 
     def rest(self, pw):
         """主路以外的按钮，每个都点一下（12-28）"""
+        self.click("#t-check")
         self.locate("#rows .list li .head button", "检查里的定位")
         # 器件库
         self.click("#t-lib")
