@@ -10,6 +10,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import zipfile
@@ -192,6 +193,8 @@ class User(Show):
         print("   出板子 {:.0f} 秒：{}".format(time.time() - t, self.page.inner_text("#job")))
         self.shot("板子出来了")
         print("   工程文件夹缺省：", self.page.input_value("#cf"))
+        if self.version >= (1, 3, 0) and self.page.input_value("#cf").endswith("kicad"):
+            self.fail("缺省把新板子塞进了上一块板子的文件夹")
         if folder or not self.page.input_value("#cf"):
             self.page.fill("#cf", "")
             self.type("#cf", folder or self.docs)
@@ -326,16 +329,12 @@ class User(Show):
             self.board(name, "C:\\我的 工程", pw)
 
     def paste(self, text):
-        import tkinter
-
-        t = tkinter.Tk()
-        t.withdraw()
-        t.clipboard_clear()
-        t.clipboard_append(text)
-        t.update()
+        with open("clip.txt", "w", encoding="utf-8") as f:
+            f.write(text)
+        cmd = "Set-Clipboard (Get-Content clip.txt -Raw -Encoding UTF8)"
+        subprocess.run(["powershell", "-NoProfile", "-Command", cmd], check=True)
         pyautogui.hotkey("ctrl", "v")
         time.sleep(1)
-        t.destroy()
 
     def locate(self, sel, what):
         if not self.page.locator(sel).count():

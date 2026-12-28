@@ -96,7 +96,7 @@ function draw(){const o=$('out');o.replaceChildren();if(!cur)return;const d=cur;
  if(d.status!=='ready'||d.placed)return;
  if(!d.board){const b=el('button','go',t('make'));b.id='make';b.disabled=!!going;b.onclick=()=>busy(b,()=>make(d.id));const r=el('div','row');r.append(b);o.append(r);tick();return}
  const f=el('input'),p=el('input'),b=el('button','go',t('confirm')),lf=el('label','',t('folder')),lp=el('label','',t('person'));f.id='cf';p.id='cp';lf.htmlFor='cf';lp.htmlFor='cp';f.spellcheck=false;
- if(state&&state.board)f.value=state.board.replace(/[\\/][^\\/]*$/,'');
+ if(state&&state.board)f.value=home(state.board);
  b.onclick=()=>busy(b,async()=>{const j=await api('design/confirm',{id:d.id,folder:f.value.trim(),person:p.value});$('job').textContent=t('done')+j.board+' ';const ob=el('button','',t('openit'));ob.id='openit';ob.onclick=()=>busy(ob,()=>api('board/open',{path:j.board}));$('job').append(ob);$('file').value=$('efile').value=j.board;d.placed=true;draw()});
  const r=el('div','row');r.append(b);o.append(lf,f,lp,p,r)}
 let going=0;function tick(){if(!going)return;const s=Math.round((Date.now()-going)/1000),b=$('make');$('job').textContent=t('making');if(b)b.textContent=t('makeNow')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -122,6 +122,8 @@ function words(){document.documentElement.lang=L==='zh'?'zh-CN':'en';document.ti
 let news=null;function notes(){const l=state&&state.licence;$('gatewhy').textContent=l&&l.reason==='expired'?t('expired'):'';
  $('newer').textContent=[l&&l.need&&l.ok&&l.days_left<30?t('left').replace('{n}',l.days_left):'',news&&news.new?t('newer').replace('{v}',news.new)+news.page:''].filter(Boolean).join(' ')}
 function locked(x){$('gate').hidden=!x;document.querySelector('nav').hidden=x;if(x)for(const s of document.querySelectorAll('main section:not(#gate)'))s.hidden=true;else show('design')}
+// 新板放哪个文件夹：开着的若是问渠出的板（…/名字/kicad/名字.kicad_pcb），放到它旁边，不塞进它里面
+function home(b){const m=b.match(/^(.*)[\\/]([^\\/]+)[\\/]kicad[\\/]\2\.kicad_pcb$/);return m?m[1]:b.replace(/[\\/][^\\/]*$/,'')}
 let shown=[];function examples(){const at=$('ex').value;$('ex').replaceChildren(...shown.map(c=>{const o=el('option','',L==='zh'?c.requirement:c.requirement_en);o.value=c.key;return o}));if(at)$('ex').value=at}
 function aiNow(){if(ai&&!$('who').options.length)for(const w in ai.names)$('who').add(new Option(ai.names[w],w));$('ask').disabled=!(ai&&ai.use);$('ainow').textContent=ai&&ai.use?t('aiUse')+ai.model:t('noAi')}
 async function wait(j){while(j.state==='running'){await new Promise(r=>setTimeout(r,1500));j=await api('job',{id:j.id})}return j}
