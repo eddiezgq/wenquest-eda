@@ -288,13 +288,15 @@ class User(Show):
         if not 0 < some < every:
             self.fail("器件库搜不了")
         # 帮助：在浏览器里打开
-        before = {w[0] for w in windows()}
         self.click("#help", 10)
-        new = [w[2] for w in windows() if w[0] not in before and w[2]]
+        now = [w[2] for w in windows() if w[1].startswith(("Chrome_WidgetWin", "MozillaWindow")) and w[2]]
         self.shot("帮助")
-        print("   帮助开了：", new)
-        if not any("帮助" in t or "Help" in t for t in new):
+        print("   浏览器窗口：", now)
+        if not any("问渠电子帮助" in t or "WenQuest Electronics Help" in t for t in now):
             self.fail("点了帮助，浏览器没打开帮助：" + self.said())
+        for exe in ("msedge.exe", "chrome.exe"):
+            os.system("taskkill /F /IM {} >nul 2>nul".format(exe))  # 面板用的是 msedgewebview2.exe，不受影响
+        time.sleep(2)
         user32.SetForegroundWindow(self.top)
         # 没密钥、密钥不对
         self.click("#t-design")
