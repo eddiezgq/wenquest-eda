@@ -20,6 +20,7 @@ from record import PORT, Show, user32, windows
 
 ENTRY = "WenQuest Electronics"
 BOARD = "drive-36v"
+OTHERS = ("remote-io", "mc-comm", "drive-60v")  # greenhouse 单独走，它有工厂的问题单
 
 
 class User(Show):
@@ -160,11 +161,14 @@ class User(Show):
             self.panel(pw)
             self.shot("面板开了")
             print("面板语言按钮：", self.page.inner_text("#lang"))
-            self.make()
+            self.make(BOARD)
             self.look(pw)
+            if self.version >= (1, 3, 0):
+                self.rest(pw)
 
-    def make(self):
-        self.page.select_option("#ex", BOARD)
+    def make(self, name, folder=None):
+        self.name = name
+        self.page.select_option("#ex", name)
         self.click("#play")
         self.page.wait_for_selector("#out .end", timeout=60000)
         self.click("#out button.go", 3)
@@ -188,8 +192,9 @@ class User(Show):
         print("   出板子 {:.0f} 秒：{}".format(time.time() - t, self.page.inner_text("#job")))
         self.shot("板子出来了")
         print("   工程文件夹缺省：", self.page.input_value("#cf"))
-        if not self.page.input_value("#cf"):
-            self.type("#cf", self.docs)
+        if folder or not self.page.input_value("#cf"):
+            self.page.fill("#cf", "")
+            self.type("#cf", folder or self.docs)
         self.type("#cp", "Eddie")
         self.click("#out button.go", 3)
         said = self.page.inner_text("#job")
@@ -202,22 +207,22 @@ class User(Show):
     def open_it(self, pw):
         """1.3.0 起面板上有“打开这块板”；以前只能回启动页开它的工程（编辑器菜单里没有“打开”）"""
         if self.page.locator("#openit").count():
-            old = self.page.url
+            old, self.says = self.page.url, self.page.inner_text("#lang")
             self.click("#openit", 5)
-            others = [w for w in windows() if w[1].startswith("wx") and BOARD in w[2]]
+            others = [w for w in windows() if w[1].startswith("wx") and self.name in w[2]]
             for _ in range(60):
                 if others:
                     break
                 time.sleep(1)
-                others = [w for w in windows() if w[1].startswith("wx") and BOARD in w[2]]
+                others = [w for w in windows() if w[1].startswith("wx") and self.name in w[2]]
             if not others:
                 self.fail("点了打开这块板，没有新窗口")
             self.top = others[0][0]
             user32.ShowWindow(self.top, 3)
             user32.SetForegroundWindow(self.top)
             self.panel(pw, old)  # 新窗口有自己的面板
-            if self.page.inner_text("#lang") != "EN":
-                self.fail("前一个窗口选了中文，新窗口又变回英文")
+            if self.page.inner_text("#lang") != self.says:
+                self.fail("新窗口的语言和前一个窗口不一样")
             return
         self.top = next(w[0] for w in self.tops() if ENTRY in w[2])
         user32.SetForegroundWindow(self.top)
@@ -263,6 +268,87 @@ class User(Show):
             if z.testzip():
                 self.fail("资料包坏了")
             print("   资料包：", os.path.basename(packs[0]), json.dumps(z.namelist(), ensure_ascii=False))
+
+
+    def said(self):
+        return " ｜ ".join(x for x in (self.page.inner_text("#msg"), self.page.inner_text("#job")) if x)
+
+    def rest(self, pw):
+        """主路以外的按钮，每个都点一下（12-28）"""
+        self.locate("#rows .list li .head button", "检查里的定位")
+        # 器件库
+        self.click("#t-lib")
+        self.page.wait_for_selector("#parts li", timeout=60000)
+        every = self.page.locator("#parts li").count()
+        self.type("#find", "ir21")
+        some = self.page.locator("#parts li").count()
+        self.shot("器件库")
+        print("   器件库：全部 {}，搜 ir21 剩 {}".format(every, some))
+        if not 0 < some < every:
+            self.fail("器件库搜不了")
+        # 帮助：在浏览器里打开
+        before = {w[0] for w in windows()}
+        self.click("#help", 10)
+        new = [w[2] for w in windows() if w[0] not in before and w[2]]
+        self.shot("帮助")
+        print("   帮助开了：", new)
+        if not any("帮助" in t or "Help" in t for t in new):
+            self.fail("点了帮助，浏览器没打开帮助：" + self.said())
+        user32.SetForegroundWindow(self.top)
+        # 没密钥、密钥不对
+        self.click("#t-design")
+        print("   没密钥时：", self.page.inner_text("#ainow"), "；按钮能点：", self.page.locator("#ask").is_enabled())
+        # 说不清楚的、做不了的
+        for k in ("no-numbers", "ethernet"):
+            self.page.select_option("#ex", k)
+            self.click("#play", 4)
+            self.shot("例子 " + k)
+            print("   {}：".format(k), self.page.inner_text("#out").replace("\n", " ｜ ")[:300])
+            if self.page.locator("#make").count():
+                self.fail(k + " 不该能出板子")
+        # 工厂问题单，放进带中文和空格的路径
+        self.board("greenhouse", "C:\\我的 工程", pw)
+        self.click("#t-check")
+        self.click("#ifile", 3)
+        self.shot("选问题单")
+        self.paste(os.path.join(self.root, "wenquest", "examples", "demo", "样例", "温室控制_问题单.json"))
+        pyautogui.press("enter")
+        try:
+            self.page.wait_for_selector("#issue .head", timeout=60000)
+        except Exception:  # noqa: BLE001 —— 看它说了什么
+            self.fail("问题单没打开：" + self.said())
+        print("   问题单：", self.page.inner_text("#issue").replace("\n", " ｜ ")[:300])
+        self.locate("#issue .head button", "问题单的定位")
+        for name in OTHERS:
+            self.board(name, "C:\\我的 工程", pw)
+
+    def paste(self, text):
+        import tkinter
+
+        t = tkinter.Tk()
+        t.withdraw()
+        t.clipboard_clear()
+        t.clipboard_append(text)
+        t.update()
+        pyautogui.hotkey("ctrl", "v")
+        time.sleep(1)
+        t.destroy()
+
+    def locate(self, sel, what):
+        if not self.page.locator(sel).count():
+            self.fail(what + "没有按钮：" + self.said())
+        self.click(sel, 4)
+        self.shot(what)
+        print("   {}：".format(what), self.said())
+        if not re.search(r"[A-Z]+\d+", self.page.inner_text("#msg")):
+            self.fail(what + "没选中器件")
+
+    def board(self, name, folder, pw):
+        """再出一块：每块都在新窗口里打开，旧窗口留着，像真用户那样越开越多"""
+        os.makedirs(folder, exist_ok=True)
+        self.click("#t-design")
+        self.make(name, folder)
+        self.look(pw)
 
 
 if __name__ == "__main__":
