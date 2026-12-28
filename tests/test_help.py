@@ -48,7 +48,8 @@ def test_the_china_page_names_only_models_used_there():
     import build
 
     text = build.page("zh", web=True, cn=True)
-    assert "claude" not in text.lower() and "DeepSeek" in text and "tutorial-cn-zh" in text and "第一" not in text
+    assert "claude" not in text.lower() and "DeepSeek" in text and "第一" not in text
+    assert "tutorial-cn-zh" in text and "demo-cn-zh" in text
 
 
 def test_web_videos_sit_next_to_the_language_folders():
