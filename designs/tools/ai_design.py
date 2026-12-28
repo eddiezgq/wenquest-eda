@@ -54,28 +54,6 @@ def save(rec, out):
         f.write("\n")
 
 
-PASSES = (40, 60, 25)  # 自动布线碰运气：同一块板有时差一根没连上，换个遍数走法就不同（12-28 当一回用户时主控通信板碰到）
-
-
-def lay(go, path, out):
-    """布线、出图、检查。没布通就从头换个走法再来，最多三遍 → 退出码"""
-    drc = os.path.join(out, "out", "drc.json")
-    with open(path, encoding="utf-8") as f:
-        fresh = f.read()  # 布线时会把测试点位置写回设计描述，重来要用原来的
-    for n, passes in enumerate(PASSES if "--route" in go else (None,), 1):
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(fresh)
-        if os.path.exists(drc):
-            os.remove(drc)
-        more = ["--passes", str(passes)] if passes else []
-        code = subprocess.call([sys.executable, os.path.join(HERE, "mc_comm_build.py"), *go, *more],
-                               env={**os.environ, "WQ_MC_DESIGN": os.path.abspath(path)})
-        if code == 0 or not os.path.exists(drc):  # 成了；或者没走到检查，再来也一样
-            break
-        print("第 {} 遍没布通".format(n), flush=True)
-    return code
-
-
 def board(rec, out, route):
     """没有不通过的设计 → 板子层写全；route 时接着布线、出图、检查。→ 退出码"""
     from wqeda.gen import autoboard, autoplace
@@ -103,7 +81,8 @@ def board(rec, out, route):
         f.write("# 器件表：AI 起草的板子没有逐个选型号，型号见物料清单的数值栏\nparts: []\n")
     old = os.path.join(ROOT, "designs", "drv-joint", "kicad", "drv-joint.kicad_pcb")
     go = ["--copy", old] if how == "copy" else ["--route"]
-    return lay(go, path, out)
+    return subprocess.call([sys.executable, os.path.join(HERE, "mc_comm_build.py"), *go],
+                           env={**os.environ, "WQ_MC_DESIGN": os.path.abspath(path)})
 
 
 def main():

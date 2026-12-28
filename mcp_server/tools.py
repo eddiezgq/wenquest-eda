@@ -137,7 +137,7 @@ class Desk:
             encoding="utf-8",
             errors="replace",
             env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},  # 英文 Windows 默认编码写不了中文
-            timeout=5400,  # 最多布三遍
+            timeout=1800,
         )
         if not os.path.exists(drc):
             say = [ln for ln in r.stdout.splitlines() if "摆不下" in ln or "只到原理图" in ln]
@@ -147,7 +147,7 @@ class Desk:
         clean = d["errors"] == 0 and d["unconnected"] == 0
         if r.returncode and clean:  # 规则检查过了，别的没过（比如网表核对）
             return {"ok": False, "why": (r.stdout + r.stderr)[-1500:], "folder": out}
-        why = "布了几遍还没布通：错误 {}、未连接 {}。可以再出一遍，或者把板子改大、减少路数"
+        why = "没布通：错误 {}、未连接 {}。再出一遍也一样，把板子改大或减少路数再来"
         return {
             "ok": clean,
             **({} if clean else {"why": why.format(d["errors"], d["unconnected"])}),

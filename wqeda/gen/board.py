@@ -281,6 +281,12 @@ def dsn_rules(dsn_text, classes, pairs=()):
     return out[:k] + add.lstrip() + "    " + out[k:]
 
 
+def dsn_plain_values(txt):
+    """给布线器的文件里，把含中文等字符的器件数值去掉：Freerouting 1.9 读到会弹一个框等人点，界面看不见，就一直停在那里
+    （12-28：光学定位点的数值写着“定位点”，已经出过的板子再布线就停住）。布线用不到数值，读回结果也不看它"""
+    return re.sub(r'\(PN (?:"[^"\n]*"|[^()\n]*)\)', lambda m: m.group(0) if m.group(0).isascii() else "(PN -)", txt)
+
+
 def dsn_keepouts(txt, keepouts, inset=0.45):
     """铺铜区域（向里缩一点）在 DSN 里设为禁布区：别的网络不从铺铜里穿（Freerouting 不把信号层上的铺铜当障碍）；
     铺铜自己的网络在边上一圈还能接进来"""
@@ -341,7 +347,7 @@ def autoroute(board, workdir, jar, classes, passes=40, timeout=1800, plane_layer
         k = txt.index(")", j)
         txt = txt[: k + 1] + " (use_layer {})".format(" ".join(sig)) + txt[k + 1 :]
     with open(dsn, "w", encoding="utf-8") as f:
-        f.write(txt)
+        f.write(dsn_plain_values(txt))
     if os.path.exists(ses):
         os.remove(ses)
     cmd = ["java", "-jar", jar, "-de", dsn, "-do", ses, "-mp", str(passes), "-mt", "0", "-dct", "0"]
