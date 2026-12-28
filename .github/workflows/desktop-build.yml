@@ -171,6 +171,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "kicad-cli 跑不起来" }
           C:\k\out\bin\kicad-cli.exe pcb drc -o C:\k\drc.json --format json "$env:GITHUB_WORKSPACE\kit\designs\mc-comm\kicad\mc-comm.kicad_pcb"
           if ($LASTEXITCODE -ne 0) { throw "检查板子跑不起来" }
+      - name: 从启动页点进电路板编辑器（E9；引擎打安装包时才放进来，这里只看编辑器）
+        if: steps.build.outputs.finished == 'true'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:\shots | Out-Null
+          C:\k\out\bin\python.exe kit\desktop\installer\start_page.py C:\k\out\bin C:\shots kit\designs\mc-comm\kicad\mc-comm.kicad_pcb
+          if ($LASTEXITCODE -ne 0) { "::warning::从启动页走不进编辑器"; "start=bad" >> $env:GITHUB_ENV }
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outputs.finished == 'true'
+        with: { name: start-page, path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }
       - uses: actions/cache/save@v4
         if: steps.build.outputs.finished == 'true'
         with: { path: 'C:\k\out', key: "kc-out-${{ github.run_id }}" }
@@ -180,3 +190,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "build-log-${{ matrix.leg }}", path: 'C:\k\build*.log', retention-days: 7, if-no-files-found: ignore }
+      - name: 入口走不通算没通过（编好的已经存下，不用重编）
+        if: env.start == 'bad'
+        shell: pwsh
+        run: throw "从启动页走不进编辑器，看 start-page 里的截图"

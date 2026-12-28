@@ -74,6 +74,9 @@ function Look($exe, $arg, $name, [switch]$Page) {
   if ($Page -and (Get-Process -Id $eng -ErrorAction SilentlyContinue)) { throw "KiCad 关了，引擎还在" }
 }
 Look "kicad.exe" @() "manager"
+if ([version](Get-Content "$env:TEMP\RELEASE" -Raw).Trim() -ge [version]"1.3.0") {
+  & "$bin\python.exe" "$repo\desktop\installer\start_page.py" $bin $Shots $pcb $(if (-not $NoPanel) { "--engine" }); if ($LASTEXITCODE -ne 0) { throw "从启动页走不进面板" }
+} else { "注意：这个安装包早于 1.3.0，启动页还没有问渠入口，这一项跳过" }
 Look "pcbnew.exe" @("`"$pcb`"") "board" -Page:(-not $NoPanel)
 Look "eeschema.exe" @("`"$($pcb -replace '_pcb$', '_sch')`"") "sheet" -Page:(-not $NoPanel)
 Get-Process msedge, chrome -ErrorAction SilentlyContinue | Stop-Process -Force

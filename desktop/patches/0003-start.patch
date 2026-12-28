@@ -1,0 +1,111 @@
+diff --git a/kicad/dialogs/panel_kicad_launcher.cpp b/kicad/dialogs/panel_kicad_launcher.cpp
+index 59be109..4ea779c 100644
+--- a/kicad/dialogs/panel_kicad_launcher.cpp
++++ b/kicad/dialogs/panel_kicad_launcher.cpp
+@@ -144,6 +144,9 @@ void PANEL_KICAD_LAUNCHER::CreateLaunchers()
+                 return btn;
+             };
+ 
++    addLauncher( KICAD_MANAGER_ACTIONS::startWenQuest, BITMAPS::icon_kicad,
++                 wxString::FromUTF8( "问渠电子：用一句话设计电路板 / Describe a board and get it designed" ) );
++
+     addLauncher( KICAD_MANAGER_ACTIONS::editSchematic, BITMAPS::icon_eeschema,
+                  _( "Edit the project schematic" ) );
+ 
+diff --git a/kicad/tools/kicad_manager_actions.cpp b/kicad/tools/kicad_manager_actions.cpp
+index 86abe54..7778899 100644
+--- a/kicad/tools/kicad_manager_actions.cpp
++++ b/kicad/tools/kicad_manager_actions.cpp
+@@ -106,6 +106,14 @@ TOOL_ACTION KICAD_MANAGER_ACTIONS::viewDroppedGerbers( TOOL_ACTION_ARGS()
+         .Scope( AS_GLOBAL )
+         .Parameter<wxString*>( nullptr ) );      // Default to no filename
+ 
++// WenQuest: ASCII only; KiCad reads these strings in the Windows code page, not in UTF-8
++TOOL_ACTION KICAD_MANAGER_ACTIONS::startWenQuest( TOOL_ACTION_ARGS()
++        .Name( "kicad.Control.startWenQuest" )
++        .Scope( AS_GLOBAL )
++        .FriendlyName( "WenQuest Electronics" )
++        .Tooltip( "Open the board editor with the WenQuest panel" )
++        .Icon( BITMAPS::icon_kicad_24 ) );
++
+ TOOL_ACTION KICAD_MANAGER_ACTIONS::editSchematic( TOOL_ACTION_ARGS()
+         .Name( "kicad.Control.editSchematic" )
+         .Scope( AS_GLOBAL )
+diff --git a/kicad/tools/kicad_manager_actions.h b/kicad/tools/kicad_manager_actions.h
+index 74c638c..46c20a0 100644
+--- a/kicad/tools/kicad_manager_actions.h
++++ b/kicad/tools/kicad_manager_actions.h
+@@ -42,6 +42,7 @@ public:
+     static TOOL_ACTION loadProject;
+     static TOOL_ACTION viewDroppedGerbers;
+ 
++    static TOOL_ACTION startWenQuest;
+     static TOOL_ACTION editSchematic;
+     static TOOL_ACTION editSymbols;
+     static TOOL_ACTION editPCB;
+diff --git a/kicad/tools/kicad_manager_control.cpp b/kicad/tools/kicad_manager_control.cpp
+index fe137a2..2d7c5fc 100644
+--- a/kicad/tools/kicad_manager_control.cpp
++++ b/kicad/tools/kicad_manager_control.cpp
+@@ -777,6 +777,39 @@ int KICAD_MANAGER_CONTROL::UpdateMenu( const TOOL_EVENT& aEvent )
+ }
+ 
+ 
++int KICAD_MANAGER_CONTROL::StartWenQuest( const TOOL_EVENT& aEvent )
++{
++    if( !m_frame->IsProjectActive() )
++    {
++        // Always the same project: every board made in the panel gets its own subfolder
++        wxFileName pro( PATHS::GetDefaultUserProjectsPath(), wxS( "WenQuest" ), FILEEXT::ProjectFileExtension );
++        pro.AppendDir( wxS( "WenQuest" ) );
++
++        if( !pro.FileExists() )
++        {
++            if( ( !pro.DirExists() && !pro.Mkdir( wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL ) ) || !pro.IsDirWritable() )
++            {
++                DisplayErrorMessage( m_frame, wxString::Format( _( "Folder '%s' could not be created.\n\n"
++                                                                   "Make sure you have write permissions and "
++                                                                   "try again." ),
++                                                                pro.GetPath() ) );
++                return -1;
++            }
++
++            m_frame->CreateNewProject( pro );
++        }
++
++        m_frame->LoadProject( pro );
++
++        if( !m_frame->IsProjectActive() )
++            return -1;
++    }
++
++    OPT_TOOL_EVENT evt = KICAD_MANAGER_ACTIONS::editPCB.MakeEvent();
++    return ShowPlayer( *evt );
++}
++
++
+ int KICAD_MANAGER_CONTROL::ShowPlayer( const TOOL_EVENT& aEvent )
+ {
+     FRAME_T       playerType = aEvent.Parameter<FRAME_T>();
+@@ -1035,6 +1068,7 @@ void KICAD_MANAGER_CONTROL::setTransitions()
+     Go( &KICAD_MANAGER_CONTROL::Refresh,         ACTIONS::zoomRedraw.MakeEvent() );
+     Go( &KICAD_MANAGER_CONTROL::UpdateMenu,      ACTIONS::updateMenu.MakeEvent() );
+ 
++    Go( &KICAD_MANAGER_CONTROL::StartWenQuest,   KICAD_MANAGER_ACTIONS::startWenQuest.MakeEvent() );
+     Go( &KICAD_MANAGER_CONTROL::ShowPlayer,      KICAD_MANAGER_ACTIONS::editSchematic.MakeEvent() );
+     Go( &KICAD_MANAGER_CONTROL::ShowPlayer,      KICAD_MANAGER_ACTIONS::editSymbols.MakeEvent() );
+     Go( &KICAD_MANAGER_CONTROL::ShowPlayer,      KICAD_MANAGER_ACTIONS::editPCB.MakeEvent() );
+diff --git a/kicad/tools/kicad_manager_control.h b/kicad/tools/kicad_manager_control.h
+index bdfe82b..25ecca1 100644
+--- a/kicad/tools/kicad_manager_control.h
++++ b/kicad/tools/kicad_manager_control.h
+@@ -65,6 +65,9 @@ public:
+     int UpdateMenu( const TOOL_EVENT& aEvent );
+ 
+     int ShowPlayer( const TOOL_EVENT& aEvent );
++
++    /// WenQuest: open the board editor with its panel, making a project first if none is open.
++    int StartWenQuest( const TOOL_EVENT& aEvent );
+     int Execute( const TOOL_EVENT& aEvent );
+ 
+     int ShowDesignBlockLibTable( const TOOL_EVENT& aEvent );
