@@ -159,7 +159,7 @@ def page(lang, web=False, cn=False):
         v = "".join(
             '<figure><video controls preload="none" poster="../media/{f}-{l}.jpg" src="../media/{f}-{l}.mp4"></video>'
             "<figcaption>{t}</figcaption></figure>".format(f=k + "-cn" if cn else k, l=lang, t=w[k])
-            for k in (("tutorial",) if cn else ("tutorial", "demo"))  # 演示视频里有国外模型的名字，国内站不放
+            for k in ("tutorial", "demo")  # 国内站用 -cn 的两段，画面里只有国内模型的名字
         )
         body.insert(0, '<section id="video"><h1>{}</h1>{}<p>{}</p></section>'.format(w["video"], v, w["note"]))
         nav.insert(0, '<li><a href="#video">{}</a></li>'.format(w["video"]))
