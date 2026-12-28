@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """从启动页走进问渠面板，用真鼠标点（accept.ps1、desktop-build.yml 用）：
-    python start_page.py <bin 文件夹> <截图文件夹> <一块现成的 .kicad_pcb> [--engine]
+    python start_page.py <bin 文件夹> <截图文件夹> <一块现成的 .kicad_pcb> [--engine] [--bare]
 
 12-27 Eddie 第一次装就卡在启动页；以前的验收都是直接开 pcbnew.exe，没从这里走过。
-走两遍：第一遍没有工程；第二遍工程里已经有板子，不许动它。--engine：还要看面板的引擎起来了。"""
+走两遍：第一遍没有工程；第二遍工程里已经有板子，不许动它。点完入口，KiCad 不许再问任何问题。
+--engine：还要看面板的引擎起来了。--bare：裸编出来的、没放软件渲染的，只有“没有 OpenGL”的提示可以按掉。
+会先清掉问渠的 KiCad 设置，好像第一次打开一样，所以只在 CI 上跑。"""
 
 import ctypes
 import ctypes.wintypes as wt
@@ -56,7 +58,6 @@ def click(label):
 
 
 def enter(h):
-    """第一次开会问符号库、封装库用哪个：缺省的就是推荐的，回车"""
     u.SetForegroundWindow(h)
     time.sleep(0.3)
     u.keybd_event(13, 0, 0, 0)
@@ -72,10 +73,10 @@ def project():
     return None
 
 
-def walk(exe, shot, engine):
+def walk(exe, shot, engine, bare):
     p = subprocess.Popen([exe])
     try:
-        clicked, seen = 0, []
+        clicked, seen, same = 0, [], 0
         for i in range(60):
             time.sleep(3)
             if p.poll() is not None:
@@ -84,7 +85,8 @@ def walk(exe, shot, engine):
             now = [text(h) for h in tops]
             if now != seen:
                 print(i * 3, "秒", now, flush=True)
-                seen = now
+                seen, same = now, 0
+            same += 1
             if any(t.startswith("WenQuest \u2014 PCB") or t.startswith("WenQuest \u2014 电路板") for t in now) and all(
                 u.IsWindowEnabled(h) for h in tops
             ):
@@ -97,8 +99,11 @@ def walk(exe, shot, engine):
                 u.SetForegroundWindow(u.GetAncestor(label[0], 2))
                 click(label[0])
                 clicked = 1
-            elif front and not label:
+            elif front and not label and bare and text(front[0]) in ("Information", "Warning"):
                 enter(front[0])
+            elif clicked and front and not label and same > 5:  # 停了 15 秒：在等人回答
+                ImageGrab.grab().save(shot + "-问了.png")
+                raise SystemExit("点了入口还要人回答：{}".format(text(front[0])))
         else:
             ImageGrab.grab().save(shot + "-没开.png")
             raise SystemExit("点了入口，电路板编辑器没开" if clicked else "启动页上没有问渠的入口")
@@ -120,17 +125,20 @@ def digest(path):
 
 
 def main(bin_, shots, sample, *rest):
-    exe, engine = os.path.join(bin_, "kicad.exe"), "--engine" in rest
+    exe, opt = os.path.join(bin_, "kicad.exe"), ("--engine" in rest, "--bare" in rest)
+    if not os.environ.get("CI"):
+        raise SystemExit("只在 CI 上跑：它会清掉问渠的 KiCad 设置")
     if project():
         raise SystemExit("这台机器上已经有 WenQuest 工程，走不成“第一次”")
-    walk(exe, os.path.join(shots, "start-first"), engine)
+    shutil.rmtree(os.path.join(os.environ["APPDATA"], "WenQuestEDA", "9.0"), ignore_errors=True)
+    walk(exe, os.path.join(shots, "start-first"), *opt)
     board = project()
     if not board or not os.path.isfile(board):
         raise SystemExit("工程没有建好")
     print("工程：", os.path.dirname(board))
     shutil.copyfile(sample, board)
     before = digest(board)
-    walk(exe, os.path.join(shots, "start-again"), engine)
+    walk(exe, os.path.join(shots, "start-again"), *opt)
     if digest(board) != before:
         raise SystemExit("第二次点入口改动了已有的板子")
     print("从启动页走进面板：两遍都对")

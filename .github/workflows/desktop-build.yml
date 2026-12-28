@@ -105,10 +105,19 @@ jobs:
           Copy-Item "$env:GITHUB_WORKSPACE\kit\desktop\branding\resources" C:\k\src -Recurse -Force   # 图标
           $t = [datetime]'2020-01-01'   # 比缓存里的目标文件旧，Ninja 才不会全部重编
           Get-ChildItem -Recurse -File -Force C:\k\src | Where-Object { $_.FullName -notmatch '\\\.git\\' } | ForEach-Object { $_.LastWriteTime = $t }
-          # 我们改过的文件用补丁提交的时间：补丁换了才重编，没换不重编
-          $pt = [datetime](git -C "$env:GITHUB_WORKSPACE\kit" log -1 --format=%cI -- desktop/patches desktop/branding)
+          # 我们改过的文件用碰过它的那个补丁的提交时间：哪个补丁换了才重编哪些。图标按 branding 的时间
+          function When($p) { [datetime](git -C "$env:GITHUB_WORKSPACE\kit" log -1 --format=%cI -- $p) }
           git add -A
-          foreach ($f in git -c core.quotepath=off diff --cached --name-only) { (Get-Item "C:\k\src\$f").LastWriteTime = $pt }
+          $times = @{}
+          foreach ($p in Get-Content "$env:GITHUB_WORKSPACE\kit\desktop\patches\series.txt" -Encoding UTF8) {
+            if (-not $p) { continue }
+            $w = When "desktop/patches/$p"
+            foreach ($l in git -c core.quotepath=off apply --numstat "$env:GITHUB_WORKSPACE\kit\desktop\patches\$p") {
+              $n = ($l -split "`t")[2]; if (-not $times[$n] -or $times[$n] -lt $w) { $times[$n] = $w }
+            }
+          }
+          $bw = When "desktop/branding"
+          foreach ($f in git -c core.quotepath=off diff --cached --name-only) { (Get-Item "C:\k\src\$f").LastWriteTime = $(if ($times[$f]) { $times[$f] } else { $bw }) }
           git clone -q https://github.com/microsoft/vcpkg.git C:\k\vcpkg
           git -C C:\k\vcpkg checkout -q $env:VCPKG_COMMIT
           C:\k\vcpkg\bootstrap-vcpkg.bat -disableMetrics
@@ -176,8 +185,12 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force C:\shots | Out-Null
-          C:\k\out\bin\python.exe kit\desktop\installer\start_page.py C:\k\out\bin C:\shots kit\designs\mc-comm\kicad\mc-comm.kicad_pcb
+          $tpl = "C:\k\out\share\kicad\template"; New-Item -ItemType Directory -Force $tpl | Out-Null
+          $fake = foreach ($n in "fp", "sym") { $f = "$tpl\$n-lib-table"; if (-not (Test-Path $f)) { Set-Content $f "($($n)_lib_table`n  (version 7)`n)"; $f } }   # 库打安装包时才放，先垫两张空表
+          C:\k\out\bin\python.exe kit\desktop\installer\start_page.py C:\k\out\bin C:\shots kit\designs\mc-comm\kicad\mc-comm.kicad_pcb --bare
           if ($LASTEXITCODE -ne 0) { "::warning::从启动页走不进编辑器"; "start=bad" >> $env:GITHUB_ENV }
+          $fake | Where-Object { $_ } | Remove-Item
+          exit 0   # 先把编好的存下，最后一步再报没通过
       - uses: actions/upload-artifact@v4
         if: always() && steps.build.outputs.finished == 'true'
         with: { name: start-page, path: 'C:\shots', retention-days: 14, if-no-files-found: ignore }

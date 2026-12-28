@@ -44,15 +44,54 @@ index 74c638c..46c20a0 100644
      static TOOL_ACTION editSymbols;
      static TOOL_ACTION editPCB;
 diff --git a/kicad/tools/kicad_manager_control.cpp b/kicad/tools/kicad_manager_control.cpp
-index fe137a2..2d7c5fc 100644
+index fe137a2..165309f 100644
 --- a/kicad/tools/kicad_manager_control.cpp
 +++ b/kicad/tools/kicad_manager_control.cpp
-@@ -777,6 +777,39 @@ int KICAD_MANAGER_CONTROL::UpdateMenu( const TOOL_EVENT& aEvent )
+@@ -26,12 +26,14 @@
+ #include <policy_keys.h>
+ #include <kiway.h>
+ #include <kicad_manager_frame.h>
++#include <kiplatform/io.h>
+ #include <kiplatform/policy.h>
+ #include <kiplatform/secrets.h>
+ #include <confirm.h>
+ #include <kidialog.h>
+ #include <project/project_file.h>
+ #include <project/project_local_settings.h>
++#include <settings/common_settings.h>
+ #include <settings/settings_manager.h>
+ #include <settings/kicad_settings.h>
+ #include <tool/selection.h>
+@@ -777,6 +779,63 @@ int KICAD_MANAGER_CONTROL::UpdateMenu( const TOOL_EVENT& aEvent )
  }
  
  
 +int KICAD_MANAGER_CONTROL::StartWenQuest( const TOOL_EVENT& aEvent )
 +{
++    // First run: take the recommended library tables instead of asking which ones to use.
++    // If the shipped tables are missing, the editor asks as before.
++    for( const std::string& name : { FILEEXT::FootprintLibraryTableFileName, FILEEXT::SymbolLibraryTableFileName } )
++    {
++        wxString   leaf( name );
++        wxFileName mine( PATHS::GetUserSettingsPath(), leaf );
++        wxFileName shipped( PATHS::GetStockTemplatesPath(), leaf );
++
++        if( !mine.FileExists() && shipped.FileExists()
++            && wxCopyFile( shipped.GetFullPath(), mine.GetFullPath(), false ) )
++        {
++            KIPLATFORM::IO::MakeWriteable( mine.GetFullPath() );
++        }
++    }
++
++    // Nor ask about update checks; not asked means no checks over the network.  Preferences can turn them on.
++    if( !Pgm().GetCommonSettings()->m_DoNotShowAgain.update_check_prompt )
++    {
++        Pgm().GetCommonSettings()->m_DoNotShowAgain.update_check_prompt = true;
++
++        if( KICAD_SETTINGS* cfg = Pgm().GetSettingsManager().GetAppSettings<KICAD_SETTINGS>( "kicad" ) )
++            cfg->m_PcmUpdateCheck = false;
++    }
++
 +    if( !m_frame->IsProjectActive() )
 +    {
 +        // Always the same project: every board made in the panel gets its own subfolder
@@ -87,7 +126,7 @@ index fe137a2..2d7c5fc 100644
  int KICAD_MANAGER_CONTROL::ShowPlayer( const TOOL_EVENT& aEvent )
  {
      FRAME_T       playerType = aEvent.Parameter<FRAME_T>();
-@@ -1035,6 +1068,7 @@ void KICAD_MANAGER_CONTROL::setTransitions()
+@@ -1035,6 +1094,7 @@ void KICAD_MANAGER_CONTROL::setTransitions()
      Go( &KICAD_MANAGER_CONTROL::Refresh,         ACTIONS::zoomRedraw.MakeEvent() );
      Go( &KICAD_MANAGER_CONTROL::UpdateMenu,      ACTIONS::updateMenu.MakeEvent() );
  
