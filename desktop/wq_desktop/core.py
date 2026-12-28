@@ -115,6 +115,22 @@ class Core:
             self._bridge = self.connect()
         return self._bridge
 
+    def lang(self, new=None):
+        """界面语言记在这台电脑上。端口每次不同，浏览器自己的存储换个窗口就没了"""
+        path = os.path.join(self.work, "lang.txt")
+        if new is not None:
+            if new not in ("zh", "en"):
+                raise ToolInputError("语言只有 zh、en")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+            return {"lang": new}
+        try:
+            with open(path, encoding="utf-8") as f:
+                got = f.read().strip()
+        except OSError:
+            return None
+        return got if got in ("zh", "en") else None
+
     # ---------------------------------------------------------------- 授权、更新
     def licence(self):
         """KiCad 部分是自由软件，不锁；锁的只是问渠的面板。没装安装包（源码直接跑）不要授权码"""
@@ -494,6 +510,7 @@ class Core:
             "licence": self.licence(),
             "python": sys.version.split()[0],
             "work": self.work,
+            "lang": self.lang(),
             "kicad": self.bridge is not None,
             "board": self.bridge.path() if self.bridge else None,
         }

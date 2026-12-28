@@ -108,3 +108,21 @@ def test_open_the_board_after_confirming(app, page, tmp_path, monkeypatch):  # n
     sync.expect(page.locator("#openit")).to_be_enabled()
     assert seen(page, "#openit")
     assert ran == [["pcbnew", str(tmp_path / "drive-36v" / "kicad" / "drive-36v.kicad_pcb")]]
+
+
+def test_language_is_kept_for_the_next_window(app, page):  # noqa: F811
+    """端口每次不同，浏览器存储记不住：选了中文，新窗口又变回英文（12-28 当一回用户时发现）"""
+    from wq_desktop import core, service
+
+    before = page.inner_text("#lang")
+    with page.expect_response("**/api/lang"):
+        page.click("#lang")
+    now = page.inner_text("#lang")
+    assert now != before
+    srv, _, url = service.make_server(core.Core(app.core.work))  # 同一台电脑，另一个窗口
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        page.goto(url)
+        sync.expect(page.locator("#lang")).to_have_text(now)
+    finally:
+        srv.shutdown()

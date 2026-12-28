@@ -216,6 +216,8 @@ class User(Show):
             user32.ShowWindow(self.top, 3)
             user32.SetForegroundWindow(self.top)
             self.panel(pw, old)  # 新窗口有自己的面板
+            if self.page.inner_text("#lang") != "EN":
+                self.fail("前一个窗口选了中文，新窗口又变回英文")
             return
         self.top = next(w[0] for w in self.tops() if ENTRY in w[2])
         user32.SetForegroundWindow(self.top)
@@ -249,6 +251,8 @@ class User(Show):
         self.click("#pack", 1)
         self.page.wait_for_selector("#packed .say", timeout=300000)
         self.shot("打包")
+        if self.version >= (1, 3, 0) and self.page.evaluate("document.documentElement.scrollWidth>innerWidth"):
+            self.fail("面板被撑宽了")
         said = self.page.inner_text("#packed")
         print("   打包：", said.replace("\n", " ｜ ")[:600])
         made = [os.path.join(d, n) for d, _, ns in os.walk(os.path.dirname(os.path.dirname(self.file))) for n in ns]

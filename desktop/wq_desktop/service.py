@@ -18,7 +18,7 @@ MAX_BODY = 2_000_000
 STATIC = {"/": ("panel.html", "text/html; charset=utf-8")}
 
 
-OPEN = ("/api/state", "/api/licence", "/api/update", "/api/help")  # 没授权码也能调的
+OPEN = ("/api/state", "/api/licence", "/api/update", "/api/help", "/api/lang")  # 没授权码也能调的
 
 
 def routes(core):
@@ -27,6 +27,7 @@ def routes(core):
         "/api/state": lambda q: core.state(),
         "/api/licence": lambda q: core.licence_put(q.get("code")),
         "/api/update": lambda q: core.update(),
+        "/api/lang": lambda q: core.lang(q.get("lang") or ""),
         "/api/help": lambda q: core.help(q.get("lang")),
         "/api/check": lambda q: core.check(q.get("path")),
         "/api/jump": lambda q: core.jump(int(q["i"])),

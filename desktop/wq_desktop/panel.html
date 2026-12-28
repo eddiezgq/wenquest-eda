@@ -9,7 +9,7 @@ header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px 
 .top{display:flex;align-items:center;gap:8px}.top b{font-size:16px}.top span{color:var(--soft);font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav{display:flex;gap:2px;margin-top:6px}nav button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:6px 2px;color:var(--soft)}
 nav button[aria-selected=true]{color:var(--mask);border-color:var(--mask);font-weight:600}
-main{padding:12px;max-width:760px;margin:auto}section[hidden],nav[hidden]{display:none}h2{font-size:15px;margin:18px 0 6px}p{margin:6px 0}
+main{overflow-wrap:anywhere;padding:12px;max-width:760px;margin:auto}section[hidden],nav[hidden]{display:none}h2{font-size:15px;margin:18px 0 6px}p{margin:6px 0}
 button,input,textarea,select{font:inherit;color:inherit}button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 12px;cursor:pointer}
 button.go{background:var(--mask);border-color:var(--mask);color:var(--card);font-weight:600}button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--cu);outline-offset:2px}
@@ -73,7 +73,6 @@ warn:'Drafted by AI, not verified on hardware, not ready for production. “Unkn
 folder:'Project folder',person:'Confirmed by',confirm:'I have reviewed it. Confirm',done:'Done: ',openit:'Open this board',jump:'Show',selected:'Selected in KiCad: ',nosel:'KiCad does not have these parts',
 issueLabel:'Issue from the factory (.json)',issueRun:'{n} boards in a row failed',issueLimit:'limit ',issueRead:'latest reading ',issueSim:'Readings are simulated, not from real hardware.',issueRefs:'Check these parts first: ',issueSame:'The open design is the one that failed. ',issueNew:'The design has changed since it failed. ',issueNow:'With the current design this test should read ',issueOk:', within the limit. Export a new product package and run it again.',issueBad:', still outside the limit.',issueNone:'This board is not open, so only the issue is shown.',nodesign:'No design description next to the board, so only checks that do not need one were run.',exfac:'Using the example factory (fictional). Save your factory’s limits as wqeda-factory.yaml next to the board to check against them.',own:'Yours',checked:'{a} of {b} values verified',need:'need ',have:'have ',file:'File: ',lost:'The engine is not answering. Close and reopen this panel.',offline:'KiCad not connected',gate:'Enter your beta licence code',gateHow:'Sign in on the WenQuest download page (wenquestrobotics.com/download), get a one-year beta licence and paste the code below. A code you already have for other WenQuest software works too.',gateCode:'Licence code',gateGo:'Start',gateFree:'The board and schematic editors work without it.',expired:'Your licence has expired.',left:'Your beta licence expires in {n} days.',newer:'Version {v} is available on the download page: '}};
 let L=(navigator.language||'zh').startsWith('zh')?'zh':'en',cur=null,last=null,libRows=null,state=null,ai=null;
-try{L=localStorage.getItem('wq-lang')||L}catch(e){}
 const $=i=>document.getElementById(i),t=k=>T[L][k],token=location.hash.slice(1);
 const EN={},tr=s=>L==='en'&&EN[s]!==undefined?EN[s]:s;
 const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
@@ -127,7 +126,7 @@ let shown=[];function examples(){const at=$('ex').value;$('ex').replaceChildren(
 function aiNow(){if(ai&&!$('who').options.length)for(const w in ai.names)$('who').add(new Option(ai.names[w],w));$('ask').disabled=!(ai&&ai.use);$('ainow').textContent=ai&&ai.use?t('aiUse')+ai.model:t('noAi')}
 async function wait(j){while(j.state==='running'){await new Promise(r=>setTimeout(r,1500));j=await api('job',{id:j.id})}return j}
 $('help').onclick=()=>busy($('help'),()=>api('help',{lang:L}));
-$('lang').onclick=()=>{L=L==='zh'?'en':'zh';try{localStorage.setItem('wq-lang',L)}catch(e){}words()};
+$('lang').onclick=()=>{L=L==='zh'?'en':'zh';api('lang',{lang:L}).catch(()=>{});words()};
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.getAttribute('aria-controls'));
 $('play').onclick=()=>busy($('play'),async()=>{$('job').textContent='';cur=await api('design/example',{key:$('ex').value});const c=shown.find(c=>c.key===$('ex').value);$('req').value=L==='zh'?cur.requirement:c.requirement_en;draw()});
 $('run').onclick=()=>busy($('run'),async()=>{last=await api('check',{path:$('file').value.trim()||null});checks()});
@@ -141,6 +140,6 @@ words();
 $('open').onclick=()=>busy($('open'),async()=>{await api('licence',{code:$('code').value.trim()});$('code').value='';await start()});
 async function look(){const s=await api('state').catch(()=>null);if(s&&s.board!==(state&&state.board)){state=s;$('where').textContent=s.board||t('offline')}}
 addEventListener('focus',()=>{if(state&&state.licence.ok)look()});let tries=0;const early=setInterval(()=>{if(++tries>24||state&&state.board)clearInterval(early);else if(state&&state.licence.ok)look()},5000);
-async function start(){state=await api('state');locked(!state.licence.ok);words();api('update').then(j=>{news=j;notes()}).catch(()=>{});if(!state.licence.ok)return;ai=await api('ai/state');words();shown=await api('examples');examples()}
+async function start(){state=await api('state');L=state.lang||L;locked(!state.licence.ok);words();api('update').then(j=>{news=j;notes()}).catch(()=>{});if(!state.licence.ok)return;ai=await api('ai/state');words();shown=await api('examples');examples()}
 start().catch(()=>{});
 </script></body></html>
