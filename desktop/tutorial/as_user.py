@@ -9,6 +9,7 @@
 
 import json
 import os
+import re
 import sys
 import time
 import zipfile
@@ -191,8 +192,9 @@ class User(Show):
         self.click("#out button.go", 3)
         said = self.page.inner_text("#job")
         self.shot("确认")
-        self.file = next((x for x in said.splitlines() if x.strip().endswith(".kicad_pcb")), "").strip()
-        if not os.path.isfile(self.file):
+        found = re.search(r"[A-Z]:\\.*\.kicad_pcb", said)
+        self.file = found and found.group()
+        if not found or not os.path.isfile(self.file):
             self.fail("确认以后没给出板子文件：" + said + self.page.inner_text("#msg"))
 
     def look(self):
