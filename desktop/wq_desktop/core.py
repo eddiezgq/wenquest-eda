@@ -391,7 +391,9 @@ class Core:
 
     # ---------------------------------------------------------------- 导出
     def export(self, board):
-        """板子文件夹里已有的制造资料，加上现出的报告，打一个包"""
+        """板子文件夹里已有的制造资料，加上现出的报告，打一个包。不给路径就用编辑器里打开的那块"""
+        if not board and self.bridge:
+            board = self.bridge.path()
         board = os.path.abspath(board or "")
         if not board.endswith(".kicad_pcb") or not os.path.isfile(board):
             raise ToolInputError("要一个 .kicad_pcb 文件")

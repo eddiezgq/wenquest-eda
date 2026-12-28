@@ -346,3 +346,17 @@ def test_issue_jump_selects_the_parts(app):
 
     app.core._bridge, app.core.now_issue = Bridge(), {"refs": ["U192"]}
     assert app("/api/issue/jump")[1] == {"selected": ["U192"]}
+
+
+def test_export_uses_the_board_that_is_open(app, monkeypatch):
+    """重开编辑器以后“导出”页是空的，用户得自己找路径（12-28 当一回用户时发现）"""
+
+    class Open:
+        def path(self):
+            return os.path.join(MC, "没有这块.kicad_pcb")
+
+    asked = []
+    monkeypatch.setattr(app.core, "_bridge", Open())
+    monkeypatch.setattr(core.os.path, "isfile", lambda p, real=os.path.isfile: asked.append(str(p)) or real(p))
+    assert app("/api/export", {"board": ""})[0] == 400
+    assert os.path.join(MC, "没有这块.kicad_pcb") in asked

@@ -6,6 +6,10 @@ on:
   push: { branches: [e9/as-user] }
 permissions:
   contents: read
+  actions: read
+env:
+  NEXT_BUILD: "52248029298"   # desktop-build 的运行号
+  NEXT_VERSION: "1.3.0"
 jobs:
   walk:
     name: walk (${{ matrix.name }})
@@ -15,7 +19,7 @@ jobs:
         include:
           - { name: us, site: us }
           - { name: cn, site: cn }
-          - { name: next, site: us, fresh: true }   # 换上仓库里现在的引擎和面板：下一版会是什么样
+          - { name: next, site: us, fresh: true }   # 下一版会是什么样：换上仓库里现在的引擎、面板，和 NEXT_BUILD 编好的 KiCad
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
@@ -46,12 +50,16 @@ jobs:
           Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
           Set-DisplayResolution -Width 1920 -Height 1080 -Force; (New-Object -ComObject Shell.Application).MinimizeAll()
           pip install -q pyautogui pillow pyyaml playwright
-      - name: 换上现在的引擎和面板
+      - if: matrix.fresh
+        uses: actions/download-artifact@v4
+        with: { name: kicad-out, path: 'C:\k\out', run-id: "${{ env.NEXT_BUILD }}", github-token: "${{ github.token }}" }
+      - name: 换上现在的 KiCad、引擎和面板
         if: matrix.fresh
         shell: pwsh
         run: |
           $env:PYTHONUTF8 = "1"; $env:PYTHONDONTWRITEBYTECODE = "1"
-          $d = "$env:ProgramFiles\WenQuestEDA"; $v = (Get-Content "$d\wenquest\desktop\RELEASE" -Raw).Trim()
+          $d = "$env:ProgramFiles\WenQuestEDA"; $v = $env:NEXT_VERSION
+          Copy-Item C:\k\out\* $d -Recurse -Force
           & "$d\bin\python.exe" desktop\bundle.py "$env:TEMP\fresh" $v --edition intl; if ($LASTEXITCODE -ne 0) { throw "收引擎" }
           foreach ($x in Get-ChildItem "$env:TEMP\fresh") {
             if (Test-Path "$d\wenquest\$($x.Name)") { Remove-Item "$d\wenquest\$($x.Name)" -Recurse -Force }

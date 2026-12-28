@@ -2,6 +2,7 @@
 
 import os
 import threading
+from types import SimpleNamespace
 
 import pytest
 from test_desktop import app  # noqa: F401 —— 夹具
@@ -88,13 +89,17 @@ def test_open_the_board_after_confirming(app, page, tmp_path, monkeypatch):  # n
 
     ran = []
     monkeypatch.setattr(core, "editor", lambda: "pcbnew")
-    monkeypatch.setattr(core.subprocess, "Popen", lambda cmd, **kw: ran.append(cmd))
+    monkeypatch.setattr(core, "subprocess", SimpleNamespace(Popen=lambda cmd, **kw: ran.append(cmd)))
     page.click("#play")
-    made = os.path.join(app.core.desk.work, "drive-36v", "kicad")
-    os.makedirs(made)
-    with open(os.path.join(made, "drive-36v.kicad_pcb"), "w") as f:
-        f.write("(kicad_pcb)")
-    monkeypatch.setattr(app.core.desk, "make_board", lambda n: {"ok": True, "kicad": {"errors": 0, "unconnected": 0}})
+
+    def make(name):
+        made = os.path.join(app.core.desk.work, name, "kicad")
+        os.makedirs(made)
+        with open(os.path.join(made, name + ".kicad_pcb"), "w") as f:
+            f.write("(kicad_pcb)")
+        return {"ok": True, "kicad": {"errors": 0, "unconnected": 0}}
+
+    monkeypatch.setattr(app.core.desk, "make_board", make)
     page.locator("#make").click()
     page.fill("#cf", str(tmp_path))
     page.fill("#cp", "Eddie")

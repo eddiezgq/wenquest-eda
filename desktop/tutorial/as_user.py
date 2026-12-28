@@ -88,7 +88,8 @@ class User(Show):
         for _ in range(60):
             try:
                 self.browser = pw.chromium.connect_over_cdp("http://127.0.0.1:{}".format(PORT))
-                self.page = next(p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url and p.url != old)
+                here = [p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url]
+                self.page = next(p for p in here if p.url != old)
                 time.sleep(2)
                 return
             except Exception:  # noqa: BLE001 —— 还没起来
@@ -242,6 +243,8 @@ class User(Show):
         if nums[0] != "0":
             self.fail("检查有不通过")
         self.click("#t-export")
+        if self.version < (1, 3, 0):  # 以前要自己填；1.3.0 起留空就用打开的这块
+            self.type("#efile", self.file)
         self.click("#pack", 1)
         self.page.wait_for_selector("#packed .say", timeout=300000)
         self.shot("打包")
