@@ -3,7 +3,6 @@
 name: as-user
 on:
   workflow_dispatch:
-  push: { branches: [e9/as-user-rest] }
 permissions:
   contents: read
   actions: read
