@@ -2,6 +2,7 @@
 
 import os
 import threading
+from types import SimpleNamespace
 
 import pytest
 from test_desktop import app  # noqa: F401 —— 夹具
@@ -80,3 +81,57 @@ def test_a_refusal_is_seen_too(app, page):  # noqa: F811
         assert seen(page, "#msg") and button.is_enabled()
     finally:
         hold.set()
+
+
+def test_open_the_board_after_confirming(app, page, tmp_path, monkeypatch):  # noqa: F811
+    """从启动页进来的编辑器没有“打开”菜单，只给路径用户打不开（12-28 当一回用户时发现）"""
+    from wq_desktop import core
+
+    ran = []
+    monkeypatch.setattr(core, "editor", lambda: "pcbnew")
+    monkeypatch.setattr(core, "subprocess", SimpleNamespace(Popen=lambda cmd, **kw: ran.append(cmd)))
+    page.click("#play")
+
+    def make(name):
+        made = os.path.join(app.core.desk.work, name, "kicad")
+        os.makedirs(made)
+        with open(os.path.join(made, name + ".kicad_pcb"), "w") as f:
+            f.write("(kicad_pcb)")
+        return {"ok": True, "kicad": {"errors": 0, "unconnected": 0}}
+
+    monkeypatch.setattr(app.core.desk, "make_board", make)
+    page.locator("#make").click()
+    page.fill("#cf", str(tmp_path))
+    page.fill("#cp", "Eddie")
+    page.locator("#out button.go").click()
+    page.locator("#openit").click()
+    sync.expect(page.locator("#openit")).to_be_enabled()
+    assert seen(page, "#openit")
+    assert ran == [["pcbnew", str(tmp_path / "drive-36v" / "kicad" / "drive-36v.kicad_pcb")]]
+
+
+def test_language_is_kept_for_the_next_window(app, page):  # noqa: F811
+    """端口每次不同，浏览器存储记不住：选了中文，新窗口又变回英文（12-28 当一回用户时发现）"""
+    from wq_desktop import core, service
+
+    before = page.inner_text("#lang")
+    with page.expect_response("**/api/lang"):
+        page.click("#lang")
+    now = page.inner_text("#lang")
+    assert now != before
+    srv, _, url = service.make_server(core.Core(app.core.work))  # 同一台电脑，另一个窗口
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        page.goto(url)
+        sync.expect(page.locator("#lang")).to_have_text(now)
+    finally:
+        srv.shutdown()
+
+
+def test_examples_cannot_be_played_before_they_are_listed(app, page):  # noqa: F811
+    """面板刚开、例子还没列好就点“放一遍”，没有反应（12-28 测试时好时坏查出来的）"""
+    page.route("**/api/examples", lambda r: None)  # 一直不回
+    page.reload()
+    sync.expect(page.locator("#lang")).to_be_enabled()
+    page.wait_for_timeout(500)
+    assert page.locator("#play").is_disabled()

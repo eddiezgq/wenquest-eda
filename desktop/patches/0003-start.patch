@@ -1,3 +1,36 @@
+diff --git a/common/api/api_server.cpp b/common/api/api_server.cpp
+index 3a1a7ba..7fe5ea8 100644
+--- a/common/api/api_server.cpp
++++ b/common/api/api_server.cpp
+@@ -41,6 +41,10 @@
+ #include <sys/file.h>
+ #endif
+ 
++#ifdef __WINDOWS__
++#include <wx/msw/wrapwin.h>
++#endif
++
+ using kiapi::common::ApiRequest, kiapi::common::ApiResponse, kiapi::common::ApiStatusCode;
+ 
+ 
+@@ -112,7 +116,16 @@ void KICAD_API_SERVER::Start()
+     }
+ #endif
+ 
+-    if( socket.Exists() )
++    bool taken = socket.Exists();
++
++#ifdef __WINDOWS__
++    // WenQuest: here the socket is a named pipe, which Exists() never sees.  Without this a second window
++    // (or one next to the official KiCad) asks for the same name, gets no server, and its panel cannot connect.
++    taken = ::WaitNamedPipeW( ( wxS( "\\\\.\\pipe\\" ) + socket.GetFullPath() ).wc_str(), 1 )
++            || ::GetLastError() != ERROR_FILE_NOT_FOUND;
++#endif
++
++    if( taken )
+     {
+         socket.SetFullName( wxString::Format( wxS( "api-%lu.sock" ), ::wxGetProcessId() ) );
+ 
 diff --git a/common/settings/settings_manager.cpp b/common/settings/settings_manager.cpp
 index 15d0c7c..72ac0ad 100644
 --- a/common/settings/settings_manager.cpp

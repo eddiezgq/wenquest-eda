@@ -11,6 +11,7 @@ import json
 import os
 import pathlib
 import shutil
+import subprocess
 import sys
 import threading
 import webbrowser
@@ -61,6 +62,12 @@ def load_design(path):
     return doc, D.expand(doc)
 
 
+def editor():
+    """随包带的电路板编辑器，和引擎用的 Python 在同一个文件夹；没装成桌面版就没有"""
+    exe = os.path.join(os.path.dirname(sys.executable), "pcbnew.exe" if os.name == "nt" else "pcbnew")
+    return exe if os.path.isfile(exe) else None
+
+
 class Jobs:
     """慢活（布线、出图）放后台做，面板隔一会儿来问"""
 
@@ -107,6 +114,22 @@ class Core:
         if self._bridge is None and self.connect:
             self._bridge = self.connect()
         return self._bridge
+
+    def lang(self, new=None):
+        """界面语言记在这台电脑上。端口每次不同，浏览器自己的存储换个窗口就没了"""
+        path = os.path.join(self.work, "lang.txt")
+        if new is not None:
+            if new not in ("zh", "en"):
+                raise ToolInputError("语言只有 zh、en")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+            return {"lang": new}
+        try:
+            with open(path, encoding="utf-8") as f:
+                got = f.read().strip()
+        except OSError:
+            return None
+        return got if got in ("zh", "en") else None
 
     # ---------------------------------------------------------------- 授权、更新
     def licence(self):
@@ -372,9 +395,21 @@ class Core:
             )
         return {"folder": dst, "board": os.path.join(dst, "kicad", name + ".kicad_pcb")}
 
+    def open_board(self, path):
+        """另开一个电路板编辑器窗口。从启动页进来的编辑器，菜单里没有“打开”，光给个路径用户打不开"""
+        path = os.path.abspath(path or "")
+        if not path.endswith(".kicad_pcb") or not os.path.isfile(path):
+            raise ToolInputError("要一个 .kicad_pcb 文件")
+        if not editor():
+            raise ToolInputError("这里没有电路板编辑器，请自己用 KiCad 打开")
+        subprocess.Popen([editor(), path], cwd=os.path.dirname(path))
+        return {"board": path}
+
     # ---------------------------------------------------------------- 导出
     def export(self, board):
-        """板子文件夹里已有的制造资料，加上现出的报告，打一个包"""
+        """板子文件夹里已有的制造资料，加上现出的报告，打一个包。不给路径就用编辑器里打开的那块"""
+        if not board and self.bridge:
+            board = self.bridge.path()
         board = os.path.abspath(board or "")
         if not board.endswith(".kicad_pcb") or not os.path.isfile(board):
             raise ToolInputError("要一个 .kicad_pcb 文件")
@@ -475,6 +510,7 @@ class Core:
             "licence": self.licence(),
             "python": sys.version.split()[0],
             "work": self.work,
+            "lang": self.lang(),
             "kicad": self.bridge is not None,
             "board": self.bridge.path() if self.bridge else None,
         }
