@@ -28,6 +28,7 @@ class User(Show):
     def __init__(self, root, out):
         self.root, self.out, self.n = root, out, 0
         self.proc = self.page = None
+        self.met = set()  # 见过的面板：窗口越开越多，别认错
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(root, "wenquest", "desktop", "RELEASE"), encoding="utf-8") as f:
             self.version = tuple(int(x) for x in f.read().strip().split("."))
@@ -87,12 +88,13 @@ class User(Show):
         pyautogui.moveTo(r[0] - 30, r[3], duration=0.6)
         pyautogui.click()
 
-    def panel(self, pw, old=None):
+    def panel(self, pw):
         for _ in range(60):
             try:
                 self.browser = pw.chromium.connect_over_cdp("http://127.0.0.1:{}".format(PORT))
                 here = [p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url]
-                self.page = next(p for p in here if p.url != old)
+                self.page = next(p for p in here if p.url not in self.met)
+                self.met.add(self.page.url)
                 time.sleep(2)
                 return
             except Exception:  # noqa: BLE001 —— 还没起来
@@ -210,7 +212,7 @@ class User(Show):
     def open_it(self, pw):
         """1.3.0 起面板上有“打开这块板”；以前只能回启动页开它的工程（编辑器菜单里没有“打开”）"""
         if self.page.locator("#openit").count():
-            old, self.says = self.page.url, self.page.inner_text("#lang")
+            self.says = self.page.inner_text("#lang")
             self.click("#openit", 5)
             others = [w for w in windows() if w[1].startswith("wx") and self.name in w[2]]
             for _ in range(60):
@@ -223,7 +225,7 @@ class User(Show):
             self.top = others[0][0]
             user32.ShowWindow(self.top, 3)
             user32.SetForegroundWindow(self.top)
-            self.panel(pw, old)  # 新窗口有自己的面板
+            self.panel(pw)  # 新窗口有自己的面板
             if self.page.inner_text("#lang") != self.says:
                 self.fail("新窗口的语言和前一个窗口不一样")
             return
