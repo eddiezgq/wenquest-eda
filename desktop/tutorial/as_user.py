@@ -7,9 +7,12 @@
 不预先填设置、不替引擎开 UTF-8、不直接开 pcbnew.exe。1.3.0 起改从启动页的问渠入口进，不建工程。
 调试口只用来问“按钮在屏幕上哪里、面板上写着什么”。没有真授权码：先看见门锁着，再把门拿掉。"""
 
+import glob
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import zipfile
@@ -20,12 +23,14 @@ from record import PORT, Show, user32, windows
 
 ENTRY = "WenQuest Electronics"
 BOARD = "drive-36v"
+OTHERS = ("mc-comm", "remote-io", "drive-60v")  # greenhouse 单独走，它有工厂的问题单
 
 
 class User(Show):
     def __init__(self, root, out):
         self.root, self.out, self.n = root, out, 0
         self.proc = self.page = None
+        self.met = set()  # 见过的面板：窗口越开越多，别认错
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(root, "wenquest", "desktop", "RELEASE"), encoding="utf-8") as f:
             self.version = tuple(int(x) for x in f.read().strip().split("."))
@@ -42,6 +47,8 @@ class User(Show):
 
     def fail(self, why):
         self.shot("不对")
+        for d in glob.glob(os.path.join(os.environ["LOCALAPPDATA"], "WenQuestEDA", "**", "草稿"), recursive=True):
+            shutil.copytree(d, os.path.join(self.out, "草稿"), dirs_exist_ok=True)  # 出的板子带回来看
         raise SystemExit(why)
 
     def tops(self):
@@ -85,12 +92,13 @@ class User(Show):
         pyautogui.moveTo(r[0] - 30, r[3], duration=0.6)
         pyautogui.click()
 
-    def panel(self, pw, old=None):
+    def panel(self, pw):
         for _ in range(60):
             try:
                 self.browser = pw.chromium.connect_over_cdp("http://127.0.0.1:{}".format(PORT))
                 here = [p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url]
-                self.page = next(p for p in here if p.url != old)
+                self.page = next(p for p in here if p.url not in self.met)
+                self.met.add(self.page.url)
                 time.sleep(2)
                 return
             except Exception:  # noqa: BLE001 —— 还没起来
@@ -160,11 +168,14 @@ class User(Show):
             self.panel(pw)
             self.shot("面板开了")
             print("面板语言按钮：", self.page.inner_text("#lang"))
-            self.make()
+            self.make(BOARD)
             self.look(pw)
+            if self.version >= (1, 3, 0):
+                self.rest(pw)
 
-    def make(self):
-        self.page.select_option("#ex", BOARD)
+    def make(self, name, folder=None):
+        self.name = name
+        self.page.select_option("#ex", name)
         self.click("#play")
         self.page.wait_for_selector("#out .end", timeout=60000)
         self.click("#out button.go", 3)
@@ -183,13 +194,16 @@ class User(Show):
             now = self.page.locator("#out button.go")
             if now.count() and now.is_enabled() and not self.page.locator("#cf").count():
                 self.fail("板子没出成：" + self.page.inner_text("#job"))
-            if time.time() - t > 1500:
-                self.fail("25 分钟还没出来")
+            if time.time() - t > 3000:
+                self.fail("50 分钟还没出来")
         print("   出板子 {:.0f} 秒：{}".format(time.time() - t, self.page.inner_text("#job")))
         self.shot("板子出来了")
         print("   工程文件夹缺省：", self.page.input_value("#cf"))
-        if not self.page.input_value("#cf"):
-            self.type("#cf", self.docs)
+        if self.version >= (1, 3, 0) and self.page.input_value("#cf").endswith("kicad"):
+            self.fail("缺省把新板子塞进了上一块板子的文件夹")
+        if folder or not self.page.input_value("#cf"):
+            self.page.fill("#cf", "")
+            self.type("#cf", folder or self.docs)
         self.type("#cp", "Eddie")
         self.click("#out button.go", 3)
         said = self.page.inner_text("#job")
@@ -202,22 +216,22 @@ class User(Show):
     def open_it(self, pw):
         """1.3.0 起面板上有“打开这块板”；以前只能回启动页开它的工程（编辑器菜单里没有“打开”）"""
         if self.page.locator("#openit").count():
-            old = self.page.url
+            self.says = self.page.inner_text("#lang")
             self.click("#openit", 5)
-            others = [w for w in windows() if w[1].startswith("wx") and BOARD in w[2]]
+            others = [w for w in windows() if w[1].startswith("wx") and self.name in w[2]]
             for _ in range(60):
                 if others:
                     break
                 time.sleep(1)
-                others = [w for w in windows() if w[1].startswith("wx") and BOARD in w[2]]
+                others = [w for w in windows() if w[1].startswith("wx") and self.name in w[2]]
             if not others:
                 self.fail("点了打开这块板，没有新窗口")
             self.top = others[0][0]
             user32.ShowWindow(self.top, 3)
             user32.SetForegroundWindow(self.top)
-            self.panel(pw, old)  # 新窗口有自己的面板
-            if self.page.inner_text("#lang") != "EN":
-                self.fail("前一个窗口选了中文，新窗口又变回英文")
+            self.panel(pw)  # 新窗口有自己的面板
+            if self.page.inner_text("#lang") != self.says:
+                self.fail("新窗口的语言和前一个窗口不一样")
             return
         self.top = next(w[0] for w in self.tops() if ENTRY in w[2])
         user32.SetForegroundWindow(self.top)
@@ -231,6 +245,7 @@ class User(Show):
         self.launcher("PCB Editor")
         self.until("PCB Editor")
         user32.ShowWindow(self.top, 3)
+        self.met.clear()  # 同一个程序里换工程，面板还是那一个
         self.panel(pw)
 
     def look(self, pw):
@@ -263,6 +278,86 @@ class User(Show):
             if z.testzip():
                 self.fail("资料包坏了")
             print("   资料包：", os.path.basename(packs[0]), json.dumps(z.namelist(), ensure_ascii=False))
+
+
+    def said(self):
+        return " ｜ ".join(x for x in (self.page.inner_text("#msg"), self.page.inner_text("#job")) if x)
+
+    def rest(self, pw):
+        """主路以外的按钮，每个都点一下（12-28）"""
+        self.click("#t-check")
+        self.locate("#rows .list li .head button", "检查里的定位")
+        # 器件库
+        self.click("#t-lib")
+        self.page.wait_for_selector("#parts li", timeout=60000)
+        every = self.page.locator("#parts li").count()
+        self.type("#find", "ir21")
+        some = self.page.locator("#parts li").count()
+        self.shot("器件库")
+        print("   器件库：全部 {}，搜 ir21 剩 {}".format(every, some))
+        if not 0 < some < every:
+            self.fail("器件库搜不了")
+        # 帮助：在浏览器里打开
+        self.click("#help", 10)
+        now = [w[2] for w in windows() if w[1].startswith(("Chrome_WidgetWin", "MozillaWindow")) and w[2]]
+        self.shot("帮助")
+        print("   浏览器窗口：", now)
+        if not any("问渠电子帮助" in t or "WenQuest Electronics help" in t for t in now):
+            self.fail("点了帮助，浏览器没打开帮助：" + self.said())
+        for exe in ("msedge.exe", "chrome.exe"):
+            os.system("taskkill /F /IM {} >nul 2>nul".format(exe))  # 面板用的是 msedgewebview2.exe，不受影响
+        time.sleep(2)
+        user32.SetForegroundWindow(self.top)
+        # 没密钥、密钥不对
+        self.click("#t-design")
+        print("   没密钥时：", self.page.inner_text("#ainow"), "；按钮能点：", self.page.locator("#ask").is_enabled())
+        # 说不清楚的、做不了的
+        for k in ("no-numbers", "ethernet"):
+            self.page.select_option("#ex", k)
+            self.click("#play", 4)
+            self.shot("例子 " + k)
+            print("   {}：".format(k), self.page.inner_text("#out").replace("\n", " ｜ ")[:300])
+            if self.page.locator("#make").count():
+                self.fail(k + " 不该能出板子")
+        # 工厂问题单，放进带中文和空格的路径
+        self.board("greenhouse", "C:\\我的 工程", pw)
+        self.click("#t-check")
+        self.click("#ifile", 3)
+        self.shot("选问题单")
+        self.paste(os.path.join(self.root, "wenquest", "examples", "demo", "样例", "温室控制_问题单.json"))
+        pyautogui.press("enter")
+        try:
+            self.page.wait_for_selector("#issue .head", timeout=60000)
+        except Exception:  # noqa: BLE001 —— 看它说了什么
+            self.fail("问题单没打开：" + self.said())
+        print("   问题单：", self.page.inner_text("#issue").replace("\n", " ｜ ")[:300])
+        self.locate("#issue .head button", "问题单的定位")
+        for name in OTHERS:
+            self.board(name, "C:\\我的 工程", pw)
+
+    def paste(self, text):
+        with open("clip.txt", "w", encoding="utf-8") as f:
+            f.write(text)
+        cmd = "Set-Clipboard (Get-Content clip.txt -Raw -Encoding UTF8)"
+        subprocess.run(["powershell", "-NoProfile", "-Command", cmd], check=True)
+        pyautogui.hotkey("ctrl", "v")
+        time.sleep(1)
+
+    def locate(self, sel, what):
+        if not self.page.locator(sel).count():
+            self.fail(what + "没有按钮：" + self.said())
+        self.click(sel, 4)
+        self.shot(what)
+        print("   {}：".format(what), self.said())
+        if not re.search(r"[A-Z]+\d+", self.page.inner_text("#msg")):
+            self.fail(what + "没选中器件")
+
+    def board(self, name, folder, pw):
+        """再出一块：每块都在新窗口里打开，旧窗口留着，像真用户那样越开越多"""
+        os.makedirs(folder, exist_ok=True)
+        self.click("#t-design")
+        self.make(name, folder)
+        self.look(pw)
 
 
 if __name__ == "__main__":

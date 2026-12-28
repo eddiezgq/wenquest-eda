@@ -745,6 +745,11 @@ def add_test_points(board, tps, load_fp, clearance, outline, keepouts=(), pitch=
 
     mm = pcbnew.ToMM
     lays = {pcbnew.F_Cu: "F", pcbnew.In2_Cu: "In2", pcbnew.B_Cu: "B"}
+    # 没填的铺铜算不出有铜，测试点的线会从供电的铺铜中间穿过去，把它切成两半
+    # （12-28：Windows 上布的主控通信板，三个输出口没电）
+    if any(not z.GetIsRuleArea() and not z.IsFilled() for z in board.Zones()):
+        board.BuildConnectivity()
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     placed, failed = {}, []
     taken = []
     for fp in board.GetFootprints():

@@ -19,8 +19,9 @@ jobs:
           - { name: us, site: us }
           - { name: cn, site: cn }
           - { name: next, site: us, fresh: true }   # 下一版会是什么样：换上仓库里现在的引擎、面板，和 NEXT_BUILD 编好的 KiCad
+          - { name: upgrade, site: us, fresh: true, old: true }   # 先用网站上的旧版走一遍，再换成下一版：留着旧设置、旧草稿、旧工程
     runs-on: windows-2022
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +49,16 @@ jobs:
           Invoke-WebRequest -UseBasicParsing $a.browser_download_url -OutFile C:\mesa.7z; 7z x C:\mesa.7z -oC:\mesa -y | Out-Null
           Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
           Set-DisplayResolution -Width 1920 -Height 1080 -Force; (New-Object -ComObject Shell.Application).MinimizeAll()
+          $e = "HKLM:\SOFTWARE\Policies\Microsoft\Edge"; New-Item $e -Force | Out-Null   # 不要 Edge 自己的欢迎页和翻译框挡着
+          foreach ($k in @{ HideFirstRunExperience = 1; TranslateEnabled = 0 }.GetEnumerator()) { Set-ItemProperty $e $k.Key $k.Value -Type DWord }
           pip install -q pyautogui pillow pyyaml playwright
+      - name: 先用旧版走一遍
+        if: matrix.old
+        shell: pwsh
+        env: { GALLIUM_DRIVER: llvmpipe }
+        run: |
+          python desktop\tutorial\as_user.py "$env:ProgramFiles\WenQuestEDA" C:\shots\old; if ($LASTEXITCODE -ne 0) { throw "旧版没走通" }
+          taskkill /F /T /IM kicad.exe; Start-Sleep 5; exit 0
       - if: matrix.fresh
         uses: actions/download-artifact@v4
         with: { name: kicad-out, path: 'C:\k\out', run-id: "${{ env.NEXT_BUILD }}", github-token: "${{ github.token }}" }

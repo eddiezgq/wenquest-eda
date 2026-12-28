@@ -97,6 +97,9 @@ def test_open_the_board_after_confirming(app, page, tmp_path, monkeypatch):  # n
         os.makedirs(made)
         with open(os.path.join(made, name + ".kicad_pcb"), "w") as f:
             f.write("(kicad_pcb)")
+        os.makedirs(os.path.join(app.core.desk.work, name, "out"))
+        with open(os.path.join(app.core.desk.work, name, "out", "drc.json"), "w") as f:
+            f.write('{"errors": 0, "unconnected": 0}')
         return {"ok": True, "kicad": {"errors": 0, "unconnected": 0}}
 
     monkeypatch.setattr(app.core.desk, "make_board", make)
@@ -135,3 +138,13 @@ def test_examples_cannot_be_played_before_they_are_listed(app, page):  # noqa: F
     sync.expect(page.locator("#lang")).to_be_enabled()
     page.wait_for_timeout(500)
     assert page.locator("#play").is_disabled()
+
+
+def test_the_next_board_goes_beside_the_open_one(app, page):  # noqa: F811
+    """在问渠出的板子的窗口里再做一块，缺省塞进了上一块的文件夹里（12-28 当一回用户时发现）"""
+    for board, folder in (
+        (r"C:\我的 工程\drive-36v\kicad\drive-36v.kicad_pcb", r"C:\我的 工程"),
+        ("/home/e/11/11.kicad_pcb", "/home/e/11"),
+        (r"C:\work\kicad\other.kicad_pcb", r"C:\work\kicad"),
+    ):
+        assert page.evaluate("b=>home(b)", board) == folder

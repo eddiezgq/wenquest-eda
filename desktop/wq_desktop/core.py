@@ -361,7 +361,13 @@ class Core:
     def _board_files(self, name):
         out = os.path.join(self.desk.work, name)
         pcb = os.path.join(out, "kicad", name + ".kicad_pcb")
-        return pcb if os.path.isfile(pcb) else None
+        try:
+            with open(os.path.join(out, "out", "drc.json"), encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            return None
+        # 没布通的不给确认：拿去打开就是一块断线的板子
+        return pcb if os.path.isfile(pcb) and d["errors"] == 0 and d["unconnected"] == 0 else None
 
     def make_board(self, name):
         self.desk._ready(name)
