@@ -2,12 +2,12 @@
 title: {zh: 问渠电子桌面版：从一句话到资料包, en: "WenQuest Electronics: from one sentence to a manufacturing package"}
 shots:
 - do: manager
-  zh: 这是问渠电子。它由开源软件 KiCad 改来，画原理图、画电路板的用法都一样。
-  en: This is WenQuest Electronics, a modified version of the open-source KiCad. You draw schematics and boards the same way.
+  zh: 这是问渠电子，由开源软件 KiCad 改来，画图的用法都一样。点启动页最上面的“WenQuest Electronics”，不用先建工程，直接进电路板编辑器。
+  en: This is WenQuest Electronics, a modified version of the open-source KiCad. You draw the same way. Press WenQuest Electronics at the top of the start page. It takes you straight to the board editor, with no project to set up first.
 - do: gate
   zoom: top
-  zh: 打开电路板编辑器，右边多了一栏问渠面板。第一次用，把官网领到的测试授权码粘贴进来。不填也能画图。
-  en: Open the board editor. The WenQuest panel is on the right. The first time, paste the beta licence code from our website. You can still draw without it.
+  zh: 编辑器右边这一栏是问渠面板。第一次用，把官网领到的测试授权码粘贴进来。不填也能画图。
+  en: The WenQuest panel is on the right of the editor. The first time, paste the beta licence code from our website. You can still draw without it.
 - do: example
   zoom: top
   zh: 先试一个例子，不用密钥，也不用联网。选“RS-485 远程站”，点“放一遍”。回答是事先录好的。
@@ -18,15 +18,15 @@ shots:
   en: Scroll down. Every value you did not give, and the program filled in, is listed here. Read each one, and change your request if something is wrong.
 - do: make
   zoom: bottom
-  zh: 点“出板子”。程序自动摆放、布线、检查，要几分钟，这里剪掉了等待。
-  en: Press Make the board. The program places, routes and checks it. That takes a few minutes. The wait is cut here.
+  zh: 点“出板子”。程序自动摆放、布线、检查，要几分钟，按钮上一直显示用了多久。这里剪掉了等待。
+  en: Press Make the board. The program places, routes and checks it. That takes a few minutes, and the button keeps showing the time. The wait is cut here.
 - do: confirm
   zoom: bottom
   zh: 板子出好了。填工程文件夹和你的名字，点“确认”，才会放进你的工程。原来的文件不动。
   en: The board is ready. Enter your project folder and your name, then confirm. Only then does it go into your project. Your own files are not touched.
 - do: board
-  zh: 用编辑器打开它。布线已经完成，未连接是零。你可以照常修改。
-  en: Open it in the editor. Routing is finished and nothing is unconnected. You can edit it as usual.
+  zh: 点“打开这块板”，它在新窗口里打开。布线已经完成，未连接是零。你可以照常修改。
+  en: Press Open this board, and it opens in a new window. Routing is finished and nothing is unconnected. You can edit it as usual.
 - do: check
   zh: 到“检查”页签，点“检查”。它查的是编辑器里打开的这块板。
   en: Go to the Check tab and press Check. It checks the board that is open in the editor.
@@ -36,8 +36,8 @@ shots:
 - do: export
   hold: 4
   zoom: top
-  zh: 最后到“导出”，把光绘、物料清单、坐标、报告和生产资料打成一个包，并列出还缺什么。
-  en: Finally, the Export tab packs the Gerbers, the bill of materials, the placement file, the report and the production files, and lists what is still missing.
+  zh: 最后到“导出”，不用填文件，直接打包：把光绘、物料清单、坐标、报告和生产资料打成一个包，并列出还缺什么。
+  en: Finally, go to the Export tab. Leave the file empty to use the open board. It packs the Gerbers, the bill of materials, the placement file, the report and the production files, and lists what is still missing.
 - do: end
   zh: 设计由 AI 起草，没有经过硬件验证，不能直接投产。上线生产以前，请工程师核对。
   en: The design is drafted by AI and is not verified on hardware. Have an engineer review it before production.

@@ -19,9 +19,8 @@ import zipfile
 
 import pyautogui
 from playwright.sync_api import sync_playwright
-from record import PORT, Show, user32, windows
+from record import ENTRY, PORT, Show, user32, windows
 
-ENTRY = "WenQuest Electronics"
 BOARD = "drive-36v"
 OTHERS = ("mc-comm", "remote-io", "drive-60v")  # greenhouse 单独走，它有工厂的问题单
 
