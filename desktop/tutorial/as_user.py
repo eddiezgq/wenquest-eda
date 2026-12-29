@@ -298,6 +298,15 @@ class User(Show):
         with open(self.file, encoding="utf-8") as f:
             words = set(re.findall('"(定位点|Fiducial)"', f.read()))
         print("   英文包：文件名没有中文；定位点写的是", words or "没有定位点")
+        kicad = os.path.dirname(self.file)
+        zh = []
+        for n in os.listdir(kicad) if self.made_en else []:  # 用英文界面出的：原理图、电路板里都不该有中文
+            if n.endswith((".kicad_sch", ".kicad_pcb", ".kicad_sym")) or n == "sym-lib-table":
+                with open(os.path.join(kicad, n), encoding="utf-8") as f:
+                    zh += [(n, x.strip()[:80]) for x in f if re.search("[\u4e00-\u9fff]", x)]
+        print("   图是", "英文界面出的，里面的中文：{}".format(zh[:5] or "没有") if self.made_en else "中文界面出的")
+        if zh:
+            self.fail("英文界面出的图里还有中文：{}".format(zh[:20]))
         if words - {"Fiducial" if self.made_en else "定位点"}:
             self.fail("定位点的字和出板子时的语言不一样：{}".format(words))
         if back:

@@ -1,0 +1,85 @@
+# 原理图和板子图框上的字 → 英文（英文界面出的板子用）。别的文件里已有的句子以别的为准。
+exact:
+  问渠电子（示例设计，未经硬件验证，不能直接投产）: WenQuest Electronics (example design, not verified on hardware, not ready for production)
+  示例 A: Example A
+  # 每一页的名字
+  输入与电源: Input and supplies
+  主控与烧录口: MCU and programming
+  电机驱动: Motor drive
+  传感器输入: Sensor inputs
+  通信: Communication
+  数字输入: Digital inputs
+  数字输出: Digital outputs
+  # 器件的说明：电源
+  电源输入: Power input
+  输入保险丝: Input fuse
+  防反接：接反时不导通: Reverse polarity protection, blocks when the supply is reversed
+  浪涌钳位: Surge clamp
+  输入电解电容: Input electrolytic capacitor
+  高频旁路: High-frequency bypass
+  辅助电源从母线单独引出: Auxiliary supply taken separately from the bus
+  母线电容（例题 3）: Bus capacitor (worked example 3)
+  母线电压分压: Bus voltage divider
+  使能上拉: Enable pull-up
+  自举电容: Bootstrap capacitor
+  自举二极管: Bootstrap diode
+  续流二极管: Freewheeling diode
+  续流: Freewheeling
+  反馈上电阻: Upper feedback resistor
+  反馈下电阻: Lower feedback resistor
+  # 主控、烧录口、接口
+  主控（示例选型）: MCU (example part)
+  电机控制 MCU（示例选型）：TIM1 三相互补 PWM、ADC 采三相电流与母线、TIM3 编码器、SPI1 读 SSI、FDCAN1: Motor control MCU (example part), TIM1 three-phase complementary PWM, ADC for phase currents and bus, TIM3 encoder, SPI1 reads SSI, FDCAN1
+  主站 MCU（示例选型，和关节驱动板同一颗）：FDCAN1 带关节，USART1、USART3 各接一路 RS-485: Main station MCU (example part, same as the joint drive), FDCAN1 for the joints, USART1 and USART3 for one RS-485 each
+  BOOT0 下拉: BOOT0 pull-down
+  烧录口: Programming port
+  烧录口供电: Programming port supply
+  烧录口地: Programming port ground
+  烧录口（烧录工位 PG-1 的弹簧针夹具）: Programming port (spring-pin fixture at programming station PG-1)
+  编码器滤波（例题 4）: Encoder filter (worked example 4)
+  SSI 时钟发送（示例选型）: SSI clock transmitter (example part)
+  SSI 数据接收: SSI data receiver
+  输出端绝对值编码器: Absolute encoder on the output side
+  CAN 收发（示例选型）: CAN transceiver (example part)
+  CAN 终端电阻: CAN termination resistor
+  终端电阻: Termination resistor
+  RS-485 收发（示例选型）: RS-485 transceiver (example part)
+  上电时不发送: No transmission at power-up
+  空闲偏置: Idle bias
+  防静电: ESD protection
+  # 数字输入输出
+  24 V 数字输入: 24 V digital inputs
+  分压上臂: Upper divider resistor
+  分压下臂: Lower divider resistor
+  上拉: Pull-up
+  滤波: Filter
+  反相、电平转换: Inverter and level shifter
+  数字输出（低边）: Digital outputs (low side)
+  栅极电阻: Gate resistor
+  上电时关断: Off at power-up
+  负载开关: Load switch
+  # 电机驱动
+  栅极电阻（例题 2）: Gate resistor (worked example 2)
+  开尔文引线（采样电阻电源端）: Kelvin connection (supply side of the shunt)
+  开尔文引线（采样电阻电机端）: Kelvin connection (motor side of the shunt)
+  ADC 抗混叠: ADC anti-aliasing
+  ICT 测试点: In-circuit test point
+  # 随工程走的符号库
+  "编码器接口芯片（问渠第 92 轮示例设计，未流片）：A/B/Z 滤波、4 倍频计数、SPI 从机": "Encoder interface chip (WenQuest example design, not taped out), A/B/Z filtering, 4x counting, SPI slave"
+  "升压电感（平缝机控制器 CTRL-LS，定制件；ETD59 磁芯按理论选，见计算书）": "Boost inductor (custom part for CTRL-LS, ETD59 core chosen by theory, see the calculations)"
+  "反激变压器：一初级（1 起、3 末）三次级（8/9、10/11、12/13），定制件；引脚号按 ETD29 卧式骨架 B66359A1013T（13 脚）": "Flyback transformer, one primary (start 1, end 3), three secondaries (8/9, 10/11, 12/13), custom part. Pin numbers follow the ETD29 horizontal former B66359A1013T (13 pins)"
+  "隔离电源模块 5 V → 5 V 1 W（SIP-4：1 GND、2 Vin、3 0V、4 +Vo，待核对规格书）": "Isolated supply module 5 V → 5 V 1 W (SIP-4, 1 GND, 2 Vin, 3 0V, 4 +Vo, to be checked against the datasheet)"
+  "问渠：定制磁性元件、隔离电源等官方库没有的符号": "WenQuest symbols that are not in the official libraries, such as custom magnetics and isolated supplies"
+patterns:
+- ['AI 起草（待确认）：(.*)', 'Drafted by AI (to be confirmed): \1']
+- ['([\d.]+ V → [\d.]+ V) 降压（示例选型）', '\1 buck converter (example part)']
+- ['([\d.]+ V → [\d.]+ V) 线性稳压', '\1 linear regulator']
+- ['([ABC]) 相上管（示例选型）', 'Phase \1 high-side transistor (example part)']
+- ['([ABC]) 相下管', 'Phase \1 low-side transistor']
+- ['([ABC]) 相半桥就近吸收', 'Phase \1 local snubber at the half bridge']
+- ['([ABC]) 相半桥驱动（示例选型）', 'Phase \1 half-bridge driver (example part)']
+- ['([ABC]) 相驱动参考点 VS 从采样电阻焊盘单独引出', 'Phase \1 driver reference VS taken separately from the shunt pad']
+- ['([ABC]) 相采样电阻（例题 1），两端开尔文引线到 INA240', 'Phase \1 shunt resistor (worked example 1), Kelvin connections to INA240']
+- ['([ABC]) 相电流采样放大 ([\d.]+) 倍（示例选型）', 'Phase \1 current sense amplifier, gain \2 (example part)']
+- ['A/B/Z（(\d+) 线，示例）', 'A/B/Z (\1 lines, example)']
+terms: {}
