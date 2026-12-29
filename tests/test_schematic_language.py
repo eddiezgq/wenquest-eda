@@ -1,6 +1,7 @@
 """英文界面出的原理图没有中文（12-28 重录英文教程时看见的）；中文界面一个字不变"""
 
 import os
+import re
 import subprocess
 import sys
 
@@ -39,6 +40,10 @@ def test_the_english_schematic_has_no_chinese(key, tmp_path):
     assert not left_over
     assert "Drafted by AI (to be confirmed): " + case["requirement_en"][:40] in got["b.kicad_sch"]
     zh = sheets(path, tmp_path / "zh", "zh")
+    for text in (got, zh):  # 首页写全文；图框只有一行，长了要截（12-29：伸出了图框）
+        frame = re.search(r'\(title "([^"]*)"', text["b.kicad_sch"])[1]
+        assert sum(1 + (ord(c) > 0x2E7F) for c in frame) <= 60 and frame.startswith(("AI 起草", "Drafted by AI"))
+    assert doc["title"] in zh["b.kicad_sch"]
     assert zh.keys() == got.keys() and all("物料编号" in t for n, t in zh.items() if n != "b.kicad_sch")
     for n in zh:  # 只有字不同：器件、网络、连线、编号都一样
         a, b = (t[n].count for t in (zh, got))
@@ -56,3 +61,13 @@ def test_every_note_a_block_can_write_is_translated():
         assert not [s for s in said if s and CJK.search(en(s))]
     with open(os.path.join(DESIGNS, "libs", "wq.kicad_sym"), encoding="utf-8") as f:
         assert not CJK.search("".join(en(s) for s in f.read().split('"')))
+
+
+def test_only_drafted_titles_are_cut(monkeypatch):
+    from wqeda.i18n import frame_title
+
+    monkeypatch.delenv("WQ_LANG", raising=False)
+    long = "主控通信板 MC-COMM Main control and communication board（示例设计，未经硬件验证）"
+    assert frame_title(long) == long  # 仓库里的样板不动
+    assert frame_title("AI 起草（待确认）：短标题") == "AI 起草（待确认）：短标题"
+    assert frame_title("AI 起草（待确认）：" + "a" * 90).endswith("aaaa …")

@@ -25,7 +25,7 @@ import ctrl_ls_build as C  # noqa: E402
 import mc_comm as D  # noqa: E402
 import stable  # noqa: E402
 
-from wqeda.i18n import shown  # noqa: E402
+from wqeda.i18n import frame_title, shown  # noqa: E402
 
 PROJ = os.path.dirname(os.path.abspath(D.DESIGN_PATH))
 NAME = os.path.basename(PROJ)  # 工程名跟着文件夹；仓库里的就是 mc-comm
@@ -107,7 +107,7 @@ def copy_board(src):
     if bad or extra:
         raise SystemExit("和现有板子对不上，不能照抄布线：{}".format(bad + extra))
     tb = board.GetTitleBlock()
-    tb.SetTitle(shown(D.TITLE))
+    tb.SetTitle(frame_title(D.TITLE))
     tb.SetCompany(shown(COMPANY))
     tb.SetRevision(shown(tb.GetRevision()))
     tb.SetDate(C.DATE)

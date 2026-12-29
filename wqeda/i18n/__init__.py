@@ -88,6 +88,24 @@ def shown(s):
     return en(s) if os.environ.get("WQ_LANG") == "en" else s
 
 
+def frame_title(s, room=60):
+    """图框里的标题只有一行，约放得下 60 个字母（汉字和全角标点算两个），长了会伸出图框。
+    只截 AI 起草时照抄需求的那种，末尾加省略号；全文在原理图首页上"""
+    said = shown(s)
+    if not s.startswith("AI 起草") or sum(1 + (ord(c) > 0x2E7F) for c in said) <= room:
+        return said
+    out, used = "", 2
+    for c in said:
+        used += 1 + (ord(c) > 0x2E7F)
+        if used > room:
+            break
+        out += c
+    if out[-1:].isascii() and out[-1:].isalnum() and said[len(out)].isascii() and said[len(out)].isalnum():
+        head, _, word = out.rpartition(" ")
+        out = head if len(word) < 20 else out  # 别把一个英文词切成两半；没有空格的长串照截
+    return out.rstrip(" ,，、。:：") + " …"
+
+
 def en_cell(s):
     """一格里用“；”“：”隔开的几句各译各的：有一句是资料（规格书原名、人写的说明）译不了，别的照译"""
     if en(s) != s or not CJK.search(s):

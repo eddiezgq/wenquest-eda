@@ -11,7 +11,7 @@ import sexp
 from sexp import Sym, dump
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from wqeda.i18n import shown  # noqa: E402
+from wqeda.i18n import frame_title, shown  # noqa: E402
 
 NS = uuid.UUID("6f3c1c1e-6a49-4b0e-9d7e-8a2c6f0b7a11")
 G = 2.54
@@ -181,7 +181,7 @@ def sheet_file(design, project, sheet, title, title_en, page, root_uuid, nc_nets
 
 def root_file(design, project, root_uuid, title):
     body = [Sym("kicad_sch"), [Sym("version"), 20250114], [Sym("generator"), "eeschema"], [Sym("generator_version"), "9.0"], [Sym("uuid"), root_uuid], [Sym("paper"), "A3"],
-            [Sym("title_block"), [Sym("title"), shown(title)], [Sym("date"), _title_block(design)["date"]], [Sym("rev"), _title_block(design)["rev"]],
+            [Sym("title_block"), [Sym("title"), frame_title(title)], [Sym("date"), _title_block(design)["date"]], [Sym("rev"), _title_block(design)["rev"]],
              [Sym("company"), _title_block(design)["company"]]],
             [Sym("lib_symbols")]]
     for i, (key, name, name_en) in enumerate(design.SHEETS):
