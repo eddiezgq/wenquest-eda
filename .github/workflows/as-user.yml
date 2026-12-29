@@ -3,11 +3,14 @@
 name: as-user
 on:
   workflow_dispatch:
+    inputs:
+      reopen: { description: "只反复开关编辑器这么多次，看面板会不会白；空着就是完整走一遍", default: "" }
+      build: { description: "下一版用哪次 desktop-build；空着用 NEXT_BUILD", default: "" }
 permissions:
   contents: read
   actions: read
 env:
-  NEXT_BUILD: "52301745536"   # desktop-build 的运行号
+  NEXT_BUILD: "${{ inputs.build || '52301745536' }}"   # desktop-build 的运行号
   NEXT_VERSION: "1.3.0"
 jobs:
   walk:
@@ -53,7 +56,7 @@ jobs:
           foreach ($k in @{ HideFirstRunExperience = 1; TranslateEnabled = 0 }.GetEnumerator()) { Set-ItemProperty $e $k.Key $k.Value -Type DWord }
           pip install -q pyautogui pillow pyyaml playwright
       - name: 先用旧版走一遍
-        if: matrix.old
+        if: matrix.old && inputs.reopen == ''
         shell: pwsh
         env: { GALLIUM_DRIVER: llvmpipe }
         run: |
@@ -74,7 +77,13 @@ jobs:
             if (Test-Path "$d\wenquest\$($x.Name)") { Remove-Item "$d\wenquest\$($x.Name)" -Recurse -Force }
             Copy-Item $x.FullName "$d\wenquest" -Recurse
           }
+      - name: 反复开关编辑器
+        if: inputs.reopen != '' && matrix.name != 'upgrade'
+        shell: pwsh
+        env: { GALLIUM_DRIVER: llvmpipe }
+        run: python desktop\tutorial\reopen.py "$env:ProgramFiles\WenQuestEDA" C:\shots ${{ inputs.reopen }}; if ($LASTEXITCODE -ne 0) { throw "面板会白" }
       - name: 走一遍
+        if: inputs.reopen == ''
         shell: pwsh
         env: { GALLIUM_DRIVER: llvmpipe }
         run: python desktop\tutorial\as_user.py "$env:ProgramFiles\WenQuestEDA" C:\shots; if ($LASTEXITCODE -ne 0) { throw "没走通" }
