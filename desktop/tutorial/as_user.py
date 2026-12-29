@@ -287,8 +287,7 @@ class User(Show):
         if back:
             self.click("#lang", 1)
         self.click("#pack", 1)
-        done = "document.querySelector('#packed').innerText.includes('-package.zip')"
-        self.page.wait_for_function(done, timeout=300000)
+        self.page.wait_for_selector("#packed .say:has-text('-package.zip')", timeout=300000)
         self.shot("英文打包")
         folder = os.path.dirname(os.path.dirname(self.file))
         with zipfile.ZipFile(os.path.join(folder, self.name + "-package.zip")) as z:
