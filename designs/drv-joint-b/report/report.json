@@ -2,9 +2,9 @@
  "board_file": "kicad/drv-joint-b.kicad_pcb",
  "count": {
   "fail": 1,
-  "pass": 69,
+  "pass": 74,
   "pending": 8,
-  "unknown": 12
+  "unknown": 13
  },
  "electrical": {
   "count": {
@@ -658,6 +658,71 @@
   {
    "at": [],
    "count": 0,
+   "detail": "C50 的 ENC_A_F 焊盘到 R31 第 2 脚（焊盘边到边）",
+   "key": "L-near-C50",
+   "limit": 3.0,
+   "name": "靠近：滤波电容靠近串联电阻：C50 到 R31 第 2 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.46,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C51 的 ENC_B_F 焊盘到 R32 第 2 脚（焊盘边到边）",
+   "key": "L-near-C51",
+   "limit": 3.0,
+   "name": "靠近：滤波电容靠近串联电阻：C51 到 R32 第 2 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.46,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C52 的 ENC_Z_F 焊盘到 R33 第 2 脚（焊盘边到边）",
+   "key": "L-near-C52",
+   "limit": 3.0,
+   "name": "靠近：滤波电容靠近串联电阻：C52 到 R33 第 2 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.46,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C53 的 +3V3 焊盘到 U11 第 8 脚（焊盘边到边）",
+   "key": "L-near-C53",
+   "limit": 3.0,
+   "name": "靠近：去耦电容靠近收发芯片：C53 到 U11 第 8 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.11,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "C54 的 +3V3 焊盘到 U12 第 8 脚（焊盘边到边）",
+   "key": "L-near-C54",
+   "limit": 3.0,
+   "name": "靠近：去耦电容靠近收发芯片：C54 到 U12 第 8 脚",
+   "source": "示例值",
+   "status": "pass",
+   "unit": "mm",
+   "value": 1.11,
+   "why": "去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上"
+  },
+  {
+   "at": [],
+   "count": 0,
    "detail": "最近的一对：Q1 和 C1（器件外框边到边）",
    "key": "L-apart-hot",
    "limit": 5.0,
@@ -1106,6 +1171,18 @@
    "unit": "处",
    "value": 180,
    "why": "功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子"
+  },
+  {
+   "at": [],
+   "count": 0,
+   "detail": "+12V 上 gate_drive 用多少电没有数据",
+   "key": "N4",
+   "limit": 0,
+   "name": "每一路电源供得上下游",
+   "status": "unknown",
+   "unit": "A",
+   "value": 0.6,
+   "why": "下游加起来比这一路定的电流多，电压会被拉低，芯片过热或进保护"
   },
   {
    "at": [],
