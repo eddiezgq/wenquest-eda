@@ -30,6 +30,7 @@ exact:
   # 主控、烧录口、接口
   主控（示例选型）: MCU (example part)
   电机控制 MCU（示例选型）：TIM1 三相互补 PWM、ADC 采三相电流与母线、TIM3 编码器、SPI1 读 SSI、FDCAN1: Motor control MCU (example part), TIM1 three-phase complementary PWM, ADC for phase currents and bus, TIM3 encoder, SPI1 reads SSI, FDCAN1
+  主站 MCU（示例选型，和关节驱动板同一颗）：FDCAN1 带关节，USART1、USART3 各接一路 RS-485: Main station MCU (example part, same as the joint drive), FDCAN1 for the joints, USART1 and USART3 for one RS-485 each
   BOOT0 下拉: BOOT0 pull-down
   烧录口: Programming port
   烧录口供电: Programming port supply
