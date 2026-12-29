@@ -290,7 +290,8 @@ class User(Show):
         self.page.wait_for_selector("#packed .say:has-text('-package.zip')", timeout=300000)
         self.shot("英文打包")
         folder = os.path.dirname(os.path.dirname(self.file))
-        with zipfile.ZipFile(os.path.join(folder, self.name + "-package.zip")) as z:
+        board = os.path.splitext(os.path.basename(self.file))[0]  # 同名的会叫 -2，不一定是例子的名字
+        with zipfile.ZipFile(os.path.join(folder, board + "-package.zip")) as z:
             odd = [n for n in [*z.namelist(), *os.listdir(os.path.join(folder, "mfg"))] if not n.isascii()]
         if odd:
             self.fail("英文界面导出的文件名里还有中文：{}".format(odd))
