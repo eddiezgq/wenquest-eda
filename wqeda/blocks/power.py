@@ -243,6 +243,7 @@ def calc_aux_supply(block, spec, d, parts):
             "耐压 ≥ {:g} × V_母线".format(m["diode"]),
         ),
         dev.judge("LMR16006YQ", "vin_max", "降压芯片最高输入电压", vbus, "V", "V_in,max ≥ V_母线"),
+        dev.judge("LMR16006YQ", "i_out_max", "降压芯片带得动要的电流", p["i_out_a"], "A", "I_o,max ≥ 要的输出电流"),
         dev.judge("AMS1117-5.0", "vin_abs_max", "5 V 稳压器最高输入电压", p["v_out"], "V", "≥ 12 V 输入"),
     ]
     return items, checks

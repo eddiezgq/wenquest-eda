@@ -241,6 +241,7 @@ def calc_buck(block, spec, d, parts):
             "耐压 ≥ {:g} × V_最高".format(m["diode"]),
         ),
         dev.judge(p["chip"], "vin_max", "降压芯片最高输入电压", vmax, "V", "V_in,max ≥ V_最高"),
+        dev.judge(p["chip"], "i_out_max", "降压芯片带得动要的电流", p["i_out_a"], "A", "I_o,max ≥ 要的输出电流"),
         le(
             dev,
             "t_on_min",
@@ -298,6 +299,7 @@ def calc_ldo(block, spec, d, parts):
     refs = [(chip, "rth_ja"), (chip, "tj_max")]
     checks = [
         dev.judge(chip, "vin_abs_max", "最高输入电压", p["v_in"], "V", "≥ 输入电压"),
+        dev.judge(chip, "i_out_max", "稳压器带得动要的电流", p["i_out_a"], "A", "I_o,max ≥ 要的输出电流"),
         le(
             dev,
             "dropout_max",

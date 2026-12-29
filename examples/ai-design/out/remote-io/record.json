@@ -4,8 +4,8 @@
  "count": {
   "fail": 0,
   "pass": 20,
-  "pending": 3,
-  "unknown": 12
+  "pending": 4,
+  "unknown": 13
  },
  "design": {
   "blocks": [
@@ -462,8 +462,8 @@
    "count": {
     "fail": 0,
     "pass": 20,
-    "pending": 3,
-    "unknown": 12
+    "pending": 4,
+    "unknown": 13
    },
    "fails": [],
    "problems": [],

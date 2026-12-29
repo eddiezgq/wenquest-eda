@@ -39,6 +39,9 @@ exact:
   输出管电流: Output transistor current
   3.3 V 推得开: Turns on fully at 3.3 V
   降压芯片最高输入电压: Buck regulator maximum input voltage
+  降压芯片带得动要的电流: Buck regulator can supply the current asked for
+  稳压器带得动要的电流: Linear regulator can supply the current asked for
+  I_o,max ≥ 要的输出电流: I_o,max ≥ required output current
   保险丝额定电流: Fuse current rating
   保险丝额定电压: Fuse voltage rating
   保险丝夹额定电流: Fuse clip current rating
