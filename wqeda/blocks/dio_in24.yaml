@@ -22,8 +22,9 @@ params:
 spec: [vin_v, vin_max_v]
 envelope:
   near:
-  - 分压和滤波靠近端子
-provides: {calculator: true, generator: dio_in24, sim: dio_in24, layout_rules: []}
+  - 分压靠近端子
+  - 滤波电容靠近输入管
+provides: {calculator: true, generator: dio_in24, sim: dio_in24, layout_rules: [near]}
 wiring:
 - {kind: between, name: 分压上臂, parts: R, nets: ['IN_{}', 'DG_{}'], each: channels}
 - {kind: between, name: 分压下臂, parts: R, nets: ['DG_{}', GND], each: channels}

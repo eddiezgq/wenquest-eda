@@ -7,7 +7,12 @@
 from __future__ import annotations
 
 import copy
+import functools
+import math
+import os
 import re
+
+import yaml
 
 from .. import blocks
 from ..compose import pins as P
@@ -94,6 +99,13 @@ def _auto(doc, house, box):
     probe = sorted(set(nets) - tht - set(power) - {"GND"} - {n for n in nets if n.split("_")[0] in NO_PROBE})
     if outs3:  # 电源板：没有直插焊盘的那几路电源也给测试点
         probe = sorted({*probe, *(set(power) - tht)})
+    if outs3 and not _mcu(new):  # 只有电源的板子网络少，不许扎针的占比大：别的每个网络都要扎得到
+        live = {n for n in nets if not n.startswith("NC")}
+        banned = {n for n in live if n.split("_")[0] in NO_PROBE}
+        bd["rules"]["ict_coverage_min"] = math.floor((1 - len(banned) / len(live)) * 1000) / 1000
+        bd["rules"]["source"] = (
+            "只有电源的板子：开关点、自举、反馈不许加测试点，其余网络个个要扎得到；这几个由功能测试量输出电压来验"
+        )
     new["circuit"]["ict_test_points"] = {
         "ref_start": 10, "lib": "Connector:TestPoint", "fp": "TestPoint:TestPoint_Pad_D1.0mm",
         "block": "mcu" if _mcu(new) else "power", "power_block": "power", "note": "ICT 测试点", "nets": probe,
@@ -164,9 +176,45 @@ def _constraints(doc, house, by_unit):
                 now = {"+24V": u["ports"].get("VIN", "+24V"), "GND": "GND"}
                 nets = [now.get(n, n + u["suffix"]) for n in k["nets"]]
                 out.append({**k, "key": k["key"] + u["suffix"], "refs": [name[r] for r in k["refs"]], "nets": nets})
+    done = {k["key"] for k in out}
+    out += [
+        k
+        for u in blocks.units(doc)
+        for k in near_rules(u["type"], by_unit.get(u["id"]) or [])
+        if k["key"] not in done
+    ]
     edge = next(k for k in house["board"]["constraints"] if k["kind"] == "edge")
     refs = [q["ref"] for ps in by_unit.values() for q in ps if q["ref"][0] == "J"]
     return [*out, {**edge, "refs": refs}]
+
+
+def near_rules(kind, parts):
+    """near_rules.yaml 里这种块的“靠近”规则，换成这一块的位号"""
+    by = {}
+    for q in parts:
+        by.setdefault(re.match("[A-Z]+", q["ref"])[0], []).append(q["ref"])
+    out = []
+    for r in _near_table().get(kind, []):
+        if r.get("each"):
+            pairs = list(zip(by.get(r["ref"], []), by.get(r["to"], []), strict=False))
+        else:
+            a, b = (by.get(r[k][0], [])[int(r[k][1:]) - 1 :][:1] for k in ("ref", "to"))
+            pairs = list(zip(a, b, strict=False))
+        for a, b in pairs:
+            out.append(
+                {
+                    "key": "near-" + a, "kind": "near",
+                    "name": "{}：{} 到 {} 第 {} 脚".format(r["name"], a, b, r["pin"]),
+                    "ref": a, "to": b, "pin": r["pin"], "max_mm": r["max_mm"], "source": "示例值",
+                }
+            )  # fmt: skip
+    return out
+
+
+@functools.lru_cache(maxsize=1)
+def _near_table():
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "near_rules.yaml"), encoding="utf-8") as f:
+        return yaml.safe_load(f)
 
 
 def _repin(doc, where):

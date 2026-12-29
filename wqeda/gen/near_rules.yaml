@@ -1,0 +1,15 @@
+# 每种块的“靠近”规则（E10）：样板 mc-comm 里没有同种块时，自动画的板子用这里的。
+#   ref、to 写位号字母和它是块里的第几个；each: true 表示一路一对，路数按块的参数
+#   max_mm 焊盘边到边，示例值；mc-comm、关节驱动板的手工摆放都在限值以内（tests/test_power_board.py）
+dc_input:
+  - {ref: D2, to: D1, pin: '1', max_mm: 5.0, name: 浪涌管靠近防反接二极管}
+dc_output:
+  - {ref: C1, to: J1, pin: '1', max_mm: 5.0, name: 输出电容靠近端子}
+dio_in24:
+  - {ref: C, to: Q, pin: '1', each: true, max_mm: 5.0, name: 滤波电容靠近输入管}
+dio_out_low:
+  - {ref: D, to: Q, pin: '3', each: true, max_mm: 3.0, name: 续流二极管靠近负载管}
+encoder:
+  - {ref: C, to: R, pin: '2', each: true, max_mm: 3.0, name: 滤波电容靠近串联电阻}
+ssi_rs485:
+  - {ref: C, to: U, pin: '8', each: true, max_mm: 3.0, name: 去耦电容靠近收发芯片}

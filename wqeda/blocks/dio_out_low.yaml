@@ -20,8 +20,8 @@ params:
 spec: [vin_v, vin_max_v]
 envelope:
   near:
-  - 续流二极管靠近端子
-provides: {calculator: true, generator: dio_out_low, sim: dio_out_low, layout_rules: []}
+  - 续流二极管靠近负载管
+provides: {calculator: true, generator: dio_out_low, sim: dio_out_low, layout_rules: [near]}
 wiring:
 - {kind: between, name: 栅极电阻, parts: R, nets: ['DO_{}', 'GO_{}'], each: channels}
 - {kind: between, name: 栅极下拉, parts: R, nets: ['GO_{}', GND], each: channels}

@@ -19,8 +19,8 @@ params:
 spec: []
 envelope:
   near:
-  - 滤波电容靠近主控引脚
-provides: {calculator: true, generator: encoder, sim: encoder, layout_rules: []}
+  - 滤波电容靠近串联电阻
+provides: {calculator: true, generator: encoder, sim: encoder, layout_rules: [near]}
 wiring:
 - {kind: between, name: A 相滤波电阻, parts: R, nets: [ENC_A, ENC_A_F]}
 - {kind: between, name: B 相滤波电阻, parts: R, nets: [ENC_B, ENC_B_F]}
