@@ -364,7 +364,8 @@ class User(Show):
             self.fail("问题单没打开：" + self.said())
         print("   问题单：", self.page.inner_text("#issue").replace("\n", " ｜ ")[:300])
         self.locate("#issue .head button", "问题单的定位")
-        for name in OTHERS:
+        power = os.path.join(self.root, "wenquest", "examples", "ai-design", "power.yaml")
+        for name in OTHERS + (("psu-3",) if os.path.exists(power) else ()):  # 旧版没有电源板的例子
             self.board(name, "C:\\我的 工程", pw)
 
     def paste(self, text):
