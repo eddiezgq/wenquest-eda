@@ -17,7 +17,7 @@ import tempfile
 
 import pcbnew
 
-from ..i18n import shown
+from ..i18n import frame_title, shown
 
 # 封装库：调用方可改（仓库里的板子用 designs/libs/kicad9/footprints）；不改就用系统里装的官方库
 FPDIR = os.environ.get("WQEDA_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
@@ -101,7 +101,7 @@ def build(x, path, title=None, hole_net="GND"):
     nc.SetViaDrill(MM(0.3))
     if title:
         tb = board.GetTitleBlock()
-        tb.SetTitle(shown(title["title"]))
+        tb.SetTitle(frame_title(title["title"]))
         tb.SetCompany(shown(title["company"]))
         tb.SetRevision(shown(title["rev"]))
         tb.SetDate(title["date"])
