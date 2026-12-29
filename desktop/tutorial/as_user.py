@@ -177,6 +177,7 @@ class User(Show):
         self.page.select_option("#ex", name)
         self.click("#play")
         self.page.wait_for_selector("#out .end", timeout=60000)
+        self.made_en = self.page.inner_text("#lang") != "EN"
         self.click("#out button.go", 3)
         self.shot("点了出板子")
         said, job = self.page.inner_text("#out button.go"), self.page.inner_text("#job")
@@ -276,14 +277,30 @@ class User(Show):
         with zipfile.ZipFile(packs[0]) as z:
             if z.testzip():
                 self.fail("资料包坏了")
-            if self.version >= (1, 3, 0):  # 英文界面：文件名、板上的字都不该有中文
-                odd = [n for n in [os.path.basename(packs[0]), *z.namelist()] if not n.isascii()]
-                with open(self.file, encoding="utf-8") as f:
-                    odd += ["板上的“定位点”"] if "定位点" in f.read() else []
-                if odd:
-                    self.fail("英文界面里还有中文：{}".format(odd))
             print("   资料包：", os.path.basename(packs[0]), json.dumps(z.namelist(), ensure_ascii=False))
+        if self.version >= (1, 3, 0):
+            self.english()
 
+    def english(self):
+        """英文界面再导出一遍：包名、文件名不该有中文；板上定位点的字跟出板子时的语言走"""
+        back = self.page.inner_text("#lang") == "EN"  # 按钮写 EN：现在是中文
+        if back:
+            self.click("#lang", 1)
+        self.click("#pack", 1)
+        self.page.wait_for_function("document.querySelector('#packed').innerText.includes('-package.zip')", timeout=300000)
+        self.shot("英文打包")
+        folder = os.path.dirname(os.path.dirname(self.file))
+        with zipfile.ZipFile(os.path.join(folder, self.name + "-package.zip")) as z:
+            odd = [n for n in [*z.namelist(), *os.listdir(os.path.join(folder, "mfg"))] if not n.isascii()]
+        if odd:
+            self.fail("英文界面导出的文件名里还有中文：{}".format(odd))
+        with open(self.file, encoding="utf-8") as f:
+            words = set(re.findall('"(定位点|Fiducial)"', f.read()))
+        print("   英文包：文件名没有中文；定位点写的是", words or "没有定位点")
+        if words - {"Fiducial" if self.made_en else "定位点"}:
+            self.fail("定位点的字和出板子时的语言不一样：{}".format(words))
+        if back:
+            self.click("#lang", 1)
 
     def said(self):
         return " ｜ ".join(x for x in (self.page.inner_text("#msg"), self.page.inner_text("#job")) if x)
