@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 import re
 import shutil
@@ -130,6 +131,8 @@ def build(x, path, title=None, hole_net="GND"):
             net = p["pins"].get(pad.GetNumber())
             if net and net in nets:
                 pad.SetNet(nets[net])
+        if p["value"].endswith("V OUT"):
+            mark_output(board, fp, p["value"].split()[0])
     for i, (hx, hy) in enumerate(x["holes"]):
         fp = load_fp(HOLE_FP)
         fp.SetReference("H{}".format(i + 1))
@@ -142,6 +145,21 @@ def build(x, path, title=None, hole_net="GND"):
         fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
     add_fiducials(board, x["fiducials"])
     return board, nets
+
+
+def mark_output(board, fp, volts):
+    """电源输出端子两头印上电压和 GND：几个端子长得一样，不印就会接错"""
+    a, b = (fp.FindPadByNumber(n).GetPosition() for n in "12")
+    n = math.hypot(b.x - a.x, b.y - a.y)
+    ux, uy = (b.x - a.x) / n, (b.y - a.y) / n
+    for text, at, way in ((volts, a, -1), ("GND", b, 1)):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(text)
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
+        t.SetTextThickness(MM(0.15))
+        t.SetPosition(pcbnew.VECTOR2I(int(at.x + way * ux * MM(3.0)), int(at.y + way * uy * MM(3.0))))
+        board.Add(t)
 
 
 def add_fiducials(board, spots):
