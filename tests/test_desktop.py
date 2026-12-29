@@ -191,6 +191,8 @@ def test_fiducials_follow_the_language(lang, word, monkeypatch):
     from wqeda.gen import board as gb
 
     monkeypatch.setenv("WQ_LANG", lang)
+    # 用仓库自带的封装，和真出板子时一样；机器上不一定装了官方封装库（12-29：kicad.yml 里没有，红过）
+    monkeypatch.setattr(gb, "FPDIR", os.path.join(ROOT, "designs", "libs", "kicad9", "footprints"))
     b = pcbnew.BOARD()
     gb.add_fiducials(b, [(5, 5)])
     assert [f.GetValue() for f in b.GetFootprints()] == [word]
