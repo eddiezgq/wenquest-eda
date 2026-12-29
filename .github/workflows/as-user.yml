@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       reopen: { description: "只反复开关编辑器这么多次，看面板会不会白；空着就是完整走一遍", default: "" }
+      how: { description: "怎么开：close、switch、cdp（见 desktop/tutorial/reopen.py）", default: switch }
       build: { description: "下一版用哪次 desktop-build；空着用 NEXT_BUILD", default: "" }
 permissions:
   contents: read
@@ -81,7 +82,7 @@ jobs:
         if: inputs.reopen != '' && matrix.name != 'upgrade'
         shell: pwsh
         env: { GALLIUM_DRIVER: llvmpipe }
-        run: python desktop\tutorial\reopen.py "$env:ProgramFiles\WenQuestEDA" C:\shots ${{ inputs.reopen }}; if ($LASTEXITCODE -ne 0) { throw "面板会白" }
+        run: python desktop\tutorial\reopen.py "$env:ProgramFiles\WenQuestEDA" C:\shots ${{ inputs.reopen }} ${{ inputs.how }}; if ($LASTEXITCODE -ne 0) { throw "面板会白" }
       - name: 走一遍
         if: inputs.reopen == ''
         shell: pwsh
