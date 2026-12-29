@@ -147,7 +147,7 @@ def add_fiducials(board, spots):
     for i, (fx, fy) in enumerate(spots):
         fp = load_fp(FID_FP)
         fp.SetReference("FID{}".format(i + 1))
-        fp.SetValue("定位点")
+        fp.SetValue("Fiducial" if os.environ.get("WQ_LANG") == "en" else "定位点")  # 板上看得见，跟界面语言走
         fp.Reference().SetLayer(pcbnew.F_Fab)
         board.Add(fp)
         fp.SetPosition(P(fx, fy))

@@ -97,10 +97,10 @@ function draw(){const o=$('out');o.replaceChildren();if(!cur)return;const d=cur;
  if(!d.board){const b=el('button','go',t('make'));b.id='make';b.disabled=!!going;b.onclick=()=>busy(b,()=>make(d.id));const r=el('div','row');r.append(b);o.append(r);tick();return}
  const f=el('input'),p=el('input'),b=el('button','go',t('confirm')),lf=el('label','',t('folder')),lp=el('label','',t('person'));f.id='cf';p.id='cp';lf.htmlFor='cf';lp.htmlFor='cp';f.spellcheck=false;
  if(state&&state.board)f.value=home(state.board);
- b.onclick=()=>busy(b,async()=>{const j=await api('design/confirm',{id:d.id,folder:f.value.trim(),person:p.value});$('job').textContent=t('done')+j.board+' ';const ob=el('button','',t('openit'));ob.id='openit';ob.onclick=()=>busy(ob,()=>api('board/open',{path:j.board}));$('job').append(ob);$('file').value=$('efile').value=j.board;d.placed=true;draw()});
+ b.onclick=()=>busy(b,async()=>{const j=await api('design/confirm',{lang:L,id:d.id,folder:f.value.trim(),person:p.value});$('job').textContent=t('done')+j.board+' ';const ob=el('button','',t('openit'));ob.id='openit';ob.onclick=()=>busy(ob,()=>api('board/open',{path:j.board}));$('job').append(ob);$('file').value=$('efile').value=j.board;d.placed=true;draw()});
  const r=el('div','row');r.append(b);o.append(lf,f,lp,p,r)}
 let going=0;function tick(){if(!going)return;const s=Math.round((Date.now()-going)/1000),b=$('make');$('job').textContent=t('making');if(b)b.textContent=t('makeNow')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-async function make(id){let j=await api('design/board',{id});going=Date.now();tick();const every=setInterval(tick,1000);try{j=await wait(j)}finally{going=0;clearInterval(every);draw()}
+async function make(id){let j=await api('design/board',{lang:L,id});going=Date.now();tick();const every=setInterval(tick,1000);try{j=await wait(j)}finally{going=0;clearInterval(every);draw()}
  if(j.state==='done'&&j.result.ok)$('job').textContent=t('made').replace('{e}',j.result.kicad.errors).replace('{u}',j.result.kicad.unconnected);else $('job').textContent=t('notmade')+tr(j.error||j.result.why||'');
  cur=await api('design/get',{id});draw()}
 function checks(){const o=$('rows');o.replaceChildren();if(!last)return;o.append(sum(last.count));if(!last.design)o.append(el('p','',t('nodesign')));if(last.example_factory)o.append(el('p','',t('exfac')));
@@ -133,7 +133,7 @@ for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.getA
 $('play').onclick=()=>busy($('play'),async()=>{$('job').textContent='';cur=await api('design/example',{key:$('ex').value});const c=shown.find(c=>c.key===$('ex').value);$('req').value=L==='zh'?cur.requirement:c.requirement_en;draw()});
 $('run').onclick=()=>busy($('run'),async()=>{last=await api('check',{path:$('file').value.trim()||null});checks()});
 $('ifile').onchange=async()=>{const f=$('ifile').files[0];iss=null;issue();if(!f)return;try{let j;try{j=JSON.parse(await f.text())}catch(e){j={}}iss=await api('issue',{issue:j,path:$('file').value.trim()||null})}catch(e){}issue()};
-$('pack').onclick=()=>busy($('pack'),async()=>{const j=await api('export',{board:$('efile').value.trim()});packed=j;made()});
+$('pack').onclick=()=>busy($('pack'),async()=>{const j=await api('export',{lang:L,board:$('efile').value.trim()});packed=j;made()});
 $('find').oninput=parts;
 $('ask').onclick=()=>busy($('ask'),async()=>{let j=await api('design/ai',{requirement:$('req').value});cur=null;draw();$('job').textContent=t('thinking');j=await wait(j);
  if(j.state!=='done'){$('job').textContent='';$('msg').textContent=tr(j.error);return}$('job').textContent=t('spent').replace('{u}',j.result.usd);cur=await api('design/get',{id:j.result.id});draw()});

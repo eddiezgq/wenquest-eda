@@ -276,6 +276,12 @@ class User(Show):
         with zipfile.ZipFile(packs[0]) as z:
             if z.testzip():
                 self.fail("资料包坏了")
+            if self.version >= (1, 3, 0):  # 英文界面：文件名、板上的字都不该有中文
+                odd = [n for n in [os.path.basename(packs[0]), *z.namelist()] if not n.isascii()]
+                with open(self.file, encoding="utf-8") as f:
+                    odd += ["板上的“定位点”"] if "定位点" in f.read() else []
+                if odd:
+                    self.fail("英文界面里还有中文：{}".format(odd))
             print("   资料包：", os.path.basename(packs[0]), json.dumps(z.namelist(), ensure_ascii=False))
 
 

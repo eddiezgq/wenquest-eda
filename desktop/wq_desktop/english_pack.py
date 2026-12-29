@@ -9,6 +9,7 @@ import html
 import re
 
 from wqeda.i18n import en, en_html
+from wqeda.mfg.__main__ import EN_NAMES
 
 WORD = {"fail": "Fail", "unknown": "Unknown", "pending": "To verify", "pass": "Pass"}
 COLOUR = {"fail": "#a8231b", "unknown": "#7d5a00", "pending": "#7d5a00", "pass": "#14613f"}
@@ -61,6 +62,27 @@ FILES = [
     ("English/probes.csv", "Probe list in English, same rows and values."),
     ("English/placement.csv", "Placement program in English, same rows and values."),
 ]
+
+
+DIRS = {"制造": "fabrication", "生产资料": "production", "报告": "report-zh"}
+
+
+def english_name(n):
+    """中文名的包里的路径 → 英文名的包里的路径"""
+    head, _, tail = n.partition("/")
+    return "{}/{}".format(DIRS[head], EN_NAMES.get(tail, tail)) if head in DIRS else n
+
+
+FILES += [(english_name(n), what) for n, what in FILES if english_name(n) != n]
+
+
+def first(count):
+    """英文名的包最外面那张 README.txt"""
+    return (
+        WARN + "\nChecks: pass {pass}, fail {fail}, to verify {pending}, unknown {unknown}.\n"
+        "“Unknown” means part data is missing. It is not a pass.\n"
+        "Start with English/README.txt. It lists every file. Names ending in -zh hold Chinese text.\n"
+    ).format(**count)
 
 
 def rows_of(rep):

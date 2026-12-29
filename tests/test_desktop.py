@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """E5 第 2 步：桌面版的本机引擎——接口只有本机带口令能调；检查、例子、确认、导出走得通。"""
 
+import hashlib
 import json
 import os
 import shutil
@@ -156,6 +157,43 @@ def test_export_one_package(app, tmp_path):
     assert got["making"]["fiducials"] == 3 and got["making"]["covered"] == 0.937 and len(got["making"]["gaps"]) == 5
     with open(got["pack"], encoding="utf-8") as a, open(os.path.join(MC, "mfg", "产品包.json"), encoding="utf-8") as b:
         assert json.load(a) == json.load(b)  # 面板导出的和仓库里存的是同一份
+
+
+def test_the_english_package_has_english_names(app, tmp_path):
+    """英文界面导出：包名、文件夹、文件名都是英文，内容和中文那份一样；换回中文再导出，不留两份"""
+    pytest.importorskip("pcbnew")
+    mine = tmp_path / "mc-comm"
+    shutil.copytree(MC, mine, ignore=shutil.ignore_patterns(".route", "calc"))
+    board = {"board": str(mine / "kicad" / "mc-comm.kicad_pcb")}
+    zh, en = app("/api/export", board)[1], app("/api/export", {**board, "lang": "en"})[1]
+    assert os.path.basename(en["file"]) == "mc-comm-package.zip" and os.path.basename(en["pack"]).isascii()
+    assert all(n.isascii() for n in os.listdir(mine / "mfg"))
+    with zipfile.ZipFile(zh["file"]) as a, zipfile.ZipFile(en["file"]) as b:
+        assert len(a.namelist()) == len(b.namelist()) and all(n.isascii() for n in b.namelist())
+        same = {"制造/bom.csv": "fabrication/bom.csv", "生产资料/功能测试.csv": "production/functional-test-zh.csv"}
+        for x, y in same.items():
+            assert a.read("mc-comm/" + x) == b.read("mc-comm/" + y)
+        assert "Not ready for production" in b.read("mc-comm/README.txt").decode("utf-8")
+        lines = b.read("mc-comm/English/README.txt").decode("utf-8").split("\n")
+        for n in set(b.namelist()) - {"mc-comm/README.txt", "mc-comm/English/README.txt"}:
+            assert lines[lines.index(n.split("/", 1)[1]) + 1].startswith("    "), n
+        pack = json.loads(b.read("mc-comm/production/product-package.json"))
+        for f in pack["files"]:  # 产品包里记的校验码，按新名字对得上
+            where = "fabrication/" if f["name"] in ("gerber.zip", "bom.csv", "pos.csv") else "production/"
+            assert hashlib.sha256(b.read("mc-comm/" + where + f["name"])).hexdigest() == f["sha256"]
+    app("/api/export", board)
+    assert not (mine / "mfg" / "product-package.json").exists() and (mine / "mfg" / "产品包.json").exists()
+
+
+@pytest.mark.parametrize("lang,word", [("en", "Fiducial"), ("zh", "定位点")])
+def test_fiducials_follow_the_language(lang, word, monkeypatch):
+    pcbnew = pytest.importorskip("pcbnew")
+    from wqeda.gen import board as gb
+
+    monkeypatch.setenv("WQ_LANG", lang)
+    b = pcbnew.BOARD()
+    gb.add_fiducials(b, [(5, 5)])
+    assert [f.GetValue() for f in b.GetFootprints()] == [word]
 
 
 def test_english_panel_has_no_chinese_left(app):

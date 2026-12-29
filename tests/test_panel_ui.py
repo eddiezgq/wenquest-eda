@@ -42,7 +42,7 @@ def seen(page, sel):
 def test_make_the_board_shows_it_is_working(app, page, monkeypatch):  # noqa: F811
     hold = threading.Event()
 
-    def slow(name):
+    def slow(name, lang="zh"):
         hold.wait(30)
         raise RuntimeError("布线器没起来 " + r"C:\Users\someone\AppData\Local" * 12 + "\n一行" * 60)
 
@@ -92,7 +92,7 @@ def test_open_the_board_after_confirming(app, page, tmp_path, monkeypatch):  # n
     monkeypatch.setattr(core, "subprocess", SimpleNamespace(Popen=lambda cmd, **kw: ran.append(cmd)))
     page.click("#play")
 
-    def make(name):
+    def make(name, lang="zh"):
         made = os.path.join(app.core.desk.work, name, "kicad")
         os.makedirs(made)
         with open(os.path.join(made, name + ".kicad_pcb"), "w") as f:
