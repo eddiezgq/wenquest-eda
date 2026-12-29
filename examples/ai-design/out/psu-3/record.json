@@ -1,0 +1,457 @@
+{
+ "by": "写程序时编的示范回答，不是模型接口调用",
+ "cannot": [],
+ "count": {
+  "fail": 0,
+  "pass": 23,
+  "pending": 6,
+  "unknown": 5
+ },
+ "design": {
+  "blocks": [
+   {
+    "key": "power",
+    "name": "输入与电源",
+    "name_en": "Input and supplies",
+    "units": [
+     {
+      "id": "dc_input",
+      "params": {
+       "c_bulk": "100u/50V",
+       "c_hf": "2.2u/100V",
+       "d_reverse": "60V 2A",
+       "fuse": "1A",
+       "t_hold_min_s": 0.002,
+       "tvs": "SMBJ30A",
+       "v_after_max": 60.0,
+       "v_hold_min": 9.0,
+       "vf_reverse": 0.5
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+24V"
+      },
+      "type": "dc_input"
+     },
+     {
+      "id": "buck_1",
+      "params": {
+       "c_in": "2.2u/100V",
+       "c_out": "22u/25V",
+       "chip": "LMR16006YQ",
+       "d_freewheel": "60V 1A",
+       "f_sw_mhz": 2.1,
+       "i_out_a": 0.31,
+       "r_fb_bottom": "10k",
+       "ripple_ratio": 0.3,
+       "v_out": 12,
+       "v_ref": 0.765
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+24V",
+       "VOUT": "+12V"
+      },
+      "suffix": "_1",
+      "type": "buck"
+     },
+     {
+      "id": "buck_2",
+      "params": {
+       "c_in": "2.2u/100V",
+       "c_out": "22u/25V",
+       "chip": "LMR16006YQ",
+       "d_freewheel": "60V 1A",
+       "f_sw_mhz": 2.1,
+       "i_out_a": 0.51,
+       "r_fb_bottom": "10k",
+       "ripple_ratio": 0.3,
+       "v_out": 5,
+       "v_ref": 0.765
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+24V",
+       "VOUT": "+5V"
+      },
+      "ref_offset": 100,
+      "suffix": "_2",
+      "type": "buck"
+     },
+     {
+      "id": "buck_3",
+      "params": {
+       "c_in": "2.2u/100V",
+       "c_out": "22u/25V",
+       "chip": "LMR16006YQ",
+       "d_freewheel": "60V 1A",
+       "f_sw_mhz": 2.1,
+       "i_out_a": 0.31,
+       "r_fb_bottom": "10k",
+       "ripple_ratio": 0.3,
+       "v_out": 3.3,
+       "v_ref": 0.765
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+24V",
+       "VOUT": "+3V3"
+      },
+      "ref_offset": 200,
+      "suffix": "_3",
+      "type": "buck"
+     }
+    ]
+   },
+   {
+    "key": "out",
+    "name": "电源输出",
+    "name_en": "Power outputs",
+    "units": [
+     {
+      "id": "dc_output_1",
+      "params": {
+       "c_out": "10u/50V",
+       "i_led_a": 0.002,
+       "i_out_a": 0.3,
+       "r_power_w": 0.1,
+       "v_out": 12,
+       "vf_led": 2.0
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+12V"
+      },
+      "suffix": "_1",
+      "type": "dc_output"
+     },
+     {
+      "id": "dc_output_2",
+      "params": {
+       "c_out": "10u/50V",
+       "i_led_a": 0.002,
+       "i_out_a": 0.5,
+       "r_power_w": 0.1,
+       "v_out": 5,
+       "vf_led": 2.0
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+5V"
+      },
+      "ref_offset": 100,
+      "suffix": "_2",
+      "type": "dc_output"
+     },
+     {
+      "id": "dc_output_3",
+      "params": {
+       "c_out": "10u/50V",
+       "i_led_a": 0.002,
+       "i_out_a": 0.3,
+       "r_power_w": 0.1,
+       "v_out": 3.3,
+       "vf_led": 2.0
+      },
+      "ports": {
+       "GND": "GND",
+       "VIN": "+3V3"
+      },
+      "ref_offset": 200,
+      "suffix": "_3",
+      "type": "dc_output"
+     }
+    ]
+   }
+  ],
+  "board": {
+   "layers": 4,
+   "outline_mm": [
+    70.0,
+    50.0
+   ],
+   "placement": {}
+  },
+  "circuit": {
+   "back_end_items": [
+    "CONN-PT35-2"
+   ],
+   "footprints": {},
+   "generate": [
+    "dc_input",
+    "buck",
+    "dc_output"
+   ],
+   "nets": {
+    "high_current": {},
+    "nc": [],
+    "power": [
+     "+24V",
+     "+12V",
+     "+5V",
+     "+3V3",
+     "GND"
+    ]
+   },
+   "parts": []
+  },
+  "format": "wqeda.design/1.1",
+  "name": "PSU-3",
+  "notice": "AI 起草，未经硬件验证，不能直接投产。规格和选块由 AI 提出、程序核对，等人确认。",
+  "rev": "A",
+  "spec": {
+   "acceptance_class": null,
+   "ambient_c": 50.0,
+   "derating": {
+    "capacitor": 1.25,
+    "diode": 1.25,
+    "fuse": 1.25,
+    "mosfet": 1.25,
+    "sense_headroom": 1.05
+   },
+   "example_values": true,
+   "i_in_a": 0.38,
+   "target_factory": null,
+   "vin_max_v": 30.0,
+   "vin_v": 24.0
+  },
+  "title": "AI 起草（待确认）：给传感器供电的电源板，24 V 进，三路输出：12 V 0.3 A、5 V 0.5 A、3.3 V 0.3 A，板子 7"
+ },
+ "family": "low_voltage",
+ "filled": [
+  {
+   "key": "vin_max_v",
+   "value": 30.0,
+   "why": "输入电压 的 1.25 倍：电源偏高加浪涌，示例值"
+  },
+  {
+   "key": "ambient_c",
+   "value": 50.0,
+   "why": "照 mc-comm 的示例值"
+  },
+  {
+   "key": "i_in_a",
+   "value": 0.38,
+   "why": "各路输出折算到输入加起来，降压效率取 0.8"
+  },
+  {
+   "key": "buck_1.i_out_a",
+   "value": 0.31,
+   "why": "这一路下游加起来"
+  },
+  {
+   "key": "buck_2.i_out_a",
+   "value": 0.51,
+   "why": "这一路下游加起来"
+  },
+  {
+   "key": "buck_3.i_out_a",
+   "value": 0.31,
+   "why": "这一路下游加起来"
+  }
+ ],
+ "format": "wqeda.plan-run/1.0",
+ "missing": [],
+ "name": "PSU-3",
+ "questions": [],
+ "requirement": "给传感器供电的电源板，24 V 进，三路输出：12 V 0.3 A、5 V 0.5 A、3.3 V 0.3 A，板子 70 × 50 mm。",
+ "rounds": [
+  {
+   "answer": {
+    "blocks": [
+     {
+      "count": 1,
+      "type": "dc_input",
+      "why": "24 V 进板，防反接、浪涌"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "v_out",
+        "value": 12,
+        "why": "12 V 输出由它供"
+       }
+      ],
+      "type": "buck",
+      "why": "12 V 这一路"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "v_out",
+        "value": 5,
+        "why": "5 V 输出由它供"
+       }
+      ],
+      "type": "buck",
+      "why": "5 V 这一路"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "v_out",
+        "value": 3.3,
+        "why": "3.3 V 输出由它供"
+       }
+      ],
+      "type": "buck",
+      "why": "3.3 V 这一路；从 5 V 再稳下来的话 5 V 那级要供 0.8 A，芯片不够"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "v_out",
+        "quote": "12 V 0.3 A",
+        "value": 12
+       },
+       {
+        "key": "i_out_a",
+        "quote": "12 V 0.3 A",
+        "value": 0.3
+       }
+      ],
+      "quote": "12 V 0.3 A",
+      "type": "dc_output"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "v_out",
+        "quote": "5 V 0.5 A",
+        "value": 5
+       },
+       {
+        "key": "i_out_a",
+        "quote": "5 V 0.5 A",
+        "value": 0.5
+       }
+      ],
+      "quote": "5 V 0.5 A",
+      "type": "dc_output"
+     },
+     {
+      "count": 1,
+      "params": [
+       {
+        "key": "v_out",
+        "quote": "3.3 V 0.3 A",
+        "value": 3.3
+       },
+       {
+        "key": "i_out_a",
+        "quote": "3.3 V 0.3 A",
+        "value": 0.3
+       }
+      ],
+      "quote": "3.3 V 0.3 A",
+      "type": "dc_output"
+     }
+    ],
+    "spec": [
+     {
+      "key": "vin_v",
+      "quote": "24 V 进",
+      "value": 24
+     },
+     {
+      "key": "width_mm",
+      "quote": "70 × 50 mm",
+      "value": 70
+     },
+     {
+      "key": "height_mm",
+      "quote": "70 × 50 mm",
+      "value": 50
+     }
+    ]
+   },
+   "count": {
+    "fail": 0,
+    "pass": 23,
+    "pending": 6,
+    "unknown": 5
+   },
+   "fails": [],
+   "problems": [],
+   "rejected": [],
+   "status": "ok"
+  }
+ ],
+ "sources": {
+  "buck_1": {
+   "why": "12 V 这一路"
+  },
+  "buck_1.v_out": {
+   "source": "ai",
+   "why": "12 V 输出由它供"
+  },
+  "buck_2": {
+   "why": "5 V 这一路"
+  },
+  "buck_2.v_out": {
+   "source": "ai",
+   "why": "5 V 输出由它供"
+  },
+  "buck_3": {
+   "why": "3.3 V 这一路；从 5 V 再稳下来的话 5 V 那级要供 0.8 A，芯片不够"
+  },
+  "buck_3.v_out": {
+   "source": "ai",
+   "why": "3.3 V 输出由它供"
+  },
+  "dc_input": {
+   "why": "24 V 进板，防反接、浪涌"
+  },
+  "dc_output_1": {
+   "quote": "12 V 0.3 A"
+  },
+  "dc_output_1.i_out_a": {
+   "quote": "12 V 0.3 A",
+   "source": "requirement"
+  },
+  "dc_output_1.v_out": {
+   "quote": "12 V 0.3 A",
+   "source": "requirement"
+  },
+  "dc_output_2": {
+   "quote": "5 V 0.5 A"
+  },
+  "dc_output_2.i_out_a": {
+   "quote": "5 V 0.5 A",
+   "source": "requirement"
+  },
+  "dc_output_2.v_out": {
+   "quote": "5 V 0.5 A",
+   "source": "requirement"
+  },
+  "dc_output_3": {
+   "quote": "3.3 V 0.3 A"
+  },
+  "dc_output_3.i_out_a": {
+   "quote": "3.3 V 0.3 A",
+   "source": "requirement"
+  },
+  "dc_output_3.v_out": {
+   "quote": "3.3 V 0.3 A",
+   "source": "requirement"
+  },
+  "height_mm": {
+   "quote": "70 × 50 mm",
+   "source": "requirement"
+  },
+  "vin_v": {
+   "quote": "24 V 进",
+   "source": "requirement"
+  },
+  "width_mm": {
+   "quote": "70 × 50 mm",
+   "source": "requirement"
+  }
+ },
+ "status": "ready"
+}

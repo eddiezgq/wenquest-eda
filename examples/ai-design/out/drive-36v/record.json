@@ -5,7 +5,7 @@
   "fail": 0,
   "pass": 14,
   "pending": 8,
-  "unknown": 6
+  "unknown": 7
  },
  "design": {
   "blocks": [
@@ -453,7 +453,7 @@
     "fail": 0,
     "pass": 14,
     "pending": 8,
-    "unknown": 6
+    "unknown": 7
    },
    "fails": [],
    "problems": [],

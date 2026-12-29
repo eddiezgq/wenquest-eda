@@ -1,0 +1,417 @@
+# AI 起草，未经硬件验证，不能直接投产。由 designs/tools/ai_design.py 生成。
+format: wqeda.design/1.1
+name: PSU-3
+rev: A
+title: AI 起草（待确认）：给传感器供电的电源板，24 V 进，三路输出：12 V 0.3 A、5 V 0.5 A、3.3 V 0.3 A，板子 7
+notice: AI 起草，未经硬件验证，不能直接投产。规格和选块由 AI 提出、程序核对，等人确认。
+spec:
+  example_values: true
+  target_factory: null
+  acceptance_class: null
+  vin_v: 24.0
+  vin_max_v: 30.0
+  ambient_c: 50.0
+  i_in_a: 0.38
+  derating:
+    capacitor: 1.25
+    diode: 1.25
+    mosfet: 1.25
+    sense_headroom: 1.05
+    fuse: 1.25
+blocks:
+- key: power
+  name: 输入与电源
+  name_en: Input and supplies
+  units:
+  - type: dc_input
+    id: dc_input
+    params:
+      fuse: 1A
+      d_reverse: 60V 2A
+      vf_reverse: 0.5
+      tvs: SMBJ30A
+      c_bulk: 100u/50V
+      c_hf: 2.2u/100V
+      v_after_max: 60.0
+      v_hold_min: 9.0
+      t_hold_min_s: 0.002
+    ports:
+      VIN: +24V
+      GND: GND
+  - type: buck
+    id: buck_1
+    params:
+      chip: LMR16006YQ
+      v_out: 12
+      f_sw_mhz: 2.1
+      ripple_ratio: 0.3
+      i_out_a: 0.31
+      v_ref: 0.765
+      r_fb_bottom: 10k
+      c_in: 2.2u/100V
+      c_out: 22u/25V
+      d_freewheel: 60V 1A
+    suffix: _1
+    ports:
+      VIN: +24V
+      VOUT: +12V
+      GND: GND
+  - type: buck
+    id: buck_2
+    params:
+      chip: LMR16006YQ
+      v_out: 5
+      f_sw_mhz: 2.1
+      ripple_ratio: 0.3
+      i_out_a: 0.51
+      v_ref: 0.765
+      r_fb_bottom: 10k
+      c_in: 2.2u/100V
+      c_out: 22u/25V
+      d_freewheel: 60V 1A
+    suffix: _2
+    ports:
+      VIN: +24V
+      VOUT: +5V
+      GND: GND
+    ref_offset: 100
+  - type: buck
+    id: buck_3
+    params:
+      chip: LMR16006YQ
+      v_out: 3.3
+      f_sw_mhz: 2.1
+      ripple_ratio: 0.3
+      i_out_a: 0.31
+      v_ref: 0.765
+      r_fb_bottom: 10k
+      c_in: 2.2u/100V
+      c_out: 22u/25V
+      d_freewheel: 60V 1A
+    suffix: _3
+    ports:
+      VIN: +24V
+      VOUT: +3V3
+      GND: GND
+    ref_offset: 200
+- key: out
+  name: 电源输出
+  name_en: Power outputs
+  units:
+  - type: dc_output
+    id: dc_output_1
+    params:
+      v_out: 12
+      i_out_a: 0.3
+      c_out: 10u/50V
+      vf_led: 2.0
+      i_led_a: 0.002
+      r_power_w: 0.1
+    suffix: _1
+    ports:
+      VIN: +12V
+      GND: GND
+  - type: dc_output
+    id: dc_output_2
+    params:
+      v_out: 5
+      i_out_a: 0.5
+      c_out: 10u/50V
+      vf_led: 2.0
+      i_led_a: 0.002
+      r_power_w: 0.1
+    suffix: _2
+    ports:
+      VIN: +5V
+      GND: GND
+    ref_offset: 100
+  - type: dc_output
+    id: dc_output_3
+    params:
+      v_out: 3.3
+      i_out_a: 0.3
+      c_out: 10u/50V
+      vf_led: 2.0
+      i_led_a: 0.002
+      r_power_w: 0.1
+    suffix: _3
+    ports:
+      VIN: +3V3
+      GND: GND
+    ref_offset: 200
+circuit:
+  generate:
+  - dc_input
+  - buck
+  - dc_output
+  parts: []
+  footprints: {}
+  nets:
+    nc: []
+    power:
+    - +24V
+    - +12V
+    - +5V
+    - +3V3
+    - GND
+    high_current:
+      +24V: 0.38
+      +12V: 0.31
+      +5V: 0.51
+      +3V3: 0.31
+  back_end_items:
+  - CONN-PT35-2
+  ict_test_points:
+    ref_start: 10
+    lib: Connector:TestPoint
+    fp: TestPoint:TestPoint_Pad_D1.0mm
+    block: power
+    power_block: power
+    note: ICT 测试点
+    nets:
+    - +24V
+    - EN_1
+    - EN_2
+    - EN_3
+    - LED_1
+    - LED_2
+    - LED_3
+    - VIN_F
+board:
+  outline_mm:
+  - 70.0
+  - 50.0
+  layers: 4
+  placement:
+    C90: [26.81, 31.61, 0, F]
+    C91: [15.91, 29.11, 0, F]
+    C92: [40.34, 24.64, 270, F]
+    C93: [34.74, 19.04, 180, F]
+    C94: [50.74, 28.44, 0, F]
+    C98: [58.8, 24.15, 90, F]
+    C192: [40.36, 13.13, 270, F]
+    C193: [34.76, 7.53, 180, F]
+    C194: [50.76, 16.93, 0, F]
+    C198: [58.8, 13.33, 90, F]
+    C292: [40.3, 38.67, 270, F]
+    C293: [34.7, 33.07, 180, F]
+    C294: [50.7, 42.47, 0, F]
+    C298: [58.8, 36.57, 90, F]
+    D90: [17.29, 15.1, 90, F]
+    D91: [23.5, 15.1, 90, F]
+    D92: [42.24, 19.24, 0, F]
+    D95: [55.6, 21.7, 90, F]
+    D192: [42.26, 7.73, 0, F]
+    D195: [55.6, 10.88, 90, F]
+    D292: [42.2, 33.27, 0, F]
+    D295: [55.6, 34.12, 90, F]
+    F90: [11.89, 15.1, 90, F]
+    J90: [5.59, 15.1, 270, F]
+    J95: [64.41, 25.9, 90, F]
+    J195: [64.41, 15.08, 90, F]
+    J295: [64.41, 38.32, 90, F]
+    L90: [50.74, 21.94, 0, F]
+    L190: [50.76, 10.43, 0, F]
+    L290: [50.7, 35.97, 0, F]
+    R90: [34.74, 26.24, 0, F]
+    R91: [29.34, 23.34, 180, F]
+    R92: [29.34, 25.64, 180, F]
+    R97: [55.6, 26.7, 90, F]
+    R190: [34.76, 14.73, 0, F]
+    R191: [29.36, 11.83, 180, F]
+    R192: [29.36, 14.13, 180, F]
+    R197: [55.6, 15.88, 90, F]
+    R290: [34.7, 40.27, 0, F]
+    R291: [29.3, 37.37, 180, F]
+    R292: [29.3, 39.67, 180, F]
+    R297: [55.6, 39.12, 90, F]
+    TP10: [14, 28.5, 180, B]
+    TP11: [35.5, 23.5, 180, B]
+    TP12: [35.5, 12, 180, B]
+    TP13: [35.5, 37.5, 180, B]
+    TP14: [55.5, 20.5, 180, B]
+    TP15: [55, 14.5, 180, B]
+    TP16: [55, 34, 180, B]
+    TP17: [11.5, 13.5, 180, B]
+    U90: [34.74, 22.44, 0, F]
+    U190: [34.76, 10.93, 0, F]
+    U290: [34.7, 36.47, 0, F]
+  holes:
+  - - 4.5
+    - 4.5
+  - - 65.5
+    - 4.5
+  - - 4.5
+    - 45.5
+  - - 65.5
+    - 45.5
+  fiducials: [[9, 44], [61, 6], [9, 6]]
+  power_pads:
+    +24V:
+    - - D90
+      - '1'
+    - - U90
+      - '5'
+    - - U190
+      - '5'
+    - - U290
+      - '5'
+    +12V:
+    - - L90
+      - '2'
+    - - J95
+      - '1'
+    +5V:
+    - - L190
+      - '2'
+    - - J195
+      - '1'
+    +3V3:
+    - - L290
+      - '2'
+    - - J295
+      - '1'
+  net_classes:
+  - name: Power
+    track_mm: 0.5
+    clearance_mm: 0.2
+    nets:
+    - +12V
+    - +24V
+    - +3V3
+    - +5V
+    - SW_1
+    - SW_2
+    - SW_3
+    - VIN_F
+    - VIN_RAW
+    layers:
+    - F.Cu
+    - In2.Cu
+    - B.Cu
+  - name: Ground
+    track_mm: 0.3
+    clearance_mm: 0.15
+    nets:
+    - GND
+  stackup:
+    thickness_mm: 1.6
+    outer_oz: 1.0
+    inner_oz: 1.0
+    source: 示例值
+  rules:
+    trace_dt_c: 20.0
+    ict_coverage_min: 0.59
+    source: 只有电源的板子：开关点、自举、反馈不许加测试点，其余网络个个要扎得到；这几个由功能测试量输出电压来验
+  thermal:
+    ambient_c: 50.0
+    h_w_m2k: 10.0
+    board_max_c: 105.0
+    source: 示例假设：环境 50 ℃（规格）、两面自然对流 10 W/(m²·K)、板子允许 105 ℃
+    heat: []
+  constraints:
+  - key: near-D91
+    kind: near
+    name: 浪涌管靠近防反接二极管：D91 到 D90 第 1 脚
+    ref: D91
+    to: D90
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C92
+    kind: near
+    name: C92 输入电容靠近 U90 第 5 脚
+    ref: C92
+    to: U90
+    pin: '5'
+    max_mm: 5.0
+    source: 示例值
+  - key: loop-buck_1
+    kind: loop
+    name: 降压开关回路
+    refs:
+    - C92
+    - U90
+    - D92
+    nets:
+    - +24V
+    - SW_1
+    - GND
+    max_area_mm2: 60
+    source: 示例值
+  - key: near-C192
+    kind: near
+    name: C192 输入电容靠近 U190 第 5 脚
+    ref: C192
+    to: U190
+    pin: '5'
+    max_mm: 5.0
+    source: 示例值
+  - key: loop-buck_2
+    kind: loop
+    name: 降压开关回路
+    refs:
+    - C192
+    - U190
+    - D192
+    nets:
+    - +24V
+    - SW_2
+    - GND
+    max_area_mm2: 60
+    source: 示例值
+  - key: near-C292
+    kind: near
+    name: C292 输入电容靠近 U290 第 5 脚
+    ref: C292
+    to: U290
+    pin: '5'
+    max_mm: 5.0
+    source: 示例值
+  - key: loop-buck_3
+    kind: loop
+    name: 降压开关回路
+    refs:
+    - C292
+    - U290
+    - D292
+    nets:
+    - +24V
+    - SW_3
+    - GND
+    max_area_mm2: 60
+    source: 示例值
+  - key: near-C98
+    kind: near
+    name: 输出电容靠近端子：C98 到 J95 第 1 脚
+    ref: C98
+    to: J95
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C198
+    kind: near
+    name: 输出电容靠近端子：C198 到 J195 第 1 脚
+    ref: C198
+    to: J195
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C298
+    kind: near
+    name: 输出电容靠近端子：C298 到 J295 第 1 脚
+    ref: C298
+    to: J295
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: edge-conn
+    kind: edge
+    name: 接插件在板边
+    refs:
+    - J90
+    - J95
+    - J195
+    - J295
+    max_mm: 3.0
+    source: 示例值
