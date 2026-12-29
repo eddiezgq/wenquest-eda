@@ -6,7 +6,7 @@
 #   required 放了这种块就必须由需求给出的参数；没给就停下来问
 #   limits   参数的范围；buck_ratio 是降压输出最多到输入的几成（设计取值）
 #   defaults 现有板子里没有的块，参数缺省值写在这里
-#   either   这几种说法两种块都算数：“三路输出”可能是数字输出，也可能是电源输出
+#   either   这几种说法两种块都算数：“三路输出”可能是数字输出，也可能是电源输出；“一路输入”同样
 #   words    需求里出现这些词，就要有对应的功能块，或说明为什么不做
 #   refuse   需求说“不要”的说法
 #   outside  用通信口接的板外设备，不算 cannot
@@ -75,15 +75,16 @@ free:
   solenoid_drive: [fet, tvs, diode]
   sensor_inputs: [r_pullup, r_filter, c_filter]
 either:
-  dio_out_low: {other: dc_output, words: ['输出\d+路', '\d+路输出']}
+  dio_out_low: {other: dc_output, words: ['输出[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路输出']}
+  dio_in24: {other: dc_output, words: ['输入[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路(24v)?输入']}
 words:
   dc_output: ['电源板', '(电源|供电)输出', '路(电源|供电)']
   can: ['(?<![a-z])can(?![a-z])']
   rs485: ['rs-?485']
   encoder: ['增量编码器', '增量式编码器', 'incrementalencoder']
   ssi_rs485: ['(?<![a-z])ssi(?![a-z])', '绝对值编码器']
-  dio_in24: ['数字输入', '开关量输入', '输入\d+路', '\d+路(24v)?(数字)?输入', 'digitalinput']
-  dio_out_low: ['数字输出', '开关量输出', '输出\d+路', '\d+路输出', 'digitaloutput']
+  dio_in24: ['数字输入', '开关量输入', '输入[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路(24v)?输入', 'digitalinput']
+  dio_out_low: ['数字输出', '开关量输出', '输出[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路输出', 'digitaloutput']
   stepper: ['步进']
   solenoid_drive: ['电磁铁']
 # 说“不要”的话：skipped 引用的原话里，点名那个分句要有其中一种（ADR-0015）

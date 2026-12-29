@@ -24,6 +24,7 @@ BOARDS = {
     "B": ("designs/drv-joint-b/variant.yaml", "drv-joint-b"),
     "LS": ("designs/ctrl-ls/design.yaml", "ctrl-ls"),
     "MC": ("designs/mc-comm/design.yaml", "mc-comm"),
+    "PSU": ("examples/ai-design/out/psu-3/design.yaml", None),
     "24V": ("examples/drv-joint-24v/variant.yaml", None),
 }
 FACTORY = {"smt": "example-smt.yaml", "economy": "example-smt-economy.yaml"}
@@ -59,13 +60,13 @@ class Bench:
         if case.get("only"):
             self._only(case["only"])
         for k, v in (case.get("change") or {}).items():
-            if k in ("param", "port"):
+            if k in ("param", "params", "port"):
                 getattr(self, k)(*v)
         self.x = {"parts": design.all_parts(self.doc)} if case.get("only") else design.expand(self.doc)
         self.board = copy.copy(_board(name)) if name else None
         self.cap = capability.load(os.path.join(ROOT, "examples", "factories", FACTORY[case.get("factory", "smt")]))
         for k, v in (case.get("change") or {}).items():
-            if k not in ("param", "port"):
+            if k not in ("param", "params", "port"):
                 getattr(self, k)(*v if isinstance(v, list) else [v])
 
     def _only(self, types):
@@ -81,6 +82,11 @@ class Bench:
         u = next(u for b in self.doc["blocks"] for u in b["units"] if u["id"] == unit)
         assert key in u["params"]
         u["params"][key] = value
+
+    def params(self, *changes):
+        """一处改动要动几个参数时用"""
+        for c in changes:
+            self.param(*c)
 
     def port(self, unit, key, net):
         """单元的一个口改接到别的网络，电路跟着重新生成"""
@@ -215,7 +221,7 @@ def test_right_is_not_refused(case):
 
 
 def test_the_set_is_complete():
-    assert [c["id"] for c in CASES["wrong"]] == ["W{:02d}".format(i) for i in range(1, 28)]
-    assert [c["id"] for c in CASES["right"]] == ["R{:02d}".format(i) for i in range(1, 23)]
+    assert [c["id"] for c in CASES["wrong"]] == ["W{:02d}".format(i) for i in range(1, 31)]
+    assert [c["id"] for c in CASES["right"]] == ["R{:02d}".format(i) for i in range(1, 25)]
     assert sum("unknown" in c["expect"].values() for c in CASES["right"]) >= 4
     assert all(c.get("reason") for k in CASES for c in CASES[k])

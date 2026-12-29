@@ -136,6 +136,30 @@ def test_power_outputs_are_not_digital_outputs(houses, dev):
     assert "没放这种块" in _reasons(plan.check(ans, text, houses, dev))
 
 
+@pytest.mark.parametrize("said, kind", [
+    ("三路输出各 0.3 A", "dio_out_low"),
+    ("两路输出", "dio_out_low"),
+    ("输出十六路", "dio_out_low"),
+    ("八路输入", "dio_in24"),
+    ("输入十二路", "dio_in24"),
+])  # fmt: skip
+def test_counts_in_chinese_words_are_seen(houses, dev, said, kind):
+    """E10：“三路”以前认不出，AI 漏放了也没人说；写“3 路”才认得"""
+    ans = {
+        "spec": [{"key": "vin_v", "value": 24, "quote": "24 V 供电"}],
+        "blocks": [{"type": "dc_input", "count": 1, "why": "进线"}, {"type": "mcu_core", "count": 1, "why": "主控"}],
+    }
+    bad = plan.check(ans, "24 V 供电的控制板，" + said + "。", houses, dev)["rejected"]
+    assert [b["key"] for b in bad if "没放这种块" in b["reason"]] == [kind]
+
+
+def test_one_input_on_a_power_board_is_the_supply(houses, dev):
+    said = CASE["requirement"].replace("24 V 进", "24 V 进，一路输入")
+    assert said != CASE["requirement"] and not _check(houses, dev, lambda a: None, said)["rejected"]
+    said = said.replace("一路输入", "八路数字输入")  # 说明白是数字的，照样要放
+    assert "没放这种块" in _reasons(_check(houses, dev, lambda a: None, said))
+
+
 def test_five_volts_feeding_the_3v3_line_is_too_much_for_the_chip(houses, dev):
     """3.3 V 从 5 V 再稳下来：5 V 那级要供 0.51 + 0.31 = 0.82 A，芯片 0.6 A，判不通过"""
     a = copy.deepcopy(CASE["answers"][0])
