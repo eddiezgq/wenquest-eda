@@ -25,6 +25,8 @@ import ctrl_ls_build as C  # noqa: E402
 import mc_comm as D  # noqa: E402
 import stable  # noqa: E402
 
+from wqeda.i18n import shown  # noqa: E402
+
 PROJ = os.path.dirname(os.path.abspath(D.DESIGN_PATH))
 NAME = os.path.basename(PROJ)  # 工程名跟着文件夹；仓库里的就是 mc-comm
 C.D, C.NAME, C.PROJ, C.DATE, C.STAGE = D, NAME, PROJ, "2026-12-25", "E3 主控通信板"
@@ -96,7 +98,7 @@ def copy_board(src):
         if fp is None or fp.GetFPID().GetUniStringLibItemName() != p["fp"].split(":")[1]:
             bad.append(p["ref"])
             continue
-        fp.SetValue(p["value"])
+        fp.SetValue(shown(p["value"]))
         for pad in fp.Pads():
             want = p["pins"].get(pad.GetNumber())
             if want and want not in D.NC_NETS and pad.GetNetname() != want:
@@ -105,8 +107,9 @@ def copy_board(src):
     if bad or extra:
         raise SystemExit("和现有板子对不上，不能照抄布线：{}".format(bad + extra))
     tb = board.GetTitleBlock()
-    tb.SetTitle(D.TITLE)
-    tb.SetCompany(COMPANY)
+    tb.SetTitle(shown(D.TITLE))
+    tb.SetCompany(shown(COMPANY))
+    tb.SetRevision(shown(tb.GetRevision()))
     tb.SetDate(C.DATE)
     os.makedirs(C.KDIR, exist_ok=True)
     gb.fill_zones(board)

@@ -35,6 +35,8 @@ import sch  # noqa: E402
 import sexp  # noqa: E402
 from sexp import FPDIR  # noqa: E402
 
+from wqeda.i18n import shown  # noqa: E402
+
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -45,10 +47,13 @@ def run(cmd):
 
 def schematic():
     os.makedirs(KDIR, exist_ok=True)
-    shutil.copy(os.path.join(ROOT, "libs", "wq.kicad_sym"), os.path.join(KDIR, "wq.kicad_sym"))
+    with open(os.path.join(ROOT, "libs", "wq.kicad_sym"), encoding="utf-8", newline="") as f:
+        lib = re.sub('"([^"]*)"', lambda m: '"{}"'.format(shown(m[1])), f.read())  # 英文界面：符号说明也写英文
+    with open(os.path.join(KDIR, "wq.kicad_sym"), "w", encoding="utf-8", newline="") as f:
+        f.write(lib)
     with open(os.path.join(KDIR, "sym-lib-table"), "w", encoding="utf-8") as f:
         f.write('(sym_lib_table\n  (lib (name "wq")(type "KiCad")(uri "${KIPRJMOD}/wq.kicad_sym")(options "")'
-                '(descr "问渠：定制磁性元件、隔离电源等官方库没有的符号"))\n)\n')
+                '(descr "' + shown("问渠：定制磁性元件、隔离电源等官方库没有的符号") + '"))\n)\n')
     return sch.write(D, KDIR, NAME)
 
 

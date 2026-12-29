@@ -4,10 +4,14 @@
 from __future__ import annotations
 
 import os
+import sys
 import uuid
 
 import sexp
 from sexp import Sym, dump
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from wqeda.i18n import shown  # noqa: E402
 
 NS = uuid.UUID("6f3c1c1e-6a49-4b0e-9d7e-8a2c6f0b7a11")
 G = 2.54
@@ -51,7 +55,16 @@ def _title_block(design):
     """图框文字：缺省是关节驱动板（第 88 轮）的写法；别的设计在设计模块里给 SCH_TITLE_BLOCK（第 159 轮）"""
     tb = {"prefix": "DRV-JOINT", "date": "2026-11-05", "rev": "示例 A", "company": "问渠数字工业园 · 电路板厂（示例设计，未经硬件验证，不能直接投产）"}
     tb.update(getattr(design, "SCH_TITLE_BLOCK", {}) or {})
-    return tb
+    return {k: shown(v) for k, v in tb.items()}
+
+
+def _english():
+    return os.environ.get("WQ_LANG") == "en"
+
+
+def _page_title(title, title_en):
+    """中文界面中英都写；英文界面只写英文"""
+    return title_en if _english() else "{} {}".format(title, title_en)
 
 
 def _placed(parts, libs):
@@ -106,7 +119,7 @@ def sheet_file(design, project, sheet, title, title_en, page, root_uuid, nc_nets
     paper, maxw = _paper(parts, libs) if getattr(design, "SCH_AUTO_PAPER", False) else ("A3", 380.0)
     body = [Sym("kicad_sch"), [Sym("version"), 20250114], [Sym("generator"), "eeschema"], [Sym("generator_version"), "9.0"], [Sym("uuid"), uid(project, "file", sheet)],
             [Sym("paper"), paper],
-            [Sym("title_block"), [Sym("title"), "{} · {} {}".format(tb["prefix"], title, title_en)], [Sym("date"), tb["date"]], [Sym("rev"), tb["rev"]],
+            [Sym("title_block"), [Sym("title"), "{} · {}".format(tb["prefix"], _page_title(title, title_en))], [Sym("date"), tb["date"]], [Sym("rev"), tb["rev"]],
              [Sym("company"), tb["company"]],
              [Sym("comment"), 1, note[:120]]],
             [Sym("lib_symbols")] + list(libs.values())]
@@ -127,9 +140,9 @@ def sheet_file(design, project, sheet, title, title_en, page, root_uuid, nc_nets
         su_id = uid(project, "sym", p["ref"]) if unit == 1 else uid(project, "sym", p["ref"], unit)
         sym = [Sym("symbol"), [Sym("lib_id"), p["lib"]], [Sym("at"), ox, oy, 0], [Sym("unit"), unit], [Sym("in_bom"), Sym("yes" if p["item"] else "no")],
                [Sym("on_board"), Sym("yes")], [Sym("dnp"), Sym("no")], [Sym("uuid"), su_id]]
-        props = [("Reference", p["ref"], ox, snap(oy - mxy) - 2.54, False), ("Value", p["value"], ox, snap(oy - mny) + 2.54, False),
+        props = [("Reference", p["ref"], ox, snap(oy - mxy) - 2.54, False), ("Value", shown(p["value"]), ox, snap(oy - mny) + 2.54, False),
                  ("Footprint", p["fp"], ox, oy, True), ("Datasheet", "", ox, oy, True),
-                 ("物料编号", p["item"] or "", ox, oy, True), ("说明", p["note"] or "", ox, oy, True)]
+                 ("Item number" if _english() else "物料编号", p["item"] or "", ox, oy, True), ("Note" if _english() else "说明", shown(p["note"] or ""), ox, oy, True)]
         for k, v, px, py, hide in props:
             eff = [Sym("effects"), [Sym("font"), [Sym("size"), 1.27, 1.27]]] + ([Sym("hide")] if hide else [])
             sym.append([Sym("property"), k, v, [Sym("at"), px, py, 0], eff])
@@ -168,7 +181,7 @@ def sheet_file(design, project, sheet, title, title_en, page, root_uuid, nc_nets
 
 def root_file(design, project, root_uuid, title):
     body = [Sym("kicad_sch"), [Sym("version"), 20250114], [Sym("generator"), "eeschema"], [Sym("generator_version"), "9.0"], [Sym("uuid"), root_uuid], [Sym("paper"), "A3"],
-            [Sym("title_block"), [Sym("title"), title], [Sym("date"), _title_block(design)["date"]], [Sym("rev"), _title_block(design)["rev"]],
+            [Sym("title_block"), [Sym("title"), shown(title)], [Sym("date"), _title_block(design)["date"]], [Sym("rev"), _title_block(design)["rev"]],
              [Sym("company"), _title_block(design)["company"]]],
             [Sym("lib_symbols")]]
     for i, (key, name, name_en) in enumerate(design.SHEETS):
@@ -176,12 +189,12 @@ def root_file(design, project, root_uuid, title):
         body.append([Sym("sheet"), [Sym("at"), x, y], [Sym("size"), 70, 30], [Sym("fields_autoplaced")],
                      [Sym("stroke"), [Sym("width"), 0.1524], [Sym("type"), Sym("solid")]], [Sym("fill"), [Sym("color"), 0, 0, 0, 0.0]],
                      [Sym("uuid"), uid(project, "sheet", key)],
-                     [Sym("property"), "Sheetname", "{} {}".format(i + 1, name), [Sym("at"), x, round(y - 0.7, 2), 0],
+                     [Sym("property"), "Sheetname", "{} {}".format(i + 1, name_en if _english() else name), [Sym("at"), x, round(y - 0.7, 2), 0],
                       [Sym("effects"), [Sym("font"), [Sym("size"), 1.27, 1.27]], [Sym("justify"), Sym("left"), Sym("bottom")]]],
                      [Sym("property"), "Sheetfile", sheet_name(key), [Sym("at"), x, round(y + 30.6, 2), 0],
                       [Sym("effects"), [Sym("font"), [Sym("size"), 1.27, 1.27]], [Sym("justify"), Sym("left"), Sym("top")]]],
                      [Sym("instances"), [Sym("project"), project, [Sym("path"), "/" + root_uuid, [Sym("page"), str(i + 2)]]]]])
-    body.append([Sym("text"), getattr(design, "ROOT_TEXT", "关节伺服驱动板 DRV-JOINT：48 V、三相、相电流采样 + 编码器接口 + CAN。示例设计，未经硬件验证。"),
+    body.append([Sym("text"), shown(getattr(design, "ROOT_TEXT", "关节伺服驱动板 DRV-JOINT：48 V、三相、相电流采样 + 编码器接口 + CAN。示例设计，未经硬件验证。")),
                  [Sym("at"), 40, 35, 0], [Sym("effects"), [Sym("font"), [Sym("size"), 2.5, 2.5]], [Sym("justify"), Sym("left")]],
                  [Sym("uuid"), uid(project, "roottext")]])
     body.append([Sym("sheet_instances"), [Sym("path"), "/", [Sym("page"), "1"]]])
@@ -194,7 +207,7 @@ def write(design, outdir, project="drv-joint"):
     notes = getattr(design, "SHEET_NOTES", {})
     files = {project + ".kicad_sch": root_file(design, project, root_uuid, getattr(design, "TITLE", "关节伺服驱动板 DRV-JOINT Joint servo drive board"))}
     for i, (key, name, name_en) in enumerate(design.SHEETS):
-        files[sheet_name(key)] = sheet_file(design, project, key, name, name_en, i + 2, root_uuid, design.NC_NETS, notes.get(key, name))
+        files[sheet_name(key)] = sheet_file(design, project, key, name, name_en, i + 2, root_uuid, design.NC_NETS, shown(notes.get(key) or name_en) if _english() else notes.get(key, name))
     for fn, txt in files.items():
         with open(os.path.join(outdir, fn), "w", encoding="utf-8") as f:
             f.write(txt)

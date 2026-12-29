@@ -23,7 +23,8 @@ def _book():
     from ..blocks import docs
 
     b = {"exact": {}, "patterns": [], "terms": {}}
-    for name in ("library.yaml", "pack.yaml", "en.yaml"):  # 同一句两份都有时，用 en.yaml 的（面板上看到的）
+    # 同一句两份都有时，用 en.yaml 的（面板上看到的）
+    for name in ("schematic.yaml", "library.yaml", "pack.yaml", "en.yaml"):
         with open(os.path.join(os.path.dirname(__file__), name), encoding="utf-8") as f:
             one = yaml.safe_load(f)
         for k in ("exact", "terms"):
@@ -80,6 +81,11 @@ def en(s):
         return s
     out = _one(s)
     return s if CJK.search(out) else out
+
+
+def shown(s):
+    """写在图上的字：出板子时界面是英文（WQ_LANG=en）就译成英文。译不全的（人写的需求）原样写"""
+    return en(s) if os.environ.get("WQ_LANG") == "en" else s
 
 
 def en_cell(s):
