@@ -71,6 +71,7 @@ def tiles(doc, house, box):
             rows, extra = [], []
             if "at" in rule:
                 rows = [(q, *at) for q, at in zip(ps, rule["at"], strict=True)]
+                extra = [tuple(e) for e in rule.get("text", [])]  # 印字的地方，别的件、别的字不能进来
             elif "channel" in rule:
                 n, step = rule["channel"]["parts"], rule["channel"]["pitch"]
                 count = (len(ps) - 1) // n

@@ -220,6 +220,35 @@ def test_the_power_board_is_laid_out(psu, houses):
     assert "+24V" in probe and not {n for n in probe if n.startswith(("SW", "FB"))}
 
 
+def test_printed_voltages_never_touch(psu, houses):
+    """2026-12-29 在 Windows 上走查：上一个端子的“3.3V”和下一个的“GND”叠在一起，看不清哪个是哪个"""
+    pcbnew = pytest.importorskip("pcbnew")
+    from wqeda.gen import autoplace, placement
+
+    lib = os.path.join(DESIGNS, "libs", "kicad9", "footprints")
+    ts = autoplace.tiles(psu, houses["mc-comm"], lambda f, x, y, r: placement.courtyard(pcbnew, lib, f, x, y, r))
+    outs = [t for t in ts if t.name.startswith("dc_output")]
+    assert len(outs) == 3 and all(len(t.extra) == 2 for t in outs)
+    for t in outs:  # 印字占的地方算进外框：端子上下各多出一条
+        j = next(v for r, v in t.at.items() if r.startswith("J"))
+        assert t.h - j[1] >= 3.35 - 1e-6 and j[1] >= 6.85 - 1e-6
+
+
+def test_the_package_can_be_made(tmp_path):
+    """2026-12-29 在 Windows 上走查：打包停住不出——功能测试新加的两步没有代号。以后哪种块加了步骤没给代号，这里先红"""
+    import inspect
+    import re
+
+    from wqeda.mfg import fct, product
+
+    names = set(re.findall(r'step\(\s*"([^"]+)"', inspect.getsource(fct)))
+    assert {"带载输出", "指示灯", "降压输出"} <= names and names <= set(product.CODE)
+    d = design.load_design(os.path.join(EDA, "examples", "ai-design", "out", "psu-3", "design.yaml"))
+    steps = [s for u in blocks.units(d) if u["type"] in fct.METHODS
+             for s in fct.METHODS[u["type"]](u, d["spec"], parts.Devices.load())]  # fmt: skip
+    assert {s["what"] for s in steps} <= set(product.CODE)
+
+
 def test_output_terminals_say_their_voltage(tmp_path, monkeypatch):
     """三个端子长得一样：板上要印电压和 GND，印在自己的脚旁边"""
     pcbnew = pytest.importorskip("pcbnew")
@@ -235,3 +264,18 @@ def test_output_terminals_say_their_voltage(tmp_path, monkeypatch):
         near = min(pads, key=lambda p: (p.GetPosition() - t.GetPosition()).EuclideanNorm())
         want = {"12V": "+12V", "5V": "+5V", "3.3V": "+3V3"}.get(t.GetText(), "GND")
         assert near.GetNetname() == want
+
+
+def test_the_english_calculations_have_no_chinese(tmp_path):
+    """英文包里的计算书：除了用户自己写的那句需求（标题），一个中文字不剩"""
+    from wqeda import calcbook, i18n
+    from wqeda.thermal import board as thermal
+
+    path = os.path.join(EDA, "examples", "ai-design", "out", "psu-3", "design.yaml")
+    book = calcbook.build(path, sim=False)
+    page = i18n.en_html(calcbook.to_html(book))
+    left = [w for w in page.replace("<", "\n<").split("\n") if i18n.CJK.search(w)]
+    assert all("给传感器供电" in w for w in left), left
+    with open(thermal.__file__, encoding="utf-8") as f:
+        note = next(ln for ln in f if "简化模型：" in ln).split('"')[3]
+    assert not i18n.CJK.search(i18n.en(note))

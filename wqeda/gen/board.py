@@ -158,7 +158,7 @@ def mark_output(board, fp, volts):
         t.SetLayer(pcbnew.F_SilkS)
         t.SetTextSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
         t.SetTextThickness(MM(0.15))
-        t.SetPosition(pcbnew.VECTOR2I(int(at.x + way * ux * MM(3.0)), int(at.y + way * uy * MM(3.0))))
+        t.SetPosition(pcbnew.VECTOR2I(int(at.x + way * ux * MM(2.75)), int(at.y + way * uy * MM(2.75))))
         board.Add(t)
 
 

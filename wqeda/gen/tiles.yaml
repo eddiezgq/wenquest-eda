@@ -9,7 +9,7 @@ types:
   dc_input: [{edge: left, refs: [J90, F90, D90, D91]}, {refs: [C90, C91]}]
   buck: [{}]
   ldo: [{}]
-  dc_output: [{edge: right, at: [[0, 0, 90], [-5.6, -1.75, 90], [-8.8, -4.2, 90], [-8.8, 0.8, 90]]}]
+  dc_output: [{edge: right, at: [[0, 0, 90], [-5.6, -1.75, 90], [-8.8, -4.2, 90], [-8.8, 0.8, 90]], text: [[-2.2, 2.15, 2.2, 3.35], [-2.2, -6.85, 2.2, -5.65]]}]
   mcu_core: [{refs: [U10, C40, C41, C42, C43, C44, C45, C46, R30, Y1, C47, C48]}, {refs: [TP1, TP2, TP3, TP4, TP5]}]
   can: [{edge: right}]
   rs485: [{edge: right}]

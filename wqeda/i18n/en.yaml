@@ -1,6 +1,8 @@
 # 面板、报告里程序写的中文 → 英文。只管显示，判定不看这里。
 # exact 整句；patterns 带数的句型（正则，\1 里的中文再译一遍）；terms 公式里的词（长的先换）。功能块名取各块说明书的 name_en。
 exact:
+  '简化模型：板子当一块平板，没算器件本体、外壳和过孔导热；只作布局阶段的估算，不替代样板实测': 'Simplified model: the board is a flat plate; component bodies, enclosure and via conduction are left out. An estimate for layout only, not a substitute for measuring a prototype.'
+  '没对照规格书': 'not compared with the datasheet'
   '每一路电源供得上下游': 'Every supply rail can feed its loads'
   '下游加起来比这一路定的电流多，电压会被拉低，芯片过热或进保护': 'If the loads add up to more than the rail was sized for, its voltage sags and the chip overheats or shuts down.'
   '这一路下游加起来': 'Sum of the loads on this rail'
@@ -329,6 +331,9 @@ exact:
   '要材料损耗曲线': 'Needs the material loss curve'
   '警告是丝印类问题，不影响电气和制造（工程设置里降为警告）': 'Warnings are silkscreen issues with no effect on function or fabrication (set to warning in the project)'
 patterns:
+  - ['KiCad 9.0.9 官方符号 (\S+) 的说明', 'description of the official KiCad 9.0.9 symbol \1']
+  - ['KiCad 9.0.9 官方符号 (\S+)', 'official KiCad 9.0.9 symbol \1']
+  - ['(.+datasheet.+)（网页版未显示修订字母），KiCad 9.0.9 官方符号 (\S+) 的说明；没对照规格书', '\1 (the web version shows no revision letter), description of the official KiCad 9.0.9 symbol \2; not compared with the datasheet']
   - ['(?:靠近：)?输出电容靠近端子：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: output capacitor close to its terminal, \1 to \2 pin \3']
   - ['(?:靠近：)?浪涌管靠近防反接二极管：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: surge clamp close to the reverse-polarity diode, \1 to \2 pin \3']
   - ['(?:靠近：)?滤波电容靠近输入管：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: filter capacitor close to the input transistor, \1 to \2 pin \3']
