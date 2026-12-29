@@ -224,3 +224,14 @@ def test_board_file_ids_follow_the_content(tmp_path):
         assert stable.renumber(str(f)) == 3
         out.append(sorted(f.read_text(encoding="utf-8").split("\n")))
     assert out[0] == out[1] and u.format(1) not in "".join(out[0])
+
+
+@pytest.mark.parametrize(
+    "uid,amps,status",
+    [("buck_5v", 0.5, "pending"), ("buck_5v", 3, "fail"), ("ldo_3v3", 0.15, "unknown"), ("ldo_3v3", 2, "unknown")],
+)
+def test_the_regulator_must_supply_the_current_asked_for(mc, uid, amps, status):
+    """ADR-0017：需求写 5 V 3 A、芯片只有 0.6 A，原来一个字不提。没录的判未知，不判通过"""
+    d = copy.deepcopy(mc)
+    _unit(d, uid)["params"]["i_out_a"] = amps
+    assert _checks(d)[uid, "i_out_max"]["status"] == status

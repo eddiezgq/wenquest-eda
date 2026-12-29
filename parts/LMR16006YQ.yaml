@@ -12,6 +12,7 @@ params:
   vin_abs_max: {value: 65, unit: V, kind: abs_max, condition: VIN to GND, where: §7.1, checked: false}
   vfb: {value: 0.765, min: 0.747, max: 0.782, unit: V, kind: spec, condition: "feedback voltage, T_J −40 to 125 °C", where: §7.5, checked: false}
   fsw: {value: 2.1e+6, min: 1.785e+6, max: 2.415e+6, unit: Hz, kind: spec, condition: "f_SW, LMR16006Y", where: §7.6, checked: false}
+  i_out_max: {value: 0.6, unit: A, kind: recommended, condition: "Iout=600mA", where: 'KiCad 9.0.9 官方符号 Regulator_Switching:LMR16006YQ 的说明；没对照规格书', checked: false}
 pins_source: {where: 'KiCad 9.0.9 官方符号 Regulator_Switching:LMR16006YQ；没对照规格书', checked: false}
 pins:
 - {num: '1', name: 'CB', type: signal_in}

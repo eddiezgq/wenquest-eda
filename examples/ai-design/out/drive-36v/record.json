@@ -4,7 +4,7 @@
  "count": {
   "fail": 0,
   "pass": 14,
-  "pending": 7,
+  "pending": 8,
   "unknown": 6
  },
  "design": {
@@ -452,7 +452,7 @@
    "count": {
     "fail": 0,
     "pass": 14,
-    "pending": 7,
+    "pending": 8,
     "unknown": 6
    },
    "fails": [],

@@ -4,15 +4,15 @@
  "count": {
   "fail": 0,
   "pass": 64,
-  "pending": 4,
-  "unknown": 22
+  "pending": 5,
+  "unknown": 23
  },
  "electrical": {
   "count": {
    "fail": 0,
    "pass": 29,
-   "pending": 4,
-   "unknown": 14
+   "pending": 5,
+   "unknown": 15
   },
   "units": [
    {
@@ -122,6 +122,14 @@
       "unit": "V"
      },
      {
+      "have": 0.6,
+      "name": "降压芯片带得动要的电流",
+      "need": 0.5,
+      "rule": "I_o,max ≥ 要的输出电流",
+      "status": "pending",
+      "unit": "A"
+     },
+     {
       "have": 7.936507936507937e-08,
       "name": "芯片来得及导通",
       "need": null,
@@ -151,6 +159,14 @@
       "rule": "≥ 输入电压",
       "status": "unknown",
       "unit": "V"
+     },
+     {
+      "have": null,
+      "name": "稳压器带得动要的电流",
+      "need": 0.15,
+      "rule": "I_o,max ≥ 要的输出电流",
+      "status": "unknown",
+      "unit": "A"
      },
      {
       "have": 1.7000000000000002,

@@ -4,14 +4,14 @@
  "count": {
   "fail": 2,
   "pass": 69,
-  "pending": 7,
+  "pending": 8,
   "unknown": 11
  },
  "electrical": {
   "count": {
    "fail": 0,
    "pass": 29,
-   "pending": 7,
+   "pending": 8,
    "unknown": 7
   },
   "units": [
@@ -88,6 +88,14 @@
       "rule": "V_in,max ≥ V_母线",
       "status": "pending",
       "unit": "V"
+     },
+     {
+      "have": 0.6,
+      "name": "降压芯片带得动要的电流",
+      "need": 0.6,
+      "rule": "I_o,max ≥ 要的输出电流",
+      "status": "pending",
+      "unit": "A"
      },
      {
       "have": null,
