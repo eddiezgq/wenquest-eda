@@ -127,8 +127,9 @@ def test_calculators_on_drive_board(doc):
     names = {u["type"] for u in res}
     # 每个计算器都要在一份真实设计上跑到：关节驱动板 + 平缝机控制器 CTRL-LS
     # （第 159 轮加的交流输入、校正、逆变等块在后者）+ 主控通信板 MC-COMM（E3 的六种新块）
-    for board in ("ctrl-ls", "mc-comm"):
-        ctrl = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "designs", board, "design.yaml")
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    for board in ("designs/ctrl-ls", "designs/mc-comm", "examples/ai-design/out/psu-3"):  # 最后一块有电源输出（E10）
+        ctrl = os.path.join(root, board, "design.yaml")
         names |= {u["type"] for u in blocks.calculate(design.read_yaml(ctrl), parts.Devices.load(), [])}
     assert names == set(blocks.CALCULATORS)
 

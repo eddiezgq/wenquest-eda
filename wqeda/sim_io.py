@@ -85,7 +85,7 @@ def ldo_case(spec, p, dev):
 
 
 def dc_output_case(spec, p, dev):
-    r = io24.led_values(p)
+    r = io24.led_values(p["v_out"], p["vf_led"], p["i_led_a"])
     net = (
         "* output indicator\nV1 a 0 {v:g}\nR1 a b {r:g}\nVf b 0 {f:g}\n.tran 1u 10u\n"
         ".meas tran i_led FIND i(Vf) AT=5u\n.end\n"

@@ -87,7 +87,7 @@ def board(rec, out, route):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("case", nargs="?", help="cases.yaml 里的哪一条")
+    ap.add_argument("case", nargs="?", help="cases.yaml、power.yaml 里的哪一条")
     ap.add_argument("--record", help="不跑流程，直接用这份记录（MCP 工具用）")
     ap.add_argument("--out", required=True)
     ap.add_argument("--route", action="store_true")
@@ -96,9 +96,11 @@ def main():
         with open(a.record, encoding="utf-8") as f:
             rec = json.load(f)
     else:
-        with open(os.path.join(ROOT, "examples", "ai-design", "cases.yaml"), encoding="utf-8") as f:
-            book = yaml.safe_load(f)
-        case = next(c for c in book["cases"] if c["key"] == a.case)
+        books = []
+        for n in ("cases", "power"):
+            with open(os.path.join(ROOT, "examples", "ai-design", n + ".yaml"), encoding="utf-8") as f:
+                books.append(yaml.safe_load(f))
+        book, case = next((b, c) for b in books for c in b["cases"] if c["key"] == a.case)
         left = iter(case["answers"])
         rec = loop.run(case["requirement"], lambda *_: next(left), loop.load_houses(ROOT), parts.Devices.load(),
                        a.case.upper(), by=book["by"])

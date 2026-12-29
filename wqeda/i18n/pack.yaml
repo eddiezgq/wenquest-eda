@@ -1,6 +1,11 @@
 # 资料包英文版的词表（E8 第 3 步）：计算书、功能测试、在线测试、扎针表、贴片程序。写法同 en.yaml，两份合起来用。
 # 设计里人写的说明、规格书原名是资料，不在这里译。
 exact:
+  带载输出: Loaded output
+  指示灯: Indicator
+  看灯亮不亮: Check that the light is on
+  亮: 'On'
+  未知，要人定（线路压降和芯片的负载调整率没录）: 'Unknown, a person must decide: trace drop and the chip’s load regulation are not recorded'
   示例设计，未经硬件验证，不能直接投产。器件为示例选型（KiCad 官方库里有的器件，引脚取自库）。: Example design. Not verified on hardware; not ready for production. Parts are example choices from the official KiCad library.
   示例设计，未经硬件验证，不能直接投产。器件为示例选型。: Example design. Not verified on hardware; not ready for production. Parts are example choices.
   AI 起草，未经硬件验证，不能直接投产。规格和选块由 AI 提出、程序核对，等人确认。: Drafted by AI. Not verified on hardware; not ready for production. The AI proposed the specification and blocks, the program checked them, and a person must confirm.
@@ -318,6 +323,7 @@ exact:
   CTRL-LS 校正级: CTRL-LS PFC stage
   CTRL-LS 电磁铁关断: CTRL-LS solenoid turn-off
 patterns:
+  - ['端子上接电子负载，拉 (\S+) A，稳 1 分钟再读', 'Connect an electronic load to the terminal, draw \1 A and read after 1 minute']
   - ['引脚 (\S+)', 'pin \1', first]
   - ['未用 → (\S+)', 'unused → \1', first]
   - ['计算书[：:]?\s?(\S+?)（(.+) 版）', 'Calculations: \1 (rev \2)', first]

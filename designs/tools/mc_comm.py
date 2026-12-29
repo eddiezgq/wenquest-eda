@@ -29,7 +29,8 @@ def _title(title):
     import yaml
     head, _, asked = title.partition("：")
     root = os.path.join(os.path.dirname(_DESIGNS), "examples")
-    for path in [os.path.join(root, "ai-design", "cases.yaml"), *sorted(glob.glob(os.path.join(root, "demo", "*.yaml")))]:
+    for path in [*(os.path.join(root, "ai-design", n + ".yaml") for n in ("cases", "power")),
+                 *sorted(glob.glob(os.path.join(root, "demo", "*.yaml")))]:
         with open(path, encoding="utf-8") as f:
             book = yaml.safe_load(f)
         for c in book.get("cases") or [book]:

@@ -83,7 +83,7 @@ words:
   encoder: ['增量编码器', '增量式编码器', 'incrementalencoder']
   ssi_rs485: ['(?<![a-z])ssi(?![a-z])', '绝对值编码器']
   dio_in24: ['数字输入', '开关量输入', '输入\d+路', '\d+路(24v)?(数字)?输入', 'digitalinput']
-  dio_out_low: ['数字输出', '开关量输出', '输出\d+路', '\d+路(数字)?输出', 'digitaloutput']
+  dio_out_low: ['数字输出', '开关量输出', '输出\d+路', '\d+路输出', 'digitaloutput']
   stepper: ['步进']
   solenoid_drive: ['电磁铁']
 # 说“不要”的话：skipped 引用的原话里，点名那个分句要有其中一种（ADR-0015）

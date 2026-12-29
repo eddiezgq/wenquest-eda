@@ -198,6 +198,36 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 </tr>
 </tbody>
 </table>
+<h2>电源板</h2>
+<p>一路直流进来，变成几路不同的电压供给板外设备。例子：</p>
+<blockquote>
+<p>给传感器供电的电源板，24 V 进，三路输出：12 V 0.3 A、5 V 0.5 A、3.3 V 0.3 A，板子 70 × 50 mm。</p>
+</blockquote>
+<table>
+
+<tbody>
+<tr>
+<td>每一路写电压和电流</td>
+<td>少写一个，程序会停下来问。</td>
+</tr>
+<tr>
+<td>电压范围</td>
+<td>3.3 V 到 24 V，并且不超过输入电压的 85 %。</td>
+</tr>
+<tr>
+<td>电流范围</td>
+<td>自带的降压芯片每路最多 0.6 A。要更大，在自己的器件库里加同封装、同引脚的型号；不够时程序判不通过，写明要多少、有多少。</td>
+</tr>
+<tr>
+<td>接线</td>
+<td>每个输出端子旁边印着电压和 GND，接线前先对一遍。</td>
+</tr>
+<tr>
+<td>没核对的</td>
+<td>端子本身能过多大电流没有数据；短路、过热时怎么保护，看芯片规格书。</td>
+</tr>
+</tbody>
+</table>
 <h2>会得到什么结局</h2>
 <table>
 
@@ -223,6 +253,7 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 <h2>哪些板子能做</h2>
 <ul>
 <li>低压控制板：24 V 输入、CAN、RS-485、数字输入输出这几样随便组合，能一直做到布好线。</li>
+<li>电源板：直流进、几路降压输出，能一直做到布好线。</li>
 <li>关节驱动板：用到的块和现有驱动板一样时，能做到布好线。</li>
 <li>接市电的板子：只到原理图和计算书。</li>
 <li>超过四层、高速、射频的板子：现在不做。</li>

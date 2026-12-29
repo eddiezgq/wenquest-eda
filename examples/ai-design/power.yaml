@@ -1,0 +1,25 @@
+# 电源板的例子（E10）。格式同 cases.yaml，但不进考试：回答是写程序时手写的，用来走通流程，不算模型考过。
+by: 写程序时编的示范回答，不是模型接口调用
+cases:
+- key: psu-3
+  by: 写程序时编的示范回答，不是模型接口调用
+  want: ready   # 三类板子里的电源板（E10）
+  requirement: 给传感器供电的电源板，24 V 进，三路输出：12 V 0.3 A、5 V 0.5 A、3.3 V 0.3 A，板子 70 × 50 mm。
+  requirement_en: Power board for sensors. 24 V in, three outputs, 12 V at 0.3 A, 5 V at 0.5 A and 3.3 V at 0.3 A. Board 70 × 50 mm.
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 进}
+    - {key: width_mm, value: 70, quote: 70 × 50 mm}
+    - {key: height_mm, value: 50, quote: 70 × 50 mm}
+    blocks:
+    - {type: dc_input, count: 1, why: 24 V 进板，防反接、浪涌}
+    - {type: buck, count: 1, why: 12 V 这一路, params: [{key: v_out, value: 12, why: 12 V 输出由它供}]}
+    - {type: buck, count: 1, why: 5 V 这一路, params: [{key: v_out, value: 5, why: 5 V 输出由它供}]}
+    - {type: buck, count: 1, why: 3.3 V 这一路；从 5 V 再稳下来的话 5 V 那级要供 0.8 A，芯片不够,
+       params: [{key: v_out, value: 3.3, why: 3.3 V 输出由它供}]}
+    - {type: dc_output, count: 1, quote: 12 V 0.3 A,
+       params: [{key: v_out, value: 12, quote: 12 V 0.3 A}, {key: i_out_a, value: 0.3, quote: 12 V 0.3 A}]}
+    - {type: dc_output, count: 1, quote: 5 V 0.5 A,
+       params: [{key: v_out, value: 5, quote: 5 V 0.5 A}, {key: i_out_a, value: 0.5, quote: 5 V 0.5 A}]}
+    - {type: dc_output, count: 1, quote: 3.3 V 0.3 A,
+       params: [{key: v_out, value: 3.3, quote: 3.3 V 0.3 A}, {key: i_out_a, value: 0.3, quote: 3.3 V 0.3 A}]}

@@ -1,6 +1,24 @@
 # 面板、报告里程序写的中文 → 英文。只管显示，判定不看这里。
 # exact 整句；patterns 带数的句型（正则，\1 里的中文再译一遍）；terms 公式里的词（长的先换）。功能块名取各块说明书的 name_en。
 exact:
+  '每一路电源供得上下游': 'Every supply rail can feed its loads'
+  '下游加起来比这一路定的电流多，电压会被拉低，芯片过热或进保护': 'If the loads add up to more than the rail was sized for, its voltage sags and the chip overheats or shuts down.'
+  '这一路下游加起来': 'Sum of the loads on this rail'
+  '写程序时编的示范回答，不是模型接口调用': 'Sample answer written with the program, not a model API call'
+  '电源输出的电压': 'Voltage of the power output'
+  '电源输出的电流': 'Current of the power output'
+  '仿真：指示灯电流': 'Simulation: indicator current'
+  '指示灯电流': 'Indicator current'
+  '指示灯限流电阻（计算）': 'Indicator series resistor (calculated)'
+  '指示灯限流电阻（E24 最接近）': 'Indicator series resistor (nearest E24)'
+  '取 E24': 'E24 value'
+  '这一路输出电流': 'Output current of this rail'
+  '需求给的': 'given in the requirement'
+  '限流电阻损耗': 'Series resistor loss'
+  '限流电阻功率': 'Series resistor power rating'
+  '输出电容耐压': 'Output capacitor voltage rating'
+  '额定功率（设计取值）≥ 损耗': 'Rated power (design value) ≥ loss'
+  '只有电源的板子：开关点、自举、反馈不许加测试点，其余网络个个要扎得到；这几个由功能测试量输出电压来验': 'Power-only board: switch, bootstrap and feedback nets must not get test points; every other net must be reachable. These few are covered by measuring the output voltage in the functional test.'
   外部电源: external supply
   # 检查项：板子
   物料清单与坐标位号对上: Bill of materials and placement file list the same parts
@@ -311,6 +329,19 @@ exact:
   '要材料损耗曲线': 'Needs the material loss curve'
   '警告是丝印类问题，不影响电气和制造（工程设置里降为警告）': 'Warnings are silkscreen issues with no effect on function or fabrication (set to warning in the project)'
 patterns:
+  - ['(?:靠近：)?输出电容靠近端子：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: output capacitor close to its terminal, \1 to \2 pin \3']
+  - ['(?:靠近：)?浪涌管靠近防反接二极管：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: surge clamp close to the reverse-polarity diode, \1 to \2 pin \3']
+  - ['(?:靠近：)?滤波电容靠近输入管：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: filter capacitor close to the input transistor, \1 to \2 pin \3']
+  - ['(?:靠近：)?续流二极管靠近负载管：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: flyback diode close to the load switch, \1 to \2 pin \3']
+  - ['(?:靠近：)?滤波电容靠近串联电阻：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: filter capacitor close to its series resistor, \1 to \2 pin \3']
+  - ['(?:靠近：)?去耦电容靠近收发芯片：(\S+) 到 (\S+) 第 (\S+) 脚', 'Placement: decoupling capacitor close to the transceiver, \1 to \2 pin \3']
+  - ['(\S+) 上 (\S+) 用多少电没有数据', 'No current data for \2 on \1']
+  - ['(\S+) 这一路定 (\S+) A，下游要 (\S+) A：([^；]+)', '\1 is sized for \2 A but its loads need \3 A: \4']
+  - ['(\S+) 这一路能给多少没写', 'The current \1 can supply is not given']
+  - ['各路输出折算到输入加起来，降压效率取 (\S+)', 'All outputs referred to the input, buck efficiency taken as \1']
+  - ['降压只能往低里变，这块板最多到 (\S+) V', 'A buck converter can only step down; at most \1 V on this board']
+  - ['超出现在支持的范围 (\S+)–(\S+)', 'Outside the supported range \1–\2']
+  - ['同一种最多放 (\S+) 块', 'At most \1 of the same block']
   - ['没布通：错误 (\d+)、未连接 (\d+)。再出一遍也一样，把板子改大或减少路数再来', 'Routing did not finish: \1 errors, \2 unconnected. Trying again gives the same result. Use a larger board or fewer channels', first]
   - ['板子摆不下：.*', 'The parts do not fit on the board. Use a larger board or fewer channels', first]
   - ['引用的话没说不要它：放上这种块；拿不准就写进 conflicts 让人定', 'The quote does not say it is unwanted: add the block, or list it in conflicts for a person to decide', first]

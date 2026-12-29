@@ -16,7 +16,9 @@ from wqeda.schema import design
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "examples", "ai-design", "cases.yaml"), encoding="utf-8") as _f:
     BOOK = yaml.safe_load(_f)
-CASES = {c["key"]: c for c in BOOK["cases"]}
+with open(os.path.join(ROOT, "examples", "ai-design", "power.yaml"), encoding="utf-8") as _f:
+    POWER = yaml.safe_load(_f)
+CASES = {c["key"]: c for b in (BOOK, POWER) for c in b["cases"]}
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +38,7 @@ def _run(case, houses, dev):
         seen.append(feedback)
         return next(left)
 
-    return loop.run(case["requirement"], model, houses, dev, case["key"], by=BOOK["by"]), seen
+    return loop.run(case["requirement"], model, houses, dev, case["key"], by=case.get("by", BOOK["by"])), seen
 
 
 def _check(houses, dev, change, key="remote-io", requirement=None):
@@ -61,7 +63,7 @@ def test_the_story_ends_as_it_should(key, houses, dev):
         assert rec["design"] is None
     assert loop.replay(rec, houses, dev) == rec
     text = loop.summary(rec)
-    assert BOOK["by"] in text and loop.WORDS[rec["status"]] in text
+    assert CASES[key].get("by", BOOK["by"]) in text and loop.WORDS[rec["status"]] in text
 
 
 def test_same_blocks_as_people_chose(houses, dev):

@@ -54,7 +54,9 @@ def test_the_real_boards_come_back(name):
     assert {r: v for r, v in a.items() if r not in parts} == b
     assert ma[:4] == mb[:4] and set(ma[4].values()) - set(mb[4].values()) == nets
     assert design.validate_design(doc) == []
-    assert [r["status"] for r in netlist.run(doc, design.expand(doc))] == ["pass"] * (3 if name == "mc-comm" else 2)
+    got = {r["key"]: r["status"] for r in netlist.run(doc, design.expand(doc))}
+    now = {"mc-comm": {"N3": "pass", "N4": "unknown"}, "drv-joint": {"N4": "unknown"}, "ctrl-ls": {}}[name]
+    assert got == {"N1": "pass", "N2": "pass", **now}  # N4：主控、收发器用多少电没有数据
     assert _again(name) == doc  # 同样的单子，结果一样
 
 
@@ -123,7 +125,7 @@ def _remote_io():
 def test_a_board_nobody_drew_before():
     doc = _remote_io()
     assert design.validate_design(doc) == []
-    assert [r["status"] for r in netlist.run(doc, design.expand(doc))] == ["pass", "pass", "pass"]
+    assert [r["status"] for r in netlist.run(doc, design.expand(doc))] == ["pass", "pass", "pass", "unknown"]
     refs = [q["ref"] for q in design.all_parts(doc)]
     assert len(refs) == len(set(refs))
     nets = {n for q in design.all_parts(doc) for n in q["pins"].values()}

@@ -554,7 +554,7 @@ def calc_dio_out_low(block, spec, d, parts):
 
 def gen_dc_output(block, spec, d):
     p, k = block["params"], block["key"]
-    r = led_values(p)
+    r = led_values(p["v_out"], p["vf_led"], p["i_led_a"])
     return [
         _term("J95", 2, "{:g}V OUT".format(p["v_out"]), k, {"1": "VIN", "2": "GND"}, "电源输出"),
         c.two("C98", "Device:C", p["c_out"], "VIN", "GND", k, FP_C1206, "CAP-1206", "输出电容"),
@@ -563,16 +563,16 @@ def gen_dc_output(block, spec, d):
     ]
 
 
-def led_values(p):
+def led_values(v_out, vf, i):
     """指示灯限流电阻：R = (V_o − V_F)/I"""
-    need = (p["v_out"] - p["vf_led"]) / p["i_led_a"]
+    need = (v_out - vf) / i
     r = c.nearest(need, "E24")
-    return {"need": need, "r": r, "i": (p["v_out"] - p["vf_led"]) / r}
+    return {"need": need, "r": r, "i": (v_out - vf) / r}
 
 
 def calc_dc_output(block, spec, d, parts):
     p, m = block["params"], d["derating"]
-    r = led_values(p)
+    r = led_values(p["v_out"], p["vf_led"], p["i_led_a"])
     loss = r["i"] ** 2 * r["r"]
     items = [
         c.item("i_out", "这一路输出电流", p["i_out_a"], "A", note="需求给的"),
