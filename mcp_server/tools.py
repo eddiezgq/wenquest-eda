@@ -116,7 +116,7 @@ class Desk:
             rec["design"], allow_unicode=True, sort_keys=False, width=200
         )
 
-    def make_board(self, design_id):
+    def make_board(self, design_id, lang="zh"):
         """摆放、布线、出图、检查。几分钟；要装 KiCad 9 和 Freerouting"""
         rec = self._ready(design_id)
         out = os.path.join(self.work, design_id)
@@ -136,7 +136,8 @@ class Desk:
             text=True,
             encoding="utf-8",
             errors="replace",
-            env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},  # 英文 Windows 默认编码写不了中文
+            # 英文 Windows 默认编码写不了中文
+            env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "WQ_LANG": lang},
             timeout=1800,
         )
         if not os.path.exists(drc):

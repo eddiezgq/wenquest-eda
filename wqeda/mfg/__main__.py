@@ -102,9 +102,22 @@ def summary(m, mark="##"):
     return L
 
 
-def write(out, m, path=None):
-    """path：设计描述；给了就一起出产品包"""
+# 英文界面用的文件名。内容还是中文的带 -zh，英文版另在资料包的 English 文件夹里
+EN_NAMES = {
+    "贴片程序.csv": "placement-zh.csv",
+    "扎针表.csv": "probes-zh.csv",
+    "在线测试.csv": "in-circuit-test-zh.csv",
+    "功能测试.csv": "functional-test-zh.csv",
+    "生产资料.md": "production-summary-zh.md",
+    "mfg.json": "mfg.json",
+    "产品包.json": "product-package.json",
+}
+
+
+def write(out, m, path=None, lang="zh"):
+    """path：设计描述；给了就一起出产品包。lang：文件名用哪种语言（内容不变）"""
     os.makedirs(out, exist_ok=True)
+    named = {n: e if lang == "en" else n for n, e in EN_NAMES.items()}
     files = {
         "贴片程序.csv": place.to_csv(m["place"]),
         "扎针表.csv": ict.nets_csv(m["ict"]),
@@ -114,6 +127,7 @@ def write(out, m, path=None):
         "mfg.json": json.dumps(m, ensure_ascii=False, indent=1) + "\n",
     }
     raw = {n: t.encode("utf-8-sig" if n.endswith(".csv") else "utf-8") for n, t in files.items()}  # BOM：Excel 不乱码
+    raw = {named[n]: b for n, b in raw.items()}
     if path:
         doc, x = load(path)
         near = os.path.join(os.path.dirname(os.path.abspath(path)), "out")
@@ -124,7 +138,10 @@ def write(out, m, path=None):
                     extra[n] = f.read()
         tables = {n: b for n, b in raw.items() if n.endswith(".csv")}
         pack = product.build(m, doc, x, sorted({**extra, **tables}.items()), attached(path))
-        raw["产品包.json"] = (json.dumps(pack, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+        raw[named["产品包.json"]] = (json.dumps(pack, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    for n in {*EN_NAMES, *EN_NAMES.values()} - set(named.values()):  # 换了语言再导出，别留两份
+        if os.path.isfile(os.path.join(out, n)):
+            os.remove(os.path.join(out, n))
     for n, b in raw.items():
         with open(os.path.join(out, n), "wb") as f:
             f.write(b)

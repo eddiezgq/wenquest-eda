@@ -32,7 +32,14 @@ HELP = os.path.join(ROOT, "desktop", "help")  # desktop/help/build.py 从 docs/�
 FACTORY = os.path.join(ROOT, "examples", "factories", "example-smt.yaml")
 CASES = os.path.join(ROOT, "examples", "ai-design", "cases.yaml")
 DEMOS = os.path.join(ROOT, "examples", "demo")  # 全程走通过的板子（E7），教学实验用第一块
-SKIP_IN_PACKAGE = (".route", "__pycache__", "确认记录.json")
+CONFIRMED = {  # 确认记录里的提醒、文件名
+    "zh": ("AI 起草，未经硬件验证。确认的是设计意图，不代表板子验证过", "确认记录.json"),
+    "en": (
+        "Drafted by AI, not verified on hardware. This confirms the design intent, not a verified board.",
+        "confirmation.json",
+    ),
+}
+SKIP_IN_PACKAGE = (".route", "__pycache__", "确认记录.json", "confirmation.json")
 RELEASE = os.path.join(ROOT, "desktop", "RELEASE")  # 只有安装包里有：写着安装包的版本号
 PRODUCT = "wqeda"  # 下载中心版本清单里的名字
 
@@ -369,11 +376,11 @@ class Core:
         # 没布通的不给确认：拿去打开就是一块断线的板子
         return pcb if os.path.isfile(pcb) and d["errors"] == 0 and d["unconnected"] == 0 else None
 
-    def make_board(self, name):
+    def make_board(self, name, lang=None):
         self.desk._ready(name)
-        return self.jobs.start("board", lambda: self.desk.make_board(name))
+        return self.jobs.start("board", lambda: self.desk.make_board(name, "en" if lang == "en" else "zh"))
 
-    def confirm(self, name, folder, person):
+    def confirm(self, name, folder, person, lang=None):
         """人点头：草稿拷进工程文件夹，另开一个子文件夹；同名的已经有就不盖"""
         rec = self.desk._ready(name)
         src = os.path.join(self.desk.work, name)
@@ -387,13 +394,14 @@ class Core:
         if os.path.exists(dst):
             raise ToolInputError("{} 已经有了，不覆盖；换个文件夹".format(dst))
         shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".route"))
-        with open(os.path.join(dst, "确认记录.json"), "w", encoding="utf-8") as f:
+        note, record = CONFIRMED["en" if lang == "en" else "zh"]
+        with open(os.path.join(dst, record), "w", encoding="utf-8") as f:
             json.dump(
                 {
                     "design": rec["name"],
                     "confirmed_by": str(person).strip()[:60],
                     "at": _now(),
-                    "note": "AI 起草，未经硬件验证。确认的是设计意图，不代表板子验证过",
+                    "note": note,
                 },
                 f,
                 ensure_ascii=False,
@@ -412,8 +420,10 @@ class Core:
         return {"board": path}
 
     # ---------------------------------------------------------------- 导出
-    def export(self, board):
-        """板子文件夹里已有的制造资料，加上现出的报告，打一个包。不给路径就用编辑器里打开的那块"""
+    def export(self, board, lang=None):
+        """板子文件夹里已有的制造资料，加上现出的报告，打一个包。不给路径就用编辑器里打开的那块。
+        lang=en：包和里面的文件夹、文件都用英文名，内容一样"""
+        en = lang == "en"
         if not board and self.bridge:
             board = self.bridge.path()
         board = os.path.abspath(board or "")
@@ -439,40 +449,47 @@ class Core:
 
         make = os.path.join(folder, "mfg")
         m = mfg.build(design, kicad.read(board), dev)
-        mfg.write(make, m, design)
-        with open(os.path.join(make, "产品包.json"), encoding="utf-8") as f:
+        mfg.write(make, m, design, "en" if en else "zh")
+        names = mfg.EN_NAMES if en else {n: n for n in mfg.EN_NAMES}
+        product = os.path.join(make, names["产品包.json"])
+        with open(product, encoding="utf-8") as f:
             pack = json.load(f)
-        path = os.path.join(folder, name + "-资料包.zip")
+        path = os.path.join(folder, name + ("-package.zip" if en else "-资料包.zip"))
+        dirs = ("fabrication", "production", "report-zh") if en else ("制造", "生产资料", "报告")
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
             for base, src, files in (
-                ("制造", out, ("gerber.zip", "bom.csv", "pos.csv")),
-                ("生产资料", make, sorted(os.listdir(make))),
-                ("报告", rep, sorted(os.listdir(rep))),
+                (dirs[0], out, ("gerber.zip", "bom.csv", "pos.csv")),
+                (dirs[1], make, sorted(os.listdir(make))),
+                (dirs[2], rep, sorted(os.listdir(rep))),
             ):
                 for f in files:
                     z.write(os.path.join(src, f), "{}/{}/{}".format(name, base, f))
             z.write(design, "{}/{}".format(name, os.path.basename(design)))
+            first = "{}/README.txt" if en else "{}/先读我.txt"
             z.writestr(
-                "{}/先读我.txt".format(name),
-                "未经硬件验证，不能直接投产。检查：通过 {pass}、不通过 {fail}、待核对 {pending}、未知 {unknown}。\n"
+                first.format(name),
+                english_pack.first(got["count"])
+                if en
+                else "未经硬件验证，不能直接投产。"
+                "检查：通过 {pass}、不通过 {fail}、待核对 {pending}、未知 {unknown}。\n"
                 "“未知”是器件数据没录，判不了，不是通过。\n".format(**got["count"]),
             )
             z.writestr("{}/English/report.html".format(name), english_pack.report(got, pack["gaps"]))
             for src, to, turn in (
                 (os.path.join(rep, "calc.html"), "calculations.html", english_pack.calculations),
-                (os.path.join(make, "功能测试.csv"), "functional-test.csv", i18n.en_csv),
-                (os.path.join(make, "在线测试.csv"), "in-circuit-test.csv", i18n.en_csv),
-                (os.path.join(make, "扎针表.csv"), "probes.csv", i18n.en_csv),
-                (os.path.join(make, "贴片程序.csv"), "placement.csv", i18n.en_csv),
+                (os.path.join(make, names["功能测试.csv"]), "functional-test.csv", i18n.en_csv),
+                (os.path.join(make, names["在线测试.csv"]), "in-circuit-test.csv", i18n.en_csv),
+                (os.path.join(make, names["扎针表.csv"]), "probes.csv", i18n.en_csv),
+                (os.path.join(make, names["贴片程序.csv"]), "placement.csv", i18n.en_csv),
             ):
                 with open(src, encoding="utf-8", newline="") as f:
                     z.writestr("{}/English/{}".format(name, to), turn(f.read()))
-            have = [n.split("/", 1)[1] for n in z.namelist() if not n.endswith("先读我.txt")]
+            have = [n.split("/", 1)[1] for n in z.namelist() if n != first.format(name)]
             z.writestr("{}/English/README.txt".format(name), english_pack.readme(got["count"], have))
         return {
             "file": path,
             "count": got["count"],
-            "pack": os.path.join(make, "产品包.json"),
+            "pack": product,
             "making": {
                 "fiducials": pack["board"]["fiducials"],
                 "covered": m["ict"]["covered"],

@@ -39,11 +39,11 @@ def routes(core):
         "/api/ai/key": lambda q: core.ai_key(q["who"], q.get("value")),
         "/api/design/ai": lambda q: core.ai_design(q.get("requirement")),
         "/api/design/get": lambda q: core.design(q["id"]),
-        "/api/design/board": lambda q: core.make_board(q["id"]),
-        "/api/design/confirm": lambda q: core.confirm(q["id"], q.get("folder"), q.get("person")),
+        "/api/design/board": lambda q: core.make_board(q["id"], q.get("lang")),
+        "/api/design/confirm": lambda q: core.confirm(q["id"], q.get("folder"), q.get("person"), q.get("lang")),
         "/api/board/open": lambda q: core.open_board(q.get("path")),
         "/api/job": lambda q: core.jobs.get(q["id"]),
-        "/api/export": lambda q: core.export(q.get("board")),
+        "/api/export": lambda q: core.export(q.get("board"), q.get("lang")),
         "/api/library": lambda q: core.library(),
     }
 
