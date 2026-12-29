@@ -22,6 +22,7 @@ ORDER = [
     "buck",
     "aux_supply",
     "ldo",
+    "dc_output",
     "mcu_core",
     "can",
     "rs485",
@@ -126,6 +127,20 @@ def _ldo(net, chip, v, dev):
 
 def ldo(u, spec, dev):
     return [_ldo(u["ports"]["VOUT"], u["params"]["chip"], u["params"]["v_out"], dev)]
+
+
+def dc_output(u, spec, dev):
+    p, net = u["params"], u["ports"]["VIN"]
+    return [
+        step(
+            "带载输出",
+            "端子上接电子负载，拉 {:g} A，稳 1 分钟再读".format(p["i_out_a"]),
+            net,
+            p["v_out"],
+            src=UNKNOWN + "（线路压降和芯片的负载调整率没录）",
+        ),
+        step("指示灯", "看灯亮不亮", "指示灯", src="亮"),
+    ]
 
 
 def aux_supply(u, spec, dev):
@@ -294,6 +309,7 @@ METHODS = {
     "bus_input": bus_input,
     "buck": buck_out,
     "ldo": ldo,
+    "dc_output": dc_output,
     "aux_supply": aux_supply,
     "mcu_core": mcu_core,
     "can": can,

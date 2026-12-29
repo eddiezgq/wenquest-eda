@@ -21,6 +21,7 @@ from sexp import Sym  # noqa: E402
 SYS_SYM = os.environ.get("KICAD9_SYMBOL_DIR", "/usr/share/kicad/symbols")
 SYS_FP = os.environ.get("KICAD9_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
 HOLE_FP = "MountingHole:MountingHole_3.2mm_M3_Pad"  # wqeda/gen/board.py 的安装孔
+LED_FP = "LED_SMD:LED_0603_1608Metric"
 FID_FP = "Fiducial:Fiducial_1mm_Mask2mm"  # 同上，光学定位点
 
 
@@ -45,7 +46,8 @@ def used():
         syms.setdefault("Connector", set()).add("Screw_Terminal_01x{:02d}".format(n))
         fps.setdefault("TerminalBlock_Phoenix", set()).add(
             "TerminalBlock_Phoenix_PT-1,5-{0}-3.5-H_1x{0:02d}_P3.50mm_Horizontal".format(n))
-    for one in (HOLE_FP, FID_FP):
+    syms.setdefault("Device", set()).add("LED")  # 电源输出的指示灯（E10），样板里没有
+    for one in (HOLE_FP, FID_FP, LED_FP):
         lib, name = one.split(":")
         fps.setdefault(lib, set()).add(name)
     return syms, fps

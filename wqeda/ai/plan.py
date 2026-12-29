@@ -19,7 +19,7 @@ import re
 
 import yaml
 
-from .. import blocks, compose
+from .. import blocks, compose, supply
 from ..blocks import docs
 from ..compose import pins
 from .check import _norm
@@ -44,7 +44,7 @@ def family(types):
 
 def defaults(houses, fam):
     """{种类: 参数}：照现有板子。houses = {板名: 设计描述}"""
-    out = {}
+    out = copy.deepcopy(rules()["defaults"])
     for name in rules()["boards"][fam]:
         for u in blocks.units(houses[name]):
             if u["type"] not in out:
@@ -260,8 +260,8 @@ def _blocks(ans, chk):
         elif not str(e.get("why") or e.get("quote") or "").strip():
             chk.no("功能块", t, None, "没写为什么要它")
             continue
-        src[t] = {"quote": e["quote"]} if e.get("quote") else {"why": e.get("why")}
-        out.append({"type": t, "count": n, "params": {}, "entry": e})
+        why = {"quote": e["quote"]} if e.get("quote") else {"why": e.get("why")}
+        out.append({"type": t, "count": n, "params": {}, "entry": e, "src": {None: why}})
     fam = family([q["type"] for q in out])
     base = defaults(chk.houses, fam)
     for q in out:
@@ -272,21 +272,62 @@ def _blocks(ans, chk):
             if not (asked or free):
                 chk.no(t, k, v, "这个参数不由 AI 改")
                 continue
+            lo, hi = r["limits"].get(t, {}).get(k, (None, None))
             why = _same_kind(v, now.get(k), _parts(chk.dev, t, k, now.get(k)))
+            if not why and lo is not None and not lo <= v <= hi:
+                why = "超出现在支持的范围 {:g}–{:g}".format(lo, hi)
             if why:
                 chk.no(t, k, v, why)
             elif asked or e.get("quote"):
                 if not chk.quoted(e, t, k, len(v) if isinstance(v, list) else v if _number(v) else None):
                     continue
-                src["{}.{}".format(t, k)] = {"source": "requirement", "quote": e["quote"]}
+                q["src"][k] = {"source": "requirement", "quote": e["quote"]}
             elif not str(e.get("why") or "").strip():
                 chk.no(t, k, v, "改了参数要写为什么")
                 continue
             else:
-                src["{}.{}".format(t, k)] = {"source": "ai", "why": e["why"]}
+                q["src"][k] = {"source": "ai", "why": e["why"]}
             if not why:
                 q["params"][k] = [str(x) for x in v] if isinstance(v, list) else v
+    lines = {}
+    for q in out:  # 同一种写了几条（三路降压各写各的）：出处按板上的单元名记
+        lines.setdefault(q["type"], []).append(q)
+    for t, qs in lines.items():
+        n = 0
+        if sum(q["count"] for q in qs) > MAX_COUNT:
+            chk.no("功能块", t, sum(q["count"] for q in qs), "同一种最多放 {} 块".format(MAX_COUNT))
+        for q in qs:
+            who = t if len(qs) == 1 else "{}_{}".format(t, n + 1)
+            n += q["count"]
+            src.update({who if k is None else "{}.{}".format(who, k): v for k, v in q.pop("src").items()})
     return out, base, fam, src
+
+
+def _feed(picks, spec, asked_i_in, filled):
+    """有电源输出的板子：降压、稳压、进线各要供多少，照下游加出来（ADR-0018）。需求写明了的取大的那个"""
+    units = [u for u, _ in compose._units(picks)]
+    if not any(u["type"] == "dc_output" for u in units):
+        return
+    for u in units:
+        rails = pins.roles()["types"][u["type"]].get("rails") or {}
+        u["ports"] = {port: compose.rail(compose._look(path, spec, u["params"])) for port, path in rails.items()}
+    for _ in units:  # 一级一级往上，级数不会比块多
+        now = {r["id"]: r for r in supply.chains(units, spec)}
+        for q, u in zip(picks, units, strict=True):
+            if u["type"] in ("buck", "ldo") and not now[u["id"]]["blind"]:
+                u["params"]["i_out_a"] = max(q["asked"].get("i_out_a", 0), supply.up(now[u["id"]]["need"]))
+    for q, u in zip(picks, units, strict=True):
+        if u["type"] in ("buck", "ldo") and q["asked"].get("i_out_a") != u["params"]["i_out_a"]:
+            q["params"]["i_out_a"] = u["params"]["i_out_a"]
+            row = {"key": u["id"] + ".i_out_a", "value": u["params"]["i_out_a"], "why": "这一路下游加起来"}
+            filled.append(row)
+    rows = [r for r in supply.chains(units, spec) if any(u["id"] == r["id"] and u["type"] == "dc_input" for u in units)]
+    if rows and not asked_i_in and not rows[0]["blind"]:
+        spec["i_in_a"] = supply.up(rows[0]["need"])
+        for f in filled:
+            if f["key"] == "i_in_a":
+                say = "各路输出折算到输入加起来，降压效率取 {:g}"
+                f.update(value=spec["i_in_a"], why=say.format(supply.EFFICIENCY))
 
 
 def _conflicts(ans, chk):
@@ -370,6 +411,9 @@ def check(ans, requirement, houses, devices, before=None):
         return rep
     types = {q["type"] for q in picks}
     for t, ps in r["words"].items():
+        both = r["either"].get(t)
+        if both and both["other"] in types:  # “三路输出”说的是电源输出，不算点名数字输出
+            ps = [p for p in ps if p not in both["words"]]
         hit = _said(ps, text)
         if hit and t not in types | skipped and not any(b["where"] == "不做的" and b["key"] == t for b in chk.bad):
             chk.no("功能块", t, None, "需求里提到“{}”，没放这种块，也没说为什么不做".format(hit))
@@ -377,14 +421,23 @@ def check(ans, requirement, houses, devices, before=None):
         if spec.get(k) != v:
             chk.no("规格", k, spec.get(k), "上一轮从需求里读到的是 {:g}，不许改".format(v))
     need = {k for t in types for k in docs.load()[t]["spec"]}
+    if "dc_output" in types:  # 板温要用；别的板子有稳压器，本来就要
+        need.add("ambient_c")
     miss = [
         k for k, m in r["must"].items() if k in need and k not in spec and ("only" not in m or types & set(m["only"]))
     ]
     if fam == "mains":
         miss = [k for k in miss if k != "bus_voltage_v"]  # 校正后的母线电压是设计定的，不是需求给的
-    if miss and not chk.bad:
+    lack = {(t, k): m for t, ms in r["required"].items() for k, m in ms.items()}
+    lack = [m for (t, k), m in lack.items() if any(q["type"] == t and k not in q["params"] for q in picks)]
+    for q in picks:  # 降压的输出要比输入低出一截
+        top = r["buck_ratio"] * spec.get("vin_v", spec.get("bus_voltage_v", 0))
+        if q["type"] == "buck" and top and q["params"].get("v_out", 0) > top:
+            chk.no("buck", "v_out", q["params"]["v_out"], "降压只能往低里变，这块板最多到 {:.3g} V".format(top))
+    if (miss or lack) and not chk.bad:
         rep["status"] = "ask"
-        rep["missing"] = [{"key": k, **{x: r["must"][k][x] for x in ("name", "unit")}} for k in miss]
+        named = [{"key": k, **{x: r["must"][k][x] for x in ("name", "unit")}} for k in miss]
+        rep["missing"] = [{"key": "dc_output", **m} for m in lack] + named
         return rep
     if chk.bad or not picks:
         if not picks and not chk.bad:
@@ -397,10 +450,13 @@ def check(ans, requirement, houses, devices, before=None):
     size = [board.get(k, m["default"]) for k, m in r["board"].items()]
     rep["board"] = {"outline_mm": [float(x) for x in size], "layers": 4}
     rep["picks"] = [
-        {"type": q["type"], "params": {**copy.deepcopy(base[q["type"]]), **q["params"]}}
+        {"type": q["type"], "params": {**copy.deepcopy(base[q["type"]]), **q["params"]}, "asked": q["params"]}
         for q in picks
         for _ in range(q["count"])
     ]
+    _feed(rep["picks"], rep["spec"], "i_in_a" in spec, rep["filled"])
+    for q in rep["picks"]:
+        del q["asked"]
     rep["asked_spec"] = spec
     rep["status"] = "ok"
     return rep

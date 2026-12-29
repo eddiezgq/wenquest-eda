@@ -84,6 +84,15 @@ def ldo_case(spec, p, dev):
     return _case("负载突加", net, {"sag": io24.ldo_sag(p)}, {"sag": ("输出跌落", "V")})
 
 
+def dc_output_case(spec, p, dev):
+    r = io24.led_values(p)
+    net = (
+        "* output indicator\nV1 a 0 {v:g}\nR1 a b {r:g}\nVf b 0 {f:g}\n.tran 1u 10u\n"
+        ".meas tran i_led FIND i(Vf) AT=5u\n.end\n"
+    ).format(v=p["v_out"], r=r["r"], f=p["vf_led"])
+    return _case("指示灯电流", net, {"i_led": r["i"]}, {"i_led": ("指示灯电流", "A")})
+
+
 def rs485_case(spec, p, dev):
     net = (
         "* idle bias, both ends terminated\nVcc vcc 0 PWL(0 0 1u 3.3)\nR1 vcc a {rb:g}\nR2 b 0 {rb:g}\n"
@@ -295,6 +304,7 @@ CASES = {
     "dc_input": dc_input_case,
     "buck": buck_case,
     "ldo": ldo_case,
+    "dc_output": dc_output_case,
     "rs485": rs485_case,
     "dio_in24": dio_in_case,
     "dio_out_low": dio_out_case,
