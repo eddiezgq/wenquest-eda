@@ -2,7 +2,7 @@
 
 python3 desktop/site_update.py <WenQuest 仓库> --version 1.3.0 --videos <文件夹> \
     --intl <国际版 .exe 的 sha256>:<字节数> --cn <国内版的>:<字节数>
-<文件夹> 里要有 tutorial-zh.mp4、tutorial-en.mp4、tutorial-cn-zh.mp4。要 ffmpeg、pip install markdown。
+<文件夹> 里要有 tutorial-、power- 开头的 zh.mp4、en.mp4、cn-zh.mp4 各三段。要 ffmpeg、pip install markdown。
 之后照旧：官网仓库里跑 tools/site_cn/check_cn.py、提交、
 cn-oss.yml -f product=wqeda、site-static.yml。"""
 

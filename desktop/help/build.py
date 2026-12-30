@@ -41,12 +41,14 @@ NAMES = {  # 命令例子里由用户自己起的名字
 WORDS = {
     "zh": {
         "title": "问渠电子帮助", "brand": "问渠电子", "other": "English", "nav": "目录", "video": "先看视频",
-        "tutorial": "教程：从例子到资料包", "demo": "演示：从一句话到虚拟工厂",
+        "tutorial": "教程：从例子到资料包", "power": "教程：做一块电源板",
+        "demo": "演示：从一句话到虚拟工厂",
         "note": "画面是真实操作，等待的地方加快了；配音是 AI 合成的。",
     },
     "en": {
         "title": "WenQuest Electronics help", "brand": "WenQuest Electronics", "other": "中文", "nav": "Contents",
         "video": "Watch first", "tutorial": "Tutorial: from an example to a production package",
+        "power": "Tutorial: make a power board",
         "demo": "Demo: from one sentence to a virtual factory",
         "note": "Real recordings with the waiting sped up. The voice is AI-generated.",
     },
@@ -159,7 +161,7 @@ def page(lang, web=False, cn=False):
         v = "".join(
             '<figure><video controls preload="none" poster="../media/{f}-{l}.jpg" src="../media/{f}-{l}.mp4"></video>'
             "<figcaption>{t}</figcaption></figure>".format(f=k + "-cn" if cn else k, l=lang, t=w[k])
-            for k in ("tutorial", "demo")  # 国内站用 -cn 的两段，画面里只有国内模型的名字
+            for k in ("tutorial", "power", "demo")  # 国内站用 -cn 的三段，画面里只有国内模型的名字
         )
         body.insert(0, '<section id="video"><h1>{}</h1>{}<p>{}</p></section>'.format(w["video"], v, w["note"]))
         nav.insert(0, '<li><a href="#video">{}</a></li>'.format(w["video"]))
