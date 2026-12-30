@@ -332,6 +332,9 @@ exact:
   '要材料损耗曲线': 'Needs the material loss curve'
   '警告是丝印类问题，不影响电气和制造（工程设置里降为警告）': 'Warnings are silkscreen issues with no effect on function or fabrication (set to warning in the project)'
 patterns:
+  - ['需求写了 (\S+) 路电源输出，只放了 (\S+) 路', 'The request asks for \1 power outputs but only \2 are placed']
+  - ['需求写了 (\S+) 路 (\S+) V，只放了 (\S+) 路', 'The request asks for \1 outputs of \2 V but only \3 are placed']
+  - ['需求里的“(.+)”没有对应的电源输出', 'No power output matches “\1” in the request']
   - ['KiCad 9.0.9 官方符号 (\S+) 的说明', 'description of the official KiCad 9.0.9 symbol \1']
   - ['KiCad 9.0.9 官方符号 (\S+)', 'official KiCad 9.0.9 symbol \1']
   - ['(.+datasheet.+)（网页版未显示修订字母），KiCad 9.0.9 官方符号 (\S+) 的说明；没对照规格书', '\1 (the web version shows no revision letter), description of the official KiCad 9.0.9 symbol \2; not compared with the datasheet']

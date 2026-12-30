@@ -22,6 +22,7 @@ import yaml
 from .. import blocks, compose, supply
 from ..blocks import docs
 from ..compose import pins
+from . import outputs
 from .check import _norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -398,12 +399,13 @@ def check(ans, requirement, houses, devices, before=None):
         chk.no("回答", "", None, "不是 JSON 对象")
         return rep
     text = _norm(requirement)
-    skipped = set()
+    skipped, dropped = set(), []
     for e in _rows(ans, "skipped", chk):
         if chk.quoted(e, "不做的", e.get("type")) and str(e.get("why") or "").strip():
             named = _said(r["words"].get(e.get("type"), []), text)
             if not named or _refused(e["type"], e["quote"]):
                 skipped.add(e.get("type"))
+                dropped.append(_norm(e["quote"]))
             else:  # 需求点了名，又没说不要（ADR-0015）
                 chk.no("不做的", e["type"], None, "引用的话没说不要它：放上这种块；拿不准就写进 conflicts 让人定")
     for what, ps in r["cannot"].items():
@@ -435,6 +437,10 @@ def check(ans, requirement, houses, devices, before=None):
         hit = _said(ps, text)
         if hit and t not in types | skipped and not any(b["where"] == "不做的" and b["key"] == t for b in chk.bad):
             chk.no("功能块", t, None, "需求里提到“{}”，没放这种块，也没说为什么不做".format(hit))
+    if "dc_output" in types and "mcu_core" not in types:  # 有主控的板子，“四路输出”可能说的是数字输出（ADR-0021）
+        left = functools.reduce(lambda t, q: t.replace(q, "；"), dropped, text)  # 说了不要的那几路不算
+        for why in outputs.missing(left, [q for q in picks if q["type"] == "dc_output"]):
+            chk.no("功能块", "dc_output", None, why)
     for k, v in (before or {}).items():
         if spec.get(k) != v:
             chk.no("规格", k, spec.get(k), "上一轮从需求里读到的是 {:g}，不许改".format(v))

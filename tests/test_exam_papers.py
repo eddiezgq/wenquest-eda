@@ -40,8 +40,11 @@ def test_reference_answer_reaches_the_wanted_end(case):
     assert rec["status"] == case["want"], rec["rounds"][-1]
 
 
-def test_a_missing_output_is_marked_wrong():
-    """两路 5 V 只放一路：程序自己看不出来，结局照样是“没有不通过”，阅卷必须判错"""
+def test_a_missing_output_is_marked_wrong(monkeypatch):
+    """两路 5 V 只放一路：程序现在会退回（ADR-0021）。这里把那道关掉，阅卷自己也必须判错"""
+    from wqeda.ai import outputs
+
+    monkeypatch.setattr(outputs, "missing", lambda *_: [])
     sys.path.insert(0, os.path.join(ROOT, "desktop"))
     import exam
 
