@@ -13,6 +13,8 @@ permissions:
 env:
   NEXT_BUILD: "${{ inputs.build || '52301745536' }}"   # desktop-build 的运行号
   NEXT_VERSION: "1.3.0"
+  OLD_VERSION: "1.2.1"   # 上一版：网站上已经是 NEXT_VERSION 时，upgrade 从它装起，再用网站上的真安装包盖上去
+  OLD_SHA: 5ace526f372f496cd841daa252e9f2360d3deea183518ea2db733cd8982adcda
 jobs:
   walk:
     name: walk (${{ matrix.name }})
@@ -23,7 +25,7 @@ jobs:
           - { name: us, site: us }
           - { name: cn, site: cn }
           - { name: next, site: us, fresh: true }   # 下一版会是什么样：换上仓库里现在的引擎、面板，和 NEXT_BUILD 编好的 KiCad
-          - { name: upgrade, site: us, fresh: true, old: true }   # 先用网站上的旧版走一遍，再换成下一版：留着旧设置、旧草稿、旧工程
+          - { name: upgrade, site: us, fresh: true, old: true }   # 先用旧版走一遍，再换成下一版（已上线就用真安装包）：留着旧设置、旧草稿、旧工程
     runs-on: windows-2022
     timeout-minutes: 150
     steps:
@@ -39,6 +41,12 @@ jobs:
           if ("${{ matrix.site }}" -eq "cn" -and $v.cn) { $v = $v.cn }
           $url = if ($v.url_cn) { $v.url_cn } else { $v.url }
           "$site 上是 $($v.version)：$url"
+          if ("${{ matrix.old }}" -eq "true" -and $v.version -eq $env:NEXT_VERSION) {
+            Invoke-WebRequest -UseBasicParsing $url -OutFile C:\new.exe
+            if ((Get-FileHash C:\new.exe).Hash -ne $v.sha256) { throw "指纹和下载页写的不一样" }
+            $url = "https://github.com/${{ github.repository }}/releases/download/v$env:OLD_VERSION/WenQuestEDA-$env:OLD_VERSION-Setup.exe"
+            $v = @{ sha256 = $env:OLD_SHA }; "先装旧版：$url"
+          }
           $t = Get-Date; Invoke-WebRequest -UseBasicParsing $url -OutFile C:\setup.exe; "下载 {0:n0} 秒" -f ((Get-Date) - $t).TotalSeconds
           if ((Get-FileHash C:\setup.exe).Hash -ne $v.sha256) { throw "指纹和下载页写的不一样" }
           Start-Process C:\setup.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/ALLUSERS", "/TASKS=desktopicon" -Wait
@@ -70,6 +78,13 @@ jobs:
         if: matrix.fresh
         shell: pwsh
         run: |
+          if (Test-Path C:\new.exe) {   # 像用户那样：新安装包直接装在原来的位置
+            $p = Start-Process C:\new.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/ALLUSERS", "/TASKS=desktopicon" -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "盖着装没装成：$($p.ExitCode)" }
+            # 新安装包先清掉旧的 bin，测试机用的 Mesa 也没了：再放一次（用户有显卡，用不着）
+            Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
+            "盖上了 $((Get-Content "$env:ProgramFiles\WenQuestEDA\wenquest\desktop\RELEASE" -Raw).Trim())"; exit 0
+          }
           $env:PYTHONUTF8 = "1"; $env:PYTHONDONTWRITEBYTECODE = "1"
           $d = "$env:ProgramFiles\WenQuestEDA"; $v = $env:NEXT_VERSION
           Copy-Item C:\k\out\* $d -Recurse -Force
