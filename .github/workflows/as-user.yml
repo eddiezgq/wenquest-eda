@@ -81,6 +81,8 @@ jobs:
           if (Test-Path C:\new.exe) {   # 像用户那样：新安装包直接装在原来的位置
             $p = Start-Process C:\new.exe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/ALLUSERS", "/TASKS=desktopicon" -Wait -PassThru
             if ($p.ExitCode -ne 0) { throw "盖着装没装成：$($p.ExitCode)" }
+            # 新安装包先清掉旧的 bin，测试机用的 Mesa 也没了：再放一次（用户有显卡，用不着）
+            Get-ChildItem C:\mesa\x64 -Filter *.dll | Where-Object { -not (Test-Path "$env:ProgramFiles\WenQuestEDA\bin\$($_.Name)") } | Copy-Item -Destination "$env:ProgramFiles\WenQuestEDA\bin"
             "盖上了 $((Get-Content "$env:ProgramFiles\WenQuestEDA\wenquest\desktop\RELEASE" -Raw).Trim())"; exit 0
           }
           $env:PYTHONUTF8 = "1"; $env:PYTHONDONTWRITEBYTECODE = "1"
