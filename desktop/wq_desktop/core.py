@@ -281,7 +281,7 @@ class Core:
             raise ToolInputError("没有这个例子：{}".format(key))
         name = self._name(key)
         self.desk.start_design(case["requirement"], name, "例子")
-        self.desk.jobs[name].rec["by"] = ai.RECORDED
+        self.desk.jobs[name].rec["by"] = case["by"] if case.get("sample") else ai.RECORDED
         for a in case["answers"]:
             self.desk.submit_answer(name, a)
         return self.design(name)

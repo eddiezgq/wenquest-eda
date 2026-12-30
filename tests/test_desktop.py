@@ -403,3 +403,12 @@ def test_export_uses_the_board_that_is_open(app, monkeypatch):
     monkeypatch.setattr(core.os.path, "isfile", lambda p, real=os.path.isfile: asked.append(str(p)) or real(p))
     assert app("/api/export", {"board": ""})[0] == 400
     assert os.path.join(MC, "没有这块.kicad_pcb") in asked
+
+
+def test_a_written_sample_is_not_credited_to_a_model(tmp_path):
+    """电源板例子的回答是写程序时编的：面板以前写成“Claude / DeepSeek 事先作答”，不是实话"""
+    from wq_desktop import ai, core
+
+    c = core.Core(tmp_path)
+    assert "写程序时编的" in c.play_example("psu-3")["by"]
+    assert c.play_example("remote-io")["by"] == ai.RECORDED

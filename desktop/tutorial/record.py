@@ -259,9 +259,12 @@ class Show:
         self.editor(self.key)
         time.sleep(2)
         r = next(w[3] for w in windows() if w[0] == self.top)
-        x, y = r[0] + (r[2] - r[0]) * 0.33, (r[1] + r[3]) / 2
+        power = self.key.startswith("psu")
+        x, y = r[0] + (r[2] - r[0]) * (0.585 if power else 0.33), (r[1] + r[3]) / 2  # 电源板：对着输出端子放大
+        time.sleep(4 if power else 0)
         pyautogui.moveTo(x, y, duration=1)
-        for d in (1, 1, 1, -1, -1, -1):
+        n = 2 if power else 3
+        for d in (*[1] * n, *([0] * 4 if power else []), *[-1] * n):
             pyautogui.scroll(120 * d)
             time.sleep(0.8)
         self.stop()
