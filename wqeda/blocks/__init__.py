@@ -39,6 +39,7 @@ CALCULATORS = {
     "rs485": io24.calc_rs485,
     "dio_in24": io24.calc_dio_in24,
     "dio_out_low": io24.calc_dio_out_low,
+    "dc_output": io24.calc_dc_output,  # E10：电源板
 }
 NAMES = {
     "bus_input": ("母线输入与电压检测", "DC bus input and voltage sensing"),
@@ -67,6 +68,7 @@ NAMES = {
     "rs485": ("双向 RS-485", "Half-duplex RS-485"),
     "dio_in24": ("24 V 数字输入", "24 V digital inputs"),
     "dio_out_low": ("低边数字输出", "Low-side digital outputs"),
+    "dc_output": ("电源输出", "Power output"),
 }
 # 单个单元的生成器；phase_legs 一次用三个单元（半桥、驱动、采样）
 GENERATORS = {
@@ -94,6 +96,7 @@ GENERATORS = {
     "rs485": io24.gen_rs485,
     "dio_in24": io24.gen_dio_in24,
     "dio_out_low": io24.gen_dio_out_low,
+    "dc_output": io24.gen_dc_output,
 }
 MULTI = {"phase_legs": (drive.gen_phase_legs, ("half_bridge", "gate_drive", "current_sense"))}
 SIM = {"current_sense": "sense", "gate_drive": "gate", "bus_input": "bus", "encoder": "encoder"}

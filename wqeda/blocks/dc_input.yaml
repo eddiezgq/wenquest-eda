@@ -20,8 +20,8 @@ params:
 spec: [vin_v, vin_max_v, i_in_a]
 envelope:
   near:
-  - 浪涌管紧靠输入端子
-provides: {calculator: true, generator: dc_input, sim: dc_input, layout_rules: []}
+  - 浪涌管紧靠输入端子和防反接二极管
+provides: {calculator: true, generator: dc_input, sim: dc_input, layout_rules: [near]}
 wiring:
 - {kind: between, name: 保险丝串在输入上, parts: F, nets: [VIN_RAW, VIN_F]}
 - {kind: between, name: 防反接二极管：阳极接保险丝、阴极接后级, parts: D, nets: [VIN, VIN_F], polar: true}

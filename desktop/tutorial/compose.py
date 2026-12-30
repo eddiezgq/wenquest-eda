@@ -16,13 +16,14 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VOICE = {"zh": 52, "en": 16}  # 和问渠其他视频同一把声音
-SAY = {"zh": {"RS-485": "R S 四八五"}, "en": {"RS-485": "R S four eighty five"}}
+SAY = {"zh": {"RS-485": "R S 四八五", "GND": "G N D"}, "en": {"RS-485": "R S four eighty five"}}
 # 词库里没有的词，配音会直接跳过不念（“is not verified”少念一个词意思就变了）：在这里补读法；还查不到就报错
 WORDS = {
     "wenquest": "w ˈ ɛ n k w ˌ ɛ s t", "kicad": "k ˈ i k ˌ æ d", "routes": "ɹ ˈ u t s", "minutes": "m ˈ ɪ n ə t s",
     "selects": "s ə l ˈ ɛ k t s", "datasheet": "d ˈ A ɾ ə ʃ ˌ i t", "gerbers": "ɡ ˈ ɜ ɹ b ə ɹ z",
     "materials": "m ə t ˈ ɪ ɹ i ə l z", "verified": "v ˈ ɛ ɹ ə f ˌ I d",
     "inputs": "ˈ ɪ n p ˌ ʊ t s", "outputs": "ˈ W t p ˌ ʊ t s", "circuits": "s ˈ ɜ ɹ k ə t s", "errors": "ˈ ɛ ɹ ə ɹ z",
+    "terminals": "t ˈ ɜ ɹ m ə n ə l z", "currents": "k ˈ ɜ ɹ ə n t s",
     "opens": "ˈ O p ə n z", "exported": "ɛ k s p ˈ ɔ ɹ t ə d", "programs": "p ɹ ˈ O ɡ ɹ ˌ æ m z", "resistors": "ɹ ə z ˈ ɪ s t ə ɹ z",
 }  # fmt: skip
 FONT = "Noto Sans CJK SC"

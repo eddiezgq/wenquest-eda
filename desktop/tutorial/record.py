@@ -49,7 +49,8 @@ def windows(parent=None):
 
 
 class Show:
-    def __init__(self, root, out, lang):
+    def __init__(self, root, out, lang, key="remote-io"):
+        self.key = key  # 录哪个例子
         self.bin, self.root, self.out, self.lang = os.path.join(root, "bin"), root, out, lang
         self.proc = self.page = self.rec = None
         self.met = set()  # 见过的面板：开了第二个窗口别认错
@@ -207,6 +208,8 @@ class Show:
         os.replace(os.path.join(self.root, "wenquest", "desktop", "RELEASE"), os.path.join(self.out, "RELEASE"))
 
     def example(self, pw):
+        if not os.path.isfile(os.path.join(self.out, "RELEASE")):
+            self.unlock()  # 电源板那一段不录填授权码
         self.open("kicad.exe")
         time.sleep(4)
         self.enter()
@@ -214,7 +217,7 @@ class Show:
         self.start("example")
         self.click("#ex", 1.2)
         pyautogui.press("escape")
-        self.page.select_option("#ex", "remote-io")
+        self.page.select_option("#ex", self.key)
         time.sleep(1)
         self.click("#play", 0.5)
         self.page.wait_for_selector("#out .end", timeout=60000)
@@ -245,7 +248,7 @@ class Show:
         self.page.evaluate("scrollTo(0,0)")
         time.sleep(2)
         self.stop()
-        self.board_file = os.path.join(self.proj, "remote-io", "kicad", "remote-io.kicad_pcb")
+        self.board_file = os.path.join(self.proj, self.key, "kicad", self.key + ".kicad_pcb")
         if not os.path.isfile(self.board_file):
             raise SystemExit("没放进工程：" + self.page.inner_text("#msg"))
 
@@ -253,12 +256,15 @@ class Show:
         self.spot("#openit")
         self.start("board")
         self.click("#openit", 1)
-        self.editor("remote-io")
+        self.editor(self.key)
         time.sleep(2)
         r = next(w[3] for w in windows() if w[0] == self.top)
-        x, y = r[0] + (r[2] - r[0]) * 0.33, (r[1] + r[3]) / 2
+        power = self.key.startswith("psu")
+        x, y = r[0] + (r[2] - r[0]) * (0.585 if power else 0.33), (r[1] + r[3]) / 2  # 电源板：对着输出端子放大
+        time.sleep(4 if power else 0)
         pyautogui.moveTo(x, y, duration=1)
-        for d in (1, 1, 1, -1, -1, -1):
+        n = 2 if power else 3
+        for d in (*[1] * n, *([0] * 4 if power else []), *[-1] * n):
             pyautogui.scroll(120 * d)
             time.sleep(0.8)
         self.stop()
@@ -400,8 +406,9 @@ def main():
     ap.add_argument("--script", default="script.yaml")
     a = ap.parse_args()
     with open(os.path.join(HERE, a.script), encoding="utf-8") as f:
-        shots = [q for q in yaml.safe_load(f)["shots"] if q.get("from", "win") == "win"]
-    s = Show(a.root, os.path.abspath(a.out), a.lang)
+        doc = yaml.safe_load(f)
+    shots = [q for q in doc["shots"] if q.get("from", "win") == "win"]
+    s = Show(a.root, os.path.abspath(a.out), a.lang, doc.get("board", "remote-io"))
     try:
         with sync_playwright() as pw:
             for i, q in enumerate(shots):

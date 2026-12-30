@@ -2,7 +2,7 @@
 
 python3 desktop/site_update.py <WenQuest 仓库> --version 1.3.0 --videos <文件夹> \
     --intl <国际版 .exe 的 sha256>:<字节数> --cn <国内版的>:<字节数>
-<文件夹> 里要有 tutorial-zh.mp4、tutorial-en.mp4、tutorial-cn-zh.mp4。要 ffmpeg、pip install markdown。
+<文件夹> 里要有 tutorial-、power- 开头的 zh.mp4、en.mp4、cn-zh.mp4 各三段。要 ffmpeg、pip install markdown。
 之后照旧：官网仓库里跑 tools/site_cn/check_cn.py、提交、
 cn-oss.yml -f product=wqeda、site-static.yml。"""
 
@@ -19,7 +19,10 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAVED = "https://github.com/eddiezgq/wenquest-eda/releases/download/v{v}/WenQuestEDA-{v}{cn}-Setup.exe"
 # 封面取第几秒：布好的板子铺满画面那一帧。重录后要看一眼
-VIDEOS = {"tutorial-zh": 70, "tutorial-en": 79, "tutorial-cn-zh": 70}
+VIDEOS = {
+    "tutorial-zh": 72, "tutorial-en": 83, "tutorial-cn-zh": 72,
+    "power-zh": 42, "power-en": 46.5, "power-cn-zh": 43.5,
+}  # fmt: skip
 
 
 def register(old, version, intl, cn, date):

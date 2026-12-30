@@ -16,6 +16,7 @@ pages:
   di: {name: 数字输入, name_en: Digital inputs}
   do: {name: 数字输出, name_en: Digital outputs}
   act: {name: 电磁铁与步进, name_en: Solenoids and stepper}
+  out: {name: 电源输出, name_en: Power outputs}
   thermal: {name: 散热, name_en: Heatsink}
 types:
   bus_input: {page: power, external: [VBUS], mcu: [{adc: [VBUS_SNS]}]}
@@ -57,6 +58,7 @@ types:
   dc_input: {page: power, rails: {VIN: spec.vin_v}}
   buck: {page: power, rails: {VIN: spec.vin_v, VOUT: params.v_out}}
   ldo: {page: power, rails: {VIN: params.v_in, VOUT: params.v_out}}
+  dc_output: {page: out, rails: {VIN: params.v_out}}
   rs485: {page: comm, mcu: [{from: [USART1, USART3, USART2, LPUART1], pins: {TX: TX, RX: RX}}, {out_low: [DE]}]}
   dio_in24: {page: di, mcu: [{in: ['DI_{}'], each: channels}]}
   dio_out_low: {page: do, external: [VLOAD], mcu: [{out_low: ['DO_{}'], each: channels}]}

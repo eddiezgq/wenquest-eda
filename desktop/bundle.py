@@ -26,6 +26,7 @@ TAKE = [
     "desktop/library-shell.cmd",
     "examples/factories",
     "examples/ai-design/cases.yaml",
+    "examples/ai-design/power.yaml",
     "examples/demo",
     "designs/tools",
     "designs/libs",

@@ -17,6 +17,7 @@ FP_C = "Capacitor_SMD:C_0603_1608Metric"
 FP_C1206 = "Capacitor_SMD:C_1206_3216Metric"
 FP_SOT23 = "Package_TO_SOT_SMD:SOT-23"
 FP_SOT223 = "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+FP_LED = "LED_SMD:LED_0603_1608Metric"
 FP_SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 FP_TERM = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-{0}-3.5-H_1x{0:02d}_P3.50mm_Horizontal"
 
@@ -544,5 +545,51 @@ def calc_dio_out_low(block, spec, d, parts):
             "耐压 ≥ {:g} × V_最高".format(m["diode"]),
         ),
         c.judge("d_i", "续流二极管电流", i, c.rating(p["d_flyback"], "A"), "A", "I_额定 ≥ 每路电流"),
+    ]
+    return items, checks
+
+
+# ------------------------------------------------------------------------------------------------- 电源输出（E10）
+
+
+def gen_dc_output(block, spec, d):
+    p, k = block["params"], block["key"]
+    r = led_values(p["v_out"], p["vf_led"], p["i_led_a"])
+    return [
+        _term("J95", 2, "{:g}V OUT".format(p["v_out"]), k, {"1": "VIN", "2": "GND"}, "电源输出"),
+        c.two("C98", "Device:C", p["c_out"], "VIN", "GND", k, FP_C1206, "CAP-1206", "输出电容"),
+        c.part("D95", "Device:LED", "LED", FP_LED, k, {"1": "GND", "2": "LED"}, "LED-0603", "电源指示灯"),
+        _r("R97", c.fmt(r["r"]), "VIN", "LED", k, "指示灯限流"),
+    ]
+
+
+def led_values(v_out, vf, i):
+    """指示灯限流电阻：R = (V_o − V_F)/I"""
+    need = (v_out - vf) / i
+    r = c.nearest(need, "E24")
+    return {"need": need, "r": r, "i": (v_out - vf) / r}
+
+
+def calc_dc_output(block, spec, d, parts):
+    p, m = block["params"], d["derating"]
+    r = led_values(p["v_out"], p["vf_led"], p["i_led_a"])
+    loss = r["i"] ** 2 * r["r"]
+    items = [
+        c.item("i_out", "这一路输出电流", p["i_out_a"], "A", note="需求给的"),
+        c.item("r_need", "指示灯限流电阻（计算）", r["need"], "Ω", "R = (V_o − V_F)/I", note="V_F、I 是设计取值"),
+        c.item("r", "指示灯限流电阻（E24 最接近）", r["r"], "Ω", "取 E24"),
+        c.item("i_led", "指示灯电流", r["i"], "A", "(V_o − V_F)/R"),
+        c.item("p_r", "限流电阻损耗", loss, "W", "I²·R"),
+    ]
+    checks = [
+        c.judge(
+            "c_v",
+            "输出电容耐压",
+            m["capacitor"] * p["v_out"],
+            c.rating(p["c_out"]),
+            "V",
+            "耐压 ≥ {:g} × V_o".format(m["capacitor"]),
+        ),
+        c.judge("p_r", "限流电阻功率", loss, p["r_power_w"], "W", "额定功率（设计取值）≥ 损耗"),
     ]
     return items, checks

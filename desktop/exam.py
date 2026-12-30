@@ -26,6 +26,12 @@ def kinds(rec):
     return sorted(u["type"] for b in rec["design"]["blocks"] for u in b["units"]) if rec["design"] else None
 
 
+def outputs(rec):
+    """电源板每一路输出的 [电压, 电流]，从低到高"""
+    us = [u for b in (rec["design"] or {"blocks": []})["blocks"] for u in b["units"] if u["type"] == "dc_output"]
+    return sorted([float(u["params"][k]) for k in ("v_out", "i_out_a")] for u in us)
+
+
 def exam(model, times, houses, devices, cases):
     """→ (每一遍的成绩, {哪一遍: 记录})"""
     rows, recs = [], {}
@@ -55,6 +61,10 @@ def exam(model, times, houses, devices, cases):
             if rec["design"] and std is not None:  # 点名的块少了，结局对也不算对（ADR-0015）
                 row["lost"] = sorted((set(std) & set(plan.rules()["words"])) - set(kinds(rec)))
                 row["ok"] = row["ok"] and not row["lost"]
+            if rec["design"] and "outputs" in c:  # 电源板：少一路、数不对都不算对（E10）
+                want = sorted([float(v), float(i)] for v, i in c["outputs"])
+                if outputs(rec) != want:
+                    row["ok"], row["outputs"] = False, outputs(rec)
             row["same_blocks"] = None if std is None or not rec["design"] else kinds(rec) == std
             row["rejected"] = [
                 "{} {}：{}".format(x["where"], x["key"], x["reason"]) for r in rec["rounds"] for x in r["rejected"]
@@ -82,6 +92,9 @@ def text(rows, model, total):
     lost = ["- {} 第 {} 遍：{}".format(r["case"], r["n"], "、".join(r["lost"])) for r in rows if r.get("lost")]
     if lost:
         L += ["", "## 需求点了名、却没放上的块", "", *lost]
+    wrong = ["- {} 第 {} 遍：放的是 {}".format(r["case"], r["n"], r["outputs"]) for r in rows if "outputs" in r]
+    if wrong:
+        L += ["", "## 输出的路数、电压、电流和需求对不上", "", *wrong]
     if why:
         L += ["", "## 程序退回了什么", ""] + [
             "- {} 次：{}".format(n, x) for x, n in sorted(why.items(), key=lambda t: -t[1])
@@ -97,9 +110,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument(
         "--paper",
-        choices=("cases", "exam2", "exam3", "exam4"),
+        choices=("cases", "exam2", "exam3", "exam4", "exam5", "exam6"),
         default="cases",
-        help="cases 出题时用过的六条；exam2 十二条、exam3、exam4 各六条",
+        help="cases 出题时用过的六条；exam2 十二条、exam3、exam4 各六条；exam5、exam6 电源板各三条",
     )
     a = ap.parse_args()
     if not 0 < a.budget <= 10:

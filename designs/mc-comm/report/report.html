@@ -22,7 +22,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}.s{font-weight:700;whi
 canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.legend{color:var(--muted);font-size:13px}</style></head><body><main>
 <h1>板子报告：MC-COMM（A 版）</h1>
 <div class='note'>示例设计，未经硬件验证，不能直接投产。器件为示例选型。<br>由问渠电子统一检查引擎生成（第 111 轮）：电气、仿真、工艺、热、生产资料一份报告。判定全由确定性代码做；待核对 = 用到的器件数据还没人对照规格书核对，不算通过。</div>
-<div class='tally'><span class='pass'><b>64</b> 通过</span><span class='fail'><b>0</b> 不通过</span><span class='pending'><b>5</b> 待核对</span><span class='unknown'><b>23</b> 未知</span></div>
+<div class='tally'><span class='pass'><b>81</b> 通过</span><span class='fail'><b>0</b> 不通过</span><span class='pending'><b>5</b> 待核对</span><span class='unknown'><b>24</b> 未知</span></div>
 <p class='sub'>板子文件 kicad/mc-comm.kicad_pcb；工艺能力表：示例贴片厂（Example SMT Co.，虚构）；规格里还没定的：target_factory、acceptance_class</p>
 <h2>一、电气（计算书）</h2><p class='sub'>细节见<a href='../calc/calc.html'>计算书</a>。</p><div class='wrap'><table><tr><th>功能块</th><th>通过</th><th>不通过</th><th>待核对</th><th>未知</th></tr>
 <tr><td>24 V 直流输入</td><td class='n pass'>6</td><td class='n fail'>0</td><td class='n pending'>0</td><td class='n unknown'>2</td></tr>
@@ -58,6 +58,7 @@ canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.le
 <tr><td>N1 要贴、要采购的件都有物料编号<br><small class='sub'>没有物料编号，这个件进不了物料清单：买不到、也贴不上，板子就少一个件</small></td><td class='s pass'>通过</td><td class='n'>126 / 限 126 个</td><td></td></tr>
 <tr><td>N2 功能块接线<br><small class='sub'>功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子</small></td><td class='s pass'>通过</td><td class='n'>231 / 限 231 处</td><td></td></tr>
 <tr><td>N3 输入口带得动输出负载<br><small class='sub'>输入口只按板子自己的用电选保险丝；负载电流也从这里走，一开输出就烧保险丝</small></td><td class='s pass'>通过</td><td class='n'>—</td><td>负载电源从输出端子单独进，不经过输入口的保险丝</td></tr>
+<tr><td>N4 每一路电源供得上下游<br><small class='sub'>下游加起来比这一路定的电流多，电压会被拉低，芯片过热或进保护</small></td><td class='s unknown'>未知</td><td class='n'>0.3 / 限 0.13 A</td><td>+5V 上 can 用多少电没有数据；+3V3 上 mcu_core、can、rs485_1、rs485_2、dio_in24 用多少电没有数据</td></tr>
 <tr><td>K1 KiCad 设计规则检查（DRC）<br><small class='sub'>KiCad 按工程里的线宽、间距、连通规则查一遍；有错误或没连上的焊盘，板子就不能做</small></td><td class='s pass'>通过</td><td class='n'>错误 0、未连接 0、警告 35 / 限 错误 0、未连接 0</td><td>警告是丝印类问题，不影响电气和制造（工程设置里降为警告）</td></tr>
 </table></div>
 <p class='sub'>两条路（KiCad 板子文件 / 光绘 + 物料清单 + 坐标）共有的项：</p><div class='wrap'><table><tr><th>项</th><th>KiCad</th><th>光绘</th><th>一致</th></tr>
@@ -92,6 +93,23 @@ canvas{max-width:100%;image-rendering:pixelated;border:1px solid var(--line)}.le
 <tr><td>L-near-C197 靠近：C197 去耦 U192 第 8 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.24 / 限 3 mm</td><td>C197 的 +3V3 焊盘到 U192 第 8 脚（焊盘边到边）</td><td>示例值</td></tr>
 <tr><td>L-near-C55 靠近：C55 去耦 U13 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>3.62 / 限 4 mm</td><td>C55 的 +5V 焊盘到 U13 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
 <tr><td>L-near-C56 靠近：C56 去耦 U13 第 5 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>3.59 / 限 4 mm</td><td>C56 的 +3V3 焊盘到 U13 第 5 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D91 靠近：浪涌管靠近防反接二极管：D91 到 D90 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>3.9 / 限 5 mm</td><td>D91 的 +24V 焊盘到 D90 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C100 靠近：滤波电容靠近输入管：C100 到 Q100 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C100 的 DG_1 焊盘到 Q100 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C101 靠近：滤波电容靠近输入管：C101 到 Q101 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C101 的 DG_2 焊盘到 Q101 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C102 靠近：滤波电容靠近输入管：C102 到 Q102 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C102 的 DG_3 焊盘到 Q102 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C103 靠近：滤波电容靠近输入管：C103 到 Q103 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C103 的 DG_4 焊盘到 Q103 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C104 靠近：滤波电容靠近输入管：C104 到 Q104 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C104 的 DG_5 焊盘到 Q104 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C105 靠近：滤波电容靠近输入管：C105 到 Q105 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C105 的 DG_6 焊盘到 Q105 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C106 靠近：滤波电容靠近输入管：C106 到 Q106 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C106 的 DG_7 焊盘到 Q106 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-C107 靠近：滤波电容靠近输入管：C107 到 Q107 第 1 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>4.51 / 限 5 mm</td><td>C107 的 DG_8 焊盘到 Q107 第 1 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D100 靠近：续流二极管靠近负载管：D100 到 Q120 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D100 的 OUT_1 焊盘到 Q120 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D101 靠近：续流二极管靠近负载管：D101 到 Q121 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D101 的 OUT_2 焊盘到 Q121 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D102 靠近：续流二极管靠近负载管：D102 到 Q122 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D102 的 OUT_3 焊盘到 Q122 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D103 靠近：续流二极管靠近负载管：D103 到 Q123 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D103 的 OUT_4 焊盘到 Q123 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D104 靠近：续流二极管靠近负载管：D104 到 Q124 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D104 的 OUT_5 焊盘到 Q124 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D105 靠近：续流二极管靠近负载管：D105 到 Q125 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D105 的 OUT_6 焊盘到 Q125 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D106 靠近：续流二极管靠近负载管：D106 到 Q126 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D106 的 OUT_7 焊盘到 Q126 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
+<tr><td>L-near-D107 靠近：续流二极管靠近负载管：D107 到 Q127 第 3 脚<br><small class='sub'>去耦电容离芯片电源脚越远，中间走线的电感越大，高频电流就供不上</small></td><td class='s pass'>通过</td><td class='n'>1.27 / 限 3 mm</td><td>D107 的 OUT_8 焊盘到 Q127 第 3 脚（焊盘边到边）</td><td>示例值</td></tr>
 <tr><td>L-loop-buck 功率回路面积：降压开关回路<br><small class='sub'>开关电流走的回路面积越大，寄生电感越大，开关时的电压尖峰和电磁干扰越大</small></td><td class='s pass'>通过</td><td class='n'>36.7 / 限 60 mm²</td><td>C92、U90、D92 的 +24V、SW、GND 焊盘中心围成的凸包</td><td>示例值</td></tr>
 <tr><td>L-edge-conn 接插件在板边：接插件在板边<br><small class='sub'>接插件要从板边插拔线缆；放在板子中间，线缆会压到别的器件</small></td><td class='s pass'>通过</td><td class='n'>1 / 限 3 mm</td><td>器件外框到板边，最远的一个</td><td>示例值</td></tr>
 </table></div>

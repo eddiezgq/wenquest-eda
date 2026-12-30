@@ -272,6 +272,11 @@ board:
   - {key: near-C27, kind: near, name: C27 去耦 U7 第 6 脚, ref: C27, to: U7, pin: '6', max_mm: 3.0, source: 示例值}
   - {key: near-C28, kind: near, name: C28 去耦 U8 第 6 脚, ref: C28, to: U8, pin: '6', max_mm: 3.0, source: 示例值}
   - {key: near-C29, kind: near, name: C29 去耦 U9 第 6 脚, ref: C29, to: U9, pin: '6', max_mm: 3.0, source: 示例值}
+  - {key: near-C50, kind: near, name: 滤波电容靠近串联电阻：C50 到 R31 第 2 脚, ref: C50, to: R31, pin: '2', max_mm: 3.0, source: 示例值}
+  - {key: near-C51, kind: near, name: 滤波电容靠近串联电阻：C51 到 R32 第 2 脚, ref: C51, to: R32, pin: '2', max_mm: 3.0, source: 示例值}
+  - {key: near-C52, kind: near, name: 滤波电容靠近串联电阻：C52 到 R33 第 2 脚, ref: C52, to: R33, pin: '2', max_mm: 3.0, source: 示例值}
+  - {key: near-C53, kind: near, name: 去耦电容靠近收发芯片：C53 到 U11 第 8 脚, ref: C53, to: U11, pin: '8', max_mm: 3.0, source: 示例值}
+  - {key: near-C54, kind: near, name: 去耦电容靠近收发芯片：C54 到 U12 第 8 脚, ref: C54, to: U12, pin: '8', max_mm: 3.0, source: 示例值}
   - {key: apart-hot, kind: apart, name: 功率管和采样电阻远离电解电容、晶振、采样运放, hot: [Q1, Q2, Q3, Q4, Q5, Q6, R21, R22, R23],
      cold: [C1, Y1, U7, U8, U9], min_mm: 5.0, source: 示例值}
   - {key: edge-conn, kind: edge, name: 接插件在板边, refs: [J1, J2, J3, J4, J5], max_mm: 3.0, source: 示例值}

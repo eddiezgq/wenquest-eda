@@ -202,6 +202,23 @@ board:
   - {key: near-C197, kind: near, name: C197 去耦 U192 第 8 脚, ref: C197, to: U192, pin: '8', max_mm: 3.0, source: 示例值}
   - {key: near-C55, kind: near, name: C55 去耦 U13 第 3 脚, ref: C55, to: U13, pin: '3', max_mm: 4.0, source: 示例值}
   - {key: near-C56, kind: near, name: C56 去耦 U13 第 5 脚, ref: C56, to: U13, pin: '5', max_mm: 4.0, source: 示例值}
+  - {key: near-D91, kind: near, name: 浪涌管靠近防反接二极管：D91 到 D90 第 1 脚, ref: D91, to: D90, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C100, kind: near, name: 滤波电容靠近输入管：C100 到 Q100 第 1 脚, ref: C100, to: Q100, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C101, kind: near, name: 滤波电容靠近输入管：C101 到 Q101 第 1 脚, ref: C101, to: Q101, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C102, kind: near, name: 滤波电容靠近输入管：C102 到 Q102 第 1 脚, ref: C102, to: Q102, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C103, kind: near, name: 滤波电容靠近输入管：C103 到 Q103 第 1 脚, ref: C103, to: Q103, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C104, kind: near, name: 滤波电容靠近输入管：C104 到 Q104 第 1 脚, ref: C104, to: Q104, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C105, kind: near, name: 滤波电容靠近输入管：C105 到 Q105 第 1 脚, ref: C105, to: Q105, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C106, kind: near, name: 滤波电容靠近输入管：C106 到 Q106 第 1 脚, ref: C106, to: Q106, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-C107, kind: near, name: 滤波电容靠近输入管：C107 到 Q107 第 1 脚, ref: C107, to: Q107, pin: '1', max_mm: 5.0, source: 示例值}
+  - {key: near-D100, kind: near, name: 续流二极管靠近负载管：D100 到 Q120 第 3 脚, ref: D100, to: Q120, pin: '3', max_mm: 3.0, source: 示例值}
+  - {key: near-D101, kind: near, name: 续流二极管靠近负载管：D101 到 Q121 第 3 脚, ref: D101, to: Q121, pin: '3', max_mm: 3.0, source: 示例值}
+  - {key: near-D102, kind: near, name: 续流二极管靠近负载管：D102 到 Q122 第 3 脚, ref: D102, to: Q122, pin: '3', max_mm: 3.0, source: 示例值}
+  - {key: near-D103, kind: near, name: 续流二极管靠近负载管：D103 到 Q123 第 3 脚, ref: D103, to: Q123, pin: '3', max_mm: 3.0, source: 示例值}
+  - {key: near-D104, kind: near, name: 续流二极管靠近负载管：D104 到 Q124 第 3 脚, ref: D104, to: Q124, pin: '3', max_mm: 3.0, source: 示例值}
+  - {key: near-D105, kind: near, name: 续流二极管靠近负载管：D105 到 Q125 第 3 脚, ref: D105, to: Q125, pin: '3', max_mm: 3.0, source: 示例值}
+  - {key: near-D106, kind: near, name: 续流二极管靠近负载管：D106 到 Q126 第 3 脚, ref: D106, to: Q126, pin: '3', max_mm: 3.0, source: 示例值}
+  - {key: near-D107, kind: near, name: 续流二极管靠近负载管：D107 到 Q127 第 3 脚, ref: D107, to: Q127, pin: '3', max_mm: 3.0, source: 示例值}
   - {key: loop-buck, kind: loop, name: 降压开关回路, refs: [C92, U90, D92], nets: [+24V, SW, GND], max_area_mm2: 60, source: 示例值}
   - {key: edge-conn, kind: edge, name: 接插件在板边, refs: [J5, J90, J91, J92, J93, J191], max_mm: 3.0, source: 示例值}
   placement:

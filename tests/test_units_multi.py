@@ -45,7 +45,7 @@ def test_second_unit_is_separate_and_first_is_untouched():
 def test_wiring_is_checked_unit_by_unit():
     d = two_of_each()
     x = {"parts": design.all_parts(d)}
-    assert [r["status"] for r in netlist.run(d, x)] == ["pass", "pass"]
+    assert [r["status"] for r in netlist.run(d, x)] == ["pass", "pass", "unknown"]
     x["parts"] = [q for q in x["parts"] if q["ref"] != "R135"]  # 只有第二路少了终端电阻
     r = netlist.n2_wiring(d, x)
     assert r["status"] == "fail" and [a[0] for a in r["at"]] == ["can_2"]

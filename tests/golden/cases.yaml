@@ -64,6 +64,14 @@ wrong:
    expect: {C2: fail, C1: pass}, says: VLOAD 4 A, reason: "要过 4 A 的铺铜切到只剩 0.8 mm，外层要 1.33 mm；只看走线宽度看不出来"}
 - {id: W27, name: 负载接到输入口后面、保险丝太小, board: MC, look: [netlist], change: {port: [dio_out_low, VLOAD, +24V]},
    expect: {N3: fail, N1: pass, N2: pass}, says: 保险丝 1A, reason: "板子 0.3 A 加负载 4 A，留 1.25 倍要 5.375 A，保险丝只有 1 A，一开输出就烧"}
+# ---- 电源板和电流核对（E10；Eddie 2026-12-29 18:52 定稿）
+- {id: W28, name: 降压定的电流不够下游用, board: PSU, look: [netlist], change: {param: [buck_2, i_out_a, 0.3]},
+   expect: {N4: fail, N1: pass, N2: pass}, says: "+5V", reason: "5 V 那路只定 0.3 A，输出要 0.5 A"}
+- {id: W29, name: 输出电容耐压不够, board: PSU, look: [electrical], change: {param: [dc_output_1, c_out, 10u/10V]},
+   expect: {dc_output_1.c_v: fail, dc_output_2.c_v: pass}, reason: "12 V 的输出用了 10 V 的电容"}
+- {id: W30, name: 输出要的电流超过降压芯片, board: PSU, look: [electrical], change: {params: [[buck_2, i_out_a, 3.01], [dc_output_2, i_out_a, 3.0]]},
+   expect: {buck_2.i_out_max: fail}, reason: "5 V 输出要 3 A，芯片最多 0.6 A"}
+
 right:
 # ---- 四份设计的电气
 - {id: R01, name: 驱动板 A 版的电气, board: A, look: [electrical], no_fail: true,
@@ -113,3 +121,8 @@ right:
    expect: {dc_input.fuse: pass, rs485_1.v_idle: pass, rs485_2.v_idle: pass, dio_in24.on: unknown, N1: pass, N2: pass}, reason: "器件数据没录的判未知，不拦也不放"}
 - {id: R22, name: 主控通信板的布局和工艺, board: MC, look: [layout, process], factory: smt, no_fail: true,
    expect: {L-edge-conn: pass, F7: pass, F8: pass, T1: pass, C1: pass}, reason: "真板子"}
+# ---- 电源板和电流核对（E10；Eddie 2026-12-29 18:52 定稿）
+- {id: R23, name: 电源板的电气和接线, board: PSU, look: [electrical, netlist], no_fail: true,
+   expect: {N4: pass, N1: pass, N2: pass}, reason: "三路电流加起来，进线供得上"}
+- {id: R24, name: 主控通信板的电流核对, board: MC, look: [netlist], no_fail: true,
+   expect: {N4: unknown}, reason: "主控用多少电没录，不能判通过"}

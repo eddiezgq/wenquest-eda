@@ -127,6 +127,10 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 <td>Save your board. Close the editor window and press WenQuest Electronics on the start page again. If it is still blank, close the program and open it again. If Microsoft WebView2 is missing, the panel opens in your browser instead. Install WebView2 and restart the editor.</td>
 </tr>
 <tr>
+<td>“Every supply rail can feed its loads” is Unknown</td>
+<td>The library has no current data for parts such as the controller and transceivers, and the program does not guess. Add up their maximum currents from the datasheets and compare with the rail. If it says “Fail”, the known loads alone already exceed the rail and the design must change.</td>
+</tr>
+<tr>
 <td>No Show button</td>
 <td>Open the board in the board editor first, then press Check.</td>
 </tr>
@@ -198,6 +202,44 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 </tr>
 </tbody>
 </table>
+<h2>Power boards</h2>
+<p>One DC input, several output voltages for equipment outside the board. Example:</p>
+<blockquote>
+<p>Power board for sensors. 24 V in, three outputs, 12 V at 0.3 A, 5 V at 0.5 A and 3.3 V at 0.3 A. Board 70 × 50 mm.</p>
+</blockquote>
+<table>
+
+<tbody>
+<tr>
+<td>Voltage and current for each output</td>
+<td>If one is missing, the program stops and asks.</td>
+</tr>
+<tr>
+<td>Voltage range</td>
+<td>3.3 V to 24 V, and at most 85 % of the input voltage.</td>
+</tr>
+<tr>
+<td>Current range</td>
+<td>The built-in buck chip gives up to 0.6 A per output. For more, add a part with the same package and pins to your own library. If the chip is too small the check fails and shows the current needed and available.</td>
+</tr>
+<tr>
+<td>Not possible</td>
+<td>Step-up and negative voltages such as −12 V are not possible. The program stops and says so.</td>
+</tr>
+<tr>
+<td>Number of outputs</td>
+<td>If an output is left out, the plan is sent back. Unusual wording may be missed, so count the outputs before you confirm.</td>
+</tr>
+<tr>
+<td>Wiring</td>
+<td>The voltage and GND are printed beside each output terminal. Check them before wiring.</td>
+</tr>
+<tr>
+<td>Not checked</td>
+<td>There is no data on the current rating of the terminals. For short-circuit and over-temperature behaviour, see the chip datasheet.</td>
+</tr>
+</tbody>
+</table>
 <h2>What you can get</h2>
 <table>
 
@@ -223,6 +265,7 @@ figure{margin:20px 0}img,video{display:block;width:100%;height:auto;border:1px s
 <h2>Which boards work</h2>
 <ul>
 <li>Low-voltage control boards: any mix of 24 V input, CAN, RS-485 and digital I/O, all the way to a routed board.</li>
+<li>Power boards: DC in, several step-down outputs, all the way to a routed board.</li>
 <li>Joint drive boards: routed when the blocks match the existing drive board.</li>
 <li>Mains-powered boards: schematic and calculations only.</li>
 <li>More than four layers, high-speed or RF: not supported yet.</li>

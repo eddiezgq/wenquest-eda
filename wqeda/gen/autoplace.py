@@ -66,10 +66,13 @@ def tiles(doc, house, box):
     pitch = rules()["terminal_pitch_mm"]
     for uid, ps in blocks.generate_by_unit(doc):
         t = types[uid]
-        base = known[t]
+        base = known.get(t)
         for i, rule in enumerate(rules()["types"][t]):
             rows, extra = [], []
-            if "channel" in rule:
+            if "at" in rule:
+                rows = [(q, *at) for q, at in zip(ps, rule["at"], strict=True)]
+                extra = [tuple(e) for e in rule.get("text", [])]  # 印字的地方，别的件、别的字不能进来
+            elif "channel" in rule:
                 n, step = rule["channel"]["parts"], rule["channel"]["pitch"]
                 count = (len(ps) - 1) // n
                 mid = place[base[1]][0]  # 第一路第一个件的 x；端子中心对着各列的中心

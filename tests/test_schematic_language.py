@@ -16,6 +16,8 @@ from wqeda.i18n import CJK
 TOOLS = os.path.join(DESIGNS, "tools")
 with open(os.path.join(EDA, "examples", "ai-design", "cases.yaml"), encoding="utf-8") as f:
     BOOK = yaml.safe_load(f)
+with open(os.path.join(EDA, "examples", "ai-design", "power.yaml"), encoding="utf-8") as f:
+    BOOK["cases"] += yaml.safe_load(f)["cases"]
 WRITE = "import sys; sys.path.insert(0, sys.argv[1]); import mc_comm as D, sch; sch.write(D, sys.argv[2], 'b')"
 
 
@@ -26,7 +28,7 @@ def sheets(design, out, lang):
     return {n: (out / n).read_text(encoding="utf-8") for n in os.listdir(out)}
 
 
-@pytest.mark.parametrize("key", ["drive-36v", "mc-comm", "remote-io", "drive-60v"])
+@pytest.mark.parametrize("key", ["drive-36v", "mc-comm", "remote-io", "drive-60v", "psu-3"])
 def test_the_english_schematic_has_no_chinese(key, tmp_path):
     case = next(c for c in BOOK["cases"] if c["key"] == key)
     left = iter(case["answers"])

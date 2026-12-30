@@ -277,7 +277,6 @@ circuit:
     power_block: power
     note: ICT 测试点
     nets:
-    - BOOT0
     - DE
     - DG_1
     - DG_10
@@ -442,49 +441,48 @@ board:
     TP3: [33.1, 37.68, 0, F]
     TP4: [33.1, 40.68, 0, F]
     TP5: [33.1, 43.68, 0, F]
-    TP10: [50, 34, 0, B]
-    TP11: [49, 42, 0, B]
-    TP12: [69, 14, 0, B]
-    TP13: [31.5, 14, 0, B]
-    TP14: [25.5, 14, 0, B]
-    TP15: [21, 14, 0, B]
-    TP16: [65, 14, 0, B]
-    TP17: [59, 14, 0, B]
-    TP18: [55, 14, 0, B]
-    TP19: [52.5, 14.5, 0, B]
-    TP20: [46.5, 14.5, 0, B]
-    TP21: [42, 14, 0, B]
-    TP22: [38, 14, 0, B]
-    TP23: [34, 14.5, 0, B]
-    TP24: [52, 36, 0, B]
-    TP25: [29.5, 16, 0, B]
-    TP26: [25, 16.5, 0, B]
-    TP27: [22, 21, 0, B]
-    TP28: [60.5, 25.5, 0, B]
-    TP29: [56.5, 32, 0, B]
-    TP30: [52.5, 33, 0, B]
-    TP31: [51.5, 21, 0, B]
-    TP32: [45.5, 31, 0, B]
-    TP33: [43, 21, 0, B]
-    TP34: [39, 20, 0, B]
-    TP35: [35, 21, 0, B]
-    TP36: [15.5, 34, 0, B]
-    TP37: [19.5, 34, 0, B]
-    TP38: [24, 34, 0, B]
-    TP39: [28.5, 34, 0, B]
-    TP40: [44, 52.5, 0, B]
-    TP41: [17.5, 36, 0, B]
-    TP42: [21.5, 36, 0, B]
-    TP43: [26, 36, 0, B]
-    TP44: [30, 36.5, 0, B]
-    TP45: [33, 37.5, 0, B]
-    TP46: [46, 26, 0, B]
-    TP47: [43.5, 25, 0, B]
-    TP48: [47, 39, 0, B]
-    TP49: [44, 37, 0, B]
-    TP50: [33, 31.5, 0, B]
-    TP51: [54, 42.5, 0, B]
-    TP52: [11.5, 27, 0, B]
+    TP10: [49, 42, 180, B]
+    TP11: [69, 14, 180, B]
+    TP12: [31.5, 14, 180, B]
+    TP13: [25.5, 14, 180, B]
+    TP14: [21, 14, 180, B]
+    TP15: [65, 14, 180, B]
+    TP16: [59, 14, 180, B]
+    TP17: [55, 14, 180, B]
+    TP18: [52.5, 14.5, 180, B]
+    TP19: [46.5, 14.5, 180, B]
+    TP20: [42, 14, 180, B]
+    TP21: [38, 14, 180, B]
+    TP22: [34, 14.5, 180, B]
+    TP23: [50.5, 36, 180, B]
+    TP24: [29.5, 16, 180, B]
+    TP25: [25, 16.5, 180, B]
+    TP26: [22, 21, 180, B]
+    TP27: [60.5, 25.5, 180, B]
+    TP28: [56.5, 32, 180, B]
+    TP29: [51, 33.5, 180, B]
+    TP30: [51.5, 21, 180, B]
+    TP31: [45.5, 31, 180, B]
+    TP32: [43, 21, 180, B]
+    TP33: [39, 20, 180, B]
+    TP34: [35, 21, 180, B]
+    TP35: [15.5, 34, 180, B]
+    TP36: [19.5, 34, 180, B]
+    TP37: [24, 34, 180, B]
+    TP38: [28.5, 34, 180, B]
+    TP39: [44, 52.5, 180, B]
+    TP40: [17.5, 36, 180, B]
+    TP41: [21.5, 36, 180, B]
+    TP42: [26, 36, 180, B]
+    TP43: [30, 36.5, 180, B]
+    TP44: [33, 37.5, 180, B]
+    TP45: [46, 26, 180, B]
+    TP46: [43.5, 25, 180, B]
+    TP47: [49.5, 38.5, 180, B]
+    TP48: [44, 37, 180, B]
+    TP49: [33, 31.5, 180, B]
+    TP50: [46.5, 39.5, 180, B]
+    TP51: [11.5, 27, 180, B]
     U10: [46.16, 35.18, 270, F]
     U90: [43.24, 51.55, 0, F]
     U91: [70.66, 27.41, 0, F]
@@ -499,6 +497,7 @@ board:
     - 55.5
   - - 75.5
     - 55.5
+  fiducials: [[8, 52], [72, 8], [9, 6]]
   pours:
   - net: VLOAD
     layer: F.Cu
@@ -595,6 +594,14 @@ board:
       - Q223
       item: dio_out_low.p_cond
   constraints:
+  - key: near-D91
+    kind: near
+    name: 浪涌管靠近防反接二极管：D91 到 D90 第 1 脚
+    ref: D91
+    to: D90
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
   - key: near-C92
     kind: near
     name: C92 输入电容靠近 U90 第 5 脚
@@ -663,6 +670,134 @@ board:
     to: U92
     pin: '8'
     max_mm: 3.0
+    source: 示例值
+  - key: near-C100
+    kind: near
+    name: 滤波电容靠近输入管：C100 到 Q100 第 1 脚
+    ref: C100
+    to: Q100
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C101
+    kind: near
+    name: 滤波电容靠近输入管：C101 到 Q101 第 1 脚
+    ref: C101
+    to: Q101
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C102
+    kind: near
+    name: 滤波电容靠近输入管：C102 到 Q102 第 1 脚
+    ref: C102
+    to: Q102
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C103
+    kind: near
+    name: 滤波电容靠近输入管：C103 到 Q103 第 1 脚
+    ref: C103
+    to: Q103
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C104
+    kind: near
+    name: 滤波电容靠近输入管：C104 到 Q104 第 1 脚
+    ref: C104
+    to: Q104
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C105
+    kind: near
+    name: 滤波电容靠近输入管：C105 到 Q105 第 1 脚
+    ref: C105
+    to: Q105
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C106
+    kind: near
+    name: 滤波电容靠近输入管：C106 到 Q106 第 1 脚
+    ref: C106
+    to: Q106
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C107
+    kind: near
+    name: 滤波电容靠近输入管：C107 到 Q107 第 1 脚
+    ref: C107
+    to: Q107
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-D200
+    kind: near
+    name: 续流二极管靠近负载管：D200 到 Q220 第 3 脚
+    ref: D200
+    to: Q220
+    pin: '3'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-D201
+    kind: near
+    name: 续流二极管靠近负载管：D201 到 Q221 第 3 脚
+    ref: D201
+    to: Q221
+    pin: '3'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-D202
+    kind: near
+    name: 续流二极管靠近负载管：D202 到 Q222 第 3 脚
+    ref: D202
+    to: Q222
+    pin: '3'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-D203
+    kind: near
+    name: 续流二极管靠近负载管：D203 到 Q223 第 3 脚
+    ref: D203
+    to: Q223
+    pin: '3'
+    max_mm: 3.0
+    source: 示例值
+  - key: near-C108
+    kind: near
+    name: 滤波电容靠近输入管：C108 到 Q108 第 1 脚
+    ref: C108
+    to: Q108
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C109
+    kind: near
+    name: 滤波电容靠近输入管：C109 到 Q109 第 1 脚
+    ref: C109
+    to: Q109
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C110
+    kind: near
+    name: 滤波电容靠近输入管：C110 到 Q110 第 1 脚
+    ref: C110
+    to: Q110
+    pin: '1'
+    max_mm: 5.0
+    source: 示例值
+  - key: near-C111
+    kind: near
+    name: 滤波电容靠近输入管：C111 到 Q111 第 1 脚
+    ref: C111
+    to: Q111
+    pin: '1'
+    max_mm: 5.0
     source: 示例值
   - key: edge-conn
     kind: edge

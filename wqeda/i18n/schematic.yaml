@@ -1,5 +1,8 @@
 # 原理图和板子图框上的字 → 英文（英文界面出的板子用）。别的文件里已有的句子以别的为准。
 exact:
+  '输出电容': 'Output capacitor'
+  '电源指示灯': 'Power indicator'
+  '指示灯限流': 'Indicator series resistor'
   问渠电子（示例设计，未经硬件验证，不能直接投产）: WenQuest Electronics (example design, not verified on hardware, not ready for production)
   示例 A: Example A
   # 每一页的名字

@@ -1,0 +1,25 @@
+# 功能块说明（wqeda.block/1.0）。端口名就是生成器里的网络名；tests/test_block_docs.py 逐条对照生成器核实。
+format: wqeda.block/1.0
+type: dc_output
+name: 电源输出
+name_en: Power output
+summary: 给板外设备供电的一路：端子、输出电容、指示灯。每一路电压放一块。
+ports:
+  VIN: {kind: power, dir: in, note: 这一路的电源，从板上哪一路来由电压定}
+  GND: {kind: ground, dir: passive}
+params:
+  v_out: {type: number, unit: V, min: 0, note: 输出电压}
+  i_out_a: {type: number, unit: A, min: 0, note: 输出电流}
+  c_out: {type: string, note: 输出电容，容量/耐压}
+  vf_led: {type: number, unit: V, min: 0, note: 指示灯压降（设计取值）}
+  i_led_a: {type: number, unit: A, min: 0, note: 指示灯电流（设计取值）}
+  r_power_w: {type: number, unit: W, min: 0, note: 限流电阻额定功率（设计取值，0603）}
+spec: []
+envelope:
+  near:
+  - 输出电容紧靠端子
+provides: {calculator: true, generator: dc_output, sim: dc_output, layout_rules: [near]}
+wiring:
+- {kind: between, name: 输出电容, parts: C, nets: [VIN, GND]}
+- {kind: between, name: 指示灯限流电阻, parts: R, nets: [VIN, LED]}
+- {kind: between, name: 指示灯：阴极接地, parts: D, nets: [GND, LED], polar: true}

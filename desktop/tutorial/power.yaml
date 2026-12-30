@@ -1,0 +1,30 @@
+# 电源板教程（E10）：同 script.yaml 的写法，从放例子录到检查。board 是面板里的例子名。
+title: {zh: 问渠电子：一句话做一块电源板, en: "WenQuest Electronics: a power board from one sentence"}
+board: psu-3
+shots:
+- do: example
+  zoom: top
+  zh: 这一段做一块电源板。二十四伏进，出十二伏、五伏、三点三伏三路，每一路的电压和电流都写清楚。选这个例子，点“放一遍”，回答是事先录好的。
+  en: This time we make a power board. Twenty four volts in, and three outputs. The request gives the voltage and the current of every output. Choose this example and press Play. The answers are recorded.
+- do: read
+  zoom: bottom
+  zh: 往下看，数一数是不是三路，电压、电流对不对。少写一个电流，程序会停下来问，不会猜。
+  en: Scroll down and count the outputs. Check each voltage and current. If a current is missing from your request, the program stops and asks. It does not guess.
+- do: make
+  zoom: bottom
+  zh: 点“出板子”。程序自动摆放、布线、检查。这里剪掉了等待。
+  en: Press Make the board. The program places, routes and checks it. The wait is cut here.
+- do: confirm
+  zoom: bottom
+  zh: 填工程文件夹和你的名字，点“确认”，放进你的工程。
+  en: Enter your project folder and your name, then confirm. The board goes into your project.
+- do: board
+  zh: 打开这块板。左边进线，中间三级降压，右边三个输出端子，旁边印着电压和 GND，接线前先对一遍。
+  en: Open the board. Power comes in on the left, three converters sit in the middle, and the three output terminals are on the right. The voltage and ground are printed beside each terminal. Check them before wiring.
+- do: check
+  hold: 2
+  zh: 点“检查”。下游要多少电流，上游就得供多少，程序一级一级加起来算。不够就判不通过。
+  en: Press Check. Every supply must provide what its loads need, and the program adds the currents up step by step. If a supply is too small, it fails.
+- do: end
+  zh: 升压和负电压现在做不了，端子能过多大电流也没有查。设计没有经过硬件验证，投产以前，请工程师核对、打样、实测。
+  en: Higher voltages than the input and negative voltages are not possible yet, and the current rating of the terminals is not checked. The design is not verified on hardware. Have an engineer review it, build a prototype and measure it before production.

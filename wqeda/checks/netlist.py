@@ -3,6 +3,7 @@
 
     N1 要贴、要采购的件都有物料编号        N2 每个功能块的端口和必接关系都接对了
     N3 数字输出的负载要是从板子的输入口取电，保险丝、防反接二极管带得动（E6；没有这两种块就不列这一项）
+    N4 每一路电源供得上下游加起来的电流（E10，ADR-0018；没有供电的块就不列）
 
 N2 查的是“这个功能块该怎么接”：栅极电阻、自举电容、采样线、终端电阻……规则写在 wqeda/blocks/<种类>.yaml。"""
 
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import re
 
+from .. import supply
 from ..blocks import common as c
 from ..blocks import docs
 from .basic import FAIL, MAX_AT, PASS, UNKNOWN
@@ -19,8 +21,14 @@ WHY = {
     "N1": "没有物料编号，这个件进不了物料清单：买不到、也贴不上，板子就少一个件",
     "N2": "功能块接错或漏接，规格算得再对，板子也不工作，还可能烧管子",
     "N3": "输入口只按板子自己的用电选保险丝；负载电流也从这里走，一开输出就烧保险丝",
+    "N4": "下游加起来比这一路定的电流多，电压会被拉低，芯片过热或进保护",
 }
-NAME = {"N1": "要贴、要采购的件都有物料编号", "N2": "功能块接线", "N3": "输入口带得动输出负载"}
+NAME = {
+    "N1": "要贴、要采购的件都有物料编号",
+    "N2": "功能块接线",
+    "N3": "输入口带得动输出负载",
+    "N4": "每一路电源供得上下游",
+}
 
 
 def _r(key, status, value, limit, unit, at=(), detail=""):
@@ -149,5 +157,27 @@ def n3_load(doc, x):
     return _r("N3", worst, have, need, "A", bad, "；".join(words))
 
 
+def n4_supply(doc):
+    """每一路电源：下游已知的电流加起来，不超过这一路定的；有下游没数据又没超，判未知"""
+    rows = supply.chains([u for b in doc["blocks"] for u in b.get("units") or []], doc["spec"])
+    if not rows:
+        return None
+    over = [r for r in rows if r["have"] is not None and r["need"] > r["have"] + 1e-9]
+    dim = [r for r in rows if r not in over and (r["blind"] or r["have"] is None)]
+    worst = max(over or rows, key=lambda r: r["need"] / r["have"] if r["have"] else 0)
+    words = [
+        "{} 这一路定 {:g} A，下游要 {:.3g} A：{}".format(
+            r["net"], r["have"], r["need"], "、".join("{} {:.3g} A".format(i, a) for i, a in r["rows"] if a is not None)
+        )
+        for r in over
+    ]
+    words += ["{} 上 {} 用多少电没有数据".format(r["net"], "、".join(r["blind"])) for r in dim if r["blind"]]
+    words += ["{} 这一路能给多少没写".format(r["net"]) for r in dim if r["have"] is None]
+    status = FAIL if over else UNKNOWN if dim else PASS
+    bad = [[r["id"], r["net"]] for r in over]
+    have = None if worst["have"] is None else round(worst["have"], 3)
+    return _r("N4", status, have, round(worst["need"], 3), "A", bad, "；".join(words))
+
+
 def run(doc, x):
-    return [r for r in (n1_items(x), n2_wiring(doc, x), n3_load(doc, x)) if r]
+    return [r for r in (n1_items(x), n2_wiring(doc, x), n3_load(doc, x), n4_supply(doc)) if r]

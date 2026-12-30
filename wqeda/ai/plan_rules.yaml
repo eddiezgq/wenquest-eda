@@ -3,6 +3,10 @@
 #   derive   需求没给时由程序按规则补，报告里写明
 #   asked    只有需求里明说了才能改的参数（负载、编码器线数、检查限值……）
 #   free     AI 可以调的参数；没列在 asked、free 里的，AI 一律不能动
+#   required 放了这种块就必须由需求给出的参数；没给就停下来问
+#   limits   参数的范围；buck_ratio 是降压输出最多到输入的几成（设计取值）
+#   defaults 现有板子里没有的块，参数缺省值写在这里
+#   either   这几种说法两种块都算数：“三路输出”可能是数字输出，也可能是电源输出；“一路输入”同样
 #   words    需求里出现这些词，就要有对应的功能块，或说明为什么不做
 #   refuse   需求说“不要”的说法
 #   outside  用通信口接的板外设备，不算 cannot
@@ -30,7 +34,17 @@ board:
 support: [bus_input, aux_supply, dc_input, buck, ldo, mcu_core, half_bridge, gate_drive, current_sense, ac_input, bridge,
           pfc_boost, flyback_aux, ipm_inverter, low_side_sense, heatsink]   # 配套的块，不用在需求里点名
 mains: [ac_input, bridge, pfc_boost, flyback_aux, ipm_inverter, low_side_sense, panel_iso, heatsink]   # 只做到原理图和计算书
+required:
+  dc_output: {v_out: {name: 电源输出的电压, unit: V}, i_out_a: {name: 电源输出的电流, unit: A}}
+limits:
+  dc_output: {v_out: [3.3, 24], i_out_a: [0.001, 5]}
+  buck: {v_out: [3.3, 24]}
+  ldo: {v_in: [4.5, 12]}
+buck_ratio: 0.85
+defaults:
+  dc_output: {v_out: 5.0, i_out_a: 0.5, c_out: 10u/50V, vf_led: 2.0, i_led_a: 0.002, r_power_w: 0.1}
 asked:
+  dc_output: [v_out, i_out_a]
   encoder: [lines, rpm_max]
   dio_in24: [channels, v_on_min, v_off_max, t_on_max_s]
   dio_out_low: [channels, i_out_a, load_l_h]
@@ -43,6 +57,7 @@ asked:
   ssi_rs485: [z_cable]
   panel_iso: [baud, iso_need_v]
 free:
+  dc_output: [c_out]
   bus_input: [C_BUS_UF, c_bus_v, v_adc_target, r_div_bottom]
   aux_supply: [ripple_ratio, c_in, c_out, d_freewheel]
   half_bridge: [c_snub]
@@ -53,19 +68,23 @@ free:
   can: [xcvr, r_term, esd]
   rs485: [xcvr, r_term, r_bias, esd]
   dc_input: [fuse, d_reverse, tvs, c_bulk, c_hf]
-  buck: [ripple_ratio, c_in, c_out, d_freewheel]
-  ldo: [c_in, c_out]
+  buck: [v_out, ripple_ratio, c_in, c_out, d_freewheel]
+  ldo: [v_in, c_in, c_out]
   dio_in24: [r_top, r_bottom, r_pullup, c_filter, fet]
   dio_out_low: [fet, r_gate, r_pulldown, d_flyback]
   solenoid_drive: [fet, tvs, diode]
   sensor_inputs: [r_pullup, r_filter, c_filter]
+either:
+  dio_out_low: {other: dc_output, words: ['输出[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路输出']}
+  dio_in24: {other: dc_output, words: ['输入[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路(24v)?输入']}
 words:
+  dc_output: ['电源板', '(电源|供电)输出', '路(电源|供电)']
   can: ['(?<![a-z])can(?![a-z])']
   rs485: ['rs-?485']
   encoder: ['增量编码器', '增量式编码器', 'incrementalencoder']
   ssi_rs485: ['(?<![a-z])ssi(?![a-z])', '绝对值编码器']
-  dio_in24: ['数字输入', '开关量输入', '输入\d+路', '\d+路(24v)?(数字)?输入', 'digitalinput']
-  dio_out_low: ['数字输出', '开关量输出', '输出\d+路', '\d+路(数字)?输出', 'digitaloutput']
+  dio_in24: ['数字输入', '开关量输入', '输入[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路(24v)?输入', 'digitalinput']
+  dio_out_low: ['数字输出', '开关量输出', '输出[\d一二两三四五六七八九十]+路', '[\d一二两三四五六七八九十]+路输出', 'digitaloutput']
   stepper: ['步进']
   solenoid_drive: ['电磁铁']
 # 说“不要”的话：skipped 引用的原话里，点名那个分句要有其中一种（ADR-0015）
@@ -75,6 +94,8 @@ cannot:
   无线: ['wi-?fi', '蓝牙', 'bluetooth', 'lora', 'zigbee', '4g', '5g', '无线']
   USB: ['(?<![a-z])usb(?![a-z])']
   显示屏: ['显示屏', '液晶', 'lcd', 'oled', '触摸屏']
+  # 只有正电压的降压块；当成正的做出来，极性是反的，会烧设备（E10）。“9–36 V”“24 V ±2 V”不算
+  负电压: ['(?<![\da-z.%~～至到])[-−–—]\d+(\.\d+)?v(?![a-z])', '(?<![\da-z.%])±\d+(\.\d+)?v(?![a-z])', '负\d+(\.\d+)?(v|伏)', '负(电压|电源)', 'negative(voltage|supply|rail|output)']
   模拟量输入输出: ['4[-–—~～至到]20ma', '模拟量', '热电偶']
 # 用通信口接的板外设备：先把这种说法去掉，再看 cannot（ADR-0016）
 outside:

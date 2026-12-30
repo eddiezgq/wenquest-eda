@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HELP = os.path.join(ROOT, "desktop", "help")  # desktop/help/build.py 从 docs/帮助 生成
 FACTORY = os.path.join(ROOT, "examples", "factories", "example-smt.yaml")
 CASES = os.path.join(ROOT, "examples", "ai-design", "cases.yaml")
+POWER = os.path.join(ROOT, "examples", "ai-design", "power.yaml")  # 电源板（E10），回答是人写的，不进考试
 DEMOS = os.path.join(ROOT, "examples", "demo")  # 全程走通过的板子（E7），教学实验用第一块
 CONFIRMED = {  # 确认记录里的提醒、文件名
     "zh": ("AI 起草，未经硬件验证。确认的是设计意图，不代表板子验证过", "确认记录.json"),
@@ -280,7 +281,7 @@ class Core:
             raise ToolInputError("没有这个例子：{}".format(key))
         name = self._name(key)
         self.desk.start_design(case["requirement"], name, "例子")
-        self.desk.jobs[name].rec["by"] = ai.RECORDED
+        self.desk.jobs[name].rec["by"] = case["by"] if case.get("sample") else ai.RECORDED
         for a in case["answers"]:
             self.desk.submit_answer(name, a)
         return self.design(name)
@@ -546,9 +547,11 @@ EN = {
 
 
 def recorded():
-    """录好回答的例子：自主设计的几条，加上全程走通过的两块板"""
-    with open(CASES, encoding="utf-8") as f:
-        out = yaml.safe_load(f)["cases"]
+    """录好回答的例子：自主设计的几条、电源板，加上全程走通过的两块板"""
+    out = []
+    for path in (CASES, POWER):
+        with open(path, encoding="utf-8") as f:
+            out += yaml.safe_load(f)["cases"]
     for n in sorted(os.listdir(DEMOS)):
         if n.endswith(".yaml"):
             with open(os.path.join(DEMOS, n), encoding="utf-8") as f:
