@@ -1,5 +1,5 @@
 # 第六份考卷：电源板第二次考（ADR-0020 改过目录和说明以后），3 条没用过的需求。
-# 状态：草稿，等 Eddie 过目定稿。定稿后不许回头改题、改 want、改 outputs。
+# 状态：2026-12-30 09:01 Eddie 过目定稿，已冻结。定稿后不许回头改题、改 want、改 outputs。
 # outputs、answers 的意思同 exam5.yaml。
 cases:
 - key: conveyor-power
