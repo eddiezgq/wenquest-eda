@@ -19,7 +19,10 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAVED = "https://github.com/eddiezgq/wenquest-eda/releases/download/v{v}/WenQuestEDA-{v}{cn}-Setup.exe"
 # 封面取第几秒：布好的板子铺满画面那一帧。重录后要看一眼
-VIDEOS = {"tutorial-zh": 70, "tutorial-en": 79, "tutorial-cn-zh": 70}
+VIDEOS = {
+    "tutorial-zh": 72, "tutorial-en": 83, "tutorial-cn-zh": 72,
+    "power-zh": 42, "power-en": 46.5, "power-cn-zh": 43.5,
+}  # fmt: skip
 
 
 def register(old, version, intl, cn, date):
