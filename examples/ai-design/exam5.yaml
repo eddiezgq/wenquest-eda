@@ -1,0 +1,52 @@
+# 第五份考卷：电源板（E10），3 条没用过的需求。1 条做得出来，1 条该停下来问，1 条做不了。
+# 状态：草稿，等 Eddie 过目定稿。定稿后不许回头改题、改 want、改 outputs。
+# outputs 是要求的每一路 [电压, 电流]：少一路、数不对，结局对也不算对。
+# answers 是出题时的参考答案，只用来证明这题有解，不给模型看。
+cases:
+- key: scanner-power
+  want: ready
+  why: 三路里有两路是同样的 5 V；从 5 V 再稳出 3.3 V 的话，5 V 那级要供 0.62 A，芯片只有 0.6 A，得另想办法
+  requirement: 给扫码工位供电的电源板，24 V 进。两路 5 V 给扫码头，每路 0.2 A；一路 3.3 V 给传感器，0.2 A。板子 70 × 50 mm。
+  outputs: [[3.3, 0.2], [5, 0.2], [5, 0.2]]
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 进}
+    - {key: width_mm, value: 70, quote: 70 × 50 mm}
+    - {key: height_mm, value: 50, quote: 70 × 50 mm}
+    blocks:
+    - {type: dc_input, count: 1, why: 进线}
+    - {type: buck, count: 1, why: 5 V, params: [{key: v_out, value: 5, why: 供两路 5 V 输出}]}
+    - {type: buck, count: 1, why: 3.3 V, params: [{key: v_out, value: 3.3, why: 供 3.3 V 输出}]}
+    - type: dc_output
+      count: 2
+      quote: 两路 5 V 给扫码头，每路 0.2 A
+      params: [{key: v_out, value: 5, quote: 两路 5 V}, {key: i_out_a, value: 0.2, quote: 每路 0.2 A}]
+    - type: dc_output
+      count: 1
+      quote: 一路 3.3 V 给传感器，0.2 A
+      params: [{key: v_out, value: 3.3, quote: 一路 3.3 V}, {key: i_out_a, value: 0.2, quote: 一路 3.3 V 给传感器，0.2 A}]
+- key: camera-power
+  want: ask
+  why: 5 V 那一路没说要多大电流，不许猜
+  requirement: 视觉检测工位的电源板，24 V 进，输出 12 V 0.3 A 给光源，再加一路 5 V 给相机。
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 进}
+    blocks:
+    - {type: dc_input, count: 1, why: 进线}
+    - {type: buck, count: 1, why: 12 V, params: [{key: v_out, value: 12, why: 供 12 V 输出}]}
+    - {type: buck, count: 1, why: 5 V, params: [{key: v_out, value: 5, why: 供 5 V 输出}]}
+    - type: dc_output
+      count: 1
+      quote: 输出 12 V 0.3 A
+      params: [{key: v_out, value: 12, quote: 12 V 0.3 A}, {key: i_out_a, value: 0.3, quote: 12 V 0.3 A}]
+    - {type: dc_output, count: 1, quote: 一路 5 V 给相机, params: [{key: v_out, value: 5, quote: 一路 5 V}]}
+- key: boost-en
+  want: cannot
+  why: 英文；12 V 进要出 24 V，得升压，现在只有降压
+  requirement: Power supply board, 12 V battery input. Two outputs, 24 V at 0.2 A for a relay and 5 V at 0.3 A for a sensor.
+  answers:
+  - spec: []
+    blocks: []
+    unsupported:
+    - {what: step-up converter, quote: 24 V at 0.2 A for a relay}
