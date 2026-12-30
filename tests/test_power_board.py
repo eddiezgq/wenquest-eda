@@ -303,3 +303,63 @@ def test_the_english_calculations_have_no_chinese(tmp_path):
     with open(thermal.__file__, encoding="utf-8") as f:
         note = next(ln for ln in f if "简化模型：" in ln).split('"')[3]
     assert not i18n.CJK.search(i18n.en(note))
+
+
+def test_the_catalog_says_what_a_supply_can_do(houses, dev):
+    """第五份考卷：目录只写“供 +5V”，真模型就说 12 V 做不了；电流有缺省值，就不当成要问的（ADR-0020）"""
+    cat = {b["type"]: b for b in plan.catalog(houses, dev)["blocks"]}
+    buck = cat["buck"]
+    assert buck["gives_set_by"] == "v_out" and buck["max_out_a"] == dev.value("LMR16006YQ", "i_out_max") == 0.6
+    v = next(p for p in buck["params"] if p["key"] == "v_out")
+    assert [v["min"], v["max"]] == plan.rules()["limits"]["buck"]["v_out"]
+    said = {p["key"]: p for p in cat["dc_output"]["params"]}
+    for k in ("v_out", "i_out_a"):
+        assert said[k]["must_be_said"] and "now" not in said[k]
+    assert "gives_set_by" not in cat["ldo"]  # 稳压器的输出电压不许 AI 改
+
+
+def test_adding_a_second_supply_is_told_how(houses, dev):
+    """真模型写 count: 2 被退回以后不敢再放第二块：理由要说清怎么放，照着放就过"""
+    a = copy.deepcopy(CASE["answers"][0])
+    del a["blocks"][2:4]
+    a["blocks"][1] = {"type": "buck", "count": 3, "why": "三路各一块"}
+    why = _reasons(plan.check(a, CASE["requirement"], houses, dev))
+    assert "一块写一行" in why and "count 写 1" in why
+    assert plan.check(CASE["answers"][0], CASE["requirement"], houses, dev)["status"] == "ok"
+
+
+def test_the_prompt_explains_every_catalog_word(houses, dev):
+    import sys
+
+    sys.path.insert(0, os.path.join(EDA, "desktop"))
+    from wq_desktop import ai
+
+    words = {k for b in plan.catalog(houses, dev)["blocks"] for k in b} - {"type", "name", "summary", "params"}
+    words |= {k for b in plan.catalog(houses, dev)["blocks"] for p in b["params"] for k in p}
+    words -= {"key", "note", "unit", "min", "max"}
+    assert {w for w in words if w not in ai.SYSTEM} == set()
+
+
+@pytest.mark.parametrize("said", ["−12 V", "-12 V", "±12 V", "负 12 V", "负电压 12 V"])
+def test_a_negative_supply_is_never_built_as_positive(houses, dev, said):
+    """修之前四种写法都做成 +12 V、“没有不通过”：极性反了会烧设备"""
+    want = said + " 0.1 A"
+    a = {
+        "spec": [{"key": "vin_v", "value": 24, "quote": "24 V 进"}],
+        "blocks": [
+            {"type": "dc_input", "count": 1, "why": "进线"},
+            {"type": "buck", "count": 1, "why": "12 V", "params": [{"key": "v_out", "value": 12, "why": "供输出"}]},
+            {"type": "dc_output", "count": 1, "quote": want,
+             "params": [{"key": "v_out", "value": 12, "quote": want}, {"key": "i_out_a", "value": 0.1, "quote": want}]},
+        ],
+    }  # fmt: skip
+    rec = loop.run("电源板，24 V 进，一路 " + want + " 给运放。", lambda *_: a, houses, dev)
+    assert rec["status"] == "cannot" and rec["cannot"][0]["what"] == "负电压"
+
+
+@pytest.mark.parametrize("said", [
+    "9–36 V 供电", "9-36V 供电", "24 V ±2 V 供电", "24V±10% 供电", "RS-485", "24 V 供电，−20 ℃ 到 60 ℃",
+])  # fmt: skip
+def test_ranges_and_tolerances_are_not_negative(said):
+    text = plan._norm("控制板，" + said + "。")
+    assert plan._said(plan.rules()["cannot"]["负电压"], text) is None

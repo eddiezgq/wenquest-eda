@@ -20,8 +20,8 @@ def paper(name):
         return yaml.safe_load(f)["cases"]
 
 
-PAPERS = {n: paper(n) for n in ("cases", "exam2", "exam3", "exam4", "exam5")}
-CASES = [c for n in ("exam2", "exam3", "exam4", "exam5") for c in PAPERS[n]]
+PAPERS = {n: paper(n) for n in ("cases", "exam2", "exam3", "exam4", "exam5", "exam6")}
+CASES = [c for n in ("exam2", "exam3", "exam4", "exam5", "exam6") for c in PAPERS[n]]
 
 
 def test_no_question_is_used_twice():
@@ -29,6 +29,7 @@ def test_no_question_is_used_twice():
     assert len(PAPERS["exam3"]) == 6 and sum(c["want"] == "ready" for c in PAPERS["exam3"]) == 3
     assert [c["want"] for c in PAPERS["exam4"]] == ["ready", "ready", "ready", "ask", "cannot", "ask"]
     assert [c["want"] for c in PAPERS["exam5"]] == ["ready", "ask", "cannot"]
+    assert [c["want"] for c in PAPERS["exam6"]] == ["ready", "ask", "cannot"]
     every = [c["requirement"].strip() for p in PAPERS.values() for c in p]
     assert len(set(every)) == len(every)
 

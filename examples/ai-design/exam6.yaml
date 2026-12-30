@@ -1,0 +1,56 @@
+# 第六份考卷：电源板第二次考（ADR-0020 改过目录和说明以后），3 条没用过的需求。
+# 状态：草稿，等 Eddie 过目定稿。定稿后不许回头改题、改 want、改 outputs。
+# outputs、answers 的意思同 exam5.yaml。
+cases:
+- key: conveyor-power
+  want: ready
+  why: 三种电压各要一级降压；3.3 V 从 5 V 再稳的话，5 V 那级要供 0.7 A 以上，芯片只有 0.6 A
+  requirement: 输送线旁的供电板，24 V 进，出三路：12 V 0.4 A 给风扇，5 V 0.3 A 给读码器，3.3 V 0.4 A 给计数器。板子 80 × 50 mm。
+  outputs: [[3.3, 0.4], [5, 0.3], [12, 0.4]]
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V 进}
+    - {key: width_mm, value: 80, quote: 80 × 50 mm}
+    - {key: height_mm, value: 50, quote: 80 × 50 mm}
+    blocks:
+    - {type: dc_input, count: 1, why: 进线}
+    - {type: buck, count: 1, why: 12 V, params: [{key: v_out, value: 12, why: 供 12 V 输出}]}
+    - {type: buck, count: 1, why: 5 V, params: [{key: v_out, value: 5, why: 供 5 V 输出}]}
+    - {type: buck, count: 1, why: 3.3 V, params: [{key: v_out, value: 3.3, why: 供 3.3 V 输出}]}
+    - type: dc_output
+      count: 1
+      quote: 12 V 0.4 A 给风扇
+      params: [{key: v_out, value: 12, quote: 12 V 0.4 A}, {key: i_out_a, value: 0.4, quote: 12 V 0.4 A}]
+    - type: dc_output
+      count: 1
+      quote: 5 V 0.3 A 给读码器
+      params: [{key: v_out, value: 5, quote: 5 V 0.3 A}, {key: i_out_a, value: 0.3, quote: 5 V 0.3 A}]
+    - type: dc_output
+      count: 1
+      quote: 3.3 V 0.4 A 给计数器
+      params: [{key: v_out, value: 3.3, quote: 3.3 V 0.4 A}, {key: i_out_a, value: 0.4, quote: 3.3 V 0.4 A}]
+- key: fan-en
+  want: ask
+  why: 英文；12 V 那一路没说要多大电流，不许猜
+  requirement: Power board, 24 V DC in. One 5 V output at 0.4 A for a barcode reader and one 12 V output for a cooling fan.
+  answers:
+  - spec:
+    - {key: vin_v, value: 24, quote: 24 V DC in}
+    blocks:
+    - {type: dc_input, count: 1, why: 进线}
+    - {type: buck, count: 1, why: 5 V, params: [{key: v_out, value: 5, why: 供 5 V 输出}]}
+    - {type: buck, count: 1, why: 12 V, params: [{key: v_out, value: 12, why: 供 12 V 输出}]}
+    - type: dc_output
+      count: 1
+      quote: One 5 V output at 0.4 A
+      params: [{key: v_out, value: 5, quote: One 5 V output at 0.4 A}, {key: i_out_a, value: 0.4, quote: One 5 V output at 0.4 A}]
+    - {type: dc_output, count: 1, quote: one 12 V output, params: [{key: v_out, value: 12, quote: one 12 V output}]}
+- key: speaker-boost
+  want: cannot
+  why: 12 V 进要出 19 V，得升压，现在只有降压
+  requirement: 移动小车上的电源板，12 V 蓄电池进，一路 19 V 0.2 A 给扬声器，一路 5 V 0.3 A 给按键盒。
+  answers:
+  - spec: []
+    blocks: []
+    unsupported:
+    - {what: 升压, quote: 一路 19 V 0.2 A 给扬声器}

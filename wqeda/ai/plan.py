@@ -26,6 +26,8 @@ from .check import _norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CN = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+COUNT_QUOTE = "放两块以上要写 quote，引用需求里写了这个个数的原话；需求没写个数就放 1 块"
+SUPPLY_ROWS = "需求没写要几块；电源不够、要自己多放的，一块写一行，每行 count 写 1，各写 why"
 MAX_COUNT = 8
 
 
@@ -87,6 +89,15 @@ def _rails(kind, ports, way, params):
     return out
 
 
+def _adjustable(kind, params, devices):
+    """输出电压能改的电源块：由哪个参数定、芯片最多给多少安。不写明，AI 会以为只有 gives 里那一种（E10 第五份考卷）"""
+    where = (pins.roles()["types"].get(kind, {}).get("rails") or {}).get("VOUT", "")
+    box, _, key = where.partition(".")
+    if box != "params" or key not in rules()["free"].get(kind, []):
+        return {}
+    return {"gives_set_by": key, "max_out_a": devices.value(params["chip"], "i_out_max")}
+
+
 def who_gives(problem, cat, fam):
     """“+3V3 没有谁供：……” → 后面接上能供的块和它自己要的电源"""
     m = re.match(r"(\S+) 没有谁供", problem)
@@ -121,6 +132,11 @@ def catalog(houses, devices):
                     "how": how,
                     "now": base[t].get(k),
                 }
+                if k in r["limits"].get(t, {}):
+                    row["min"], row["max"] = r["limits"][t][k]
+                if k in r["required"].get(t, {}):  # 缺省值不给 AI 看：看了就当成“没说也行”
+                    row["must_be_said"] = True
+                    del row["now"]
                 opts = _parts(devices, t, k, base[t].get(k))
                 prm.append({**row, "choices": opts} if opts else row)
         kinds.append(
@@ -131,6 +147,7 @@ def catalog(houses, devices):
                 "params": prm,
                 "gives": _rails(t, d["ports"], "out", base[t]),
                 "needs": _rails(t, d["ports"], "in", base[t]),
+                **_adjustable(t, base[t], devices),
                 **({"external": _external(t)} if _external(t) else {}),
                 **({"mains_only": True} if t in r["mains"] else {}),
             }
@@ -252,7 +269,8 @@ def _blocks(ans, chk):
             chk.no("功能块", t, n, "个数应是 1–{}".format(MAX_COUNT))
             continue
         if n > 1 and not e.get("quote"):
-            chk.no("功能块", t, n, "放两块以上要写 quote，引用需求里写了这个个数的原话；需求没写个数就放 1 块")
+            more = "v_out" in r["free"].get(t, [])  # 降压块可以多放；半桥这类一块就管三相，不能劝它多放
+            chk.no("功能块", t, n, SUPPLY_ROWS if more else COUNT_QUOTE)
             continue
         if t not in r["support"] or n > 1:
             if not chk.quoted(e, "功能块", t, n if n > 1 else None):
